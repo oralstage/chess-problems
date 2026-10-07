@@ -142,6 +142,11 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         // direct mates and 177 selfmates carried Unsound, 372 No solution).
         "keywords NOT LIKE '%Unsound%'",
         "keywords NOT LIKE '%No solution%'",
+        // A copy of an earlier work, often only rotated or reflected, so the
+        // same problem would come round twice; the original carries its own
+        // id. Copies altered on the way can break (D206094, a #2 copy that
+        // mates in one). 2026-10-07: 163 entries, 157 of them in rated genres.
+        "keywords NOT LIKE '%Plagiat%'",
         // YACPDB's marks for an entry it is removing or whose diagram it
         // doubts (see yacpdb-flags.ts). The page opens these without a live
         // board, so a rated game on one could not be played at all.
