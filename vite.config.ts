@@ -1,12 +1,26 @@
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
-export default defineConfig({
+// Staging is behind Cloudflare Access (2026-10-07), so the dev proxy carries a
+// service token. It lives in .env.local (gitignored). The prefix is not VITE_,
+// so Vite never puts it in the client bundle; it only reaches the proxy here.
+const STAGING = 'https://chess-problems-staging.pages.dev'
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, __dirname, 'STAGING_ACCESS_')
+  const accessHeaders: Record<string, string> =
+    env.STAGING_ACCESS_CLIENT_ID && env.STAGING_ACCESS_CLIENT_SECRET
+      ? {
+          'CF-Access-Client-Id': env.STAGING_ACCESS_CLIENT_ID,
+          'CF-Access-Client-Secret': env.STAGING_ACCESS_CLIENT_SECRET,
+        }
+      : {}
+  return {
   plugins: [react(), tailwindcss()],
   base: './',
   build: {
@@ -37,7 +51,7 @@ export default defineConfig({
     host: true,
     strictPort: true,
     proxy: {
-      '/api': { target: 'https://chess-problems-staging.pages.dev', changeOrigin: true },
+      '/api': { target: STAGING, changeOrigin: true, headers: accessHeaders },
     },
     headers: {
       'Cross-Origin-Embedder-Policy': 'require-corp',
@@ -48,4 +62,5 @@ export default defineConfig({
   // the module and loses it (the /analysis page's photo reader).
   optimizeDeps: { exclude: ['onnxruntime-web'] },
   clearScreen: false,
+  }
 })

@@ -35,12 +35,31 @@ const ROUTES = [
    it is the only route here that exercises functions/api/stats.ts. */
 if (!origin.includes('staging')) ROUTES.push('/api/stats?genre=direct');
 
+/* Staging is behind Cloudflare Access (2026-10-07). Without the service token
+   every route comes back as Access's login page in HTML, which would read as
+   the Functions having been dropped. The token lives in .env.local. */
+const headers = {};
+if (origin.includes('staging')) {
+  const { readFileSync } = await import('node:fs');
+  let text = '';
+  try { text = readFileSync(new URL('../.env.local', import.meta.url), 'utf8'); } catch { /* none */ }
+  const read = (key) => process.env[key] || (text.match(new RegExp(`^${key}=(.*)$`, 'm')) || [])[1]?.trim();
+  const id = read('STAGING_ACCESS_CLIENT_ID');
+  const secret = read('STAGING_ACCESS_CLIENT_SECRET');
+  if (id && secret) {
+    headers['CF-Access-Client-Id'] = id;
+    headers['CF-Access-Client-Secret'] = secret;
+  } else {
+    console.error('No STAGING_ACCESS_CLIENT_ID / STAGING_ACCESS_CLIENT_SECRET in .env.local — staging will answer with its login page.');
+  }
+}
+
 let failed = 0;
 
 for (const route of ROUTES) {
   const url = `${origin}${route}`;
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, { headers });
     const type = res.headers.get('content-type') || '';
     const ok = res.ok && type.includes('application/json');
     console.log(`${ok ? 'ok  ' : 'FAIL'}  ${res.status} ${type.split(';')[0] || '(no type)'}  ${route}`);
