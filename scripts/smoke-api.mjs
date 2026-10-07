@@ -9,10 +9,10 @@
  * status code.
  *
  * Usage: node scripts/smoke-api.mjs [origin]
- *   default origin: https://chess-problems.pages.dev
+ *   default origin: https://arcade.chessproblem.org
  */
 
-const origin = (process.argv[2] || 'https://chess-problems.pages.dev').replace(/\/$/, '');
+const origin = (process.argv[2] || 'https://arcade.chessproblem.org').replace(/\/$/, '');
 
 /* Cheap routes only. The check is on the content type, so any /api/* route
    proves the same thing -- that the Functions shipped -- and these three cost

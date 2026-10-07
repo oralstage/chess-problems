@@ -11,7 +11,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "smoke": "node scripts/smoke-api.mjs https://chess-problems.pages.dev",
+    "smoke": "node scripts/smoke-api.mjs https://arcade.chessproblem.org",
     "smoke:staging": "node scripts/smoke-api.mjs https://chess-problems-staging.pages.dev",
     "deploy": "node scripts/no-casual-deploy.mjs --cli && npm run build && npx wrangler pages deploy dist --project-name=chess-problems && npm run smoke",
     "deploy:staging": "node scripts/no-casual-deploy.mjs --cli staging && npm run build && cp wrangler.toml wrangler.toml.bak && cp wrangler-staging.toml wrangler.toml && (npx wrangler pages deploy dist --project-name=chess-problems-staging; s=$?; mv wrangler.toml.bak wrangler.toml; exit $s) && npm run smoke:staging",
