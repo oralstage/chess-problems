@@ -1,5 +1,5 @@
 import { addFairyExclusion } from './fairy-filter';
-import { dataCacheKey, DATA_CACHE_CONTROL } from './data-cache';
+import { dataCacheKey, DATA_CACHE_CONTROL, DATA_VERSION } from './data-cache';
 import { LIST_GENRES, bad, unavailable, refuseUnsupported, readCategoryMoves, isMissingTable } from './list-guard';
 
 /**
@@ -11,8 +11,9 @@ import { LIST_GENRES, bad, unavailable, refuseUnsupported, readCategoryMoves, is
  *   genre       - required: direct|help|self|study|retro
  *   pageSize    - 1, 20 (the default), 50 or 5000
  *   page        - 0 only; later pages go by the keyset cursor below
- *   afterScore + afterId - the page after this problem, in difficulty order
- *                          (not together with minMoves=4)
+ *   afterScore + afterId - the page after this problem, in difficulty order:
+ *                          pageSize=5000, a whole genre, and only a cursor the
+ *                          app's own walk sends (knownCursors below)
  *   minMoves / maxMoves  - a category's range, direct and help only:
  *                          2-2, 3-3, or minMoves=4 alone
  *   sortBy=difficulty, sortOrder=asc - accepted; it is the only order
@@ -28,6 +29,66 @@ import { LIST_GENRES, bad, unavailable, refuseUnsupported, readCategoryMoves, is
  *  small. */
 const PAGE_SIZES = [1, 20, 50, 5000];
 const DEFAULT_PAGE_SIZE = 20;
+
+/** The page size of the app's cursor walk (fetchAllProblems in
+ *  src/services/api.ts), the only one that goes by cursor. */
+const CURSOR_PAGE_SIZE = 5000;
+
+/**
+ * The cursors the app's walk can send for a genre: the (difficulty_score, id)
+ * of every 5000th problem in the walk's order. Page 0 ends on the first, each
+ * cursor page on the next.
+ *
+ * Any other cursor is refused before D1 is read. A cursor used to be any pair
+ * of numbers, and every new pair missed the edge cache and read a 5000-row
+ * page: about a thousand requests, made up on the spot, would spend the day's
+ * reads. With only these accepted, every cursor page is one of a fixed set of
+ * edge entries, as page 0 already was.
+ *
+ * Built from D1 once per genre and data version (a pass over the genre, ~400k
+ * rows for direct) and kept in stats_cache, so the import's
+ * DELETE FROM stats_cache, or a DATA_VERSION bump, rebuilds it. Each isolate
+ * holds the set it read.
+ */
+const cursorSets = new Map<string, Set<string>>();
+const cursorKey = (score: number, id: number) => `${score}|${id}`;
+
+async function knownCursors(
+  env: Env, genre: string, where: string, bindings: (string | number)[],
+): Promise<Set<string> | null> {
+  const key = `v1:cursors:${DATA_VERSION}:${genre}:${CURSOR_PAGE_SIZE}`;
+  const held = cursorSets.get(key);
+  if (held) return held;
+
+  let pairs: [number, number][] | null = null;
+  try {
+    const row = await env.STATS_DB.prepare(
+      'SELECT payload FROM stats_cache WHERE key = ?'
+    ).bind(key).first<{ payload: string }>();
+    if (row) pairs = JSON.parse(row.payload);
+  } catch (e) {
+    if (!isMissingTable(e)) return null;
+  }
+
+  if (!pairs) {
+    const rows = await env.DB.prepare(
+      `SELECT difficulty_score AS score, id FROM (
+         SELECT difficulty_score, id,
+                ROW_NUMBER() OVER (ORDER BY difficulty_score ASC, id ASC) AS rn
+         FROM problems WHERE ${where}
+       ) WHERE rn % ? = 0`
+    ).bind(...bindings, CURSOR_PAGE_SIZE).all<{ score: number; id: number }>();
+    pairs = rows.results.map(r => [r.score, r.id]);
+    const payload = JSON.stringify(pairs);
+    await env.STATS_DB.prepare(
+      'INSERT OR REPLACE INTO stats_cache (key, payload, updated_at) VALUES (?, ?, ?)'
+    ).bind(key, payload, new Date().toISOString()).run().catch(() => {});
+  }
+
+  const set = new Set(pairs.map(([score, id]) => cursorKey(score, id)));
+  cursorSets.set(key, set);
+  return set;
+}
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const url = new URL(context.request.url);
@@ -66,12 +127,15 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     }
     cursor = { score, id };
   }
-  // A cursor over a range of move counts cannot seek. D1's plan for it walks
-  // idx_genre_difficulty from the cursor and drops every #2 and #3 on the way
-  // to the page (EXPLAIN QUERY PLAN, 2026-09-29), however many lie between.
-  // The app walks cursors over whole genres only.
-  if (cursor && moves.min != null && moves.min !== moves.max) {
-    return bad('afterScore and afterId cannot be combined with minMoves=4');
+  // The app walks by cursor over whole genres, 5000 at a time, and nothing
+  // else. (A cursor over a range of move counts could not seek either: D1's
+  // plan walked idx_genre_difficulty from the cursor and dropped every #2 and
+  // #3 on the way to the page -- EXPLAIN QUERY PLAN, 2026-09-29.)
+  if (cursor && (moves.min != null || moves.max != null)) {
+    return bad('afterScore and afterId cannot be combined with minMoves/maxMoves');
+  }
+  if (cursor && pageSize !== CURSOR_PAGE_SIZE) {
+    return bad(`afterScore and afterId go with pageSize=${CURSOR_PAGE_SIZE}`);
   }
 
   // Edge-cache per request, keyed on what was accepted, written the way
@@ -115,6 +179,16 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   addFairyExclusion(conditions, bindings);
 
   const where = conditions.join(' AND ');
+
+  // Only a cursor the app's walk sends. A miss on the edge cache gets this
+  // far; one that is not a page boundary stops here, before any page read.
+  if (cursor) {
+    const known = await knownCursors(context.env, genre, where, bindings);
+    if (!known) return unavailable();
+    if (!known.has(cursorKey(cursor.score, cursor.id))) {
+      return bad('afterScore and afterId must be where a page of the walk ends');
+    }
+  }
 
   // Total count. It is static between imports but costs up to a ~570k-row
   // scan, so it comes from stats_cache; with only the app's shapes accepted
