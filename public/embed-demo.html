@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- On the old address, go to the new one before anything loads: the old address's /api now redirects to arcade, and this page could not read it across origins. -->
+    <script>if (location.hostname === 'chess-problems.pages.dev') location.replace('https://arcade.chessproblem.org' + location.pathname + location.search + location.hash);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>Embed demo</title>

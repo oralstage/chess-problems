@@ -1,9 +1,10 @@
 // 旧アドレス chess-problems.pages.dev に来た人を arcade.chessproblem.org へ送る。
 //
 // `/` だけを見る。このアプリのルートは全部フラグメント（#/direct/yacpdb/123 等）なので、人が
-// 着地するパスは `/` しかない。_middleware.ts だと全リクエストを通るので使わない — `/api/*` が
-// 301 を返すようになると、raspi の死活監視（content-type も検査する）・daily-post・
-// build-problem-index が黙って壊れる。この形なら API は素通りで、向き先の書き換えは要らない。
+// 着地するパスは `/` しかない。ルートの _middleware.ts は静的ファイルまで全部 Functions を
+// 通すので使わない。
+// `/api/*` は 2026-10-07 から functions/api/_middleware.ts が 308 で arcade へ送る（旧アドレスの
+// API を直接叩いて D1 を読ませないため）。/embed・/solve 等のページは各 HTML の先頭の1行で移る。
 //
 // フラグメントは書かない。転送先にフラグメントが無ければブラウザが元のものを付け直すので、
 // #/direct/yacpdb/123 で共有されたリンクはそのまま新アドレスで開く。クエリは引き継がれない
@@ -26,9 +27,8 @@ const NEW_ORIGIN = 'https://arcade.chessproblem.org'
 
 export const onRequest = (context: { request: Request; next: () => Promise<Response> }) => {
   const url = new URL(context.request.url)
-  // Pages routes this file to `/` alone, so the path check is belt and braces —
-  // but it is what keeps the promise that `/api/*` never sees a 301, and that
-  // promise is what the raspi monitor and the post/index scripts rely on.
+  // Pages routes this file to `/` alone, so the path check is belt and braces.
+  // /api/* has its own redirect in functions/api/_middleware.ts.
   if (url.pathname !== '/') return context.next()
   if (url.hostname !== OLD_HOST) return context.next()
   if (url.searchParams.has('handoff')) return context.next()
