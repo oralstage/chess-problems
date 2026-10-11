@@ -9,7 +9,8 @@ const CHANGELOG = [
       {
         title: 'New',
         items: [
-          'A Bug fixes page in the menu lists the problems you reported and what was done about each. After you send a report, the sheet links to it.',
+          /* A plain hash link: the popstate handler swaps this page for the fixes. */
+          <>A <a href="#/fixes" className="font-bold underline decoration-[var(--board-d)] decoration-2 underline-offset-2">Bug fixes page</a> in the menu lists the problems you reported and what was done about each. After you send a report, the sheet links to it.</>,
         ],
       },
     ],
