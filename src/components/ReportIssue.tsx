@@ -8,6 +8,8 @@ interface ReportIssueProps {
    *  in one line rather than printed. */
   context: Record<string, unknown>;
   onClose: () => void;
+  /** Opens the Bug fixes page, offered once the report is sent. */
+  onOpenFixes: () => void;
 }
 
 /** What actually goes wrong, in the words of someone who just hit it. Ticking
@@ -32,7 +34,7 @@ const OTHER = 'Something else';
  * never disabled, and the box for words appears only for the one tick that
  * needs it.
  */
-export function ReportIssue({ problemId, context, onClose }: ReportIssueProps) {
+export function ReportIssue({ problemId, context, onClose, onOpenFixes }: ReportIssueProps) {
   const [listOpen, setListOpen] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   const [comment, setComment] = useState('');
@@ -57,8 +59,10 @@ export function ReportIssue({ problemId, context, onClose }: ReportIssueProps) {
       setFailed(true);
       return;
     }
+    // No timer to close it: the sheet now carries the link to the fixes,
+    // and a sheet that shuts itself in a second and a half takes that link
+    // away before it can be read. The sender closes it.
     setSent(true);
-    setTimeout(onClose, 1500);
   };
 
   return (
@@ -75,7 +79,22 @@ export function ReportIssue({ problemId, context, onClose }: ReportIssueProps) {
         </div>
 
         {sent ? (
-          <p className="text-sm text-[var(--ink)] py-4 font-semibold">Thanks — sent.</p>
+          /* The one moment the sender is sure to read: say where the fix will
+             show. Only here, after Send — never before it, where the list
+             would draw people off and the report would go unsent. */
+          <div className="py-3 space-y-2">
+            <p className="text-sm text-[var(--ink)] font-semibold">Thanks — sent.</p>
+            <p className="text-sm text-[var(--ink)]">
+              Fixes are listed on the{' '}
+              <button
+                onClick={onOpenFixes}
+                className="font-bold underline decoration-[var(--board-d)] decoration-2 underline-offset-2"
+              >
+                Bug fixes page
+              </button>
+              .
+            </p>
+          </div>
         ) : (
           <>
             {/* The title names the sheet, this line says what it does. Someone

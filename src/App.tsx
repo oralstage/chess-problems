@@ -3905,6 +3905,10 @@ export default function App() {
           problemId={problem.problem?.id ?? null}
           context={reportContext}
           onClose={() => setReportContext(null)}
+          onOpenFixes={() => {
+            setReportContext(null);
+            openStaticPage('#/fixes', () => setShowFixes(true));
+          }}
         />
       )}
     </div>
