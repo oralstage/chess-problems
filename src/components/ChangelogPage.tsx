@@ -4,6 +4,17 @@ interface ChangelogPageProps {
 
 const CHANGELOG = [
   {
+    date: '2026-10-11',
+    sections: [
+      {
+        title: 'New',
+        items: [
+          'A Bug fixes page in the menu lists the problems you reported and what was done about each. After you send a report, the sheet links to it.',
+        ],
+      },
+    ],
+  },
+  {
     date: '2026-09-11',
     sections: [
       {
