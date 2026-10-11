@@ -1182,6 +1182,7 @@ export function extractTwinFenMods(solutionText: string, opts: ParseOptions = {}
 /** FEN modification: move, add, or remove a piece */
 type FenMod =
   | { type: 'move'; from: string; to: string }
+  | { type: 'moveNamed'; piece: string; to: string } // piece = FEN char, or '?'+char when no colour was written
   | { type: 'swap'; a: string; b: string }
   | { type: 'add'; square: string; piece: string }   // piece = FEN char like 'P','p','N','n'
   | { type: 'remove'; square: string };
@@ -1199,6 +1200,13 @@ function pieceToFen(colorPiece: string): string {
    ("wR"), piece first ("RW"), or the colour left off entirely ("R"), and the
    arrow is written with one dash or two. */
 const PIECE_TAG = '(?:[bw][KQRBSP]|[KQRBSP][bw]|[KQRBSP])';
+
+/* "wQ" / "Qw" -> 'Q', "bS" -> 'n', a bare "Q" -> '?Q' (either colour). */
+function namedPiece(tag: string): string {
+  const t = tag.length === 2 && /^[bw]/.test(tag) ? tag : tag.length === 2 ? tag[1] + tag[0] : tag;
+  if (t.length === 1) return '?' + (t.toUpperCase() === 'S' ? 'N' : t.toUpperCase());
+  return pieceToFen(t.toLowerCase()[0] + t[1]);
+}
 
 export function parseTwinMods(modLine: string): FenMod[] {
   const mods: FenMod[] = [];
@@ -1235,6 +1243,11 @@ export function parseTwinMods(modLine: string): FenMod[] {
   // Move: "bKa7-->a6", "wKc2 --> c1", "Ra3->f8"
   take(new RegExp(`${PIECE_TAG}([a-h][1-8])\\s*-{1,2}>\\s*([a-h][1-8])`, 'gi'),
     m => mods.push({ type: 'move', from: m[1], to: m[2] }));
+
+  // Move with the start square left off: "b) Q -> d6", "bK ->f4". The board
+  // says which piece is meant, so it is found when the change is applied.
+  take(new RegExp(`(?<![A-Za-z])(${PIECE_TAG})\\s*-{1,2}>\\s*([a-h][1-8])`, 'gi'),
+    m => mods.push({ type: 'moveNamed', piece: namedPiece(m[1]), to: m[2] }));
 
   // Remove: "-wRf3", "-bBg8", "-Bd6", "- wPa6"
   take(new RegExp(`-\\s*${PIECE_TAG}([a-h][1-8])`, 'gi'),
@@ -1292,6 +1305,27 @@ export function applyTwinMods(fen: string, mods: FenMod[] | { from: string; to: 
         if (piece) {
           board[f.row][f.col] = '';
           board[t.row][t.col] = piece;
+        }
+      } else if (mod.type === 'moveNamed') {
+        // Only when the board holds exactly one such piece -- with two of a
+        // side, the text does not say which one moves, and guessing would draw
+        // a position the solution was never written for.
+        const anyColour = mod.piece.startsWith('?');
+        const want = anyColour ? mod.piece[1] : mod.piece;
+        const found: { row: number; col: number }[] = [];
+        board.forEach((r, ri) => r.forEach((c, ci) => {
+          if (c && (anyColour ? c.toUpperCase() === want : c === want)) found.push({ row: ri, col: ci });
+        }));
+        // A bare letter is White's piece when both sides have one -- that is
+        // how these texts write it ("K -> a6" for the white king).
+        const pick = found.length > 1 && anyColour
+          ? found.filter(f => board[f.row][f.col] === want)
+          : found;
+        if (pick.length === 1) {
+          const f = pick[0];
+          const t = sq(mod.to);
+          board[t.row][t.col] = board[f.row][f.col];
+          if (f.row !== t.row || f.col !== t.col) board[f.row][f.col] = '';
         }
       } else if (mod.type === 'swap') {
         const a = sq(mod.a);
@@ -1547,7 +1581,7 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
       TWIN_GEO_RE.test(firstLine)
       || TWIN_SHIFT_RE.test(firstLine)
       || TWIN_STIP_RE.test(firstLine)
-      || new RegExp(`${PIECE_TAG}[a-h][1-8]\\s*<?-{1,2}>|^-\\s*${PIECE_TAG}[a-h][1-8]|^\\+[bw][KQRBSP][a-h]`, 'i').test(firstLine)
+      || new RegExp(`${PIECE_TAG}[a-h][1-8]\\s*<?-{1,2}>|^-\\s*${PIECE_TAG}[a-h][1-8]|^\\+[bw][KQRBSP][a-h]|^${PIECE_TAG}\\s*-{1,2}>\\s*[a-h][1-8]`, 'i').test(firstLine)
       || /^[bw][KQRBSP][a-h][1-8](?:\s+[bw][KQRBSP][a-h][1-8])*$/.test(firstLine)
     );
     /* A twin can hold its change and the start of its solution on one line:
