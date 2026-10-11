@@ -70,7 +70,9 @@ export function ReportIssue({ problemId, context, onClose, onOpenFixes }: Report
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div className="nb-sheet relative max-w-sm w-full mx-4 p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-extrabold text-[var(--ink)]">Bug report</h3>
+          {/* Once sent, the heading carries the news: that the report arrived is
+              the thing to read, not the name of the sheet. */}
+          <h3 className="text-lg font-extrabold text-[var(--ink)]">{sent ? 'Bug report sent' : 'Bug report'}</h3>
           <button onClick={onClose} className="nb-disc" aria-label="Close">
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -83,7 +85,7 @@ export function ReportIssue({ problemId, context, onClose, onOpenFixes }: Report
              show. Only here, after Send — never before it, where the list
              would draw people off and the report would go unsent. */
           <div className="py-3 space-y-2">
-            <p className="text-sm text-[var(--ink)] font-semibold">Thanks — sent.</p>
+            <p className="text-sm text-[var(--ink)] font-semibold">Thank you!</p>
             <p className="text-sm text-[var(--ink)]">
               Fixes are listed on the{' '}
               <button
