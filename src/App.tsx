@@ -26,6 +26,7 @@ import { BookmarksPage } from './components/BookmarksPage';
 import { WcscPage } from './components/WcscPage';
 import { ThemeGuidePage } from './components/ThemeGuidePage';
 import { ChangelogPage, LATEST_CHANGELOG_DATE } from './components/ChangelogPage';
+import { FixesPage } from './components/FixesPage';
 import { GuidePage } from './components/GuidePage';
 import { HistoryPage } from './components/HistoryPage';
 import { ReportIssue } from './components/ReportIssue';
@@ -310,6 +311,7 @@ export default function App() {
   const [showWcscPage, setShowWcscPage] = useState(false);
   const [showThemeGuide, setShowThemeGuide] = useState(false);
   const [showChangelog, setShowChangelog] = useState(false);
+  const [showFixes, setShowFixes] = useState(false);
   /* Shareable URLs for the static pages — the event page, the guides and
      What's new are overlay state, so their hash is written by hand on open
      and put back on close. Closing restores whatever the address showed
@@ -1810,9 +1812,10 @@ export default function App() {
       setShowWcscPage(hash === '#/wcsc2026');
       setShowThemeGuide(hash === '#/themes');
       setShowChangelog(hash === '#/whatsnew');
+      setShowFixes(hash === '#/fixes');
       setShowGuide(!!guidePop);
       if (guidePop) setGuideFocus((guidePop[1] as Genre) || null);
-      if (hash === '#/wcsc2026' || hash === '#/themes' || hash === '#/whatsnew' || guidePop) return;
+      if (hash === '#/wcsc2026' || hash === '#/themes' || hash === '#/whatsnew' || hash === '#/fixes' || guidePop) return;
       if (!hash || hash === '#') {
         // Back to home — same reason as goBack: clear before the next open.
         problem.clearProblem();
@@ -2048,6 +2051,7 @@ export default function App() {
     if (hash === '#/wcsc2026') { setView('mode-select'); setShowWcscPage(true); return; }
     if (hash === '#/themes') { setView('mode-select'); setShowThemeGuide(true); return; }
     if (hash === '#/whatsnew') { setView('mode-select'); setShowChangelog(true); return; }
+    if (hash === '#/fixes') { setView('mode-select'); setShowFixes(true); return; }
     const guideHashMatch = hash.match(/^#\/guide(?:\/(direct|help|self))?$/);
     if (guideHashMatch) {
       setView('mode-select');
@@ -3554,6 +3558,7 @@ export default function App() {
           markChangelogSeen();
           openStaticPage('#/whatsnew', () => setShowChangelog(true));
         }}
+        onOpenFixes={() => openStaticPage('#/fixes', () => setShowFixes(true))}
         changelogUnseen={!changelogSeen}
         onOpenDailyHistory={() => {
           setShowHamburgerMenu(false);
@@ -3674,6 +3679,10 @@ export default function App() {
 
       {showChangelog && (
         <ChangelogPage onClose={() => closeStaticPage('#/whatsnew', () => setShowChangelog(false))} />
+      )}
+
+      {showFixes && (
+        <FixesPage onClose={() => closeStaticPage('#/fixes', () => setShowFixes(false))} />
       )}
 
       {showGuide && (

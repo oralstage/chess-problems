@@ -1,0 +1,110 @@
+interface FixesPageProps {
+  onClose: () => void;
+}
+
+/* Reports sent from the Bug report button, and what was done about each.
+   Someone who reported a problem has no other way to learn it was fixed —
+   the report carries no address to write back to — so the fix is posted
+   here, under the problem's own number, where they can find it.
+
+   It is reached from the menu, never from the report sheet: a list sitting
+   next to Send draws people off to read it, and the report goes unsent.
+
+   Written by hand, in a player's words. Never paste a report's comment in:
+   it was sent to me, not published. */
+interface Fix {
+  date: string;
+  problems: { id: number; genre: string; stipulation: string }[];
+  was: string;
+  now: string;
+}
+
+const FIXES: Fix[] = [
+  {
+    date: '2026-10-11',
+    problems: [{ id: 385906, genre: 'direct', stipulation: '#2' }],
+    was: 'Part b) of this twin showed the wrong position.',
+    now: 'b) shows its own position. 62 other twins written the same way were fixed with it.',
+  },
+  {
+    date: '2026-09-20',
+    problems: [{ id: 251073, genre: 'direct', stipulation: '#2' }],
+    was: 'No move was ever accepted. The source records tries for this problem, but no solution.',
+    now: 'A problem with no recorded solution opens already decided, with a note saying so. Nothing counts against you.',
+  },
+  {
+    date: '2026-09-17',
+    problems: [{ id: 642315, genre: 'direct', stipulation: '#2' }],
+    was: 'After the key, Black never replied, and the board sat waiting.',
+    now: 'Black replies, and you play the mate. 832 problems had the same gap.',
+  },
+  {
+    date: '2026-09-13',
+    problems: [
+      { id: 508450, genre: 'help', stipulation: 'h#5' },
+      { id: 390457, genre: 'help', stipulation: 'h#6' },
+    ],
+    was: 'You were asked for two solutions, but the second is a flaw the source marks as a cook.',
+    now: 'Only the intended solution is asked for. If you find the cook, it still counts as solved.',
+  },
+];
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function formatDate(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+}
+
+export function FixesPage({ onClose }: FixesPageProps) {
+  return (
+    <div className="nb-ground fixed inset-0 z-50 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col p-4 max-w-2xl mx-auto w-full min-h-0">
+        <div className="flex items-center justify-between mb-3 shrink-0">
+          <h2 className="nb-shadow-type text-2xl font-extrabold tracking-tight text-[var(--ink)]">
+            Bug fixes
+          </h2>
+          <button onClick={onClose} className="nb-disc" aria-label="Close">
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="nb-sheet nb-shadow-room flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5">
+          <p className="text-sm leading-relaxed text-[var(--ink)] mb-6">
+            Problems you reported with the Bug report button, and what was done about them. Thank you for sending them.
+          </p>
+
+          {FIXES.map((fix, i) => (
+            <section key={fix.date + fix.problems[0].id} className={i > 0 ? 'mt-6 pt-6 border-t-2 border-[var(--hairline)]' : ''}>
+              <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                <span className="nb-pill inline-block px-3 py-1 text-xs tracking-wide">
+                  {formatDate(fix.date)}
+                </span>
+                {fix.problems.map(p => (
+                  /* A plain hash link: the app's popstate handler closes this
+                     page and opens the problem, so the reporter can go and see. */
+                  <a
+                    key={p.id}
+                    href={`#/${p.genre}/yacpdb/${p.id}`}
+                    className="text-sm font-bold text-[var(--ink)] underline decoration-[var(--board-d)] decoration-2 underline-offset-2"
+                  >
+                    D{p.id} {p.stipulation}
+                  </a>
+                ))}
+              </div>
+              <dl className="text-sm leading-relaxed text-[var(--ink)] grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                <dt className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-[var(--muted)] pt-[0.2em]">Was</dt>
+                <dd>{fix.was}</dd>
+                <dt className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-[var(--muted)] pt-[0.2em]">Now</dt>
+                <dd>{fix.now}</dd>
+              </dl>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -9,6 +9,7 @@ interface HamburgerMenuProps {
   onOpenSearch: () => void;
   onOpenRatingSync: () => void;
   onOpenChangelog: () => void;
+  onOpenFixes: () => void;
   changelogUnseen: boolean;
   onGoToId: (id: number) => void;
   ratingSyncSeen: boolean;
@@ -16,7 +17,7 @@ interface HamburgerMenuProps {
 
 export function HamburgerMenu({
   isOpen, onClose,
-  onOpenDailyHistory, onOpenHistory, onOpenBookmarks, onOpenSearch, onOpenRatingSync, onOpenChangelog, changelogUnseen, onGoToId,
+  onOpenDailyHistory, onOpenHistory, onOpenBookmarks, onOpenSearch, onOpenRatingSync, onOpenChangelog, onOpenFixes, changelogUnseen, onGoToId,
   ratingSyncSeen,
 }: HamburgerMenuProps) {
   const [idInput, setIdInput] = useState('');
@@ -135,6 +136,21 @@ export function HamburgerMenu({
                 New
               </span>
             )}
+          </button>
+
+          {/* Bug fixes: what came of the reports. Next to What's new, never in
+              the report sheet itself (see FixesPage). */}
+          <button
+            onClick={() => {
+              onOpenFixes();
+              onClose();
+            }}
+            className="w-full text-left px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors flex items-center gap-2"
+          >
+            <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Bug fixes
           </button>
 
           <div className="h-0.5 bg-[var(--hairline)] my-2 mx-5" />
