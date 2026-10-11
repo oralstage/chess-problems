@@ -85,7 +85,7 @@ export function ReportIssue({ problemId, context, onClose, onOpenFixes }: Report
              show. Only here, after Send — never before it, where the list
              would draw people off and the report would go unsent. */
           <div className="py-3 space-y-2">
-            <p className="text-sm text-[var(--ink)] font-semibold">Thank you!</p>
+            <p className="text-lg font-extrabold text-[var(--ink)]">Thank you!</p>
             <p className="text-sm text-[var(--ink)]">
               Fixes are listed on the{' '}
               <button
