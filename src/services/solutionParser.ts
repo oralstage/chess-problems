@@ -1522,6 +1522,25 @@ const TWIN_GEO_RE = /\b(rotate\s*(?:90|180|270)|mirror|reflect)\b/i;
 /** "shift h1 ==> g1" — the whole arrangement slides across the board. */
 const TWIN_SHIFT_RE = /\bshift\s*([a-h][1-8])\s*=*>\s*([a-h][1-8])/i;
 
+/** "a1=h8", "b1 = a1": the square on the left lands on the one on the right.
+ *  YACPDB's own record calls these "Rotate 180" and "Shift b1 a1". */
+const TWIN_SQ_EQ_RE = /^([a-h][1-8])\s*=\s*([a-h][1-8])$/i;
+
+/** The board turned or slid so that `from` lands on `to`. A turn is tried
+ *  first: one square cannot tell a turn from a reflection, and YACPDB records
+ *  a1=h8 as a turn. When no turn fits, the arrangement slides. */
+function boardBySquares(fen: string, from: string, to: string): string {
+  const marker = applyTwinMods('8/8/8/8/8/8/8/8 w - - 0 1', [{ type: 'add', square: from, piece: 'K' }]);
+  for (const kind of ['rotate90', 'rotate180', 'rotate270'] as const) {
+    const rows = transformBoard(marker, kind).split(' ')[0].split('/');
+    const rank = 8 - rows.findIndex(r => r.includes('K'));
+    let file = 0;
+    for (const ch of rows[8 - rank]) { if (ch === 'K') break; file += /\d/.test(ch) ? Number(ch) : 1; }
+    if (String.fromCharCode(97 + file) + rank === to) return transformBoard(fen, kind);
+  }
+  return shiftBoard(fen, from, to);
+}
+
 /** The two squares a mirror swaps, which is what names its axis. */
 const TWIN_MIRROR_AXIS_RE = /([a-h][1-8])\s*<-+>\s*([a-h][1-8])/i;
 
@@ -1566,13 +1585,20 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
   if (splits.length < 2) return null; // Need at least a) and b)
 
   // Extract each twin's content
-  const twins: { id: string; cumulative: boolean; modLine: string; solutionText: string }[] = [];
+  const twins: { id: string; cumulative: boolean; from: string | null; prefix: string; modLine: string; solutionText: string }[] = [];
   for (let i = 0; i < splits.length; i++) {
     const end = i + 1 < splits.length ? trimmed.lastIndexOf('\n', splits[i + 1].start - 1) : trimmed.length;
     const content = trimmed.slice(splits[i].start, end > splits[i].start ? end : trimmed.length);
     // First line is the mod line, rest is solution
     const lines = content.split('\n');
-    const firstLine = lines[0].trim();
+    let firstLine = lines[0].trim();
+    /* A twin built on an earlier one can name it in front of the change
+       instead of marking itself "+c)": "c) =b) + S -> e1", "c) b)+Ph4->h7",
+       "d) d=c + P -> b4". Read that as "start from b)'s board". */
+    const built = firstLine.match(/^(?:=\s*([a-z])\)|([a-z])\)|[a-z]\s*=\s*([a-z]))\s*\+\s*/i);
+    let from = built ? (built[1] || built[2] || built[3]).toLowerCase() : null;
+    let prefix = built ? built[0].trim() + ' ' : '';
+    if (built) firstLine = firstLine.slice(built[0].length);
     // Check if first line is a modification or the start of the solution
     // A substitution line ("wRa8", or several separated by spaces) carries no
     // punctuation to recognise it by, so accept it only when the whole line is
@@ -1580,10 +1606,14 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
     const hasMod = !/^\d/.test(firstLine) && (
       TWIN_GEO_RE.test(firstLine)
       || TWIN_SHIFT_RE.test(firstLine)
+      || TWIN_SQ_EQ_RE.test(firstLine)
       || TWIN_STIP_RE.test(firstLine)
       || new RegExp(`${PIECE_TAG}[a-h][1-8]\\s*<?-{1,2}>|^-\\s*${PIECE_TAG}[a-h][1-8]|^\\+[bw][KQRBSP][a-h]|^${PIECE_TAG}\\s*-{1,2}>\\s*[a-h][1-8]`, 'i').test(firstLine)
       || /^[bw][KQRBSP][a-h][1-8](?:\s+[bw][KQRBSP][a-h][1-8])*$/.test(firstLine)
     );
+    // A change we cannot read ("c) c=b + a1=h8") leaves the line as it was:
+    // b)'s board with nothing done to it would be as wrong as the diagram.
+    if (built && !hasMod) { firstLine = lines[0].trim(); from = null; prefix = ''; }
     /* A twin can hold its change and the start of its solution on one line:
        "a) wBf4-->a8 1. Sa6-c5 Kd4*c5 ...". Claiming the whole line as the
        change threw that first move away and left a) unsolvable -- with the
@@ -1596,6 +1626,8 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
     twins.push({
       id: splits[i].id,
       cumulative: splits[i].cumulative,
+      from,
+      prefix,
       modLine,
       solutionText: solText.trim(),
     });
@@ -1606,7 +1638,8 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
   let prevFen = originalFen;
 
   for (const twin of twins) {
-    const baseFen = twin.cumulative ? prevFen : originalFen;
+    const named = twin.from ? result.find(r => r.id === twin.from) : undefined;
+    const baseFen = named ? named.fen : twin.cumulative ? prevFen : originalFen;
     // The board turns first, then pieces move on the board as it now stands:
     // "b) rotate 180 -wRc1" names c1 on the turned board.
     let fen = baseFen;
@@ -1620,6 +1653,8 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
     }
     const shift = twin.modLine.match(TWIN_SHIFT_RE);
     if (shift) fen = shiftBoard(fen, shift[1].toLowerCase(), shift[2].toLowerCase());
+    const eq = twin.modLine.match(TWIN_SQ_EQ_RE);
+    if (eq) fen = boardBySquares(fen, eq[1].toLowerCase(), eq[2].toLowerCase());
     const mods = parseTwinMods(twin.modLine);
     if (mods.length > 0) fen = applyTwinMods(fen, mods);
     prevFen = fen;
@@ -1633,8 +1668,8 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
 
     // Parse solution for this twin
     const solNodes = parseSolution(twin.solutionText, twinColor, opts);
-    const label = twin.modLine
-      ? `${twin.id}) ${twin.modLine}`
+    const label = twin.modLine || twin.prefix
+      ? `${twin.id}) ${twin.prefix}${twin.modLine}`.trimEnd()
       : `${twin.id}) diagram`;
 
     result.push({
