@@ -1,5 +1,5 @@
 import { addFairyExclusion } from '../fairy-filter';
-import { FLAG_EXCLUSIONS, hasFlagKeyword } from '../yacpdb-flags';
+import { isUnfitProblem } from '../unfit-problems';
 
 /**
  * GET /api/daily
@@ -59,7 +59,16 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const cache = caches.default;
   const cacheKey = new Request(`https://chess-problems-cache/daily/${dateKey}`);
   const cached = await cache.match(cacheKey);
-  if (cached) return cached;
+  if (cached) {
+    // An entry cached before the unfit list caught its problem (it outlives a
+    // deploy by up to a day) is dropped and the day re-picked below — or the
+    // day's problem would stay unsolvable for whoever this colo serves.
+    const body = await cached.clone().json().catch(() => null) as { id?: number; keywords?: unknown } | null;
+    if (!body || typeof body.id !== 'number' || !isUnfitProblem(body.id, JSON.stringify(body.keywords ?? []))) {
+      return cached;
+    }
+    context.waitUntil(cache.delete(cacheKey));
+  }
 
   // ── 2. Check daily_cache table ──
   const cachedRow = await context.env.STATS_DB.prepare(
@@ -72,17 +81,20 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   // recognised as fairy would keep being served here — and posted to X by
   // scripts/generate-daily-post.mjs. Verify the cached pick still passes the
   // filter, and treat it as a miss if it doesn't.
-  const cachedIsUsable = cachedRow
+  const cachedPick = cachedRow
     ? await context.env.DB.prepare(
         // Only the fairy check, not the piece-count one: that is a policy about
         // which problems to pick from tomorrow, not a statement that yesterday's
         // was invalid. Re-deciding a cached day would rewrite the archive and
-        // desync it from what was already posted. YACPDB's marks (To delete,
-        // a doubtful or wrong diagram -- see yacpdb-flags.ts) are checked for
-        // the same reason as fairy: the page opens such an entry without a
-        // live board, so a cached day holding one has no problem to give.
-        `SELECT 1 FROM problems WHERE id = ? AND is_fairy = 0 AND ${FLAG_EXCLUSIONS.join(' AND ')}`
-      ).bind(cachedRow.problem_id).first() !== null
+        // desync it from what was already posted. The problems rated games
+        // never hand out (unfit-problems.ts: unsound, no solution, YACPDB's
+        // flags, unplayable keys...) are checked for the same reason as fairy:
+        // a cached day holding one has no problem to give, and is re-picked.
+        'SELECT keywords FROM problems WHERE id = ? AND is_fairy = 0'
+      ).bind(cachedRow.problem_id).first<{ keywords: string }>()
+    : null;
+  const cachedIsUsable = cachedRow && cachedPick
+    ? !isUnfitProblem(cachedRow.problem_id, cachedPick.keywords)
     : false;
 
   if (cachedRow && cachedIsUsable) {
@@ -150,21 +162,19 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const hash = ((dayNum * GOLDEN) >>> 0) / 4294967296;
     const offsetFor = (poolSize: number) => Math.floor(hash * poolSize);
 
-    // An entry YACPDB marks (see yacpdb-flags.ts) opens without a live board, so it
-    // cannot be the daily. It is stepped over rather than added to the WHERE:
-    // a narrower pool would move every future day's OFFSET and change problems
+    // A problem rated games never hand out (unfit-problems.ts) cannot be the
+    // daily either. It is stepped over rather than added to the WHERE: a
+    // narrower pool would move every future day's OFFSET and change problems
     // already announced for the week, and would need the cached count redone.
-    // Seven of the ~37k in the pool carry the mark, so a step is rare and the
-    // extra row reads are a handful.
-    const pickOnce = (offset: number) => context.env.DB.prepare(
-      `SELECT id, keywords FROM problems WHERE ${where} ORDER BY difficulty_score ASC LIMIT 1 OFFSET ?`
-    ).bind(...bindings, offset).first<{ id: number; keywords: string }>();
+    // About 0.4% of the ~38k in the pool are unfit, so the next row nearly
+    // always does; the window is read in one query, so a step costs a row,
+    // not another OFFSET scan.
+    const STEP_WINDOW = 20;
     const pickAt = async (offset: number) => {
-      for (let step = 0; step < 5; step++) {
-        const row = await pickOnce(offset + step);
-        if (!row || !hasFlagKeyword(row.keywords)) return row;
-      }
-      return null;
+      const { results } = await context.env.DB.prepare(
+        `SELECT id, keywords FROM problems WHERE ${where} ORDER BY difficulty_score ASC LIMIT ${STEP_WINDOW} OFFSET ?`
+      ).bind(...bindings, offset).all<{ id: number; keywords: string }>();
+      return results.find(row => !isUnfitProblem(row.id, row.keywords)) ?? null;
     };
 
     let idRow = await pickAt(offsetFor(total));

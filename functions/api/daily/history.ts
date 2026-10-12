@@ -1,5 +1,6 @@
 import { addFairyExclusion } from '../fairy-filter';
-import { hasFlagKeyword } from '../yacpdb-flags';
+import { isUnfitProblem } from '../unfit-problems';
+import { onRequestGet as getDaily } from './index';
 
 /**
  * GET /api/daily/history?days=30
@@ -73,15 +74,13 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         return Math.floor(hash * total);
       };
 
-      // Step over entries YACPDB marks (see yacpdb-flags.ts), as /api/daily does.
+      // Step over the problems rated games never hand out (unfit-problems.ts),
+      // as /api/daily does.
       const pick = async (offset: number) => {
-        for (let step = 0; step < 5; step++) {
-          const row = await context.env.DB.prepare(
-            `SELECT id, keywords FROM problems WHERE ${where} ORDER BY difficulty_score ASC LIMIT 1 OFFSET ?`
-          ).bind(...bindings, offset + step).first<{ id: number; keywords: string }>();
-          if (!row || !hasFlagKeyword(row.keywords)) return row;
-        }
-        return null;
+        const { results } = await context.env.DB.prepare(
+          `SELECT id, keywords FROM problems WHERE ${where} ORDER BY difficulty_score ASC LIMIT 20 OFFSET ?`
+        ).bind(...bindings, offset).all<{ id: number; keywords: string }>();
+        return results.find(row => !isUnfitProblem(row.id, row.keywords)) ?? null;
       };
       const idResults = await Promise.all(missing.map(dateStr => pick(offsetFor(dateStr))));
 
@@ -114,6 +113,39 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             genre, difficulty, difficulty_score, piece_count, keywords, award
      FROM problems WHERE id IN (${placeholders})`
   ).bind(...uniqueIds).all();
+
+  // A cached day holding a problem that may not be handed out (it was picked
+  // before the list caught it — D247455, unsound, for 2026-10-13) is asked of
+  // /api/daily itself, which re-picks it and corrects daily_cache, so the
+  // archive shows the same problem the day's page opens. Rare: a handful of
+  // days at most.
+  const unfitRows = (rows.results || []).filter(row => isUnfitProblem(row.id as number, row.keywords));
+  if (unfitRows.length > 0) {
+    const unfitIds = new Set(unfitRows.map(row => row.id as number));
+    for (const [date, id] of dateToId) {
+      if (!unfitIds.has(id)) continue;
+      dateToId.delete(date);
+      try {
+        const res = await getDaily({
+          ...context,
+          request: new Request(new URL(`/api/daily?date=${date}`, context.request.url)),
+        } as Parameters<typeof getDaily>[0]);
+        if (!res.ok) continue;
+        const fresh = await res.json() as Record<string, unknown>;
+        if (typeof fresh.id !== 'number') continue;
+        dateToId.set(date, fresh.id);
+        const { solutionText: _omit, ...listed } = fresh;
+        void _omit;
+        rows.results.push({
+          id: fresh.id, fen: listed.fen, authors: JSON.stringify(listed.authors),
+          source_name: listed.sourceName, source_year: listed.sourceYear,
+          stipulation: listed.stipulation, move_count: listed.moveCount, genre: listed.genre,
+          difficulty: listed.difficulty, difficulty_score: listed.difficultyScore,
+          piece_count: listed.pieceCount, keywords: JSON.stringify(listed.keywords), award: listed.award,
+        });
+      } catch { /* the day is left out of the list rather than shown unfit */ }
+    }
+  }
 
   const problemMap = new Map<number, Record<string, unknown>>();
   for (const row of (rows.results || [])) {

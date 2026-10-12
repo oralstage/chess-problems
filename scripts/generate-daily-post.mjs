@@ -186,11 +186,14 @@ async function main() {
   const response = await fetchWithRetry(apiUrl);
   if (!response.ok) throw new Error(`Daily API returned ${response.status}: ${apiUrl}`);
   const problem = await response.json();
-  // The site opens an entry YACPDB marks (To delete, a doubtful or wrong
-  // diagram -- functions/api/yacpdb-flags.ts) without a live board, so a post
-  // would send people to a problem they cannot solve. /api/daily steps over
-  // them; this only fires if a deployment without that is still serving.
-  const flag = (problem.keywords ?? []).find(k => ['To delete', 'Position?', 'Wrong position (see References)'].includes(k));
+  // A problem rated games never hand out (functions/api/unfit-problems.ts:
+  // unsound, no solution, YACPDB's flags...) would send people to a problem
+  // they cannot solve. /api/daily steps over them; this only fires if a
+  // deployment without that is still serving. Keywords only — the id lists
+  // live in TypeScript this script does not load.
+  const UNFIT = ['Shortmate', 'Joke problem', 'Retractor', 'Unsound', 'No solution', 'Plagiat',
+    'To delete', 'Position?', 'Wrong position (see References)'];
+  const flag = (problem.keywords ?? []).find(k => UNFIT.some(u => k.includes(u)));
   if (flag) {
     throw new Error(`Daily for ${date} is D${problem.id}, which YACPDB marks "${flag}" — not posting it. Check that the current /api/daily is deployed.`);
   }

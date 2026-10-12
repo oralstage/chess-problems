@@ -14,10 +14,7 @@
 const RATED_GENRES = ['direct', 'self', 'help'];
 
 import { addFairyExclusion } from './fairy-filter';
-import { FLAG_EXCLUSIONS } from './yacpdb-flags';
-import { UNPLAYABLE_IDS } from './unplayable-filter';
-import { UNPLAYABLE_HELP_IDS } from './unplayable-help';
-import { UNPLAYABLE_KEY_IDS } from './unplayable-keys';
+import { UNFIT_EXCLUSIONS } from './unfit-problems';
 
 
 function buildProblem(row: Record<string, unknown>, problemRating: number) {
@@ -123,42 +120,12 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       // solve a #2. Only sound ones are reachable — the task/record problems that
       // list a dozen alternative keys, and the twins, were removed from
       // problem_ratings, so nothing filters them here.
-      // Joke problems ask for a move no board can hold — a promotion to a king,
-      // a rotation, a piece lifted off first. They are worth meeting while
-      // browsing, where a banner explains them, but here they are a problem the
-      // player cannot solve and cannot leave without losing rating.
-      // Retractors are the same trap by another route: their first move is one
-      // taken back, not one played ("White retracts one move, then #1"), and a
-      // board that only goes forward cannot enter it. Filtered by keyword rather
-      // than pruned from problem_ratings so that re-seeding cannot bring them
-      // back — D507273 reached a player at 633 and cost 91 points.
+      // Shortmate, joke, retractor, unsound, plagiat, YACPDB's flags and the
+      // generated unplayable lists: the same problems the daily keeps out of
+      // its pick (unfit-problems.ts holds the list and why each is on it).
       const conditions: string[] = [
         'id = ?', 'genre = ?', 'move_count >= 1',
-        "keywords NOT LIKE '%Shortmate%'",
-        "keywords NOT LIKE '%Joke problem%'",
-        "keywords NOT LIKE '%Retractor%'",
-        // YACPDB's own verdict that the problem has no valid solution as
-        // recorded. Nothing to solve, so nothing to rate (2026-09-02: 1,721
-        // direct mates and 177 selfmates carried Unsound, 372 No solution).
-        "keywords NOT LIKE '%Unsound%'",
-        "keywords NOT LIKE '%No solution%'",
-        // A copy of an earlier work, often only rotated or reflected, so the
-        // same problem would come round twice; the original carries its own
-        // id. Copies altered on the way can break (D206094, a #2 copy that
-        // mates in one). 2026-10-07: 163 entries, 157 of them in rated genres.
-        "keywords NOT LIKE '%Plagiat%'",
-        // YACPDB's marks for an entry it is removing or whose diagram it
-        // doubts (see yacpdb-flags.ts). The page opens these without a live
-        // board, so a rated game on one could not be played at all.
-        ...FLAG_EXCLUSIONS,
-        `id NOT IN (${UNPLAYABLE_IDS.join(',')})`,
-        // Direct mates and selfmates whose key cannot be entered on the board
-        // and that no keyword catches — see scripts/find-unplayable-keys.ts.
-        `id NOT IN (${UNPLAYABLE_KEY_IDS.join(',')})`,
-        // Helpmates none of whose recorded solutions play through on this
-        // board (unflagged fairy conditions, twin notation the reader does not
-        // follow, broken notation) — a guaranteed loss in a rated game.
-        `id NOT IN (${UNPLAYABLE_HELP_IDS.join(',')})`,
+        ...UNFIT_EXCLUSIONS,
       ];
       const bindings: (string | number)[] = [rated.problem_id, genre];
       addFairyExclusion(conditions, bindings);
