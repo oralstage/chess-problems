@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Board } from '../src/components/Board';
+import { MarkPen } from '../src/components/MarkPen';
+import { useTouchOnly } from '../src/hooks/useTouchOnly';
 import { useTheme } from '../src/hooks/useTheme';
 import { pieceCounts } from '../src/utils/pieceCount';
 import { composerLine } from '../src/utils/composerName';
@@ -27,6 +29,8 @@ export function AnalysisApp() {
   // Pressable whether or not a man has moved, as on the site: it also takes
   // the circles and arrows off.
   const [resets, setResets] = useState(0);
+  const touchOnly = useTouchOnly();
+  const [pen, setPen] = useState<string | null>(null);
   const [credit] = useState(() => creditFromParams(new URLSearchParams(window.location.search)));
   // What is asked of the position, when the address says (analysis=1 with a
   // stipulation): it stays on the line where the problem page prints it.
@@ -93,12 +97,13 @@ export function AnalysisApp() {
           <div ref={boardBoxRef} className="-mx-1">
             {boardWidth > 0 && (
               <div className="flex justify-center">
-                <Board fen={fen} onPieceDrop={handleDrop} orientation="white" width={boardWidth} freeMove marksReset={resets} />
+                <Board fen={fen} onPieceDrop={handleDrop} orientation="white" width={boardWidth} freeMove marksReset={resets} penColor={pen} />
               </div>
             )}
           </div>
 
-          <div className="px-3 flex items-center justify-end gap-2">
+          <div className="px-3 flex items-center justify-end gap-2 flex-wrap">
+            {touchOnly && <MarkPen color={pen} onChange={setPen} buttonClass="nb-btn px-3 py-2 text-sm" />}
             <button
               onClick={() => { setFen(asFen(start)); setResets(n => n + 1); }}
               className="nb-btn px-4 py-2 text-sm"

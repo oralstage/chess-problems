@@ -56,6 +56,8 @@ import { DUPLEX_IDS } from './data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from './data/cyrillicAsWritten';
 import { matchesAwardFilter, type AwardFilter } from './utils/award';
 import { moveFreely, pieceAt } from './utils/freeBoard';
+import { MarkPen } from './components/MarkPen';
+import { useTouchOnly } from './hooks/useTouchOnly';
 import { isCookedProblem } from './utils/cookMarker';
 import {
   type RatedDifficulty,
@@ -226,6 +228,8 @@ export default function App() {
   const [analysisFen, setAnalysisFen] = useState<string | null>(null);
   const analysisStartFenRef = useRef<string>('');
   const [analysisResets, setAnalysisResets] = useState(0);
+  const touchOnly = useTouchOnly();
+  const [analysisPen, setAnalysisPen] = useState<string | null>(null);
   const handleFreeDrop = useCallback((source: string, target: string, piece?: string): boolean => {
     setAnalysisFen(prev => {
       if (!prev) return prev;
@@ -3140,6 +3144,7 @@ export default function App() {
                   allowAnyColor={!enginePlay && (currentGenre === 'retro' || problem.anyColorAllowed)}
                   freeMove={!enginePlay && analysisFen !== null}
                   marksReset={analysisResets}
+                  penColor={analysisPen}
                   printMode={printMode}
                 />
               </div>
@@ -3149,7 +3154,8 @@ export default function App() {
                   <p className="text-sm font-bold text-[var(--ink)]">
                     Analysis board — move anything anywhere, nothing is checked
                   </p>
-                  <div className="flex justify-center gap-2">
+                  <div className="flex justify-center items-center gap-2 flex-wrap">
+                    {touchOnly && <MarkPen color={analysisPen} onChange={setAnalysisPen} buttonClass="nb-btn px-3 py-2 text-sm" />}
                     <button
                       onClick={() => { setAnalysisFen(analysisStartFenRef.current); setAnalysisResets(n => n + 1); }}
                       className="nb-btn px-4 py-2 text-sm"
@@ -3157,7 +3163,7 @@ export default function App() {
                       Reset
                     </button>
                     <button
-                      onClick={() => setAnalysisFen(null)}
+                      onClick={() => { setAnalysisFen(null); setAnalysisPen(null); }}
                       className="nb-btn nb-btn-key px-4 py-2 text-sm"
                     >
                       Back to solving

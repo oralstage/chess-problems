@@ -3,6 +3,7 @@ import { Chessboard } from 'react-chessboard';
 import type { PromotionPieceOption } from 'react-chessboard/dist/chessboard/types';
 import { Chess } from 'chess.js';
 import { pieceAt } from '../utils/freeBoard';
+import { MARK_COLORS } from '../utils/boardMarks';
 import type { PrintMode } from '../types';
 
 interface BoardProps {
@@ -29,12 +30,15 @@ interface BoardProps {
   /** Bumped to clear the analysis board's circles and arrows when the
       position does not change -- Reset pressed with nothing moved. */
   marksReset?: number;
+  /** The pen on a touch screen (see MarkPen): while it holds a colour, a tap
+      rings a square and a stroke draws an arrow, in that colour, and the men
+      stay where they are. Null or absent, the board moves men. */
+  penColor?: string | null;
 }
 
 /* The marks a reader draws on the analysis board, in lichess's four brushes
    and picked the way lichess picks them: the plain right button is green,
    Shift (or Ctrl) red, Alt (or Cmd) blue, Shift and Alt together yellow. */
-const MARK_COLORS = ['#15781b', '#882020', '#003088', '#e68f00'];
 function markColor(e: { shiftKey: boolean; ctrlKey: boolean; altKey: boolean; metaKey: boolean }): string {
   const a = e.shiftKey || e.ctrlKey;
   const b = e.altKey || e.metaKey;
@@ -61,7 +65,7 @@ const PRINT_MODE_CLASS: Record<PrintMode, string> = {
   bw: 'board-print-bw',          // hatched mono, for the thermal printer
 };
 
-export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'white', width, feedbackSquare, feedbackType, hintSquares, arrows, allowAnyColor, freeMove, onSquareTool, printMode = 'off', marksReset }: BoardProps) {
+export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'white', width, feedbackSquare, feedbackType, hintSquares, arrows, allowAnyColor, freeMove, onSquareTool, printMode = 'off', marksReset, penColor }: BoardProps) {
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
   // A selection made in one mode must not survive into the other: entering the
   // analysis board with a piece still selected would turn the first tap into
@@ -200,8 +204,12 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
     return styles;
   }, [lastMove, selectedSquare, legalMoves, feedbackType, feedbackSquare, hintSquares]);
 
+  const pen = freeMove && penColor ? penColor : null;
+
   const handleSquareClick = useCallback((square: string) => {
     if (disabled) return;
+    // The pen is in hand: the tap drew, it did not pick a man up.
+    if (pen) return;
 
     // Being set up, not played: the tap is the caller's to interpret.
     if (onSquareTool) { onSquareTool(square); return; }
@@ -256,7 +264,7 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
     } catch {
       setSelectedSquare(null);
     }
-  }, [disabled, selectedSquare, legalMoves, fen, onPieceDrop, allowAnyColor, isPromotionMove, freeMove, onSquareTool]);
+  }, [disabled, selectedSquare, legalMoves, fen, onPieceDrop, allowAnyColor, isPromotionMove, freeMove, onSquareTool, pen]);
 
   const handlePieceDrop = useCallback((source: string, target: string, piece: string) => {
     setSelectedSquare(null);
@@ -331,14 +339,16 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
 
   const handleMarkDown = useCallback((e: React.MouseEvent) => {
     if (!freeMove) return;
-    if (e.button === 0) { setMarks([]); return; }
+    // A tap with the pen also arrives as a left press once the finger lifts;
+    // it is the drawing, not the clearing.
+    if (e.button === 0) { if (!pen) setMarks([]); return; }
     if (e.button !== 2) return;
     const sq = squareAt(e.clientX, e.clientY);
     if (!sq) return;
     const m = { from: sq, to: sq, color: markColor(e) };
     drawingRef.current = m;
     setDrawing(m);
-  }, [freeMove, squareAt]);
+  }, [freeMove, squareAt, pen]);
 
   const handleMarkMove = useCallback((e: React.MouseEvent) => {
     const d = drawingRef.current;
@@ -366,6 +376,39 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
     return () => window.removeEventListener('mouseup', up);
   }, [freeMove]);
 
+  /* The pen: a finger (or the mouse, or a stylus) down on a square starts a
+     mark in the pen's colour, moving it to another square makes it an arrow,
+     lifting it makes the mark. The pointer is captured so the stroke keeps
+     coming here when it runs off the board. */
+  const handlePenDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (!pen || e.button !== 0) return;
+    const sq = squareAt(e.clientX, e.clientY);
+    if (!sq) return;
+    e.preventDefault();
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
+    const m = { from: sq, to: sq, color: pen };
+    drawingRef.current = m;
+    setDrawing(m);
+  }, [pen, squareAt]);
+
+  const handlePenMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drawingRef.current;
+    if (!pen || !d) return;
+    const sq = squareAt(e.clientX, e.clientY);
+    if (!sq || sq === d.to) return;
+    const m = { ...d, to: sq };
+    drawingRef.current = m;
+    setDrawing(m);
+  }, [pen, squareAt]);
+
+  const handlePenUp = useCallback(() => {
+    const d = drawingRef.current;
+    if (!pen || !d) return;
+    drawingRef.current = null;
+    setDrawing(null);
+    setMarks(prev => toggleMark(prev, d));
+  }, [pen]);
+
   // Which way the 2x2 picker opens out from the promotion square. It is always
   // anchored with that square as one of its four cells, on the side that keeps
   // the whole block on the board — otherwise an a-file promotion hangs off the
@@ -386,7 +429,12 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
       onMouseDownCapture={freeMove ? handleMarkDown : undefined}
       onMouseMove={freeMove ? handleMarkMove : undefined}
       onContextMenu={freeMove ? e => e.preventDefault() : undefined}
-      style={{ touchAction: 'manipulation', ['--sq' as string]: `${boardWidth / 8}px` } as React.CSSProperties}
+      onPointerDownCapture={pen ? handlePenDown : undefined}
+      onPointerMove={pen ? handlePenMove : undefined}
+      onPointerUp={pen ? handlePenUp : undefined}
+      onPointerCancel={pen ? handlePenUp : undefined}
+      // With the pen, a stroke across the board draws rather than scrolls.
+      style={{ touchAction: pen ? 'none' : 'manipulation', ['--sq' as string]: `${boardWidth / 8}px` } as React.CSSProperties}
     >
       <Chessboard
         position={fen}
@@ -409,7 +457,7 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
         customLightSquareStyle={{ backgroundColor: 'var(--board-l)' }}
         customArrows={(freeMove ? NO_ARROWS : arrows) as never}
         areArrowsAllowed={!freeMove}
-        arePiecesDraggable={!disabled}
+        arePiecesDraggable={!disabled && !pen}
         isDraggablePiece={isDraggablePiece}
         animationDuration={200}
       />

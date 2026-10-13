@@ -17,6 +17,8 @@ import { BadRequest, problemFromParams, problemIdFromUrl } from '../embed/proble
 import { AnalysisApp } from '../analysis/AnalysisApp';
 import { wantsAnalysis } from '../analysis/placement';
 import { moveFreely, pieceAt } from '../src/utils/freeBoard';
+import { MarkPen } from '../src/components/MarkPen';
+import { useTouchOnly } from '../src/hooks/useTouchOnly';
 import { MadeWith } from './MadeWith';
 
 /* One problem, full size, on a page of its own.
@@ -93,6 +95,8 @@ function SolveProblem() {
   const [freeFen, setFreeFen] = useState<string | null>(null);
   const freeStartFenRef = useRef('');
   const [freeResets, setFreeResets] = useState(0);
+  const touchOnly = useTouchOnly();
+  const [pen, setPen] = useState<string | null>(null);
   const handleFreeDrop = useCallback((source: string, target: string, piece?: string): boolean => {
     setFreeFen(prev => {
       if (!prev) return prev;
@@ -329,6 +333,7 @@ function SolveProblem() {
                     allowAnyColor={p.genre === 'retro' || problem.anyColorAllowed}
                     freeMove={freeFen !== null}
                     marksReset={freeResets}
+                    penColor={pen}
                   />
                 </div>
 
@@ -337,7 +342,8 @@ function SolveProblem() {
                     <p className="text-sm font-semibold text-[var(--ink)]">
                       Analysis board — move anything anywhere
                     </p>
-                    <div className="flex justify-center gap-2">
+                    <div className="flex justify-center items-center gap-2 flex-wrap">
+                      {touchOnly && <MarkPen color={pen} onChange={setPen} buttonClass="nb-btn px-3 py-2 text-sm" />}
                       <button
                         onClick={() => { setFreeFen(freeStartFenRef.current); setFreeResets(n => n + 1); }}
                         className="nb-btn px-4 py-2 text-sm"
@@ -345,7 +351,7 @@ function SolveProblem() {
                         Reset
                       </button>
                       <button
-                        onClick={() => setFreeFen(null)}
+                        onClick={() => { setFreeFen(null); setPen(null); }}
                         className="nb-btn nb-btn-key px-4 py-2 text-sm"
                       >
                         Back to solving

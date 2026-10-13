@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Board } from '../src/components/Board';
+import { MarkPen } from '../src/components/MarkPen';
+import { useTouchOnly } from '../src/hooks/useTouchOnly';
 import { useProblem } from '../src/hooks/useProblem';
 import { getPromotionForMove } from '../src/services/moveInput';
 import { fetchProblem, fetchDailyByDate, metaToChessProblem } from '../src/services/api';
@@ -329,6 +331,8 @@ function EmbedAnalysis() {
   // Pressable whether or not a man has moved, as on the site: it also takes
   // the circles and arrows off.
   const [resets, setResets] = useState(0);
+  const touchOnly = useTouchOnly();
+  const [pen, setPen] = useState<string | null>(null);
 
   return (
     <div className="emb-root" data-board={boardColours} ref={rootRef}>
@@ -347,7 +351,7 @@ function EmbedAnalysis() {
             ) : boardSize === 0 ? (
               <p className="emb-msg">Loading…</p>
             ) : (
-              <Board fen={fen} onPieceDrop={handleDrop} orientation="white" width={boardSize} freeMove marksReset={resets} />
+              <Board fen={fen} onPieceDrop={handleDrop} orientation="white" width={boardSize} freeMove marksReset={resets} penColor={pen} />
             )}
           </div>
         </div>
@@ -362,6 +366,7 @@ function EmbedAnalysis() {
         {start && (
           <div className="emb-bar" ref={barRef}>
             <button className="nb-btn emb-btn" onClick={() => { setFen(asFen(start!)); setResets(n => n + 1); }}>Reset</button>
+            {touchOnly && <MarkPen color={pen} onChange={setPen} buttonClass="nb-btn emb-btn" />}
           </div>
         )}
 
