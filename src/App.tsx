@@ -225,6 +225,7 @@ export default function App() {
      championship hands out, not the answer sheet. */
   const [analysisFen, setAnalysisFen] = useState<string | null>(null);
   const analysisStartFenRef = useRef<string>('');
+  const [analysisResets, setAnalysisResets] = useState(0);
   const handleFreeDrop = useCallback((source: string, target: string, piece?: string): boolean => {
     setAnalysisFen(prev => {
       if (!prev) return prev;
@@ -3138,6 +3139,7 @@ export default function App() {
                   arrows={enginePlay ? (enginePlay.hint?.arrow ? [enginePlay.hint.arrow] : []) : analysisFen !== null ? [] : boardArrows}
                   allowAnyColor={!enginePlay && (currentGenre === 'retro' || problem.anyColorAllowed)}
                   freeMove={!enginePlay && analysisFen !== null}
+                  marksReset={analysisResets}
                   printMode={printMode}
                 />
               </div>
@@ -3149,7 +3151,7 @@ export default function App() {
                   </p>
                   <div className="flex justify-center gap-2">
                     <button
-                      onClick={() => setAnalysisFen(analysisStartFenRef.current)}
+                      onClick={() => { setAnalysisFen(analysisStartFenRef.current); setAnalysisResets(n => n + 1); }}
                       className="nb-btn px-4 py-2 text-sm"
                     >
                       Reset

@@ -26,7 +26,31 @@ interface BoardProps {
       not something the board can know. */
   onSquareTool?: (square: string) => void;
   printMode?: PrintMode; // Print / e-paper diagram style — see PRINT_MODE_CLASS
+  /** Bumped to clear the analysis board's circles and arrows when the
+      position does not change -- Reset pressed with nothing moved. */
+  marksReset?: number;
 }
+
+/* The marks a reader draws on the analysis board, in lichess's four brushes
+   and picked the way lichess picks them: the plain right button is green,
+   Shift (or Ctrl) red, Alt (or Cmd) blue, Shift and Alt together yellow. */
+const MARK_COLORS = ['#15781b', '#882020', '#003088', '#e68f00'];
+function markColor(e: { shiftKey: boolean; ctrlKey: boolean; altKey: boolean; metaKey: boolean }): string {
+  const a = e.shiftKey || e.ctrlKey;
+  const b = e.altKey || e.metaKey;
+  return MARK_COLORS[(a ? 1 : 0) + (b ? 2 : 0)];
+}
+type Mark = { from: string; to: string; color: string }; // from === to is a circle
+/** A mark drawn again in its own colour comes off; in another, it changes colour. */
+function toggleMark(marks: Mark[], m: Mark): Mark[] {
+  const i = marks.findIndex(x => x.from === m.from && x.to === m.to);
+  if (i < 0) return [...marks, m];
+  if (marks[i].color === m.color) return marks.filter((_, j) => j !== i);
+  return marks.map((x, j) => j === i ? m : x);
+}
+// One array for the life of the module: the library redraws its arrows
+// whenever customArrows changes identity.
+const NO_ARROWS: [string, string, string?][] = [];
 
 const PRINT_MODE_CLASS: Record<PrintMode, string> = {
   off: '',
@@ -37,12 +61,23 @@ const PRINT_MODE_CLASS: Record<PrintMode, string> = {
   bw: 'board-print-bw',          // hatched mono, for the thermal printer
 };
 
-export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'white', width, feedbackSquare, feedbackType, hintSquares, arrows, allowAnyColor, freeMove, onSquareTool, printMode = 'off' }: BoardProps) {
+export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'white', width, feedbackSquare, feedbackType, hintSquares, arrows, allowAnyColor, freeMove, onSquareTool, printMode = 'off', marksReset }: BoardProps) {
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
   // A selection made in one mode must not survive into the other: entering the
   // analysis board with a piece still selected would turn the first tap into
   // an unintended (and there, unchecked) move.
   useEffect(() => { setSelectedSquare(null); }, [freeMove]);
+  /* Circles and arrows drawn with the right button on the analysis board, as
+     on lichess: right-click a square to ring it, right-drag for an arrow,
+     the same mark again to take it off. Any left press -- a move included --
+     clears the lot, and so does a new position (Reset, Back to solving).
+     Drawn here rather than by the library, whose arrows come in one colour
+     and come off when drawn again in another. */
+  const [marks, setMarks] = useState<Mark[]>([]);
+  const [drawing, setDrawing] = useState<Mark | null>(null);
+  const drawingRef = useRef<Mark | null>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { setMarks([]); setDrawing(null); drawingRef.current = null; }, [fen, freeMove, marksReset]);
   const [promotionMove, setPromotionMove] = useState<{ from: string; to: string } | null>(null);
   // A drag promotion is first applied by handlePromotionPieceSelect. The
   // chessboard library then calls onPieceDrop to finish its own dialog flow;
@@ -283,6 +318,54 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
     }
   }, [disabled, allowAnyColor, freeMove, fen]);
 
+  const squareAt = useCallback((clientX: number, clientY: number): string | null => {
+    const r = boardRef.current?.getBoundingClientRect();
+    if (!r) return null;
+    const col = Math.floor((clientX - r.left) / (r.width / 8));
+    const row = Math.floor((clientY - r.top) / (r.height / 8));
+    if (col < 0 || col > 7 || row < 0 || row > 7) return null;
+    const file = orientation === 'white' ? col : 7 - col;
+    const rank = orientation === 'white' ? 7 - row : row;
+    return String.fromCharCode(97 + file) + (rank + 1);
+  }, [orientation]);
+
+  const handleMarkDown = useCallback((e: React.MouseEvent) => {
+    if (!freeMove) return;
+    if (e.button === 0) { setMarks([]); return; }
+    if (e.button !== 2) return;
+    const sq = squareAt(e.clientX, e.clientY);
+    if (!sq) return;
+    const m = { from: sq, to: sq, color: markColor(e) };
+    drawingRef.current = m;
+    setDrawing(m);
+  }, [freeMove, squareAt]);
+
+  const handleMarkMove = useCallback((e: React.MouseEvent) => {
+    const d = drawingRef.current;
+    if (!d) return;
+    const sq = squareAt(e.clientX, e.clientY);
+    if (!sq || sq === d.to) return;
+    const m = { ...d, to: sq };
+    drawingRef.current = m;
+    setDrawing(m);
+  }, [squareAt]);
+
+  // Let go anywhere -- off the board too -- and the mark is made. Listened
+  // for the whole time the board is free, not from the press on: a click is
+  // over before a listener added after the press's render would be there.
+  useEffect(() => {
+    if (!freeMove) return;
+    const up = (e: MouseEvent) => {
+      if (e.button !== 2) return;
+      const d = drawingRef.current;
+      drawingRef.current = null;
+      setDrawing(null);
+      if (d) setMarks(prev => toggleMark(prev, d));
+    };
+    window.addEventListener('mouseup', up);
+    return () => window.removeEventListener('mouseup', up);
+  }, [freeMove]);
+
   // Which way the 2x2 picker opens out from the promotion square. It is always
   // anchored with that square as one of its four cells, on the side that keeps
   // the whole block on the board — otherwise an a-file promotion hangs off the
@@ -298,7 +381,11 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
 
   return (
     <div
+      ref={boardRef}
       className={`relative ${freeMove ? 'board-analysis' : PRINT_MODE_CLASS[printMode]} ${promotionAnchor}`}
+      onMouseDownCapture={freeMove ? handleMarkDown : undefined}
+      onMouseMove={freeMove ? handleMarkMove : undefined}
+      onContextMenu={freeMove ? e => e.preventDefault() : undefined}
       style={{ touchAction: 'manipulation', ['--sq' as string]: `${boardWidth / 8}px` } as React.CSSProperties}
     >
       <Chessboard
@@ -320,13 +407,54 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
         customSquareStyles={customSquareStyles}
         customDarkSquareStyle={{ backgroundColor: 'var(--board-d)' }}
         customLightSquareStyle={{ backgroundColor: 'var(--board-l)' }}
-        customArrows={arrows as never}
+        customArrows={(freeMove ? NO_ARROWS : arrows) as never}
+        areArrowsAllowed={!freeMove}
         arePiecesDraggable={!disabled}
         isDraggablePiece={isDraggablePiece}
         animationDuration={200}
       />
       {disabled && (
         <div className="absolute inset-0 cursor-not-allowed" />
+      )}
+      {freeMove && (marks.length > 0 || drawing) && (
+        <svg
+          className="absolute inset-0 pointer-events-none"
+          width={boardWidth}
+          height={boardWidth}
+          style={{ zIndex: 10 }}
+        >
+          {[...marks, ...(drawing ? [drawing] : [])].map((m, i) => {
+            const size = boardWidth / 8;
+            const centre = (sq: string) => {
+              const file = sq.charCodeAt(0) - 97;
+              const rank = parseInt(sq[1], 10) - 1;
+              const col = orientation === 'white' ? file : 7 - file;
+              const row = orientation === 'white' ? 7 - rank : rank;
+              return [(col + 0.5) * size, (row + 0.5) * size];
+            };
+            const [x1, y1] = centre(m.from);
+            if (m.from === m.to) {
+              return (
+                <circle key={i} cx={x1} cy={y1} r={size * 0.46}
+                  fill="none" stroke={m.color} strokeWidth={size / 16} opacity={0.8} />
+              );
+            }
+            // Lichess's proportions: a shaft a sixth of a square wide, a head
+            // half a square long, its point on the centre of the square.
+            const [x2, y2] = centre(m.to);
+            const len = Math.hypot(x2 - x1, y2 - y1);
+            const ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+            const head = size * 0.47, half = size * 0.31;
+            const bx = x2 - ux * head, by = y2 - uy * head;
+            return (
+              <g key={i} opacity={0.8}>
+                <line x1={x1} y1={y1} x2={bx} y2={by} stroke={m.color} strokeWidth={size * 0.16} />
+                <polygon fill={m.color}
+                  points={`${x2},${y2} ${bx - uy * half},${by + ux * half} ${bx + uy * half},${by - ux * half}`} />
+              </g>
+            );
+          })}
+        </svg>
       )}
       {iconPos && feedbackType && (
         <div

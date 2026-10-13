@@ -92,6 +92,7 @@ function SolveProblem() {
      it reaches the solve. */
   const [freeFen, setFreeFen] = useState<string | null>(null);
   const freeStartFenRef = useRef('');
+  const [freeResets, setFreeResets] = useState(0);
   const handleFreeDrop = useCallback((source: string, target: string, piece?: string): boolean => {
     setFreeFen(prev => {
       if (!prev) return prev;
@@ -327,6 +328,7 @@ function SolveProblem() {
                     arrows={freeFen !== null ? [] : boardArrows}
                     allowAnyColor={p.genre === 'retro' || problem.anyColorAllowed}
                     freeMove={freeFen !== null}
+                    marksReset={freeResets}
                   />
                 </div>
 
@@ -337,7 +339,7 @@ function SolveProblem() {
                     </p>
                     <div className="flex justify-center gap-2">
                       <button
-                        onClick={() => setFreeFen(freeStartFenRef.current)}
+                        onClick={() => { setFreeFen(freeStartFenRef.current); setFreeResets(n => n + 1); }}
                         className="nb-btn px-4 py-2 text-sm"
                       >
                         Reset
