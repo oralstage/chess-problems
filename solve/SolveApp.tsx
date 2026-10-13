@@ -16,6 +16,7 @@ import { ensureSolution } from '../embed/ensureSolution';
 import { BadRequest, problemFromParams, problemIdFromUrl } from '../embed/problemParams';
 import { AnalysisApp } from '../analysis/AnalysisApp';
 import { wantsAnalysis } from '../analysis/placement';
+import { moveFreely, pieceAt } from '../src/utils/freeBoard';
 import { MadeWith } from './MadeWith';
 
 /* One problem, full size, on a page of its own.
@@ -85,6 +86,25 @@ function SolveProblem() {
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<string | null>(null);
   const [analysisArrow, setAnalysisArrow] = useState<[string, string] | null>(null);
+
+  /* The site's free-movement analysis board (null = off): the pocket set a
+     solving championship hands out, not the answer sheet. Nothing moved on
+     it reaches the solve. */
+  const [freeFen, setFreeFen] = useState<string | null>(null);
+  const freeStartFenRef = useRef('');
+  const handleFreeDrop = useCallback((source: string, target: string, piece?: string): boolean => {
+    setFreeFen(prev => {
+      if (!prev) return prev;
+      // A pawn reaching its last rank comes with the picker's choice ('wQ',
+      // 'bN', ...); anything else arrives as a placeholder and moves as-is.
+      const mover = pieceAt(prev, source);
+      const isPromo = ((mover === 'P' && target[1] === '8') || (mover === 'p' && target[1] === '1'))
+        && !!piece && /^[wb][QRBN]$/.test(piece);
+      const replaceWith = isPromo ? (piece![0] === 'w' ? piece![1] : piece![1].toLowerCase()) : undefined;
+      return moveFreely(prev, source, target, replaceWith);
+    });
+    return true;
+  }, []);
 
   useEffect(() => {
     const onResize = () => setWindowWidth(window.innerWidth);
@@ -295,19 +315,42 @@ function SolveProblem() {
                 <div className="flex justify-center -mx-1">
                   <Board
                     key={`${p.id}:${problem.initialFen}`}
-                    fen={problem.fen}
-                    onPieceDrop={handlePieceDrop}
-                    lastMove={problem.lastMove}
-                    disabled={problem.waitingForAutoPlay}
+                    fen={freeFen ?? problem.fen}
+                    onPieceDrop={freeFen !== null ? handleFreeDrop : handlePieceDrop}
+                    lastMove={freeFen !== null ? null : problem.lastMove}
+                    disabled={freeFen !== null ? false : problem.waitingForAutoPlay}
                     orientation="white"
                     width={boardWidth}
-                    feedbackSquare={problem.feedbackSquare}
-                    feedbackType={problem.feedbackType}
-                    hintSquares={problem.hintSquares}
-                    arrows={boardArrows}
+                    feedbackSquare={freeFen !== null ? null : problem.feedbackSquare}
+                    feedbackType={freeFen !== null ? null : problem.feedbackType}
+                    hintSquares={freeFen !== null ? null : problem.hintSquares}
+                    arrows={freeFen !== null ? [] : boardArrows}
                     allowAnyColor={p.genre === 'retro' || problem.anyColorAllowed}
+                    freeMove={freeFen !== null}
                   />
                 </div>
+
+                {freeFen !== null && (
+                  <div className="nb-plate p-3 mt-2 mx-3 text-center space-y-2">
+                    <p className="text-sm font-semibold text-[var(--ink)]">
+                      Analysis board — move anything anywhere
+                    </p>
+                    <div className="flex justify-center gap-2">
+                      <button
+                        onClick={() => setFreeFen(freeStartFenRef.current)}
+                        className="nb-btn px-4 py-2 text-sm"
+                      >
+                        Reset
+                      </button>
+                      <button
+                        onClick={() => setFreeFen(null)}
+                        className="nb-btn nb-btn-key px-4 py-2 text-sm"
+                      >
+                        Back to solving
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 {/* Walking the solution, directly under the board, where the
                     site puts it. The keyboard reaches the same four through
@@ -361,7 +404,7 @@ function SolveProblem() {
                 )}
               </div>
 
-              <div className="px-3">
+              {freeFen === null && <div className="px-3">
                 <FeedbackPanel
                   status={problem.status}
                   feedback={problem.feedback}
@@ -384,8 +427,16 @@ function SolveProblem() {
                   solutionsFound={problem.foundSolutionCount}
                   duplex={problem.duplex}
                   blackToMoveFirst={p.genre !== 'help' && (problem.initialFen.split(' ')[1] === 'b')}
+                  onAnalysisBoard={problem.status === 'solving'
+                    // Only while nothing is confirmed, as on the site: a line
+                    // the board has already accepted, analysed freely, is an
+                    // aid a solving event cannot give.
+                    && problem.moveHistory.length === 0 ? () => {
+                    freeStartFenRef.current = problem.fen;
+                    setFreeFen(problem.fen);
+                  } : undefined}
                 />
-              </div>
+              </div>}
 
               {decided && (
                 <div className="px-3">
