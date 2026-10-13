@@ -4,6 +4,17 @@ interface ChangelogPageProps {
 
 const CHANGELOG = [
   {
+    date: '2026-10-13',
+    sections: [
+      {
+        title: 'New',
+        items: [
+          'On the analysis board you can now mark up the position, as on lichess: right-click a square to circle it, or right-drag to draw an arrow. Hold Shift, Alt or both for red, blue or yellow. On a phone, tap the pen under the board and pick a colour. Any left click clears the marks.',
+        ],
+      },
+    ],
+  },
+  {
     date: '2026-10-11',
     sections: [
       {
