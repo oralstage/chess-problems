@@ -24,6 +24,9 @@ export function AnalysisApp() {
   useTheme();
   const [start] = useState(() => readPlacement(new URLSearchParams(window.location.search).get('fen') || ''));
   const [fen, setFen] = useState(() => asFen(start ?? EMPTY));
+  // Pressable whether or not a man has moved, as on the site: it also takes
+  // the circles and arrows off.
+  const [resets, setResets] = useState(0);
   const [credit] = useState(() => creditFromParams(new URLSearchParams(window.location.search)));
   // What is asked of the position, when the address says (analysis=1 with a
   // stipulation): it stays on the line where the problem page prints it.
@@ -65,8 +68,6 @@ export function AnalysisApp() {
     );
   }
 
-  const moved = fen !== asFen(start);
-
   return (
     <div className="sober min-h-dvh">
       <div className="nb-sheet max-w-2xl mx-2 sm:mx-auto my-3 sm:my-5 px-1 pb-10 overflow-hidden">
@@ -92,16 +93,15 @@ export function AnalysisApp() {
           <div ref={boardBoxRef} className="-mx-1">
             {boardWidth > 0 && (
               <div className="flex justify-center">
-                <Board fen={fen} onPieceDrop={handleDrop} orientation="white" width={boardWidth} freeMove />
+                <Board fen={fen} onPieceDrop={handleDrop} orientation="white" width={boardWidth} freeMove marksReset={resets} />
               </div>
             )}
           </div>
 
           <div className="px-3 flex items-center justify-end gap-2">
             <button
-              onClick={() => setFen(asFen(start))}
-              disabled={!moved}
-              className="nb-btn px-4 py-2 text-sm disabled:opacity-40"
+              onClick={() => { setFen(asFen(start)); setResets(n => n + 1); }}
+              className="nb-btn px-4 py-2 text-sm"
             >
               Reset
             </button>

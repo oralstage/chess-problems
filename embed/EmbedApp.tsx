@@ -326,7 +326,9 @@ function EmbedAnalysis() {
     return true;
   };
 
-  const moved = start !== null && fen !== asFen(start);
+  // Pressable whether or not a man has moved, as on the site: it also takes
+  // the circles and arrows off.
+  const [resets, setResets] = useState(0);
 
   return (
     <div className="emb-root" data-board={boardColours} ref={rootRef}>
@@ -345,7 +347,7 @@ function EmbedAnalysis() {
             ) : boardSize === 0 ? (
               <p className="emb-msg">Loading…</p>
             ) : (
-              <Board fen={fen} onPieceDrop={handleDrop} orientation="white" width={boardSize} freeMove />
+              <Board fen={fen} onPieceDrop={handleDrop} orientation="white" width={boardSize} freeMove marksReset={resets} />
             )}
           </div>
         </div>
@@ -359,7 +361,7 @@ function EmbedAnalysis() {
 
         {start && (
           <div className="emb-bar" ref={barRef}>
-            <button className="nb-btn emb-btn" onClick={() => setFen(asFen(start))} disabled={!moved}>Reset</button>
+            <button className="nb-btn emb-btn" onClick={() => { setFen(asFen(start!)); setResets(n => n + 1); }}>Reset</button>
           </div>
         )}
 
