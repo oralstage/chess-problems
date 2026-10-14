@@ -42,6 +42,16 @@ function localDate(): string {
    -- same database either way -- so only this one address is fixed. */
 const SITE = 'https://arcade.chessproblem.org';
 
+/* The link goes out with noreferrer, so a reader who follows it lands on the
+   site looking like someone who typed the address. The tag in the query (not
+   the hash: the app routes on the hash, and analytics reads the query) is
+   what lets the site's numbers tell them apart. */
+function fromEmbed(url: string): string {
+  const u = new URL(url);
+  u.searchParams.set('utm_source', 'embed');
+  return u.toString();
+}
+
 /* The same problem on the site. The category slug comes off CATEGORY_DEFS
    rather than a second copy of the move-count ranges; a move count in no
    category (a #1) falls back to the bare genre slug, which the app also
@@ -372,7 +382,7 @@ function EmbedAnalysis() {
 
         {start && (
           <div className="emb-link-row">
-            <a className="emb-link" href={`${SITE}/solve${window.location.search}`} target="_blank" rel="noopener noreferrer">
+            <a className="emb-link" href={fromEmbed(`${SITE}/solve${window.location.search}`)} target="_blank" rel="noopener noreferrer">
               chessproblem.org ↗
             </a>
           </div>
@@ -657,7 +667,7 @@ function EmbedProblem({ variant }: { variant: EmbedVariant }) {
               diagram. One line, cut short rather than wrapped, so that what it
               says can never move the board. */}
           <span className="emb-status emb-status-below" title={verdict || undefined}>{verdict}</span>
-          <a className="emb-link" href={siteUrl(p, dailyDate)} target="_blank" rel="noopener noreferrer">
+          <a className="emb-link" href={fromEmbed(siteUrl(p, dailyDate))} target="_blank" rel="noopener noreferrer">
             chessproblem.org ↗
           </a>
         </div>
