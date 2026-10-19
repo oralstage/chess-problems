@@ -1,3 +1,4 @@
+import { Chess } from 'chess.js';
 import type { ChessProblem } from '../types';
 
 /**
@@ -58,6 +59,52 @@ export const UNSOLVABLE_NOTE = /aber\s+unl(?:ö|oe)sbar/i;
 
 export function hasUnsolvableNote(p: Pick<ChessProblem, 'solutionText'>): boolean {
   return UNSOLVABLE_NOTE.test(p.solutionText || '');
+}
+
+/**
+ * The side whose turn it is not, already in check: no game reaches such a
+ * diagram. D576211 (#2) has the black king on d6 in check from the bishop on
+ * b4 with White to move, and chess.js then calls whatever White plays mate --
+ * so every move would have been accepted. Opened as a problem with no
+ * solution. Returns the side in check.
+ *
+ * The mover is Black in a helpmate (Black plays first whatever the FEN
+ * says) and as the FEN has it otherwise, after the black-to-move study flip
+ * that runs before this is asked -- unless the text opens with the other
+ * side ("1...") and records no line for the expected mover at all. Those are
+ * "Black to play, White mates" tasks entered as #2 (D176017 "1...Qb7
+ * 2.Bxb7#") and helpmates that open with White (D306650), legal with the
+ * other side to move. A set play written before a White key ("1...Ka1
+ * 2.Qa3# / 1.Ka4!") does not move the turn. Where the turn is in doubt the
+ * diagram counts as illegal only if it is under both readings: D80589 has
+ * White in check and records only Black's moves -- illegal with Black to
+ * move, legal with White to move and the key simply missing. Retro is left
+ * alone: whose turn it is is the problem there (D150723 turns on this).
+ *
+ * The rated draw and the daily keep these out through a generated id list
+ * (functions/api/illegal-diagrams.ts, scripts/find-illegal-diagrams.ts).
+ */
+export function sideWronglyInCheck(
+  p: Pick<ChessProblem, 'fen' | 'genre' | 'solutionTree' | 'solutionText'>,
+): 'White' | 'Black' | null {
+  if (p.genre === 'retro' || !p.fen) return null;
+  const parts = p.fen.split(' ');
+  const expected: 'w' | 'b' = p.genre === 'help' || parts[1] === 'b' ? 'b' : 'w';
+  const flipped: 'w' | 'b' = expected === 'w' ? 'b' : 'w';
+  const opensWithOther = /^\s*(?:\{[^}]*\}\s*)*1\s*\.\s*\.\./.test(p.solutionText || '');
+  const turnInDoubt = opensWithOther && !p.solutionTree.some(n => n.color === expected);
+  const inCheck = (side: 'w' | 'b'): boolean => {
+    const q = [...parts];
+    q[1] = side;
+    if (q.length > 3) q[3] = '-';
+    try { return new Chess(q.join(' ')).isCheck(); } catch { return false; }
+  };
+  // Illegal only if it is illegal whichever side is read as moving: where the
+  // text leaves the turn in doubt, a reading that is legal wins.
+  const movers = turnInDoubt ? [flipped, expected] : [expected];
+  if (!movers.every(m => inCheck(m === 'w' ? 'b' : 'w'))) return null;
+  const side = movers[0] === 'w' ? 'b' : 'w';
+  return side === 'w' ? 'White' : 'Black';
 }
 
 /**

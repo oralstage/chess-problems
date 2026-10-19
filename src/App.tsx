@@ -50,7 +50,8 @@ import { buildHandoffUrl, buildRequestUrl, consumeHandoff, hasLocalAccountData, 
   markHandoffReturned, markHandoffTried, shouldAutoHandoff } from './utils/domainHandoff';
 import { useReviewQueue } from './hooks/useReviewQueue';
 import { getStipulationToastClasses, stipulationPhrase } from './utils/stipulationColor';
-import { hasNoRecordedSolution, hasUnsolvableNote, yacpdbFlag, isFlagKeyword, FLAG_TEXT } from './utils/noSolution';
+import { SHORTMATE_IDS } from './data/shortmateIds';
+import { hasNoRecordedSolution, hasUnsolvableNote, sideWronglyInCheck, yacpdbFlag, isFlagKeyword, FLAG_TEXT } from './utils/noSolution';
 import { flipDuplexRoots, mainLinePlays } from './utils/duplex';
 import { DUPLEX_IDS } from './data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from './data/cyrillicAsWritten';
@@ -851,7 +852,7 @@ export default function App() {
       }
     }
     if (p.solutionTree.length > 0) {
-      p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null || hasUnsolvableNote(p);
+      p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null || hasUnsolvableNote(p) || sideWronglyInCheck(p) !== null;
       return p; // already has solution
     }
     if (!p.solutionText) {
@@ -948,7 +949,7 @@ export default function App() {
     // Last, so it reads the board the solver will actually get: the study
     // flip just above is what tells a black-to-move study from a problem with
     // nothing for White to play.
-    p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null || hasUnsolvableNote(p);
+    p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null || hasUnsolvableNote(p) || sideWronglyInCheck(p) !== null;
     return p;
   }, []);
 
@@ -983,9 +984,10 @@ export default function App() {
     if (ready._noSolution) {
       problem.showNoSolution();
       const flag = yacpdbFlag(ready);
+      const illegal = !flag && sideWronglyInCheck(ready);
       setStipulationToast({
-        label: flag ? FLAG_TEXT[flag].label : 'No solution',
-        sub: flag ? FLAG_TEXT[flag].sub : 'This one cannot be solved — see below.',
+        label: flag ? FLAG_TEXT[flag].label : illegal ? 'Illegal position' : 'No solution',
+        sub: flag ? FLAG_TEXT[flag].sub : illegal ? 'No game can reach this diagram — see below.' : 'This one cannot be solved — see below.',
         subSmall: true,
         stipulation: ready.stipulation, genre: ready.genre, tone: 'bad',
       });
@@ -3430,6 +3432,12 @@ export default function App() {
                   <p className="text-xs font-semibold text-[var(--ink)]">
                     {yacpdbFlag(problem.problem)
                       ? FLAG_TEXT[yacpdbFlag(problem.problem)!].notice
+                      : sideWronglyInCheck(problem.problem)
+                      ? (() => {
+                          const side = sideWronglyInCheck(problem.problem)!;
+                          const mover = side === 'White' ? 'Black' : 'White';
+                          return <>The diagram is not a legal position: {side} is in check with {mover} to move, which no game can reach. There is nothing here to solve.</>;
+                        })()
                       : hasUnsolvableNote(problem.problem)
                       ? <>YACPDB records the intended key{problem.problem.solutionTree[0] ? <>, 1.{problem.problem.solutionTree[0].moveSan},</> : ''} and notes that it does not work (&ldquo;aber unlösbar&rdquo;) — there is nothing here to solve.</>
                       : <>YACPDB records no solution for this problem{(problem.problem.keywords ?? []).some(k => k === 'Unsound' || k === 'No solution') ? ', and marks it unsound' : ''} — there is nothing here to solve. What the source does have is below.</>}
@@ -3451,7 +3459,7 @@ export default function App() {
                 );
               })()}
 
-              {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && problem.problem.keywords?.includes('Shortmate') && (
+              {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (problem.problem.keywords?.includes('Shortmate') || SHORTMATE_IDS.has(problem.problem.id)) && (
                 <p className="text-xs font-semibold text-[var(--ink)] dark:text-[var(--ink)]">
                   This is a known flawed problem ("shortmate"): mate is possible in fewer moves than the stipulation.
                 </p>

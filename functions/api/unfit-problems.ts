@@ -3,6 +3,8 @@ import { UNPLAYABLE_IDS } from './unplayable-filter';
 import { UNPLAYABLE_HELP_IDS } from './unplayable-help';
 import { UNPLAYABLE_KEY_IDS } from './unplayable-keys';
 import { UNSOLVABLE_NOTED_IDS } from './unsolvable-noted';
+import { SHORTMATE_PROVEN_IDS } from './shortmate-proven';
+import { ILLEGAL_DIAGRAM_IDS } from './illegal-diagrams';
 
 /**
  * Problems that are never handed to a player who did not ask for them: rated
@@ -34,7 +36,11 @@ import { UNSOLVABLE_NOTED_IDS } from './unsolvable-noted';
  * (unplayable-filter.ts: mate-in-1; unplayable-keys.ts: direct and self;
  * unplayable-help.ts: help), and of those whose recorded key the source
  * itself notes does not work, "aber unlösbar" -- 61 direct mates with no
- * Unsound keyword, D54224 among them (unsolvable-noted.ts).
+ * Unsound keyword, D54224 among them (unsolvable-noted.ts), and of those
+ * proven from their own recorded solution to be solvable in fewer moves than
+ * stated -- shortmates YACPDB has not tagged (shortmate-proven.ts) -- and
+ * of the diagrams with the side not to move already in check, which no game
+ * reaches and where chess.js calls any move mate (illegal-diagrams.ts).
  */
 export const UNFIT_KEYWORDS = ['Shortmate', 'Joke problem', 'Retractor', 'Unsound', 'No solution', 'Plagiat'];
 
@@ -47,10 +53,13 @@ export const UNFIT_EXCLUSIONS: string[] = [
   `id NOT IN (${UNPLAYABLE_KEY_IDS.join(',')})`,
   `id NOT IN (${UNPLAYABLE_HELP_IDS.join(',')})`,
   `id NOT IN (${UNSOLVABLE_NOTED_IDS.join(',')})`,
+  `id NOT IN (${SHORTMATE_PROVEN_IDS.join(',')})`,
+  `id NOT IN (${ILLEGAL_DIAGRAM_IDS.join(',')})`,
 ];
 
 const UNFIT_IDS = new Set<number>([
-  ...UNPLAYABLE_IDS, ...UNPLAYABLE_KEY_IDS, ...UNPLAYABLE_HELP_IDS, ...UNSOLVABLE_NOTED_IDS,
+  ...UNPLAYABLE_IDS, ...UNPLAYABLE_KEY_IDS, ...UNPLAYABLE_HELP_IDS, ...UNSOLVABLE_NOTED_IDS, ...SHORTMATE_PROVEN_IDS,
+  ...ILLEGAL_DIAGRAM_IDS,
 ]);
 
 /** The same list checked on a row already read (the daily steps over these
