@@ -387,6 +387,29 @@ export function playLine(
     }
     return best;
   }
+  if (node.moveUci === 'any') {
+    // A wildcard ("2.d7 ~ 3.d8S#"): the line stands if some move of the kind
+    // it names lets the rest be played, as pickAnyMoveFor will choose it.
+    const pieceMatch = node.moveSan.match(/^([KQRBN])/);
+    const pieceType = pieceMatch ? pieceMatch[1].toLowerCase() : null;
+    const onward = node.children.filter(n => !n.isThreat);
+    let best: { plays: boolean; sound: boolean } = { plays: false, sound: false };
+    for (const m of chess.moves({ verbose: true })) {
+      if (pieceType && m.piece !== pieceType) continue;
+      if (budget.left <= 0) break;
+      budget.left--;
+      let branch: Chess;
+      try {
+        branch = new Chess(chess.fen());
+        branch.move({ from: m.from, to: m.to, promotion: m.promotion });
+      } catch { continue; }
+      const played = onward.length === 0 ? { plays: true, sound: true }
+        : playLine(branch, onward[0], plies + 1, budget);
+      if (played.plays && played.sound) return played;
+      if (played.plays) best = played;
+    }
+    return best;
+  }
   if (!tryExecuteNode(chess, node)) return { plays: false, sound: false };
   const onward: SolutionNode[] = node.children.filter(n => !n.isThreat);
   if (onward.length === 0) {
@@ -414,7 +437,51 @@ export function pickReplyFor(
 ): { from: string; to: string; promotion?: string } | null {
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return null; }
+  return chooseReply(fen, chess.moves({ verbose: true }), continuations);
+}
+
+/**
+ * Choose the move a wildcard reply ("1...~", "1...S~") stands for. Taking the
+ * first legal move, as tryExecuteNode does, can land on a defence the source
+ * answers differently. D323131 reads "1.Ba7! ~ 2.Bd4#" and then
+ * "1...Ke5 2.Bd3 ~ 3.Bd4#": the first legal move was Ke5, so the solver was
+ * left in the "~" branch, 2.Bd3 was refused and 2.Bd4+ -- no mate with the
+ * king on e5 -- was taken as the solution.
+ *
+ * So leave out the moves the source writes as their own defences alongside the
+ * wildcard (siblings), and of the rest take one after which the wildcard's own
+ * line plays to its end, mate included, as pickReplyFor does for a reply the
+ * source never wrote.
+ */
+function pickAnyMoveFor(
+  fen: string,
+  node: SolutionNode,
+  siblings: SolutionNode[],
+): { from: string; to: string; promotion?: string } | null {
+  let chess: Chess;
+  try { chess = new Chess(fen); } catch { return null; }
+  const pieceMatch = node.moveSan.match(/^([KQRBN])/);
+  const pieceType = pieceMatch ? pieceMatch[1].toLowerCase() : null;
   const legal = chess.moves({ verbose: true });
+  const ofPiece = pieceType ? legal.filter(m => m.piece === pieceType) : legal;
+  if (ofPiece.length === 0) return null;
+  const named = new Set<string>();
+  for (const s of siblings) {
+    if (s === node || s.moveUci === 'any' || s.isThreat || s.color !== node.color) continue;
+    const m = tryExecuteNode(new Chess(fen), s);
+    if (m) named.add(m.from + m.to);
+  }
+  const unnamed = ofPiece.filter(m => !named.has(m.from + m.to));
+  const onward = node.children.filter(n => !n.isThreat);
+  return chooseReply(fen, unnamed.length > 0 ? unnamed : ofPiece, onward);
+}
+
+/** pickReplyFor's choice, over a given set of candidate replies. */
+function chooseReply(
+  fen: string,
+  legal: { from: string; to: string; promotion?: string }[],
+  continuations: SolutionNode[],
+): { from: string; to: string; promotion?: string } | null {
   if (legal.length === 0) return null;
   const order = [...legal];
   for (let i = order.length - 1; i > 0; i--) {
@@ -486,7 +553,19 @@ function computePositions(initialFen: string, mainLine: SolutionNode[]): Playbac
     let applied: { fen: string; from: string; to: string; san: string } | null = null;
 
     if (chess) {
-      let move = tryExecuteNode(chess, node);
+      let move: ReturnType<Chess['move']> | null = null;
+      // A wildcard reply: one the line after it answers, not just the first
+      // legal move (see pickAnyMoveFor). Its siblings are the defences the
+      // move before it lists.
+      if (node.moveUci === 'any' && node.color === chess.turn()) {
+        const prev = mi > 0 ? mainLine[mi - 1] : null;
+        const chosen = pickAnyMoveFor(chess.fen(), node, prev ? prev.children : []);
+        if (chosen) {
+          try { move = chess.move({ from: chosen.from, to: chosen.to, promotion: chosen.promotion }); }
+          catch { move = null; }
+        }
+      }
+      if (!move) move = tryExecuteNode(chess, node);
       // If move fails, try with flipped turn (retro problems may start with opposite color)
       if (!move && node.color !== chess.turn()) {
         const curTurn = curFen.split(' ')[1];
@@ -1314,7 +1393,15 @@ export function useProblem(stockfish?: StockfishApi) {
         autoPlayTimerRef.current = setTimeout(() => {
           const defenseNode = defensesToPlay[0];
           const defenseChess = new Chess(newFen);
-          const defMove = tryExecuteNode(defenseChess, defenseNode);
+          let defMove: ReturnType<Chess['move']> | null = null;
+          if (defenseNode.moveUci === 'any') {
+            const chosen = pickAnyMoveFor(newFen, defenseNode, realDefenses);
+            if (chosen) {
+              try { defMove = defenseChess.move({ from: chosen.from, to: chosen.to, promotion: chosen.promotion }); }
+              catch { defMove = null; }
+            }
+          }
+          if (!defMove) defMove = tryExecuteNode(defenseChess, defenseNode);
           if (defMove) {
             const afterDefenseFen = defenseChess.fen();
             const defLastMove = { from: defMove.from, to: defMove.to };
