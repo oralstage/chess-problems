@@ -2948,7 +2948,7 @@ export default function App() {
           {/* Top-level fetch error toast (shown even during loading state) */}
           {fetchErrorToast && (
             <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none">
-              <div className="bg-[var(--bad)] text-white text-sm font-medium px-4 py-2 rounded-lg shadow-lg max-w-sm text-center">
+              <div className="ps-toast-err bg-[var(--bad)] text-white text-sm font-medium px-4 py-2 rounded-lg shadow-lg max-w-sm text-center">
                 {fetchErrorToast}
               </div>
             </div>
@@ -3004,7 +3004,7 @@ export default function App() {
                       ink type on the colour — rather than the white-on-flat-fill
                       pill it used to be, which belonged to the old look. */}
                   <div
-                    className={`text-[var(--ink)] text-3xl font-extrabold px-8 py-4 border-4 border-[var(--ink)] rounded-[var(--radius-nb)] shadow-[var(--hard)] ${stipulationToast.sub ? 'animate-stipulation-toast-slow' : 'animate-stipulation-toast'} max-w-[92vw] text-center ${
+                    className={`ps-toast text-[var(--ink)] text-3xl font-extrabold px-8 py-4 border-4 border-[var(--ink)] rounded-[var(--radius-nb)] shadow-[var(--hard)] ${stipulationToast.sub ? 'animate-stipulation-toast-slow' : 'animate-stipulation-toast'} max-w-[92vw] text-center ${
                       stipulationToast.tone === 'good' ? 'bg-[var(--ok-bg)]'
                         : stipulationToast.tone === 'bad' ? 'bg-[var(--bad-bg)]'
                           : getStipulationToastClasses(stipulationToast.stipulation, stipulationToast.genre)}`}
@@ -3287,7 +3287,7 @@ export default function App() {
 
               {/* Playback navigation arrows - directly below the board (hide if no moves computed) */}
               {problem.playback && problem.playback.positions.length > 1 && !enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
-                <div className="flex items-center justify-center">
+                <div className="ps-playback flex items-center justify-center">
                   <button
                     onClick={problem.playbackFirst}
                     disabled={problem.playback.moveIndex <= -1 && !problem.playback.exploring}

@@ -323,3 +323,61 @@ html.px-skin .cp-solve-header h1 { white-space: nowrap; }
   html.px-skin .cp-solve-header .nb-pill { width: 32px; height: 32px; margin-left: 3px; }
   html.px-skin .cp-solve-header > div:first-child { gap: 8px; }
 }
+
+/* ── Playback bar on the LED board ── */
+html.px-skin .ps-playback {
+  background-color: var(--px-board);
+  background-image: radial-gradient(rgba(166, 227, 107, 0.07) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+  margin-top: 6px;
+  padding: 4px 8px;
+  gap: 4px;
+  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+html.px-skin .ps-playback .nb-icon { color: var(--px-led); border-radius: 0; }
+html.px-skin .ps-playback .nb-icon:hover:not(:disabled) { background: rgba(166, 227, 107, 0.12); }
+html.px-skin .ps-playback .nb-icon:disabled { opacity: 0.25; }
+html.px-skin .ps-playback span { font: 800 16px 'Doto', var(--px-pixel) !important; color: var(--px-led) !important; }
+
+/* ── Toasts (Mate in N, Solution found, Already found) ── */
+html.px-skin .ps-toast {
+  background: var(--px-board) !important;
+  color: var(--px-led) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--px-pixel) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.03em;
+  clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px));
+}
+html.px-skin .ps-toast > div { font-family: var(--px-body); color: #e9eae2; }
+
+/* ── Solution: move chips as square tags, variation lists on the board ── */
+html.px-skin .ps-rest button.rounded-full { border-radius: 0 !important; }
+html.px-skin .ps-rest .nb-key { background: var(--acid); border-color: var(--acid) !important; }
+html.px-skin .ps-rest div.nb-plate {
+  background: var(--px-board);
+  color: #d9f2c4;
+  border: 0;
+  border-radius: 0;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+html.px-skin .ps-rest div.nb-plate :where(span, button, div, li) { color: inherit; }
+html.px-skin .ps-rest div.nb-plate .font-extrabold,
+html.px-skin .ps-rest div.nb-plate .font-bold { color: var(--px-led) !important; }
+html.px-skin .ps-rest div.nb-plate .italic { color: rgba(217, 242, 196, 0.6) !important; }
+html.px-skin .ps-rest div.nb-plate .text-\[var\(--bad\)\] { color: #fafaf6 !important; }
+html.px-skin .ps-rest div.nb-plate .bg-cp-primary { background: var(--px-led) !important; color: var(--px-board) !important; }
+html.px-skin .ps-rest div.nb-plate button:hover { background: rgba(166, 227, 107, 0.12); }
+html.px-skin .ps-toast-err {
+  background: var(--ink) !important;
+  color: var(--surface) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--px-pixel);
+  font-weight: 400 !important;
+  letter-spacing: 0.03em;
+  clip-path: polygon(0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px));
+}
