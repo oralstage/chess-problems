@@ -169,7 +169,7 @@ export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onO
   }
 
   return (
-    <header className="flex items-center justify-between py-3 px-4">
+    <header className="cp-solve-header flex items-center justify-between py-3 px-4">
       <div className="flex items-center gap-3">
         {/* Home is the only way out of a problem and it was the one control on
             the header drawn as a bare glyph. It takes nb-disc — the same disc the

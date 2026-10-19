@@ -124,7 +124,7 @@ export function FeedbackPanel({
   onReportIssue,
 }: FeedbackPanelProps) {
   return (
-    <div className="space-y-3">
+    <div className="fb-panel space-y-3">
       {/* Move history (only during solving — after solving, Solution section shows same info) */}
       {moveHistory.length > 0 && status === 'solving' && !waitingForAutoPlay && (
         <div className="text-sm text-gray-600 dark:text-gray-400">

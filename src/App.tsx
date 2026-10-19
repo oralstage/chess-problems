@@ -3018,7 +3018,7 @@ export default function App() {
                   </div>
                 </div>
               )}
-              <div className="flex items-center justify-between">
+              <div className="ps-card-row flex items-center justify-between">
                 <div className="flex items-center gap-1 flex-1 min-w-0">
                   {!isRatedMode && !isWcsc && (
                   <button
