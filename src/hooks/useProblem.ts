@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { Chess } from 'chess.js';
+import { Chess, type Move } from 'chess.js';
 import { moveSanLenient } from '../utils/sanResolve';
 import { isCookedLine } from '../utils/cookMarker';
 import type { ChessProblem, SolutionNode, Genre } from '../types';
@@ -190,6 +190,29 @@ export function isUnplayableJokeProblem(problem: ChessProblem): boolean {
   return true; // no legal move anywhere on the board is the key
 }
 
+/**
+ * The legal moves a wildcard ("~", "N~", "Sd~", "Be~#") stands for: of the
+ * piece it names, from the file or rank it names. The parser keeps YACPDB's
+ * letters here, so "Sd~" -- a knight on the d-file -- reaches this as written.
+ * Reading only K/Q/R/B/N used to turn every "Sd~" into a move by any piece,
+ * and to drop the file from "Bd~", so a wildcard could be played (or matched
+ * against the solver's move) with the wrong man.
+ */
+function wildcardMoves(chess: Chess, node: SolutionNode): Move[] {
+  const legal = chess.moves({ verbose: true });
+  const m = node.moveSan.match(/^([KQRBNSDTLP])?([a-h])?([1-8])?~/);
+  if (!m) return legal;
+  const letter = m[1];
+  const piece = letter
+    ? ({ S: 'n', D: 'q', T: 'r', L: 'b' } as Record<string, string>)[letter] ?? letter.toLowerCase()
+    : null;
+  const file = m[2];
+  const rank = m[3];
+  return legal.filter(mv => (!piece || mv.piece === piece)
+    && (!file || mv.from[0] === file)
+    && (!rank || mv.from[1] === rank));
+}
+
 function tryExecuteNode(chess: Chess, node: SolutionNode): ReturnType<Chess['move']> | null {
   const uci = node.moveUci;
 
@@ -198,14 +221,9 @@ function tryExecuteNode(chess: Chess, node: SolutionNode): ReturnType<Chess['mov
   // ordinary promotion in its place.
   if (uci.startsWith('joke:')) return null;
 
-  // Wildcard "any move" — pick a legal move by the specified piece type
+  // Wildcard "any move" — pick a legal move of the kind it names
   if (uci === 'any') {
-    const pieceMatch = node.moveSan.match(/^([KQRBN])/);
-    const pieceType = pieceMatch ? pieceMatch[1].toLowerCase() : null;
-    const legalMoves = chess.moves({ verbose: true });
-    const candidates = pieceType
-      ? legalMoves.filter(m => m.piece === pieceType)
-      : legalMoves;
+    const candidates = wildcardMoves(chess, node);
     if (candidates.length > 0) {
       try {
         return chess.move(candidates[0]);
@@ -390,12 +408,9 @@ export function playLine(
   if (node.moveUci === 'any') {
     // A wildcard ("2.d7 ~ 3.d8S#"): the line stands if some move of the kind
     // it names lets the rest be played, as pickAnyMoveFor will choose it.
-    const pieceMatch = node.moveSan.match(/^([KQRBN])/);
-    const pieceType = pieceMatch ? pieceMatch[1].toLowerCase() : null;
     const onward = node.children.filter(n => !n.isThreat);
     let best: { plays: boolean; sound: boolean } = { plays: false, sound: false };
-    for (const m of chess.moves({ verbose: true })) {
-      if (pieceType && m.piece !== pieceType) continue;
+    for (const m of wildcardMoves(chess, node)) {
       if (budget.left <= 0) break;
       budget.left--;
       let branch: Chess;
@@ -460,10 +475,7 @@ function pickAnyMoveFor(
 ): { from: string; to: string; promotion?: string } | null {
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return null; }
-  const pieceMatch = node.moveSan.match(/^([KQRBN])/);
-  const pieceType = pieceMatch ? pieceMatch[1].toLowerCase() : null;
-  const legal = chess.moves({ verbose: true });
-  const ofPiece = pieceType ? legal.filter(m => m.piece === pieceType) : legal;
+  const ofPiece = wildcardMoves(chess, node);
   if (ofPiece.length === 0) return null;
   const named = new Set<string>();
   for (const s of siblings) {
@@ -620,6 +632,18 @@ function matchMoveToTree(
     const nodeSanClean = node.moveSan.replace(/[+#!?]/g, '');
     const moveSanClean = moveSan.replace(/[+#!?]/g, '');
     if (nodeSanClean === moveSanClean) return true;
+    // A wildcard that names its piece ("2.Se~#": any move by the knight on the
+    // e-file mates) takes every such move, not only the first one the board
+    // lists -- provided it does what the wildcard claims, if it claims mate.
+    if (node.moveUci === 'any' && /^[KQRBNSDTLP]/.test(node.moveSan)) {
+      const fits = wildcardMoves(new Chess(preFen), node).find(mv => mv.from === from && mv.to === to
+        && (!movePromotion || !mv.promotion || mv.promotion === movePromotion));
+      if (!fits) return false;
+      if (!(node.isMate || node.moveSan.includes('#'))) return true;
+      const after = new Chess(preFen);
+      after.move({ from, to, promotion: movePromotion });
+      return after.isCheckmate();
+    }
     const verifyChess = new Chess(preFen);
     const verifiedMove = tryExecuteNode(verifyChess, node);
     if (verifiedMove && verifiedMove.from === from && verifiedMove.to === to) {
@@ -630,8 +654,12 @@ function matchMoveToTree(
   };
   // Prioritize non-threat nodes: when the same move exists in both a threat
   // continuation and a defense branch, the defense branch is the correct path.
-  const nonThreat = nodes.filter(n => !n.isThreat);
-  const threat = nodes.filter(n => n.isThreat);
+  // Within each, a move the source names outright comes before a wildcard that
+  // would also take it.
+  const namedFirst = (list: SolutionNode[]) =>
+    [...list.filter(n => n.moveUci !== 'any'), ...list.filter(n => n.moveUci === 'any')];
+  const nonThreat = namedFirst(nodes.filter(n => !n.isThreat));
+  const threat = namedFirst(nodes.filter(n => n.isThreat));
   for (const node of nonThreat) {
     if (matchNode(node)) return node;
   }
