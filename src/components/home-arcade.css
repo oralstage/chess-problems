@@ -116,7 +116,7 @@
 .ha-guide .ha-eyebrow { margin-bottom: 10px; }
 .ha-big-link { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; padding: 14px 0 16px; border: 0; border-top: 2px solid var(--ha-on-sign); background: transparent; text-decoration: none; text-align: left; cursor: pointer; }
 .ha-big-link:last-child { border-bottom: 2px solid var(--ha-on-sign); }
-.ha-big-link .t { display: inline-flex; align-items: center; gap: 0.35em; font: 400 clamp(22px, 5vw, 34px) var(--ha-pixel); line-height: 1; }
+.ha-big-link .t { display: inline-flex; align-items: center; gap: 0.35em; font: 400 clamp(16px, 2.4vw, 20px) var(--ha-pixel); line-height: 1; }
 .ha-big-link .t .ha-dot-ico { width: 0.9em; height: 0.9em; flex: none; }
 .ha-big-link .s { font-size: 14px; max-width: 26ch; text-align: right; }
 
@@ -133,3 +133,14 @@
 .ha-footer .ha-wrap { padding-top: 22px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; font: 500 12px var(--ha-mono); color: #a3a397; }
 .ha-footer nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .ha-footer a { text-decoration: none; color: var(--ha-floor); }
+
+/* One heading shape for every section (Today's problem, Your rating, All
+   problems, New to problems?, For composers): same size, same row. */
+.ha-head-full { grid-column: 1 / -1; }
+.ha-daily .ha-wrap { row-gap: 18px; }
+.ha-daily .ha-hint, .ha-composers .ha-hint { color: var(--ha-grey); }
+.ha-guide .ha-hint { color: var(--ha-on-sign); }
+.ha-guide .ha-head, .ha-composers .ha-head { margin-bottom: 14px; }
+.ha-composers .ha-head h2 { font: 400 clamp(26px, 6vw, 40px) var(--ha-pixel); letter-spacing: 0; }
+.ha-head { flex-wrap: wrap; row-gap: 6px; }
+.ha-head h2 { white-space: nowrap; }

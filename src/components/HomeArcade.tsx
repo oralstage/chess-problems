@@ -150,6 +150,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
       <main>
         <section className="ha-daily" aria-labelledby="ha-daily-h">
           <div className="ha-wrap">
+            <div className="ha-head ha-head-full"><h2 id="ha-daily-h">TODAY'S PROBLEM</h2><span className="ha-hint">{today}{dailyProblem ? ` · D${dailyProblem.id}` : ''}</span></div>
             <button type="button" className="ha-board-frame ha-px" onClick={onSolveDaily} aria-label={`Solve today's mate in ${n}`}>
               <div ref={slotRef} className="ha-board-slot">
                 {dailyProblem ? (
@@ -166,11 +167,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
               </div>
             </button>
             <div className="ha-daily-info">
-              <div className="ha-label-row">
-                <span className="ha-tag">TODAY'S PROBLEM</span>
-                <span>{today}{dailyProblem ? ` · D${dailyProblem.id}` : ''}</span>
-              </div>
-              <h2 className="ha-giant" id="ha-daily-h">{dailyProblem?.stipulation ?? '#2'}</h2>
+              <div className="ha-giant">{dailyProblem?.stipulation ?? '#2'}</div>
               <div>
                 <span className="ha-what">MATE IN {n}</span>
                 {dailyProblem && <span className="ha-pieces">WHITE {pieces.white} + BLACK {pieces.black}</span>}
@@ -238,7 +235,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
 
         <section className="ha-guide" aria-labelledby="ha-guide-h">
           <div className="ha-wrap">
-            <div className="ha-eyebrow" id="ha-guide-h">NEW TO PROBLEMS?</div>
+            <div className="ha-head"><h2 id="ha-guide-h">NEW TO PROBLEMS?</h2><span className="ha-hint">The rules and the ideas, in plain words</span></div>
             {onShowGuide && (
               <button type="button" className="ha-big-link" onClick={onShowGuide}>
                 <span className="t"><DotIcon name="post" on="#0d0d0b" off="rgba(13,13,11,0.14)" />HOW TO SOLVE ▶</span>
@@ -264,7 +261,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
 
         <section className="ha-composers" aria-labelledby="ha-comp-h">
           <div className="ha-wrap">
-            <h2 id="ha-comp-h">FOR COMPOSERS</h2>
+            <div className="ha-head"><h2 id="ha-comp-h">FOR COMPOSERS</h2><span className="ha-hint">Tools for making problems</span></div>
             <div className="ha-small-links">
               <a className="ha-small-link" href="https://similar.chessproblem.org" target="_blank" rel="noopener noreferrer">
                 <span><DotIcon name="lens" on="#0d0d0b" off="rgba(13,13,11,0.1)" />Similar problems ↗</span><span>Check a new problem against the database</span>

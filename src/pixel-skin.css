@@ -413,3 +413,41 @@ html.px-skin *, html.px-skin *::before, html.px-skin *::after { border-radius: 0
 /* Count badges and notice dots sit inside their button's corner, not over its edge. */
 html.px-skin span.absolute[class*="-top-"][class*="-right-"] { top: 2px !important; right: 2px !important; }
 html.px-skin .cp-solve-header span.absolute { background: var(--acid) !important; color: var(--ink) !important; border-color: var(--ink) !important; }
+
+/* ══ Sub-pages (Event, History, Bookmarks, Search, Daily list, What's new,
+   Bug fixes, How to solve, Themes, Filters) in the home page's shape: the
+   header row becomes the green sign, full width; the page name is large
+   pixel type; Close is the black square with the dot ×; dates and labels
+   are green tags. ══ */
+html.px-skin .nb-ground.fixed { background: var(--surface); }
+html.px-skin .nb-ground.fixed > div > div:first-child {
+  background: var(--acid);
+  box-shadow: 0 0 0 100vmax var(--acid);
+  clip-path: inset(-100vmax -100vmax 0 -100vmax);
+  padding-top: 14px; padding-bottom: 16px;
+  margin-bottom: 18px !important;
+  border-bottom: 0 !important;
+  color: var(--ink);
+}
+html.px-skin .nb-ground.fixed > div > div:first-child :is(h2, h3) {
+  font-size: clamp(26px, 6vw, 40px) !important;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: none;
+  color: var(--ink) !important;
+}
+html.px-skin .nb-ground.fixed > div > div:first-child :is(h2, h3) span,
+html.px-skin .nb-ground.fixed > div > div:first-child div { color: var(--ink) !important; font-size: 14px; text-transform: none; }
+html.px-skin [aria-label="Close"] {
+  width: 40px !important; height: 40px !important;
+  background: var(--ink) !important; color: var(--surface) !important;
+  border: 0 !important; display: inline-grid !important; place-items: center;
+}
+html.px-skin [aria-label="Close"] svg { display: none !important; }
+html.px-skin [aria-label="Close"]::before {
+  content: ''; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2011%2011%22%3E%3Ccircle%20cx%3D%220.5%22%20cy%3D%220.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%220.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%221.5%22%20cy%3D%221.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%221.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%222.5%22%20cy%3D%222.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%222.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%223.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%223.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%224.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%224.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%225.5%22%20cy%3D%225.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%226.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%226.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%227.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%227.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%222.5%22%20cy%3D%228.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%228.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%221.5%22%20cy%3D%229.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%229.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%220.5%22%20cy%3D%2210.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%220.42%22/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2011%2011%22%3E%3Ccircle%20cx%3D%220.5%22%20cy%3D%220.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%220.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%221.5%22%20cy%3D%221.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%221.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%222.5%22%20cy%3D%222.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%222.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%223.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%223.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%224.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%224.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%225.5%22%20cy%3D%225.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%226.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%226.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%227.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%227.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%222.5%22%20cy%3D%228.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%228.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%221.5%22%20cy%3D%229.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%229.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%220.5%22%20cy%3D%2210.5%22%20r%3D%220.42%22/%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%220.42%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html.px-skin .nb-ground.fixed .nb-pill { background: var(--acid); border: 0; color: var(--ink); }
+html.px-skin .nb-ground.fixed :is(h2, h3, h4):not(:is(div:first-child > *)) { letter-spacing: 0.02em; }
