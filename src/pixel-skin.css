@@ -331,7 +331,7 @@ html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:
 }
 html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(:where(*)):not(.fixed, .fixed *) { color: inherit; }
 html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
-  :is(:is(.nb-key, .nb-btn-key, .nb-panel-label, .nb-label-key, .rounded-full.nb-key, .pc-card .rounded-full)):not(.fixed, .fixed *) { color: var(--ink) !important; }
+  :is(:is(.nb-key, .nb-btn-key, .rounded-full.nb-key)):not(.fixed, .fixed *) { color: var(--ink) !important; }
 html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-btn:not(.nb-btn-key)):not(.fixed, .fixed *) {
   background: #26281f !important; color: var(--px-dark-text) !important;
 }
@@ -451,3 +451,34 @@ html.px-skin [aria-label="Close"]::before {
 }
 html.px-skin .nb-ground.fixed .nb-pill { background: var(--acid); border: 0; color: var(--ink); }
 html.px-skin .nb-ground.fixed :is(h2, h3, h4):not(:is(div:first-child > *)) { letter-spacing: 0.02em; }
+
+/* ══ What can be pressed ══
+   Green fill = press this (the main action, the selected move or chip).
+   Inside the black band other buttons are white; on the white floor they
+   are black. Labels (THEMES, SOLUTION, THEME SPOTLIGHT, DAILY PROBLEM, the
+   stipulation) carry no fill at all — coloured type only — so nothing that
+   cannot be pressed looks like a button. */
+html.px-skin :is(.nb-panel-label, .nb-label-key, .ps-rest details.nb-plate summary .uppercase) {
+  background: transparent !important;
+  color: var(--acid) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  letter-spacing: 0.08em;
+}
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+  :is(.nb-panel-label, .nb-label-key, details.nb-plate summary .uppercase):not(.fixed, .fixed *) { color: var(--px-led) !important; }
+html.px-skin .pc-card .rounded-full {
+  background: transparent !important;
+  color: inherit !important;
+  border: 1px solid currentColor !important;
+}
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+  .nb-btn:not(.nb-btn-key):not(.fixed *) {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+}
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+  .nb-btn:not(.nb-btn-key):not(.fixed *):hover:not(:disabled) { background: #dfe1d6 !important; }
+/* PC: the board stays in view while the right-hand column scrolls. Sticky
+   needs no overflow clip on its ancestors, and the sheet had overflow-hidden. */
+html.px-skin .nb-sheet.ps-sheet-wide { overflow: visible !important; }
