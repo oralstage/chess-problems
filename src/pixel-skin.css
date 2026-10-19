@@ -482,3 +482,19 @@ html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:
 /* PC: the board stays in view while the right-hand column scrolls. Sticky
    needs no overflow clip on its ancestors, and the sheet had overflow-hidden. */
 html.px-skin .nb-sheet.ps-sheet-wide { overflow: visible !important; }
+
+/* Bookmark, info and stats: one size of square, the stats count beside its
+   icon rather than over it. */
+html.px-skin .ps-tool {
+  height: 30px !important; min-width: 30px !important; width: auto !important;
+  padding: 0 7px !important; margin-left: 4px !important;
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 5px;
+  border: 1px solid currentColor !important; background: transparent;
+  font-size: 13px !important;
+}
+html.px-skin .ps-tool:hover { background: rgba(127, 127, 120, 0.15) !important; }
+html.px-skin .ps-tool-stats span.absolute {
+  position: static !important; width: auto !important; min-width: 0 !important; height: auto !important;
+  padding: 0 !important; background: transparent !important; color: inherit !important; border: 0 !important;
+  font-size: 13px !important;
+}
