@@ -1,0 +1,135 @@
+/* The pixel-type home page (branch pixel-redesign). Everything is scoped under
+   .ha so none of it reaches the problem page or the overlays, which still use
+   the old look. One look on purpose — signage on a paper floor — so it sets
+   every colour itself rather than following the site's dark mode. */
+.ha {
+  --ha-sign: #779952;
+  --ha-on-sign: #0d0d0b;
+  --ha-ink: #0d0d0b;
+  --ha-floor: #fafaf6;
+  --ha-grey: #6e6e66;
+  --ha-led: #a6e36b;
+  --ha-led-off: rgba(166, 227, 107, 0.13);
+  --ha-led-line: rgba(166, 227, 107, 0.3);
+  --ha-rule: rgba(13, 13, 11, 0.14);
+  --ha-pixel: 'Geist Pixel', 'Geist Mono', ui-monospace, monospace;
+  --ha-dot: 'Doto', 'Geist Mono', ui-monospace, monospace;
+  --ha-body: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ha-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  background: var(--ha-floor);
+  color: var(--ha-ink);
+  font-family: var(--ha-body);
+  font-size: 16px;
+  line-height: 1.45;
+  min-height: 100dvh;
+}
+.ha a { color: inherit; }
+.ha button { font: inherit; color: inherit; }
+.ha :focus-visible { outline: 3px solid var(--ha-ink); outline-offset: 3px; }
+.ha-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.ha-px {
+  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+.ha-eyebrow { font: 400 13px var(--ha-pixel); letter-spacing: 0.06em; }
+
+/* ── Marquee ── */
+.ha-marquee { background: var(--ha-sign); color: var(--ha-on-sign); }
+.ha-marquee .ha-wrap { padding-top: 14px; padding-bottom: 34px; display: grid; gap: 22px; }
+.ha-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ha-addr { font: 500 12px var(--ha-mono); letter-spacing: 0.04em; }
+.ha-menu { position: relative; width: 40px; height: 40px; border: 0; background: var(--ha-ink); color: var(--ha-floor) !important; display: grid; place-items: center; cursor: pointer; }
+.ha-menu svg { width: 18px; height: 18px; }
+.ha-badge { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; background: #e04a2a; }
+.ha-wordmark { margin: 0; font-family: var(--ha-pixel); font-weight: 400; line-height: 0.86; letter-spacing: -0.01em; font-size: clamp(54px, 17.5vw, 188px); }
+.ha-wordmark span { display: block; }
+.ha-wordmark .ha-hollow { color: transparent; -webkit-text-stroke: 2px var(--ha-on-sign); }
+.ha-speaker { display: flex; align-items: flex-end; gap: 10px; }
+.ha-speaker svg { width: 54px; height: 54px; flex: none; }
+.ha-bubble { background: var(--ha-ink); color: var(--ha-floor); font-family: var(--ha-pixel); font-size: clamp(15px, 3.6vw, 20px); line-height: 1.25; padding: 12px 16px; max-width: 30ch; }
+
+/* ── Moved notice ── */
+.ha-notice { background: var(--ha-ink); color: var(--ha-floor); }
+.ha-notice .ha-wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.ha-notice p { flex: 1; min-width: 0; margin: 0; font-size: 14px; }
+.ha-notice p button { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; font-weight: 600; }
+.ha-notice-x { border: 0; background: transparent; color: var(--ha-floor) !important; font: 400 16px var(--ha-pixel); cursor: pointer; padding: 2px 6px; }
+
+/* ── Daily ── */
+.ha-daily .ha-wrap { padding-top: 40px; padding-bottom: 48px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .ha-daily .ha-wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 48px; } }
+.ha-board-frame { display: block; width: 100%; background: var(--ha-ink); padding: 10px; border: 0; cursor: pointer; }
+.ha-board-slot { width: 100%; aspect-ratio: 1; }
+.ha-daily-info { display: grid; gap: 14px; min-width: 0; }
+.ha-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: 400 13px var(--ha-pixel); letter-spacing: 0.06em; }
+.ha-tag { background: var(--ha-sign); color: var(--ha-on-sign); padding: 3px 7px; }
+.ha-giant { font-family: var(--ha-pixel); font-weight: 400; font-size: clamp(64px, 15vw, 104px); line-height: 0.85; margin: 0; letter-spacing: -0.03em; }
+.ha-what { display: block; font: 400 clamp(22px, 5vw, 30px) var(--ha-pixel); }
+.ha-pieces { display: block; font: 400 16px var(--ha-pixel); color: var(--ha-grey); }
+.ha-daily-info p { margin: 6px 0 0; color: var(--ha-grey); max-width: 40ch; }
+.ha-solve { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; border: 0; background: var(--ha-sign); color: var(--ha-on-sign) !important; padding: 18px 22px; font: 400 22px var(--ha-pixel) !important; letter-spacing: 0.04em; cursor: pointer; }
+.ha-solve:hover { background: #688842; }
+.ha-skeleton { aspect-ratio: 1; background: repeating-conic-gradient(#e7e8cf 0 25%, #d4d8bd 0 50%) 0 0 / 25% 25%; }
+
+/* ── Scoreboard ── */
+.ha-dark { background: var(--ha-ink); color: var(--ha-floor); }
+.ha-scores .ha-wrap { padding-top: 40px; padding-bottom: 44px; display: grid; gap: 22px; }
+.ha-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ha-head h2 { margin: 0; font: 400 clamp(26px, 6vw, 40px) var(--ha-pixel); line-height: 1; }
+.ha-hint { font: 500 12px var(--ha-mono); color: #a3a397; }
+.ha-score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ha-led-line); border-bottom: 1px solid var(--ha-led-line); }
+.ha-score { padding: 16px 12px 18px; display: grid; gap: 8px; border: 0; border-left: 1px solid var(--ha-led-line); background: transparent; text-align: left; cursor: pointer; min-width: 0; }
+.ha-score:first-child { border-left: 0; padding-left: 0; }
+.ha-score-name { font: 400 14px var(--ha-pixel); letter-spacing: 0.05em; color: var(--ha-floor); }
+.ha-led-num { position: relative; font: 900 clamp(36px, 10vw, 76px) var(--ha-dot); line-height: 1; font-variant-numeric: tabular-nums; }
+.ha-led-num .off { color: var(--ha-led-off); }
+.ha-led-num .on { position: absolute; inset: 0; color: var(--ha-led); }
+.ha-score-sub { font: 500 12px var(--ha-mono); color: #a3a397; }
+.ha-review { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; padding: 4px 0; font: 400 15px var(--ha-pixel) !important; color: var(--ha-floor) !important; cursor: pointer; text-align: left; }
+.ha-review:disabled { opacity: 0.4; cursor: not-allowed; }
+.ha-review .n { font: 900 26px var(--ha-dot); color: var(--ha-led); }
+
+/* ── Departure board ── */
+.ha-deps { padding-bottom: 48px; }
+.ha-deps .ha-wrap { display: grid; gap: 16px; }
+.ha-panel { background-color: #050504; background-image: radial-gradient(rgba(166, 227, 107, 0.07) 1px, transparent 1.4px); background-size: 6px 6px; padding: 6px 16px; color: var(--ha-led); }
+.ha-dep-row { display: grid; grid-template-columns: 40px 5.2em minmax(0, 1fr) 1.5em; align-items: center; gap: 12px; width: 100%; padding: 11px 0; border: 0; border-bottom: 1px solid rgba(166, 227, 107, 0.12); background: transparent; color: var(--ha-led) !important; text-align: left; cursor: pointer; text-decoration: none; }
+.ha-dep-row:last-child { border-bottom: 0; }
+.ha-dep-row:hover { background: rgba(166, 227, 107, 0.07); }
+.ha-dep-code, .ha-dep-name { font: 800 clamp(17px, 2.6vw, 24px) var(--ha-dot) !important; letter-spacing: 0.04em; white-space: nowrap; }
+.ha-dep-text { display: grid; gap: 2px; min-width: 0; }
+@media (min-width: 640px) { .ha-dep-text { grid-template-columns: 11em minmax(0, 1fr); align-items: center; gap: 12px; } }
+.ha-dep-does { font: 700 clamp(13px, 1.8vw, 16px) var(--ha-dot); color: rgba(166, 227, 107, 0.8); }
+.ha-dep-go { text-align: right; font: 400 16px var(--ha-pixel); }
+.ha-dep-row.special .ha-dep-name { color: var(--ha-floor); }
+.ha-dep-row.special .ha-dep-code span { background: var(--ha-led); color: var(--ha-ink); padding: 0 6px; }
+.ha-dot-ico { display: block; width: 36px; height: 36px; }
+.ha-dot-ico svg { display: block; width: 100%; height: 100%; }
+
+/* ── Guide ── */
+.ha-guide { background: var(--ha-sign); color: var(--ha-on-sign); }
+.ha-guide .ha-wrap { padding-top: 36px; padding-bottom: 40px; display: grid; }
+.ha-guide .ha-eyebrow { margin-bottom: 10px; }
+.ha-big-link { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; padding: 14px 0 16px; border: 0; border-top: 2px solid var(--ha-on-sign); background: transparent; text-decoration: none; text-align: left; cursor: pointer; }
+.ha-big-link:last-child { border-bottom: 2px solid var(--ha-on-sign); }
+.ha-big-link .t { display: inline-flex; align-items: center; gap: 0.35em; font: 400 clamp(22px, 5vw, 34px) var(--ha-pixel); line-height: 1; }
+.ha-big-link .t .ha-dot-ico { width: 0.9em; height: 0.9em; flex: none; }
+.ha-big-link .s { font-size: 14px; max-width: 26ch; text-align: right; }
+
+/* ── For composers ── */
+.ha-composers .ha-wrap { padding-top: 32px; padding-bottom: 36px; display: grid; gap: 12px; }
+.ha-composers h2 { margin: 0; font: 400 16px var(--ha-pixel); letter-spacing: 0.05em; }
+.ha-small-links { display: grid; border-top: 1px solid var(--ha-rule); }
+.ha-small-link { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--ha-rule); text-decoration: none; }
+.ha-small-link > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.ha-small-link > span:last-child { color: var(--ha-grey); font-size: 14px; text-align: right; }
+.ha-small-link .ha-dot-ico { width: 22px; height: 22px; flex: none; }
+
+/* ── Footer ── */
+.ha-footer .ha-wrap { padding-top: 22px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; font: 500 12px var(--ha-mono); color: #a3a397; }
+.ha-footer nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.ha-footer a { text-decoration: none; color: var(--ha-floor); }

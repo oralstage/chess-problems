@@ -6,6 +6,10 @@ import { useProblem, isUnplayableJokeProblem } from './hooks/useProblem';
 import { useStockfish } from './hooks/useStockfish';
 import { Header } from './components/Header';
 import { ModeSelector } from './components/ModeSelector';
+import { HomeArcade } from './components/HomeArcade';
+
+/* pixel-redesign: true shows the new home page, false the current one. */
+const ARCADE_HOME = true as boolean;
 import { Board } from './components/Board';
 import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
@@ -2866,8 +2870,8 @@ export default function App() {
     <div className={`min-h-dvh ${view === 'solving' ? 'nb-fine' : ''}`}>
       <div className={view === 'solving'
         ? 'nb-sheet nb-sheet-bleed max-w-2xl mx-2 sm:mx-auto my-3 sm:my-5 px-1 pb-14 overflow-hidden'
-        : 'max-w-2xl mx-auto'}>
-        <Header
+        : view === 'mode-select' && ARCADE_HOME ? '' : 'max-w-2xl mx-auto'}>
+        {!(view === 'mode-select' && ARCADE_HOME) && <Header
           view={view}
           currentGenre={currentGenre}
           onBack={goBack}
@@ -2888,11 +2892,11 @@ export default function App() {
           reviewMode={isReviewMode}
           printMode={printMode}
           onSetPrintMode={view === 'solving' ? setPrintMode : undefined}
-        />
+        />}
 
-        <main className={view === 'solving' ? 'px-4 pb-1' : 'px-4 pb-8'}>
+        <main className={view === 'solving' ? 'px-4 pb-1' : view === 'mode-select' && ARCADE_HOME ? '' : 'px-4 pb-8'}>
 
-          {view === 'mode-select' && (
+          {view === 'mode-select' && !ARCADE_HOME && (
               <ModeSelector
                 onSelectMode={selectMode}
                 progress={progress}
@@ -2909,6 +2913,28 @@ export default function App() {
                 reviewDueCount={reviewQueue.dueCount}
                 reviewTotalCount={reviewQueue.totalCount}
                 ratingsByGenre={ratingsByGenre}
+              />
+          )}
+
+          {view === 'mode-select' && ARCADE_HOME && (
+              <HomeArcade
+                onSelectMode={selectMode}
+                dailyProblem={dailyProblem}
+                onSolveDaily={handleSolveDaily}
+                dailySolved={dailySolved}
+                onShowGuide={() => openGuide()}
+                onShowWcsc={() => openStaticPage('#/wcsc2026', () => setShowWcscPage(true))}
+                onShowThemes={() => openStaticPage('#/themes', () => setShowThemeGuide(true))}
+                onStartRated={handleStartRated}
+                onStartReview={handleStartReview}
+                reviewDueCount={reviewQueue.dueCount}
+                reviewTotalCount={reviewQueue.totalCount}
+                ratingsByGenre={ratingsByGenre}
+                onOpenMenu={() => {
+                  markMenuBadgeSeen();
+                  setShowHamburgerMenu(true);
+                }}
+                hasMenuBadge={!menuBadgeSeen || !changelogSeen}
               />
           )}
 
