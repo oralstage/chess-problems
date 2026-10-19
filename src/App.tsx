@@ -582,12 +582,8 @@ export default function App() {
   /* pixel-redesign: from 1024px up the problem page puts the board on the left
      and everything else in a column beside it, the way chess.com does. */
   const wideSolve = ARCADE_HOME && windowWidth >= 1024;
-  const boardWidth = ARCADE_HOME
-    /* The board sits in a 10px ink frame inside main's px-4 and the sheet's
-       px-1 (40px in all), and the sheet has no border in this look. */
-    ? (wideSolve
-      ? Math.max(360, Math.min(Math.floor((Math.min(windowWidth, 1240) - 64) * 0.58), window.innerHeight - 120))
-      : (windowWidth < 640 ? windowWidth : Math.min(windowWidth, 672)) - 40) - 20
+  const boardWidth = wideSolve
+    ? Math.max(360, Math.min(Math.floor((Math.min(windowWidth, 1240) - 64) * 0.58), window.innerHeight - 120))
     : windowWidth < 640
       ? windowWidth
       : Math.min(windowWidth, 672) - (16 + 8);

@@ -124,15 +124,6 @@ html.px-skin .ps-sheet-wide { max-width: 1240px; }
 .ps-solve-wide > .ps-rest { grid-column: 2; grid-row: 2; margin: 16px 0 0 !important; }
 
 /* ── The problem page in the daily card's shape ── */
-html.px-skin .ps-board > div:first-child {
-  background: var(--ink);
-  padding: 10px;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  width: fit-content;
-  margin-inline: auto !important;
-  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
-}
 .ps-head { display: grid; gap: 10px; padding: 4px 0; }
 .ps-head-labels { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: 400 13px var(--px-pixel); letter-spacing: 0.06em; }
 .ps-tag { background: var(--acid); color: var(--ink); padding: 3px 7px; }
@@ -150,13 +141,55 @@ html.px-skin .nb-btn {
   font-weight: 400 !important;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--ink) !important;
+  color: var(--surface) !important;
   border: 0;
   border-radius: 0;
   clip-path: polygon(0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px));
 }
-html.px-skin .nb-btn:hover:not(:disabled) { background: #26261f; }
-html.px-skin .nb-btn.nb-btn-key { background: var(--acid); color: var(--ink); }
-html.px-skin .nb-btn.nb-btn-key:hover:not(:disabled) { background: #688842; }
+html.px-skin .nb-btn:hover:not(:disabled) { background: #26261f !important; }
+html.px-skin .nb-btn.nb-btn-key { background: var(--acid) !important; color: var(--ink) !important; }
+html.px-skin .nb-btn.nb-btn-key:hover:not(:disabled) { background: #688842 !important; }
 html.px-skin .ps-rest .nb-btn { padding: 11px 16px !important; font-size: 15px !important; white-space: nowrap; }
+
+/* No heavy weights: 800 was what made the text read as the old rounded look. */
+html.px-skin .font-extrabold,
+html.px-skin .font-black { font-weight: 600 !important; }
+
+/* The problem header in the home page's label type: number, stipulation and
+   piece count in Geist Pixel, the stipulation as a square tag, not a pill. */
+html.px-skin .pc-card > div:first-child > span {
+  font-family: var(--px-pixel) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+}
+html.px-skin .pc-card > div:first-child > span:first-child { font-size: 17px; }
+html.px-skin .pc-card .rounded-full {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 2px 8px !important;
+}
+html.px-skin .pc-card .text-lg { font-weight: 600 !important; }
+html.px-skin .pc-card .text-sm { font-weight: 400 !important; }
+html.px-skin .nb-label-key { font-weight: 400 !important; }
+/* Bigger buttons must wrap rather than push the last one out of the sheet. */
+html.px-skin .ps-rest .flex:has(> .nb-btn) { flex-wrap: wrap; }
+
+/* ── The how-to dialog ── */
+html.px-skin .gt-aim {
+  background: var(--ink);
+  color: var(--surface) !important;
+  border: 0;
+  border-radius: 0;
+  font-weight: 500 !important;
+}
+html.px-skin .gt-num {
+  border-radius: 0 !important;
+  font-family: var(--px-pixel);
+  font-weight: 400 !important;
+  background: var(--acid) !important;
+  color: var(--ink) !important;
+}
+html.px-skin li:has(> .gt-num) { font-weight: 400 !important; }
+html.px-skin .nb-shadow-nudge { transform: none; }
+html.px-skin .nb-card .dot-ico, html.px-skin .nb-card .ha-dot-ico { width: 100%; height: 100%; }

@@ -1,5 +1,6 @@
 import type { Genre } from '../types';
 import { CategoryMark } from './CategoryMark';
+import { DotIcon } from './DotIcon';
 
 interface GenreTutorialProps {
   genre: Genre;
@@ -117,6 +118,8 @@ export function GenreTutorial({ genre, rated, review, onOpenGuide, onClose }: Ge
   const tutorial = TUTORIALS[genre];
   const mark = review ? 'Review Mode' : (rated && RATED_MARK[genre]) || tutorial.mark;
   const suffix = rated ? ' · Rated' : review ? ' · Review' : '';
+  // pixel-redesign: the dot-matrix mark when the new look is on.
+  const pixel = document.documentElement.classList.contains('px-skin');
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink)]/45 p-4" onClick={onClose}>
@@ -130,7 +133,11 @@ export function GenreTutorial({ genre, rated, review, onOpenGuide, onClose }: Ge
         onClick={e => e.stopPropagation()}
       >
         <div className="text-center mb-4">
-          <span className="mx-auto mb-2 block w-16 h-16"><CategoryMark name={mark} /></span>
+          <span className="mx-auto mb-2 block w-16 h-16">
+            {pixel
+              ? <DotIcon name={review ? 'review' : genre} on="#0d0d0b" off="rgba(13,13,11,0.1)" />
+              : <CategoryMark name={mark} />}
+          </span>
           <h2 className="text-2xl font-extrabold tracking-tight text-[var(--ink)]">
             {tutorial.title}{suffix}
           </h2>
@@ -163,14 +170,14 @@ export function GenreTutorial({ genre, rated, review, onOpenGuide, onClose }: Ge
           </div>
         )}
 
-        <p className="nb-panel px-4 py-3 mb-4 text-base font-extrabold text-[var(--ink)] leading-snug">
+        <p className="gt-aim nb-panel px-4 py-3 mb-4 text-base font-extrabold text-[var(--ink)] leading-snug">
           {tutorial.aim}
         </p>
 
         <ol className="space-y-2.5 mb-4">
           {tutorial.steps.map((step, i) => (
             <li key={i} className="flex gap-2.5 text-sm font-semibold text-[var(--ink)] leading-snug">
-              <span className="shrink-0 w-5 h-5 rounded-full bg-[var(--ink)] text-[var(--surface)] text-[11px] font-extrabold flex items-center justify-center mt-px">{i + 1}</span>
+              <span className="gt-num shrink-0 w-5 h-5 rounded-full bg-[var(--ink)] text-[var(--surface)] text-[11px] font-extrabold flex items-center justify-center mt-px">{i + 1}</span>
               {step}
             </li>
           ))}

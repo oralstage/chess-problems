@@ -68,7 +68,7 @@ export function ProblemCard({ problem, problemNumber, genrePrefix, solutionsTota
   }
 
   return (
-    <div className="space-y-1 min-w-0">
+    <div className="pc-card space-y-1 min-w-0">
       <div className="flex items-center gap-2 flex-wrap">
         {problemNumber !== undefined && (
           <span className="text-base font-extrabold text-[var(--ink)] tabular-nums">
