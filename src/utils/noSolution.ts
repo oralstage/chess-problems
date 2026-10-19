@@ -40,6 +40,27 @@ export function hasNoRecordedSolution(p: ChessProblem): boolean {
 }
 
 /**
+ * The source's note that the key it records does not work: "1.Ta4xd4 ! - aber
+ * unlösbar" ("but unsolvable"). 61 direct mates carry it, none with an Unsound
+ * or No solution keyword, and all record the key and nothing more -- so the
+ * board took the intended key as the solution and then, played on with the
+ * engine, showed that it fails (bug report, 2026-10-15, D54224). This is the
+ * one note read from the text: it is uniform, and it says the key itself
+ * fails, not that the problem is cooked. Free-text "no solution" is not --
+ * it is used for one twin of several, inside cook notes, and for claims of a
+ * different length.
+ *
+ * The rated draw and the daily keep these out through a generated id list
+ * (functions/api/unsolvable-noted.ts), since the problems table holds no
+ * solution text to match in SQL.
+ */
+export const UNSOLVABLE_NOTE = /aber\s+unl(?:ö|oe)sbar/i;
+
+export function hasUnsolvableNote(p: Pick<ChessProblem, 'solutionText'>): boolean {
+  return UNSOLVABLE_NOTE.test(p.solutionText || '');
+}
+
+/**
  * YACPDB's own marks that the entry is not a sound diagram to solve -- its
  * bookkeeping, not themes, so they are kept out of the theme list too.
  *  - "To delete": the entry is being removed (a wrong diagram, a duplicate, a

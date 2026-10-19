@@ -50,7 +50,7 @@ import { buildHandoffUrl, buildRequestUrl, consumeHandoff, hasLocalAccountData, 
   markHandoffReturned, markHandoffTried, shouldAutoHandoff } from './utils/domainHandoff';
 import { useReviewQueue } from './hooks/useReviewQueue';
 import { getStipulationToastClasses, stipulationPhrase } from './utils/stipulationColor';
-import { hasNoRecordedSolution, yacpdbFlag, isFlagKeyword, FLAG_TEXT } from './utils/noSolution';
+import { hasNoRecordedSolution, hasUnsolvableNote, yacpdbFlag, isFlagKeyword, FLAG_TEXT } from './utils/noSolution';
 import { flipDuplexRoots, mainLinePlays } from './utils/duplex';
 import { DUPLEX_IDS } from './data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from './data/cyrillicAsWritten';
@@ -851,7 +851,7 @@ export default function App() {
       }
     }
     if (p.solutionTree.length > 0) {
-      p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null;
+      p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null || hasUnsolvableNote(p);
       return p; // already has solution
     }
     if (!p.solutionText) {
@@ -948,7 +948,7 @@ export default function App() {
     // Last, so it reads the board the solver will actually get: the study
     // flip just above is what tells a black-to-move study from a problem with
     // nothing for White to play.
-    p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null;
+    p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null || hasUnsolvableNote(p);
     return p;
   }, []);
 
@@ -3430,6 +3430,8 @@ export default function App() {
                   <p className="text-xs font-semibold text-[var(--ink)]">
                     {yacpdbFlag(problem.problem)
                       ? FLAG_TEXT[yacpdbFlag(problem.problem)!].notice
+                      : hasUnsolvableNote(problem.problem)
+                      ? <>YACPDB records the intended key{problem.problem.solutionTree[0] ? <>, 1.{problem.problem.solutionTree[0].moveSan},</> : ''} and notes that it does not work (&ldquo;aber unlösbar&rdquo;) — there is nothing here to solve.</>
                       : <>YACPDB records no solution for this problem{(problem.problem.keywords ?? []).some(k => k === 'Unsound' || k === 'No solution') ? ', and marks it unsound' : ''} — there is nothing here to solve. What the source does have is below.</>}
                   </p>
                 </div>

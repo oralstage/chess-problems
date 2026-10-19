@@ -2,6 +2,7 @@ import { FLAG_EXCLUSIONS, hasFlagKeyword } from './yacpdb-flags';
 import { UNPLAYABLE_IDS } from './unplayable-filter';
 import { UNPLAYABLE_HELP_IDS } from './unplayable-help';
 import { UNPLAYABLE_KEY_IDS } from './unplayable-keys';
+import { UNSOLVABLE_NOTED_IDS } from './unsolvable-noted';
 
 /**
  * Problems that are never handed to a player who did not ask for them: rated
@@ -31,7 +32,9 @@ import { UNPLAYABLE_KEY_IDS } from './unplayable-keys';
  * (yacpdb-flags.ts), and the generated id lists of problems whose recorded
  * solution cannot be entered on the board and that no keyword catches
  * (unplayable-filter.ts: mate-in-1; unplayable-keys.ts: direct and self;
- * unplayable-help.ts: help).
+ * unplayable-help.ts: help), and of those whose recorded key the source
+ * itself notes does not work, "aber unlösbar" -- 61 direct mates with no
+ * Unsound keyword, D54224 among them (unsolvable-noted.ts).
  */
 export const UNFIT_KEYWORDS = ['Shortmate', 'Joke problem', 'Retractor', 'Unsound', 'No solution', 'Plagiat'];
 
@@ -43,9 +46,12 @@ export const UNFIT_EXCLUSIONS: string[] = [
   `id NOT IN (${UNPLAYABLE_IDS.join(',')})`,
   `id NOT IN (${UNPLAYABLE_KEY_IDS.join(',')})`,
   `id NOT IN (${UNPLAYABLE_HELP_IDS.join(',')})`,
+  `id NOT IN (${UNSOLVABLE_NOTED_IDS.join(',')})`,
 ];
 
-const UNFIT_IDS = new Set<number>([...UNPLAYABLE_IDS, ...UNPLAYABLE_KEY_IDS, ...UNPLAYABLE_HELP_IDS]);
+const UNFIT_IDS = new Set<number>([
+  ...UNPLAYABLE_IDS, ...UNPLAYABLE_KEY_IDS, ...UNPLAYABLE_HELP_IDS, ...UNSOLVABLE_NOTED_IDS,
+]);
 
 /** The same list checked on a row already read (the daily steps over these
  *  rather than narrowing its pool — see daily/index.ts). */
