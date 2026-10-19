@@ -25,9 +25,12 @@ html.px-skin {
   --card-fairy: #fafaf6;
   --px-pixel: 'Geist Pixel', 'Geist Mono', ui-monospace, monospace;
   --px-body: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
   font-family: var(--px-body);
   background-color: var(--surface);
 }
+html.px-skin body, html.px-skin .font-sans { font-family: var(--px-body); }
 html.px-skin body,
 html.px-skin .nb-ground {
   background: var(--surface);
@@ -119,3 +122,41 @@ html.px-skin .ps-sheet-wide { max-width: 1240px; }
 .ps-solve-wide > .ps-board { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 12px; margin: 0 !important; }
 .ps-solve-wide > .ps-top { grid-column: 2; grid-row: 1; margin: 0 !important; }
 .ps-solve-wide > .ps-rest { grid-column: 2; grid-row: 2; margin: 16px 0 0 !important; }
+
+/* ── The problem page in the daily card's shape ── */
+html.px-skin .ps-board > div:first-child {
+  background: var(--ink);
+  padding: 10px;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: fit-content;
+  margin-inline: auto !important;
+  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+.ps-head { display: grid; gap: 10px; padding: 4px 0; }
+.ps-head-labels { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: 400 13px var(--px-pixel); letter-spacing: 0.06em; }
+.ps-tag { background: var(--acid); color: var(--ink); padding: 3px 7px; }
+.ps-giant { font: 400 clamp(40px, 7vw, 60px) var(--px-pixel); line-height: 0.85; letter-spacing: -0.03em; }
+.ps-giant-sub { font-size: 0.35em; letter-spacing: 0.02em; }
+.ps-phrase { font: 400 clamp(16px, 2.6vw, 20px) var(--px-pixel); }
+.ps-pieces { font: 400 15px var(--px-pixel); color: var(--faint); }
+.ps-credit { min-height: 2.8em; font-size: 14px; color: var(--faint); }
+.ps-credit-name { font-weight: 600; color: var(--ink); font-size: 16px; }
+
+/* Buttons in the SOLVE button's shape: pixel type, square stepped corners,
+   green for the thing to press, ink for the rest. */
+html.px-skin .nb-btn {
+  font-family: var(--px-pixel) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--ink);
+  color: var(--surface);
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px));
+}
+html.px-skin .nb-btn:hover:not(:disabled) { background: #26261f; }
+html.px-skin .nb-btn.nb-btn-key { background: var(--acid); color: var(--ink); }
+html.px-skin .nb-btn.nb-btn-key:hover:not(:disabled) { background: #688842; }
+html.px-skin .ps-rest .nb-btn { padding: 11px 16px !important; font-size: 15px !important; white-space: nowrap; }

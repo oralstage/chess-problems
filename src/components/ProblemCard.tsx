@@ -1,7 +1,7 @@
 import type { ChessProblem } from '../types';
-import { getStipulationColorClasses } from '../utils/stipulationColor';
+import { getStipulationColorClasses, stipulationPhrase } from '../utils/stipulationColor';
 import { composerLine } from '../utils/composerName';
-import { pieceCounts } from '../utils/pieceCount';
+import { pieceCounts, pieceCountParts } from '../utils/pieceCount';
 
 interface ProblemCardProps {
   /** Multi-solution helpmates announce their count, like print does. */
@@ -17,6 +17,9 @@ interface ProblemCardProps {
       keep the rest for the solution sheet. Withheld here while the attempt is
       running; the note standing in their place says they are coming. */
   showCredits?: boolean;
+  /** pixel-redesign: the home page's daily-card layout — label, giant
+   *  stipulation, the phrase and the piece count. */
+  arcade?: boolean;
 }
 
 function stipulationDisplay(stip: string): string {
@@ -28,8 +31,41 @@ function stipulationDisplay(stip: string): string {
   return stip;
 }
 
-export function ProblemCard({ problem, problemNumber, genrePrefix, solutionsTotal, duplex = null, showCredits = true }: ProblemCardProps) {
+const GENRE_LABEL: Record<string, string> = { direct: 'DIRECT MATE', help: 'HELPMATE', self: 'SELFMATE', study: 'STUDY', retro: 'RETRO' };
+
+export function ProblemCard({ problem, problemNumber, genrePrefix, solutionsTotal, duplex = null, showCredits = true, arcade = false }: ProblemCardProps) {
   const stipColor = getStipulationColorClasses(problem.stipulation, problem.genre);
+
+  if (arcade) {
+    const pc = pieceCountParts(problem.fen);
+    return (
+      <div className="ps-head min-w-0">
+        <div className="ps-head-labels">
+          <span className="ps-tag">{GENRE_LABEL[problem.genre] ?? 'PROBLEM'}</span>
+          {problemNumber !== undefined && <span>{genrePrefix || ''}{problemNumber}</span>}
+        </div>
+        <div className="ps-giant">
+          {stipulationDisplay(problem.stipulation)}
+          {duplex && <span className="ps-giant-sub"> DUPLEX</span>}
+        </div>
+        <div className="ps-phrase">{stipulationPhrase(problem.stipulation, problem.genre, problem.moveCount).toUpperCase()}</div>
+        <div className="ps-pieces">
+          WHITE {pc.white} + BLACK {pc.black}
+          {!duplex && solutionsTotal != null && solutionsTotal > 1 && <> · {solutionsTotal} SOLUTIONS</>}
+        </div>
+        <div className="ps-credit">
+          {showCredits ? (
+            <>
+              <div className="ps-credit-name">{composerLine(problem.authors)}</div>
+              <div>{problem.sourceName}{problem.sourceYear && `, ${problem.sourceYear}`}</div>
+            </>
+          ) : (
+            <div>Composer and source are shown after the solve.</div>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-1 min-w-0">
