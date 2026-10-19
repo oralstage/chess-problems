@@ -21,6 +21,22 @@ interface Fix {
 
 const FIXES: Fix[] = [
   {
+    date: '2026-10-19',
+    problems: [
+      { id: 54224, genre: 'direct', stipulation: '#3' },
+      { id: 51957, genre: 'direct', stipulation: '#3' },
+      { id: 115206, genre: 'direct', stipulation: '#3' },
+    ],
+    was: 'The source notes that the key does not work ("aber unlösbar"), yet the key was taken as the solution, and rated games handed these out.',
+    now: 'They open as problems with no solution, with a note saying so, and rated games and the daily skip them. 61 problems carry the same note.',
+  },
+  {
+    date: '2026-10-19',
+    problems: [{ id: 323131, genre: 'direct', stipulation: '#4' }],
+    was: 'After 1...Ke5, the right 2.Bd3 was refused, and 2.Bd4+, which is not mate, counted as solving it.',
+    now: 'The source writes Black\'s first reply as "any move" (~), and the site played 1...Ke5 for it, a move the source answers separately. It now plays a move the recorded mate answers, so the line ends in a real mate. Other problems that write replies as ~ are fixed with it.',
+  },
+  {
     date: '2026-10-11',
     problems: [{ id: 385906, genre: 'direct', stipulation: '#2' }],
     was: 'Part b) of this twin showed the wrong position.',
