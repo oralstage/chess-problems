@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DotIcon, isPixel } from './DotIcon';
 
 interface HamburgerMenuProps {
   isOpen: boolean;
@@ -48,9 +49,9 @@ export function HamburgerMenu({
             }}
             className="w-full text-left px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors flex items-center gap-2"
           >
-            <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            {isPixel() ? <DotIcon name="cal" on="currentColor" off="transparent" size={16} /> : (<svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
+            </svg>)}
             Daily Problems
           </button>
 
@@ -62,9 +63,9 @@ export function HamburgerMenu({
             }}
             className="w-full text-left px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors flex items-center gap-2"
           >
-            <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            {isPixel() ? <DotIcon name="clock" on="currentColor" off="transparent" size={16} /> : (<svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+            </svg>)}
             History
           </button>
 
@@ -76,9 +77,9 @@ export function HamburgerMenu({
             }}
             className="w-full text-left px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors flex items-center gap-2"
           >
-            <svg className="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+            {isPixel() ? <DotIcon name="star" on="currentColor" off="transparent" size={16} /> : (<svg className="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-            </svg>
+            </svg>)}
             Bookmarks
           </button>
 
@@ -90,9 +91,9 @@ export function HamburgerMenu({
             }}
             className="w-full text-left px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors flex items-center gap-2"
           >
-            <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            {isPixel() ? <DotIcon name="lens" on="currentColor" off="transparent" size={16} /> : (<svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+            </svg>)}
             Search by Author
           </button>
 
@@ -104,9 +105,9 @@ export function HamburgerMenu({
             }}
             className="w-full text-left px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors flex items-center gap-2"
           >
-            <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            {isPixel() ? <DotIcon name="key" on="currentColor" off="transparent" size={16} /> : (<svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-            </svg>
+            </svg>)}
             Sync
             {!ratingSyncSeen && (
               <span className="ml-auto text-[10px] font-extrabold uppercase tracking-wider text-[var(--surface)] bg-[var(--bad)] px-1.5 py-0.5 rounded-full">
@@ -127,9 +128,9 @@ export function HamburgerMenu({
             }}
             className="w-full text-left px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors flex items-center gap-2"
           >
-            <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            {isPixel() ? <DotIcon name="spark" on="currentColor" off="transparent" size={16} /> : (<svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-            </svg>
+            </svg>)}
             What's new
             {changelogUnseen && (
               <span className="ml-auto text-[10px] font-extrabold uppercase tracking-wider text-[var(--surface)] bg-[var(--bad)] px-1.5 py-0.5 rounded-full">
@@ -147,9 +148,9 @@ export function HamburgerMenu({
             }}
             className="w-full text-left px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors flex items-center gap-2"
           >
-            <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            {isPixel() ? <DotIcon name="check" on="currentColor" off="transparent" size={16} /> : (<svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+            </svg>)}
             Bug fixes
           </button>
 

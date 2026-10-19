@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { DotIcon, isPixel } from './DotIcon';
 import type { AppView, Genre, PrintMode } from '../types';
 
 interface HeaderProps {
@@ -179,9 +180,9 @@ export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onO
           className="nb-disc"
           title="Home"
         >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+          {isPixel() ? <DotIcon name="home" on="currentColor" off="transparent" size={20} /> : (<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0h4" />
-          </svg>
+          </svg>)}
         </button>
         <h1 className="text-xl font-extrabold tracking-tight text-[var(--ink)]">
           {reviewMode
@@ -209,9 +210,9 @@ export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onO
             className="nb-icon p-1.5"
             title="Problem List"
           >
-            <svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            {isPixel() ? <DotIcon name="list" on="currentColor" off="transparent" size={18} /> : (<svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h7" />
-            </svg>
+            </svg>)}
           </button>
         )}
         {/* Filters button */}
@@ -221,9 +222,9 @@ export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onO
             className="nb-icon p-1.5 relative"
             title="Filters"
           >
-            <svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            {isPixel() ? <DotIcon name="funnel" on="currentColor" off="transparent" size={18} /> : (<svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-            </svg>
+            </svg>)}
             {(activeFilterCount || 0) > 0 && (
               <span className="absolute -top-0.5 -right-0.5 w-4 h-4 flex items-center justify-center text-[9px] font-extrabold bg-[var(--ink)] text-[var(--surface)] rounded-full">
                 {activeFilterCount}
@@ -239,9 +240,9 @@ export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onO
             className="nb-icon p-1.5 relative"
             title="Menu"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            {isPixel() ? <DotIcon name="menu" on="currentColor" off="transparent" size={18} /> : (<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            </svg>)}
             {hasMenuBadge && (
               <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-[var(--bad)] border border-[var(--ink)]" />
             )}

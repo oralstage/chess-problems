@@ -1,4 +1,5 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
+import { DotIcon, isPixel } from './DotIcon';
 import type { ChessProblem, ProblemProgress } from '../types';
 import { getStipulationTextColorClasses } from '../utils/stipulationColor';
 import { Pagination } from './Pagination';
@@ -99,9 +100,9 @@ export function ProblemList({
               className={`nb-icon relative p-1.5 shrink-0 ${activeFilterCount > 0 ? 'bg-[var(--surface-2)]' : ''}`}
               title="Filters"
             >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              {isPixel() ? <DotIcon name="funnel" on="currentColor" off="transparent" size={20} /> : (<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-              </svg>
+              </svg>)}
               {activeFilterCount > 0 && (
                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-[var(--ink)] text-[var(--surface)] text-[10px] font-extrabold rounded-full flex items-center justify-center">
                   {activeFilterCount}
@@ -154,9 +155,9 @@ export function ProblemList({
             aria-label="Close"
             className="nb-disc"
           >
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            {isPixel() ? <DotIcon name="close" on="currentColor" off="transparent" size={18} /> : (<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            </svg>)}
           </button>
         </div>
 

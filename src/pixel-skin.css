@@ -308,7 +308,7 @@ html.px-skin .ps-playback .nb-icon {
 }
 html.px-skin .ps-playback .nb-icon:hover:not(:disabled) { background: #26261f; }
 html.px-skin .ps-playback .nb-icon:disabled { opacity: 0.25; }
-html.px-skin .ps-playback span { font: 400 16px var(--px-pixel) !important; color: var(--ink) !important; }
+html.px-skin .ps-playback > span { font: 400 16px var(--px-pixel) !important; color: var(--ink) !important; }
 html.px-skin .fb-panel .nb-panel { background: transparent; border: 0; border-radius: 0; padding-left: 0; padding-right: 0; font-family: var(--px-pixel); }
 html.px-skin .fb-panel .nb-panel * { font-weight: 400 !important; }
 
@@ -329,30 +329,87 @@ html.px-skin .ps-solve-wide > .ps-rest { margin-top: 0 !important; padding-top: 
 html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) {
   color: var(--px-dark-text);
 }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :where(*) { color: inherit; }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(:where(*)):not(.fixed, .fixed *) { color: inherit; }
 html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
-  :is(.nb-key, .nb-btn-key, .nb-panel-label, .nb-label-key, .rounded-full.nb-key, .pc-card .rounded-full) { color: var(--ink) !important; }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .nb-btn:not(.nb-btn-key) {
+  :is(:is(.nb-key, .nb-btn-key, .nb-panel-label, .nb-label-key, .rounded-full.nb-key, .pc-card .rounded-full)):not(.fixed, .fixed *) { color: var(--ink) !important; }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-btn:not(.nb-btn-key)):not(.fixed, .fixed *) {
   background: #26281f !important; color: var(--px-dark-text) !important;
 }
 html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
-  :is(details.nb-plate, div.nb-plate, .nb-panel) {
+  :is(:is(details.nb-plate, div.nb-plate, pre.nb-plate, .nb-panel)):not(.fixed, .fixed *) {
   background: transparent !important;
   border: 0; border-top: 1px solid var(--px-led-line);
   border-radius: 0; box-shadow: none;
   padding-left: 0; padding-right: 0;
 }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) div.nb-plate { font-family: 'Geist Mono', ui-monospace, monospace; }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) div.nb-plate :is(.font-extrabold, .font-bold) { color: var(--px-led); }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .italic { color: rgba(233, 234, 226, 0.6); }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .bg-cp-primary { background: var(--px-led) !important; color: var(--ink) !important; }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .nb-chip {
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(div.nb-plate):not(.fixed, .fixed *) { font-family: 'Geist Mono', ui-monospace, monospace; }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(div.nb-plate :is(.font-extrabold, .font-bold)):not(.fixed, .fixed *) { color: var(--px-led); }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.italic):not(.fixed, .fixed *) { color: rgba(233, 234, 226, 0.6); }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.bg-cp-primary):not(.fixed, .fixed *) { background: var(--px-led) !important; color: var(--ink) !important; }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-chip):not(.fixed, .fixed *) {
   background: transparent; border: 1px solid rgba(233, 234, 226, 0.45);
 }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .nb-chip:hover { background: var(--px-led); color: var(--ink); }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .nb-icon:hover:not(:disabled) { background: rgba(233, 234, 226, 0.1); }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-chip:hover):not(.fixed, .fixed *) { background: var(--px-led); color: var(--ink); }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-icon:hover:not(:disabled)):not(.fixed, .fixed *) { background: rgba(233, 234, 226, 0.1); }
 html.px-skin .ps-rest summary.underline { color: inherit; }
 html.px-skin .ps-rest details.nb-plate summary .uppercase {
   display: inline-block; background: var(--px-led); color: var(--ink) !important;
   padding: 2px 7px; font-family: var(--px-pixel); font-weight: 400 !important; letter-spacing: 0.06em; margin-bottom: 6px;
 }
+
+/* ══ Type everywhere: anything set in bold is a label, a number or a name,
+   so it takes the pixel face — menus, lists, tiles, dropdowns included.
+   Running text (normal weight) stays in Geist. ══ */
+html.px-skin :is(.font-semibold, .font-bold, .font-extrabold, .font-black) {
+  font-family: var(--px-pixel);
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
+}
+
+/* Selected chip: ink, readable (the surface fill above was hiding its label). */
+html.px-skin .nb-chip.nb-chip-on,
+html.px-skin .nb-chip.nb-chip-on:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-chip.nb-chip-on):not(.fixed, .fixed *) { background: var(--px-led); color: var(--ink); border-color: var(--px-led); }
+
+/* Tiles and swatches square. */
+html.px-skin .nb-tile { border-radius: 0; }
+html.px-skin .nb-swatch { border-radius: 0; border-width: 1px; }
+
+/* Light boxes that open inside the black band (a theme's description, notes)
+   go dark with it instead of carrying white text on white. */
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+  :is([class*="bg-[var(--surface"], [class*="bg-white"], [class*="bg-gray"]):not(.fixed, .fixed *) {
+  background: transparent !important;
+  border: 1px solid var(--px-led-line);
+  border-radius: 0 !important;
+}
+
+html.px-skin .ps-rest button.rounded-full { border-radius: 0 !important; }
+/* "New" badges and notice dots: the green tag, not a red pill (three colours only). */
+html.px-skin .rounded-full[class*="bg-[var(--bad)]"] { background: var(--acid) !important; color: var(--ink) !important; border-radius: 0 !important; border-color: var(--ink) !important; font-family: var(--px-pixel); font-weight: 400 !important; }
+
+/* ══ One face for the whole site ══
+   Everything is Geist Pixel at its one weight. The only exceptions:
+   running text (paragraphs and list items) in Geist, and the LED numbers
+   on the home page in Doto. Set once here so no corner keeps the old type. */
+html.px-skin *,
+html.px-skin *::placeholder {
+  font-family: var(--px-pixel) !important;
+  font-weight: 400 !important;
+}
+html.px-skin :is(p, li, p *, li *):not(.ps-keep-pixel) {
+  font-family: var(--px-body) !important;
+}
+html.px-skin :is(.ha-led-num, .ha-led-num *, .ha-dep-code, .ha-dep-code *, .ha-dep-name, .ha-dep-does, .ha-review .n) {
+  font-family: var(--ha-dot) !important;
+}
+html.px-skin :is(.ha-led-num, .ha-led-num *) { font-weight: 900 !important; }
+html.px-skin :is(.ha-dep-code, .ha-dep-code *, .ha-dep-name) { font-weight: 800 !important; }
+html.px-skin .ha-dep-does { font-weight: 700 !important; }
+html.px-skin .ha-review .n { font-weight: 900 !important; }
+html.px-skin .nb-input { border-radius: 0; }
+/* Square corners everywhere, same reason: set once, nothing left round. */
+html.px-skin *, html.px-skin *::before, html.px-skin *::after { border-radius: 0 !important; }
+/* Count badges and notice dots sit inside their button's corner, not over its edge. */
+html.px-skin span.absolute[class*="-top-"][class*="-right-"] { top: 2px !important; right: 2px !important; }
+html.px-skin .cp-solve-header span.absolute { background: var(--acid) !important; color: var(--ink) !important; border-color: var(--ink) !important; }

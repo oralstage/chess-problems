@@ -7,6 +7,7 @@ import { useStockfish } from './hooks/useStockfish';
 import { Header } from './components/Header';
 import { ModeSelector } from './components/ModeSelector';
 import { HomeArcade } from './components/HomeArcade';
+import { DotIcon, isPixel } from './components/DotIcon';
 import './pixel-skin.css';
 
 /* pixel-redesign: true shows the new home page, false the current one. */
@@ -3294,9 +3295,9 @@ export default function App() {
                     className="nb-icon w-10 h-10"
                     title="First (Home)"
                   >
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    {isPixel() ? <DotIcon name="first" on="currentColor" off="transparent" size={18} /> : (<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M15.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 010 1.414zm-6 0a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 011.414 1.414L5.414 10l4.293 4.293a1 1 0 010 1.414z" />
-                    </svg>
+                    </svg>)}
                   </button>
                   <button
                     onClick={problem.playbackPrev}
@@ -3304,9 +3305,9 @@ export default function App() {
                     className="nb-icon w-10 h-10"
                     title="Previous (←)"
                   >
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    {isPixel() ? <DotIcon name="prev" on="currentColor" off="transparent" size={18} /> : (<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
+                    </svg>)}
                   </button>
                   <span className="w-16 text-xs text-gray-400 text-center">
                     {problem.playback.exploring ? '?' : problem.playback.moveIndex + 1}/{problem.playback.positions.length - 1}
@@ -3317,9 +3318,9 @@ export default function App() {
                     className="nb-icon w-10 h-10"
                     title="Next (→)"
                   >
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    {isPixel() ? <DotIcon name="next" on="currentColor" off="transparent" size={18} /> : (<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
-                    </svg>
+                    </svg>)}
                   </button>
                   <button
                     onClick={problem.playbackLast}
@@ -3327,9 +3328,9 @@ export default function App() {
                     className="nb-icon w-10 h-10"
                     title="Last (End)"
                   >
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    {isPixel() ? <DotIcon name="last" on="currentColor" off="transparent" size={18} /> : (<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M4.293 15.707a1 1 0 010-1.414L8.586 10 4.293 5.707a1 1 0 011.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0zm6 0a1 1 0 010-1.414L14.586 10l-4.293-4.293a1 1 0 011.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" />
-                    </svg>
+                    </svg>)}
                   </button>
                 </div>
               )}
