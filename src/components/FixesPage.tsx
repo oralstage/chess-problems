@@ -94,11 +94,17 @@ export function FixesPage({ onClose }: FixesPageProps) {
           </p>
 
           {FIXES.map((fix, i) => (
-            <section key={fix.date + fix.problems[0].id} className={i > 0 ? 'mt-6 pt-6 border-t-2 border-[var(--hairline)]' : ''}>
+            <section
+              key={fix.date + fix.problems[0].id}
+              className={i === 0 ? '' : FIXES[i - 1].date === fix.date ? 'mt-5' : 'mt-6 pt-6 border-t-2 border-[var(--hairline)]'}
+            >
               <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                <span className="nb-pill inline-block px-3 py-1 text-xs tracking-wide">
-                  {formatDate(fix.date)}
-                </span>
+                {/* One date per day: fixes made the same day follow under it. */}
+                {(i === 0 || FIXES[i - 1].date !== fix.date) && (
+                  <span className="nb-pill inline-block px-3 py-1 text-xs tracking-wide">
+                    {formatDate(fix.date)}
+                  </span>
+                )}
                 {fix.problems.map(p => (
                   /* A plain hash link: the app's popstate handler closes this
                      page and opens the problem, so the reporter can go and see. */
