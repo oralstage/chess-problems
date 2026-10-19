@@ -7,9 +7,11 @@ import { useStockfish } from './hooks/useStockfish';
 import { Header } from './components/Header';
 import { ModeSelector } from './components/ModeSelector';
 import { HomeArcade } from './components/HomeArcade';
+import './pixel-skin.css';
 
 /* pixel-redesign: true shows the new home page, false the current one. */
 const ARCADE_HOME = true as boolean;
+if (ARCADE_HOME) document.documentElement.classList.add('px-skin');
 import { Board } from './components/Board';
 import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
@@ -577,9 +579,14 @@ export default function App() {
   // frame and the board fills the inside of it: 8px of outer margin plus two
   // 4px ink borders come off. Either way the board row cancels the sheet's own
   // px-1 with -mx-1, so nothing is left over to clip the a-file label.
-  const boardWidth = windowWidth < 640
-    ? windowWidth
-    : Math.min(windowWidth, 672) - (16 + 8);
+  /* pixel-redesign: from 1024px up the problem page puts the board on the left
+     and everything else in a column beside it, the way chess.com does. */
+  const wideSolve = ARCADE_HOME && windowWidth >= 1024;
+  const boardWidth = wideSolve
+    ? Math.max(360, Math.min(Math.floor((Math.min(windowWidth, 1240) - 64) * 0.58), window.innerHeight - 120))
+    : windowWidth < 640
+      ? windowWidth
+      : Math.min(windowWidth, 672) - (16 + 8);
 
   const [printMode, setPrintMode] = useState<PrintMode>('off');
   const stockfish = useStockfish();
@@ -2869,7 +2876,7 @@ export default function App() {
     // and lets Safari park it with the header tucked under the bar.
     <div className={`min-h-dvh ${view === 'solving' ? 'nb-fine' : ''}`}>
       <div className={view === 'solving'
-        ? 'nb-sheet nb-sheet-bleed max-w-2xl mx-2 sm:mx-auto my-3 sm:my-5 px-1 pb-14 overflow-hidden'
+        ? `nb-sheet nb-sheet-bleed ${wideSolve ? 'ps-sheet-wide' : 'max-w-2xl'} mx-2 sm:mx-auto my-3 sm:my-5 px-1 pb-14 overflow-hidden`
         : view === 'mode-select' && ARCADE_HOME ? '' : 'max-w-2xl mx-auto'}>
         {!(view === 'mode-select' && ARCADE_HOME) && <Header
           view={view}
@@ -2977,7 +2984,8 @@ export default function App() {
           )}
 
           {view === 'solving' && problem.problem && (
-            <div className="space-y-4">
+            <div className={`space-y-4 ${wideSolve ? 'ps-solve-wide' : ''}`}>
+              <div className="ps-top space-y-4">
               {isDaily && dailyDate && (
                 <div className="text-center">
                   <span className="nb-label-key inline-block text-sm tracking-[0.14em] uppercase px-3 py-1">
@@ -3155,7 +3163,8 @@ export default function App() {
                 />
               )}
 
-              <div className="sticky top-0 z-10 bg-[var(--surface)] pb-1">
+              </div>
+              <div className="ps-board sticky top-0 z-10 bg-[var(--surface)] pb-1">
               <div className="flex justify-center -mx-1">
                 <Board
                   key={`${problem.problem?.id ?? 'loading'}:${problem.initialFen}`}
@@ -3326,6 +3335,7 @@ export default function App() {
               )}
               </div>
 
+              <div className="ps-rest space-y-4">
               {/* Twin selector. Twins are separate positions with separate
                   solutions, so each one is played in its own right -- the
                   buttons stay up while solving, not just in the solution.
@@ -3558,6 +3568,7 @@ export default function App() {
                   notes={solutionNotes}
                 />
               )}
+              </div>
             </div>
           )}
 

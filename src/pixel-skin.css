@@ -1,0 +1,121 @@
+/* pixel-redesign: the rest of the site in the new home page's look.
+   Switched on by the px-skin class on <html> (App.tsx, ARCADE_HOME). Every
+   rule is under html.px-skin, so taking the class off gives back the current
+   look untouched. Unlayered, so it wins over Tailwind's layered utilities. */
+
+html.px-skin {
+  --surface: #fafaf6;
+  --surface-2: #f0f1ea;
+  --ink: #0d0d0b;
+  --muted: #4c4c46;
+  --faint: #6e6e66;
+  --acid: #779952;              /* "the thing to press" — now the sign green */
+  --hairline: rgba(13, 13, 11, 0.14);
+  --hard: none;
+  --hard-lg: none;
+  --soft: none;
+  --soft-xs: none;
+  --radius-nb: 6px;
+  --radius-pill: 6px;
+  --card-direct: #fafaf6;
+  --card-help: #fafaf6;
+  --card-self: #fafaf6;
+  --card-study: #fafaf6;
+  --card-retro: #fafaf6;
+  --card-fairy: #fafaf6;
+  --px-pixel: 'Geist Pixel', 'Geist Mono', ui-monospace, monospace;
+  --px-body: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: var(--px-body);
+  background-color: var(--surface);
+}
+html.px-skin body,
+html.px-skin .nb-ground {
+  background: var(--surface);
+  background-image: none;
+}
+
+/* Headings and labels in the pixel face; reading text stays in Geist. */
+html.px-skin h1,
+html.px-skin h2,
+html.px-skin .nb-section-head h2,
+html.px-skin .nb-label-key,
+html.px-skin .nb-panel-label {
+  font-family: var(--px-pixel);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Surfaces: thin rules, no hard shadows, small corners. */
+html.px-skin .nb-sheet,
+html.px-skin .nb-card,
+html.px-skin .nb-plate,
+html.px-skin .nb-board,
+html.px-skin .nb-daily {
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  box-shadow: none;
+}
+html.px-skin .nb-sheet { border: 0; background: var(--surface); }
+html.px-skin .nb-panel,
+html.px-skin .nb-panel-plain {
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+}
+html.px-skin .nb-section-head h2 {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+html.px-skin .nb-heading-object { display: none; }
+
+/* Controls. */
+html.px-skin .nb-btn,
+html.px-skin .nb-pill,
+html.px-skin .nb-disc,
+html.px-skin .nb-chip,
+html.px-skin .nb-tile {
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: none !important;
+}
+html.px-skin .nb-btn:hover:not(:disabled),
+html.px-skin .nb-tile:hover,
+html.px-skin .nb-disc:hover {
+  transform: none;
+  background: var(--surface-2);
+}
+html.px-skin .nb-btn-key,
+html.px-skin .nb-pill-key,
+html.px-skin .nb-key {
+  background: var(--acid);
+  border-color: var(--acid);
+  color: var(--ink);
+}
+html.px-skin .nb-btn-key:hover:not(:disabled) { background: #688842; }
+html.px-skin .nb-label-key {
+  background: var(--acid);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--ink);
+}
+html.px-skin .nb-tile-current { background: var(--acid); }
+html.px-skin .nb-input { border: 1px solid var(--ink); border-radius: 6px; box-shadow: none; }
+html.px-skin .nb-shadow-type { text-shadow: none; }
+html.px-skin .nb-speech { filter: none; }
+html.px-skin :where(button, a, input, [tabindex]):focus-visible { outline-color: var(--ink); }
+
+/* ── The problem page, wide: board on the left, the rest beside it ── */
+html.px-skin .ps-sheet-wide { max-width: 1240px; }
+.ps-solve-wide {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 32px;
+  align-items: start;
+}
+.ps-solve-wide > .ps-board { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 12px; margin: 0 !important; }
+.ps-solve-wide > .ps-top { grid-column: 2; grid-row: 1; margin: 0 !important; }
+.ps-solve-wide > .ps-rest { grid-column: 2; grid-row: 2; margin: 16px 0 0 !important; }
