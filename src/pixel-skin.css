@@ -228,44 +228,6 @@ html.px-skin .cp-solve-header .nb-icon:hover:not(:disabled),
 html.px-skin .cp-solve-header .nb-disc:hover { background: #26261f !important; }
 html.px-skin .cp-solve-header .rounded-full { border-radius: 0 !important; }
 
-/* The problem's number, stipulation, count and credit on the departure board. */
-html.px-skin .ps-card-row {
-  background-color: var(--px-board);
-  background-image: radial-gradient(rgba(166, 227, 107, 0.07) 1px, transparent 1.4px);
-  background-size: 6px 6px;
-  padding: 12px 10px;
-  color: var(--px-led);
-}
-html.px-skin .ps-card-row .nb-icon,
-html.px-skin .ps-card-row button { color: var(--px-led) !important; }
-html.px-skin .ps-card-row .nb-icon:hover:not(:disabled) { background: rgba(166, 227, 107, 0.1); }
-html.px-skin .ps-card-row svg { color: var(--px-led); }
-html.px-skin .ps-card-row .pc-card > div:first-child > span {
-  font-family: 'Doto', var(--px-pixel) !important;
-  font-weight: 800 !important;
-  font-size: 20px !important;
-  color: var(--px-led) !important;
-  background: transparent !important;
-}
-html.px-skin .ps-card-row .pc-card > div:first-child > span.rounded-full {
-  background: var(--px-led) !important;
-  color: var(--px-board) !important;
-}
-html.px-skin .ps-card-row .pc-card .text-lg { color: #fafaf6 !important; }
-html.px-skin .ps-card-row .pc-card .text-sm { color: var(--px-led-dim) !important; font-family: 'Geist Mono', monospace; }
-
-/* Status lines under the board on the same board. */
-html.px-skin .fb-panel .nb-panel {
-  background: var(--px-board);
-  border: 0;
-  border-radius: 0;
-  color: var(--px-led);
-  font-family: 'Doto', var(--px-pixel);
-  font-weight: 800;
-}
-html.px-skin .fb-panel .nb-panel * { color: var(--px-led) !important; }
-html.px-skin .fb-panel > div:first-child { font-family: 'Geist Mono', monospace; }
-
 /* Section labels as the home page's green tags. */
 html.px-skin .nb-panel-label {
   display: inline-block;
@@ -277,27 +239,6 @@ html.px-skin .nb-panel-label {
 }
 html.px-skin .nb-sheet.nb-sheet-bleed { margin-top: 0 !important; border-radius: 0; }
 
-/* Solution side: the spotlight and commentary cards as black boards, chips as
-   square tags, the section toggles in the pixel face. */
-html.px-skin .ps-rest details.nb-plate {
-  background: var(--ink) !important;
-  color: #e9eae2;
-  border: 0;
-  border-radius: 0;
-  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
-}
-html.px-skin .ps-rest details.nb-plate :where(p, li, span, div) { color: inherit; }
-html.px-skin .ps-rest details.nb-plate summary .uppercase {
-  display: inline-block;
-  background: var(--px-led);
-  color: var(--ink) !important;
-  padding: 2px 7px;
-  font-family: var(--px-pixel);
-  font-weight: 400 !important;
-  letter-spacing: 0.06em;
-  margin-bottom: 6px;
-}
-html.px-skin .ps-rest details.nb-plate .nb-btn { background: var(--acid) !important; color: var(--ink) !important; }
 html.px-skin .nb-chip {
   border-radius: 0;
   border: 1px solid var(--ink);
@@ -324,21 +265,6 @@ html.px-skin .cp-solve-header h1 { white-space: nowrap; }
   html.px-skin .cp-solve-header > div:first-child { gap: 8px; }
 }
 
-/* ── Playback bar on the LED board ── */
-html.px-skin .ps-playback {
-  background-color: var(--px-board);
-  background-image: radial-gradient(rgba(166, 227, 107, 0.07) 1px, transparent 1.4px);
-  background-size: 6px 6px;
-  margin-top: 6px;
-  padding: 4px 8px;
-  gap: 4px;
-  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
-}
-html.px-skin .ps-playback .nb-icon { color: var(--px-led); border-radius: 0; }
-html.px-skin .ps-playback .nb-icon:hover:not(:disabled) { background: rgba(166, 227, 107, 0.12); }
-html.px-skin .ps-playback .nb-icon:disabled { opacity: 0.25; }
-html.px-skin .ps-playback span { font: 800 16px 'Doto', var(--px-pixel) !important; color: var(--px-led) !important; }
-
 /* ── Toasts (Mate in N, Solution found, Already found) ── */
 html.px-skin .ps-toast {
   background: var(--px-board) !important;
@@ -353,24 +279,6 @@ html.px-skin .ps-toast {
 }
 html.px-skin .ps-toast > div { font-family: var(--px-body); color: #e9eae2; }
 
-/* ── Solution: move chips as square tags, variation lists on the board ── */
-html.px-skin .ps-rest button.rounded-full { border-radius: 0 !important; }
-html.px-skin .ps-rest .nb-key { background: var(--acid); border-color: var(--acid) !important; }
-html.px-skin .ps-rest div.nb-plate {
-  background: var(--px-board);
-  color: #d9f2c4;
-  border: 0;
-  border-radius: 0;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
-}
-html.px-skin .ps-rest div.nb-plate :where(span, button, div, li) { color: inherit; }
-html.px-skin .ps-rest div.nb-plate .font-extrabold,
-html.px-skin .ps-rest div.nb-plate .font-bold { color: var(--px-led) !important; }
-html.px-skin .ps-rest div.nb-plate .italic { color: rgba(217, 242, 196, 0.6) !important; }
-html.px-skin .ps-rest div.nb-plate .text-\[var\(--bad\)\] { color: #fafaf6 !important; }
-html.px-skin .ps-rest div.nb-plate .bg-cp-primary { background: var(--px-led) !important; color: var(--px-board) !important; }
-html.px-skin .ps-rest div.nb-plate button:hover { background: rgba(166, 227, 107, 0.12); }
 html.px-skin .ps-toast-err {
   background: var(--ink) !important;
   color: var(--surface) !important;
@@ -380,4 +288,71 @@ html.px-skin .ps-toast-err {
   font-weight: 400 !important;
   letter-spacing: 0.03em;
   clip-path: polygon(0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px));
+}
+
+/* ══ The problem page laid out like the home page ══
+   Green sign on top, a white floor for the board and the controls, and a
+   black band for what comes after the solve — on a phone the band runs
+   full width under the board; from 1024px the whole right-hand column is
+   that band. No black boxes sitting on the white. */
+html.px-skin .ps-solve { --px-dark-text: #e9eae2; --px-led-line: rgba(166, 227, 107, 0.28); }
+
+/* On the white floor */
+html.px-skin .pc-card .rounded-full { background: var(--acid) !important; color: var(--ink) !important; }
+html.px-skin .ps-playback { gap: 6px; margin-top: 10px; }
+html.px-skin .ps-playback .nb-icon {
+  width: 36px; height: 36px;
+  background: var(--ink); color: var(--surface);
+  border-radius: 0;
+  clip-path: polygon(0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px));
+}
+html.px-skin .ps-playback .nb-icon:hover:not(:disabled) { background: #26261f; }
+html.px-skin .ps-playback .nb-icon:disabled { opacity: 0.25; }
+html.px-skin .ps-playback span { font: 400 16px var(--px-pixel) !important; color: var(--ink) !important; }
+html.px-skin .fb-panel .nb-panel { background: transparent; border: 0; border-radius: 0; padding-left: 0; padding-right: 0; font-family: var(--px-pixel); }
+html.px-skin .fb-panel .nb-panel * { font-weight: 400 !important; }
+
+/* The black band */
+html.px-skin .ps-results:empty { display: none; }
+html.px-skin .ps-solve:not(.ps-solve-wide) .ps-results {
+  background: var(--ink);
+  margin-left: -20px; margin-right: -20px;
+  margin-bottom: -3.5rem;
+  padding: 28px 20px 4.5rem;
+}
+html.px-skin .ps-solve-wide > .ps-top,
+html.px-skin .ps-solve-wide > .ps-rest { background: var(--ink); padding: 18px 22px; }
+html.px-skin .ps-solve-wide > .ps-top { padding-bottom: 6px; }
+html.px-skin .ps-solve-wide > .ps-rest { margin-top: 0 !important; padding-top: 10px; align-self: stretch; }
+
+/* Type and objects inside the band */
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) {
+  color: var(--px-dark-text);
+}
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :where(*) { color: inherit; }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+  :is(.nb-key, .nb-btn-key, .nb-panel-label, .nb-label-key, .rounded-full.nb-key, .pc-card .rounded-full) { color: var(--ink) !important; }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .nb-btn:not(.nb-btn-key) {
+  background: #26281f !important; color: var(--px-dark-text) !important;
+}
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+  :is(details.nb-plate, div.nb-plate, .nb-panel) {
+  background: transparent !important;
+  border: 0; border-top: 1px solid var(--px-led-line);
+  border-radius: 0; box-shadow: none;
+  padding-left: 0; padding-right: 0;
+}
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) div.nb-plate { font-family: 'Geist Mono', ui-monospace, monospace; }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) div.nb-plate :is(.font-extrabold, .font-bold) { color: var(--px-led); }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .italic { color: rgba(233, 234, 226, 0.6); }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .bg-cp-primary { background: var(--px-led) !important; color: var(--ink) !important; }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .nb-chip {
+  background: transparent; border: 1px solid rgba(233, 234, 226, 0.45);
+}
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .nb-chip:hover { background: var(--px-led); color: var(--ink); }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .nb-icon:hover:not(:disabled) { background: rgba(233, 234, 226, 0.1); }
+html.px-skin .ps-rest summary.underline { color: inherit; }
+html.px-skin .ps-rest details.nb-plate summary .uppercase {
+  display: inline-block; background: var(--px-led); color: var(--ink) !important;
+  padding: 2px 7px; font-family: var(--px-pixel); font-weight: 400 !important; letter-spacing: 0.06em; margin-bottom: 6px;
 }

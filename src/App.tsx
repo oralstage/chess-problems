@@ -2984,7 +2984,7 @@ export default function App() {
           )}
 
           {view === 'solving' && problem.problem && (
-            <div className={`space-y-4 ${wideSolve ? 'ps-solve-wide' : ''}`}>
+            <div className={`ps-solve space-y-4 ${wideSolve ? 'ps-solve-wide' : ''}`}>
               <div className="ps-top space-y-4">
               {isDaily && dailyDate && (
                 <div className="text-center">
@@ -3537,6 +3537,8 @@ export default function App() {
                 );
               })()}
 
+              {/* pixel-redesign: everything shown after the solve, one black band. */}
+              <div className="ps-results space-y-4">
               {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
                 <ThemeTags keywords={problem.problem.keywords.filter(k => !isFlagKeyword(k))} />
               )}
@@ -3568,6 +3570,7 @@ export default function App() {
                   notes={solutionNotes}
                 />
               )}
+              </div>
               </div>
             </div>
           )}
