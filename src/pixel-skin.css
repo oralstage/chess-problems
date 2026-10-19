@@ -193,3 +193,5 @@ html.px-skin .gt-num {
 html.px-skin li:has(> .gt-num) { font-weight: 400 !important; }
 html.px-skin .nb-shadow-nudge { transform: none; }
 html.px-skin .nb-card .dot-ico, html.px-skin .nb-card .ha-dot-ico { width: 100%; height: 100%; }
+html.px-skin .ps-note { font-family: var(--px-pixel); font-weight: 400 !important; letter-spacing: 0.03em; }
+html.px-skin .font-bold { font-weight: 600 !important; }

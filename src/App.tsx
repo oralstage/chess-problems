@@ -3188,7 +3188,7 @@ export default function App() {
 
               {!enginePlay && analysisFen !== null && (
                 <div className="nb-plate nb-shadow-room p-3 mt-2 text-center space-y-2">
-                  <p className="text-sm font-bold text-[var(--ink)]">
+                  <p className="ps-note text-sm font-bold text-[var(--ink)]">
                     Analysis board — move anything anywhere, nothing is checked
                   </p>
                   <div className="flex justify-center items-center gap-2 flex-wrap">
