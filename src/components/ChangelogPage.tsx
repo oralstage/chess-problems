@@ -9,7 +9,7 @@ const CHANGELOG = [
       {
         title: 'New',
         items: [
-          'New look. The site has a new design: pixel type, a black board page, and a side-by-side layout on wider screens. If something looks wrong or stops working, please tell me with the Bug report button under any problem.',
+          'New look. The site has a new design: pixel type, a black board page, and a side-by-side layout on wider screens. If something looks wrong or stops working, please let me know.',
         ],
       },
     ],
