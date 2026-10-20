@@ -641,11 +641,13 @@ html.px-skin:has(.ha) { background: var(--acid) !important; }
 html.px-skin body:has(.ha) { background: var(--acid) !important; }
 html.px-skin .min-h-dvh:has(.ha) { display: flow-root; background: var(--surface); }
 
-/* Bookmarked: the dot star looked the same either way, so the button itself
-   says it — the green fill with a black star, like any selected chip. */
+/* Bookmarked: the dot star looked the same either way, so a bookmarked star
+   is yellow (user's choice; green was not distinct enough). */
 html.px-skin .ps-tool.ps-tool-on,
 html.px-skin .ps-solve .ps-tool.ps-tool-on:not(.fixed *) {
-  background: var(--acid) !important;
-  border-color: var(--acid) !important;
-  color: var(--ink) !important;
+  background: transparent !important;
+  border-color: #f5c430 !important;
+  color: #f5c430 !important;
 }
+html.px-skin .ps-tool.ps-tool-on .ha-dot-ico { width: 22px !important; height: 22px !important; }
+html.px-skin .ps-tool.ps-tool-on { padding: 0 3px !important; }
