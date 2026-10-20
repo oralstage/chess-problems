@@ -385,8 +385,8 @@ html.px-skin :is(.ps-solve)
 }
 
 html.px-skin .ps-rest button.rounded-full { border-radius: 0 !important; }
-/* "New" badges and notice dots: the green tag, not a red pill (three colours only). */
-html.px-skin .rounded-full[class*="bg-[var(--bad)]"] { background: var(--acid) !important; color: var(--ink) !important; border-radius: 0 !important; border-color: var(--ink) !important; font-family: var(--px-pixel); font-weight: 400 !important; }
+/* "New" badges and notice dots: red, the same as the home page's menu dot. */
+html.px-skin .rounded-full[class*="bg-[var(--bad)]"] { background: #e04a2a !important; color: #fff !important; border-radius: 0 !important; border-color: #e04a2a !important; font-family: var(--px-pixel); font-weight: 400 !important; }
 
 /* ══ One face for the whole site ══
    Everything is Geist Pixel at its one weight. The only exceptions:
@@ -414,7 +414,7 @@ html.px-skin .nb-input { border-radius: 0; }
 html.px-skin *, html.px-skin *::before, html.px-skin *::after { border-radius: 0 !important; }
 /* Count badges and notice dots sit inside their button's corner, not over its edge. */
 html.px-skin span.absolute[class*="-top-"][class*="-right-"] { top: 2px !important; right: 2px !important; }
-html.px-skin .cp-solve-header span.absolute { background: var(--acid) !important; color: var(--ink) !important; border-color: var(--ink) !important; }
+html.px-skin .cp-solve-header span.absolute { background: #e04a2a !important; color: #fff !important; border-color: #e04a2a !important; }
 
 /* ══ Sub-pages (Event, History, Bookmarks, Search, Daily list, What's new,
    Bug fixes, How to solve, Themes, Filters) in the home page's shape: the
