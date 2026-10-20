@@ -226,7 +226,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
               <a className="ha-dep-row" href="https://fairy.chessproblem.org" target="_blank" rel="noopener noreferrer">
                 <DotIcon name="fairy" />
                 <span className="ha-dep-code">FAIRY</span>
-                <span className="ha-dep-text"><span className="ha-dep-name">FAIRY</span><span className="ha-dep-does">New pieces and new rules, on a sister site</span></span>
+                <span className="ha-dep-text"><span className="ha-dep-name">FAIRY</span><span className="ha-dep-does">Extra pieces and changed rules, on a sister site</span></span>
                 <span className="ha-dep-go">↗</span>
               </a>
             </div>
