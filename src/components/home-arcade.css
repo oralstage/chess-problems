@@ -77,11 +77,14 @@
 
 /* ── Scoreboard ── */
 .ha-dark { background: var(--ha-ink); color: var(--ha-floor); }
-.ha-scores .ha-wrap { padding-top: 40px; padding-bottom: 44px; display: grid; gap: 22px; }
+.ha-scores .ha-wrap { padding-top: 40px; padding-bottom: 56px; display: grid; gap: 22px; }
 .ha-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .ha-head h2 { margin: 0; font: 400 clamp(26px, 6vw, 40px) var(--ha-pixel); line-height: 1; }
 .ha-hint { font: 500 12px var(--ha-mono); color: #a3a397; }
-.ha-score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ha-led-line); border-bottom: 1px solid var(--ha-led-line); }
+/* The scoreboard sits in the same dotted board as ALL PROBLEMS below, so the
+   band reads as two boards on one wall rather than one run of lines. */
+.ha-score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ha-score-grid.ha-panel { padding: 4px 16px; }
 .ha-score { padding: 16px 12px 18px; display: grid; gap: 8px; border: 0; border-left: 1px solid var(--ha-led-line); background: transparent; text-align: left; cursor: pointer; min-width: 0; }
 .ha-score:first-child { border-left: 0; padding-left: 0; }
 .ha-score-name { font: 400 14px var(--ha-pixel); letter-spacing: 0.05em; color: var(--ha-floor); }
