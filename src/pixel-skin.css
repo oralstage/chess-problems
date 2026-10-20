@@ -640,3 +640,12 @@ html.px-skin .ps-solve select option { background: var(--surface); color: var(--
 html.px-skin:has(.ha) { background: var(--acid) !important; }
 html.px-skin body:has(.ha) { background: var(--acid) !important; }
 html.px-skin .min-h-dvh:has(.ha) { display: flow-root; background: var(--surface); }
+
+/* Bookmarked: the dot star looked the same either way, so the button itself
+   says it — the green fill with a black star, like any selected chip. */
+html.px-skin .ps-tool.ps-tool-on,
+html.px-skin .ps-solve .ps-tool.ps-tool-on:not(.fixed *) {
+  background: var(--acid) !important;
+  border-color: var(--acid) !important;
+  color: var(--ink) !important;
+}

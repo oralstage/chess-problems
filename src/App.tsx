@@ -3063,8 +3063,9 @@ export default function App() {
                 </div>
                 <button
                   onClick={toggleBookmark}
-                  className="ps-tool p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors shrink-0 ml-1"
+                  className={`ps-tool ${isBookmarked ? 'ps-tool-on' : ''} p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors shrink-0 ml-1`}
                   title={isBookmarked ? 'Remove bookmark' : 'Bookmark'}
+                  aria-pressed={isBookmarked}
                 >
                   {isPixel() ? <DotIcon name="star" on="currentColor" off="transparent" size={16} /> : (<svg className={`w-5 h-5 ${isBookmarked ? 'text-[var(--acid)]' : 'text-gray-400 dark:text-gray-500'}`}
                     viewBox="0 0 24 24" fill={isBookmarked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={2}>
