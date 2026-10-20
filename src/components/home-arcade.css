@@ -50,8 +50,7 @@
 .ha-wordmark .ha-hollow { color: transparent; -webkit-text-stroke: 2px var(--ha-on-sign); }
 .ha-speaker { display: flex; align-items: flex-end; gap: 10px; }
 .ha-speaker svg { width: 54px; height: 54px; flex: none; }
-.ha-speaker .ha-king .ha-dot-ico { width: 72px; height: 72px; flex: none; }
-.ha-king circle { r: 0.5px; }
+.ha-speaker svg.ha-king { width: 80px; height: 80px; flex: none; }
 .ha-king { flex: none; }
 .ha-bubble { background: var(--ha-ink); color: var(--ha-floor); font-family: var(--ha-pixel); font-size: clamp(15px, 3.6vw, 20px); line-height: 1.25; padding: 12px 16px; max-width: 30ch; }
 

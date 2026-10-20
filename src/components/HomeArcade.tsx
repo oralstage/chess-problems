@@ -51,6 +51,36 @@ const BOARD_GROUPS: { icon: string; name: string; does: string; chips: { code: s
 ];
 
 
+/* The black king on the sign: the black king of SpicyGame's "Pixel Chess
+   Pieces" (CC0, https://spicygame.itch.io/chess-pieces), cell for cell — black
+   body, white outline and inner lines. Credited on /licenses. */
+const KING = [
+  '................',
+  '......ooo.......',
+  '.....oo#oo......',
+  '.....o###o......',
+  '....ooo#ooo.....',
+  '...o#######o....',
+  '..o##o###o##o...',
+  '..o#o.o#o.o#o...',
+  '..o#o.o#o.o#o...',
+  '..o##oo#oo##o...',
+  '...o#######o....',
+  '....o#####o.....',
+  '..ooooooooooo...',
+  '..o#########o...',
+  '..ooooooooooo...',
+  '................',
+];
+function PixelKing() {
+  return (
+    <svg className="ha-king" viewBox="-1 0 16 16" aria-hidden="true" shapeRendering="crispEdges">
+      {KING.flatMap((row, y) => [...row].map((c, x) => c === '.' ? null
+        : <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={c === '#' ? '#0d0d0b' : '#fafaf6'} />))}
+    </svg>
+  );
+}
+
 function LedRating({ r }: { r?: { rating: number; rd: number } }) {
   const text = r ? `${r.rd > 200 ? '~' : ''}${Math.round(r.rating)}` : '~800';
   return (
@@ -119,8 +149,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
           </div>
           <h1 className="ha-wordmark"><span>CHESS</span><span>PROBLEM</span><span className="ha-hollow">ARCADE</span></h1>
           <div className="ha-speaker">
-            {/* The black king, in the same dots as the rest of the sign. */}
-            <span className="ha-king"><DotIcon name="king" on="#0d0d0b" off="transparent" /></span>
+            <PixelKing />
             <div className="ha-bubble ha-px">Checkmate me.<br />No need to start with a check.</div>
           </div>
         </div>
