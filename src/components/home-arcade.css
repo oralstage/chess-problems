@@ -77,7 +77,7 @@
 
 /* ── Scoreboard ── */
 .ha-dark { background: var(--ha-ink); color: var(--ha-floor); }
-.ha-scores .ha-wrap { padding-top: 40px; padding-bottom: 56px; display: grid; gap: 22px; }
+.ha-scores .ha-wrap { padding-top: 40px; padding-bottom: 40px; display: grid; gap: 22px; }
 .ha-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .ha-head h2 { margin: 0; font: 400 clamp(26px, 6vw, 40px) var(--ha-pixel); line-height: 1; }
 .ha-hint { font: 500 12px var(--ha-mono); color: #a3a397; }
@@ -154,6 +154,7 @@ button.ha-chip:hover, :is(button, a).ha-grp:hover .ha-chip { background: var(--h
 .ha-composers .ha-head h2 { font: 400 clamp(26px, 6vw, 40px) var(--ha-pixel); letter-spacing: 0; }
 .ha-head { flex-wrap: wrap; row-gap: 6px; }
 .ha-head h2 { white-space: nowrap; }
-/* Sections on the black band start the way the green one does: the heading,
-   then a 2px rule across. Without it Rated play ran straight into All problems. */
-.ha-dark .ha-head { padding-bottom: 12px; border-bottom: 2px solid var(--ha-floor); }
+/* Rated play and All problems share the black band; a line across the whole
+   band between them, not under the headings, says where one ends. */
+.ha-scores + .ha-deps { border-top: 1px solid var(--ha-led-line); }
+.ha-scores + .ha-deps .ha-wrap { padding-top: 40px; }
