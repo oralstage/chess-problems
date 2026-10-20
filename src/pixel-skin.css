@@ -402,11 +402,11 @@ html.px-skin :is(p, li, p *, li *):not(.ps-keep-pixel) {
 }
 /* Bold inside running text stays bold — the one-weight rule is for the pixel type. */
 html.px-skin :is(p, li) :is(strong, b, .font-semibold, .font-bold, .font-extrabold, .font-black):not(.ps-keep-pixel, .ps-keep-pixel *) { font-weight: 700 !important; }
-html.px-skin :is(.ha-led-num, .ha-led-num *, .ha-grp-name, .ha-grp-does, .ha-chip, .ha-review .n) {
+html.px-skin :is(.ha-led-num, .ha-led-num *, .ha-grp-name, .ha-grp-does, .ha-chip, .ha-score-name, .ha-review .n) {
   font-family: var(--ha-dot) !important;
 }
 html.px-skin :is(.ha-led-num, .ha-led-num *) { font-weight: 900 !important; }
-html.px-skin :is(.ha-grp-name, .ha-chip) { font-weight: 800 !important; }
+html.px-skin :is(.ha-grp-name, .ha-chip, .ha-score-name) { font-weight: 800 !important; }
 html.px-skin .ha-grp-does { font-weight: 700 !important; }
 html.px-skin .ha-review .n { font-weight: 900 !important; }
 html.px-skin .nb-input { border-radius: 0; }
