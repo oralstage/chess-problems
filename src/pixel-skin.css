@@ -169,7 +169,7 @@ html.px-skin .pc-card .rounded-full {
   border-radius: 0 !important;
   padding: 2px 8px !important;
 }
-html.px-skin .pc-card .text-lg { font-weight: 600 !important; }
+html.px-skin .pc-card .text-lg { font-weight: 400 !important; }
 html.px-skin .pc-card .text-sm { font-weight: 400 !important; }
 html.px-skin .nb-label-key { font-weight: 400 !important; }
 /* Bigger buttons must wrap rather than push the last one out of the sheet. */
@@ -506,4 +506,40 @@ html.px-skin .ps-tool-stats span.absolute {
 html.px-skin .ps-refute :is(button, span):not(.shrink-0) {
   font-weight: 700 !important;
   -webkit-text-stroke: 0.6px currentColor;
+}
+
+/* Hint and selection on the board in the theme colours, not the old blue:
+   the LED green with a black ring reads on both the cream and the green squares. */
+html.px-skin {
+  --hint-from: rgba(166, 227, 107, 0.55);
+  --hint-ring: #0d0d0b;
+  --hint-dot: radial-gradient(circle, #a6e36b 20%, #0d0d0b 20%, #0d0d0b 27%, transparent 27%);
+  --select-fill: rgba(166, 227, 107, 0.6);
+}
+
+/* After the solve: every button in one row that wraps from the left, instead of
+   two groups pushed apart (Engine fell alone to the left on a phone). */
+html.px-skin .fb-done-row { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+html.px-skin .fb-done-row > div { display: contents; }
+html.px-skin .fb-done-row .ml-auto { margin-left: 0; }
+/* While solving, Next is not the thing to press: same fill as the other buttons. */
+html.px-skin .fb-solving-nav .nb-btn.nb-btn-key { background: var(--ink) !important; color: var(--surface) !important; }
+html.px-skin .fb-solving-nav .nb-btn.nb-btn-key:hover:not(:disabled) { background: #26261f !important; }
+html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .fb-solving-nav .nb-btn.nb-btn-key { background: var(--surface) !important; color: var(--ink) !important; }
+
+/* Menu, Info, Stats and Sync open with the same green sign as the pages, the
+   name in large pixel type and the black square Close. */
+html.px-skin .ps-modal-head {
+  background: var(--acid);
+  border-bottom: 0 !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 4px;
+}
+html.px-skin .p-5 > .ps-modal-head:first-child { margin: -20px -20px 16px; padding-left: 20px; padding-right: 20px; }
+html.px-skin .ps-modal-head :is(h2, h3) {
+  font-size: clamp(20px, 4.5vw, 26px) !important;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--ink) !important;
 }

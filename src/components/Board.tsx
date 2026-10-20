@@ -172,19 +172,19 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
       // Highlight the piece to move with a blue ring
       styles[hintFrom] = {
         ...styles[hintFrom],
-        backgroundColor: 'rgba(59, 130, 246, 0.4)',
-        boxShadow: 'inset 0 0 0 3px rgba(59, 130, 246, 0.8)',
+        backgroundColor: 'var(--hint-from, rgba(59, 130, 246, 0.4))',
+        boxShadow: 'inset 0 0 0 3px var(--hint-ring, rgba(59, 130, 246, 0.8))',
       };
       // Show destination dots
       for (const sq of hintTos) {
         styles[sq] = {
           ...styles[sq],
-          background: `radial-gradient(circle, rgba(59, 130, 246, 0.5) 25%, transparent 25%)`,
+          background: 'var(--hint-dot, radial-gradient(circle, rgba(59, 130, 246, 0.5) 25%, transparent 25%))',
         };
       }
     }
     if (selectedSquare) {
-      styles[selectedSquare] = { ...styles[selectedSquare], backgroundColor: 'rgba(20, 85, 200, 0.4)' };
+      styles[selectedSquare] = { ...styles[selectedSquare], backgroundColor: 'var(--select-fill, rgba(20, 85, 200, 0.4))' };
       for (const move of legalMoves) {
         if (move.captured) {
           // Capture target: ring around the piece

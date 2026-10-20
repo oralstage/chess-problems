@@ -82,19 +82,20 @@ export function RatingSyncModal({ open, onClose, currentRating, onRestore }: Rat
         className="nb-card nb-shadow-nudge relative w-full max-w-md max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close */}
-        <button
-          onClick={onClose}
-          className="nb-icon absolute top-3 right-3 w-8 h-8"
-          aria-label="Close"
-        >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
 
-        <div className="px-6 py-5">
-          <h2 className="text-xl font-extrabold tracking-tight text-[var(--ink)] mb-1">Sync</h2>
+        <div className="ps-modal-head flex items-center justify-between gap-3 px-6 pt-5">
+          <h2 className="text-xl font-extrabold tracking-tight text-[var(--ink)]">Sync</h2>
+          <button
+            onClick={onClose}
+            className="nb-icon w-8 h-8 shrink-0"
+            aria-label="Close"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div className="px-6 pt-3 pb-5">
           <p className="text-xs font-medium text-[var(--muted)] mb-5">
             Save your code so you can recover your rating, history, bookmarks and review queue on any device.
           </p>

@@ -217,7 +217,7 @@ export function FeedbackPanel({
 
       {/* Success */}
       {status === 'correct' && (
-        <div className="flex items-center justify-between">
+        <div className="fb-done-row flex items-center justify-between">
           <div className="flex items-center gap-2">
             {onAnalyze && (
               <button
@@ -380,7 +380,7 @@ export function FeedbackPanel({
             </div>
           )}
           {!classicBoard && !onGoHome && (
-            <div className="ml-auto flex items-center gap-1.5">
+            <div className="fb-solving-nav ml-auto flex items-center gap-1.5">
               {onNextProblem && (
                 <button
                   onClick={onNextProblem}
@@ -405,7 +405,7 @@ export function FeedbackPanel({
 
       {/* Viewing solution */}
       {status === 'viewing' && (
-        <div className="flex items-center justify-between">
+        <div className="fb-done-row flex items-center justify-between">
           <div className="flex items-center gap-2">
             {onAnalyze && (
               <button

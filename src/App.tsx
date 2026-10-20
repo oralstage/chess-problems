@@ -3813,7 +3813,7 @@ export default function App() {
             {/* Was the last panel on the site still made of bg-white and a
                 blurred shadow — a soft rectangle among hard-edged ones. */}
             <div className="nb-sheet relative max-w-sm w-full mx-4 p-5 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="ps-modal-head flex items-center justify-between">
                 <h3 className="text-lg font-extrabold text-[var(--ink)]">Problem Info</h3>
                 <button onClick={() => setShowProblemInfo(false)} className="nb-disc" aria-label="Close">
                   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
