@@ -667,3 +667,7 @@ html.px-skin .ps-toast-err {
   clip-path: none !important;
   border: 2px solid var(--surface) !important;
 }
+
+/* Key variations, Tries and the notation: room above each heading, so the
+   rule under it reads as the heading's own, not as a cut from the part above. */
+html.px-skin .ps-answer > details { margin-top: 32px !important; }
