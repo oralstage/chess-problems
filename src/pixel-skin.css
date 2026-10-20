@@ -646,10 +646,13 @@ html.px-skin .min-h-dvh:has(.ha) { display: flow-root; background: var(--surface
 html.px-skin .ps-tool.ps-tool-on,
 html.px-skin .ps-solve .ps-tool.ps-tool-on:not(.fixed *) {
   background: transparent !important;
-  border-color: #f5c430 !important;
-  color: #f5c430 !important;
+  border: 2px solid #ffe100 !important;
+  color: #ffe100 !important;
 }
 /* The bookmark button keeps one size whether bookmarked or not, so the
    composer line beside it never re-wraps when it is pressed. */
 html.px-skin .ps-tool[aria-pressed] { width: 30px !important; padding: 0 !important; }
 html.px-skin .ps-tool[aria-pressed] .ha-dot-ico { width: 22px !important; height: 22px !important; }
+/* Bookmarked: the dots grow to fill their cells, so the star reads as a solid
+   yellow shape instead of a dim scatter. */
+html.px-skin .ps-tool.ps-tool-on .ha-dot-ico circle { r: 0.5px; }
