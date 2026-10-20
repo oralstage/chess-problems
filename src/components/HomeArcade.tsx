@@ -188,7 +188,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
           <section className="ha-dark ha-scores" aria-labelledby="ha-scores-h">
             <div className="ha-wrap">
               <div className="ha-head"><h2 id="ha-scores-h">RATED PLAY</h2><span className="ha-hint">Matched to your rating</span></div>
-              <div className="ha-score-grid ha-panel">
+              <div className="ha-score-grid">
                 {RATED_POOLS.map(pool => (
                   <button key={pool.genre} type="button" className="ha-score" onClick={() => startPool(pool)}>
                     <span className="ha-score-name">{pool.name}</span>

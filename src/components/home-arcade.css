@@ -81,10 +81,7 @@
 .ha-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .ha-head h2 { margin: 0; font: 400 clamp(26px, 6vw, 40px) var(--ha-pixel); line-height: 1; }
 .ha-hint { font: 500 12px var(--ha-mono); color: #a3a397; }
-/* The scoreboard sits in the same dotted board as ALL PROBLEMS below, so the
-   band reads as two boards on one wall rather than one run of lines. */
-.ha-score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ha-score-grid.ha-panel { padding: 4px 16px; }
+.ha-score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--ha-led-line); }
 .ha-score { padding: 16px 12px 18px; display: grid; gap: 8px; border: 0; border-left: 1px solid var(--ha-led-line); background: transparent; text-align: left; cursor: pointer; min-width: 0; }
 .ha-score:first-child { border-left: 0; padding-left: 0; }
 .ha-score-name { font: 400 14px var(--ha-pixel); letter-spacing: 0.05em; color: var(--ha-floor); }
@@ -119,9 +116,7 @@ button.ha-chip:hover, :is(button, a).ha-grp:hover .ha-chip { background: var(--h
   .ha-grp.many .ha-grp-chips { grid-column: 2 / 4; justify-content: flex-start; }
   .ha-grp.many .ha-chip { flex: 1; }
 }
-/* The board has to read as a board against the black band: a green rim and
-   dots strong enough to see, not a shade of black on black. */
-.ha-panel { border: 1px solid var(--ha-led-line); background-color: #050504; background-image: radial-gradient(rgba(166, 227, 107, 0.14) 1px, transparent 1.4px); background-size: 6px 6px; padding: 6px 16px; color: var(--ha-led); }
+.ha-panel { background-color: #050504; background-image: radial-gradient(rgba(166, 227, 107, 0.14) 1px, transparent 1.4px); background-size: 6px 6px; padding: 6px 16px; color: var(--ha-led); }
 .ha-dot-ico { display: block; width: 36px; height: 36px; }
 .ha-dot-ico svg { display: block; width: 100%; height: 100%; }
 
@@ -159,3 +154,6 @@ button.ha-chip:hover, :is(button, a).ha-grp:hover .ha-chip { background: var(--h
 .ha-composers .ha-head h2 { font: 400 clamp(26px, 6vw, 40px) var(--ha-pixel); letter-spacing: 0; }
 .ha-head { flex-wrap: wrap; row-gap: 6px; }
 .ha-head h2 { white-space: nowrap; }
+/* Sections on the black band start the way the green one does: the heading,
+   then a 2px rule across. Without it Rated play ran straight into All problems. */
+.ha-dark .ha-head { padding-bottom: 12px; border-bottom: 2px solid var(--ha-floor); }
