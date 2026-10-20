@@ -548,7 +548,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
   const exploring = playback?.exploring ?? false;
 
   return (
-    <div className="space-y-3">
+    <div className="ps-answer space-y-3">
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2">
           <h3 className="ps-h-answer nb-panel-label text-[0.7rem]">Solution</h3>
