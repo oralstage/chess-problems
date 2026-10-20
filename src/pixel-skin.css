@@ -209,7 +209,7 @@ html.px-skin .ps-card-row {
 /* Top bar: the green sign, icons as the home page's black squares. */
 html.px-skin .cp-solve-header {
   background: var(--acid);
-  margin: -0.75rem -0.25rem 0.75rem;
+  margin: 0 -0.25rem 0.75rem;
   padding: 12px 16px;
 }
 html.px-skin .cp-solve-header h1 { font-family: var(--px-pixel); font-weight: 400 !important; font-size: 24px; color: var(--ink); }
