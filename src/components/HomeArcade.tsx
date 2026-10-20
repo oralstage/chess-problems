@@ -50,20 +50,6 @@ const BOARD_GROUPS: { icon: string; name: string; does: string; chips: { code: s
   { icon: 'retro', name: 'RETROS', does: 'Work out the past', chips: [{ code: 'RETRO', category: 'retro' }] },
 ];
 
-/* The black king says "checkmate me" — the side being mated. Same drawing as
-   the current hero, coloured for this page. */
-function BlackKing() {
-  return (
-    <svg viewBox="0 0 45 45" fill="none" stroke="#0d0d0b" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-      <path d="M22.5 11.6V6M20 8h5" strokeWidth="3.2" />
-      <path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#0d0d0b" />
-      <path d="M12.5 37c5.5 3.5 14.5 3.5 20 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-2.5-7.5-12-10.5-16-4-3 6 6 10.5 6 10.5v7" fill="#0d0d0b" />
-      <path d="M32 29.5s8.5-4 6-9.6C34.2 14 25 18 22.5 24.5l0 2.1 0-2.1C20 18 10.9 14 7 19.9c-2.5 5.6 4 9.6 4 9.6" stroke="#779952" strokeWidth="2.2" />
-      <path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" stroke="#779952" strokeWidth="2.2" />
-      <path d="M12.5 30c5.5-3 14.5-3 20 0m-20 3.5c5.5-3 14.5-3 20 0m-20 3.5c5.5-3 14.5-3 20 0" stroke="#779952" strokeWidth="2.2" />
-    </svg>
-  );
-}
 
 function LedRating({ r }: { r?: { rating: number; rd: number } }) {
   const text = r ? `${r.rd > 200 ? '~' : ''}${Math.round(r.rating)}` : '~800';
@@ -133,7 +119,8 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
           </div>
           <h1 className="ha-wordmark"><span>CHESS</span><span>PROBLEM</span><span className="ha-hollow">ARCADE</span></h1>
           <div className="ha-speaker">
-            <BlackKing />
+            {/* The black king, in the same dots as the rest of the sign. */}
+            <span className="ha-king"><DotIcon name="king" on="#0d0d0b" off="transparent" /></span>
             <div className="ha-bubble ha-px">Checkmate me.<br />No need to start with a check.</div>
           </div>
         </div>
@@ -175,7 +162,6 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
               <div>
                 <span className="ha-what">MATE IN {n}</span>
                 {dailyProblem && <span className="ha-pieces">WHITE {pieces.white} + BLACK {pieces.black}</span>}
-                <p>White moves first and mates in {n} moves, whatever Black replies.</p>
               </div>
               <button type="button" className="ha-solve ha-px" onClick={onSolveDaily}>
                 {dailySolved ? 'SOLVED ✓' : 'SOLVE'} <span aria-hidden="true">▶</span>
