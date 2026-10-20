@@ -24,7 +24,7 @@ export function ThemeTags({ keywords }: ThemeTagsProps) {
       {/* Same heading as Solution: the tags sit directly under the button row
           and wear the same outlined pill, so without a break between them the
           two read as one continuous strip of controls. */}
-      <h3 className="ps-h-sub nb-panel-label text-[0.7rem]">Themes</h3>
+      <h3 className="ps-h-top nb-panel-label text-[0.7rem]">Themes</h3>
       <div className="ps-theme-chips flex flex-wrap gap-1">
         {keywords.map(kw => {
           const theme = findTheme(kw);

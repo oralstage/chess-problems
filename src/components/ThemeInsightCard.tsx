@@ -136,7 +136,7 @@ export function ThemeInsightCards({ insights }: { insights: ThemeInsight[] }) {
         <details key={ins.theme} className="group nb-plate nb-shadow-room p-3">
           <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-3">
             <span className="min-w-0">
-              <span className="ps-h-sub block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">
+              <span className="ps-h-inner block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">
                 Theme spotlight · {ins.title}
               </span>
               <span className="mt-1 block text-sm leading-relaxed text-[var(--ink)] group-open:hidden">

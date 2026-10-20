@@ -544,11 +544,11 @@ html.px-skin .ps-modal-head :is(h2, h3) {
   color: var(--ink) !important;
 }
 
-/* Section headings after the solve. The answer (Solution, Key variations,
-   Tries) is the largest so it can be found; Themes, Theme spotlight and
-   Commentary one step down. They were all 12px, smaller than the text. */
-html.px-skin .ps-h-answer { font-size: 22px !important; line-height: 1.2; letter-spacing: 0.04em; }
-html.px-skin .ps-h-sub { font-size: 22px !important; line-height: 1.2; letter-spacing: 0.04em; }
+/* Two levels: Solution and Themes are the sections; Commentary, Key
+   variations, Tries and the notation sit inside Solution, Theme spotlight
+   inside Themes, one step down. */
+html.px-skin .ps-h-top { font-size: 26px !important; line-height: 1.15; letter-spacing: 0.04em; }
+html.px-skin .ps-h-inner { font-size: 17px !important; line-height: 1.25; letter-spacing: 0.03em; }
 html.px-skin .ps-theme-chips { gap: 6px; }
 html.px-skin .ps-theme-chips > * { font-size: 15px !important; padding: 5px 10px !important; }
 
