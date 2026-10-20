@@ -502,10 +502,12 @@ html.px-skin .ps-tool-stats span.absolute {
 }
 
 /* The refuting move in Tries stands out from the defences around it: bold.
-   Geist Pixel has one weight, so the stroke does the thickening. */
+   Geist Pixel has one weight; the browser's synthetic bold does it. A text
+   stroke did it more heavily but is slow to paint on iPhone Safari, and the
+   page stuttered exactly where the Tries are. */
 html.px-skin .ps-refute :is(button, span):not(.shrink-0) {
   font-weight: 700 !important;
-  -webkit-text-stroke: 0.6px currentColor;
+  font-synthesis: weight;
 }
 
 /* Hint and selection on the board in the theme colours, not the old blue:
