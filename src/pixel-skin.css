@@ -649,5 +649,7 @@ html.px-skin .ps-solve .ps-tool.ps-tool-on:not(.fixed *) {
   border-color: #f5c430 !important;
   color: #f5c430 !important;
 }
-html.px-skin .ps-tool.ps-tool-on .ha-dot-ico { width: 22px !important; height: 22px !important; }
-html.px-skin .ps-tool.ps-tool-on { padding: 0 3px !important; }
+/* The bookmark button keeps one size whether bookmarked or not, so the
+   composer line beside it never re-wraps when it is pressed. */
+html.px-skin .ps-tool[aria-pressed] { width: 30px !important; padding: 0 !important; }
+html.px-skin .ps-tool[aria-pressed] .ha-dot-ico { width: 22px !important; height: 22px !important; }
