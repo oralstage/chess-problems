@@ -119,7 +119,9 @@ button.ha-chip:hover, :is(button, a).ha-grp:hover .ha-chip { background: var(--h
   .ha-grp.many .ha-grp-chips { grid-column: 2 / 4; justify-content: flex-start; }
   .ha-grp.many .ha-chip { flex: 1; }
 }
-.ha-panel { background-color: #050504; background-image: radial-gradient(rgba(166, 227, 107, 0.07) 1px, transparent 1.4px); background-size: 6px 6px; padding: 6px 16px; color: var(--ha-led); }
+/* The board has to read as a board against the black band: a green rim and
+   dots strong enough to see, not a shade of black on black. */
+.ha-panel { border: 1px solid var(--ha-led-line); background-color: #050504; background-image: radial-gradient(rgba(166, 227, 107, 0.14) 1px, transparent 1.4px); background-size: 6px 6px; padding: 6px 16px; color: var(--ha-led); }
 .ha-dot-ico { display: block; width: 36px; height: 36px; }
 .ha-dot-ico svg { display: block; width: 100%; height: 100%; }
 
