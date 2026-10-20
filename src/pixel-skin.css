@@ -703,8 +703,10 @@ html.px-skin .fb-rating-label { width: 100%; font-size: 14px; letter-spacing: 0.
 html.px-skin .fb-rating-led { position: relative; line-height: 1; font-variant-numeric: tabular-nums; }
 html.px-skin :is(.fb-rating-led, .fb-rating-led *, .fb-rating-delta) { font-family: 'Doto', 'Geist Mono', ui-monospace, monospace !important; font-weight: 900 !important; }
 html.px-skin .fb-rating-led { font-size: 40px; }
-html.px-skin .fb-rating-led .off { color: rgba(166, 227, 107, 0.12); }
-html.px-skin .fb-rating-led .on { position: absolute; inset: 0; color: #a6e36b; }
-html.px-skin .fb-rating-delta { font-size: 24px; line-height: 1; margin-bottom: 3px; color: #a6e36b; }
-html.px-skin .fb-rating-delta.neg { color: #ff5a3c; }
+html.px-skin .fb-rating-led .off { color: rgba(166, 227, 107, 0.12) !important; }
+html.px-skin .fb-rating-led .on { position: absolute; inset: 0; color: #a6e36b !important; }
+html.px-skin .fb-rating-delta { font-size: 24px; line-height: 1; margin-bottom: 3px; color: #a6e36b !important; }
+html.px-skin .fb-rating-delta.neg { color: #ff5a3c !important; }
 html.px-skin .fb-rating select { align-self: center; }
+/* Review mode: the next interval in the same LED type as the rating. */
+html.px-skin .fb-review-days { font-family: 'Doto', 'Geist Mono', ui-monospace, monospace !important; font-weight: 900 !important; font-size: 28px; line-height: 1; color: #a6e36b !important; }

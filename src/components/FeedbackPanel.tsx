@@ -172,10 +172,18 @@ export function FeedbackPanel({
 
       {/* Next review interval (review mode only, shown after solving) */}
       {!classicBoard && reviewNextDays != null && (
+        isPixel() ? (
+          // The new look: the same label-and-LED shape as the rating row.
+          <div className="nb-panel fb-rating flex flex-wrap items-center gap-3 py-1.5 px-3">
+            <span className="fb-rating-label">Next review</span>
+            <span className="fb-review-days">~{reviewNextDays} day{reviewNextDays !== 1 ? 's' : ''}</span>
+          </div>
+        ) : (
         <div className="flex items-center gap-2 py-1.5 px-3 rounded-lg bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-[var(--ink)] dark:text-[var(--muted)] text-sm">
           <span>🔁</span>
           <span>Next review: <strong>~{reviewNextDays} day{reviewNextDays !== 1 ? 's' : ''}</strong></span>
         </div>
+        )
       )}
 
       {/* Rating bar (rated mode) */}
