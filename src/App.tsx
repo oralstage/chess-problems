@@ -3540,6 +3540,30 @@ export default function App() {
 
               {/* pixel-redesign: everything shown after the solve, one black band. */}
               <div className="ps-results space-y-4">
+              {/* pixel-redesign: the answer first — the themes and spotlights refer to its moves. */}
+              {ARCADE_HOME && !enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
+                <SolutionTree
+                  fullNodes={activeTwinId && problem.problem.twins
+                    ? (problem.problem.twins.find(t => t.id === activeTwinId)?.fullSolutionTree || problem.problem.fullSolutionTree)
+                    : problem.problem.fullSolutionTree}
+                  initialFen={problem.initialFen}
+                  solutionText={problem.problem.solutionText}
+                  stipulation={activeTwinId ? undefined : problem.problem.stipulation}
+                  firstColor={(problem.initialFen.split(' ')[1] || 'w') as 'w' | 'b'}
+                  duplex={problem.duplex != null}
+                  playback={problem.playback}
+                  onGoTo={problem.playbackGoTo}
+                  onFirst={problem.playbackFirst}
+                  onPrev={problem.playbackPrev}
+                  onNext={problem.playbackNext}
+                  onLast={problem.playbackLast}
+                  onExplore={problem.playbackExplore}
+                  onShowLine={problem.playbackShowLine}
+                  isCooked={isCookedProblem(problem.problem.keywords, problem.problem.solutionText)}
+                  showSetPlay={!!problem.problem._noSolution}
+                  notes={solutionNotes}
+                />
+              )}
               {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
                 <ThemeTags keywords={problem.problem.keywords.filter(k => !isFlagKeyword(k))} />
               )}
@@ -3548,7 +3572,7 @@ export default function App() {
                 <ThemeInsightCards insights={themeInsights} />
               )}
 
-              {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
+              {!ARCADE_HOME && !enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
                 <SolutionTree
                   fullNodes={activeTwinId && problem.problem.twins
                     ? (problem.problem.twins.find(t => t.id === activeTwinId)?.fullSolutionTree || problem.problem.fullSolutionTree)
