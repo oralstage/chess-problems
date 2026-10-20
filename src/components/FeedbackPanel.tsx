@@ -1,4 +1,5 @@
 import type { SolveStatus } from '../hooks/useProblem';
+import { isPixel } from './DotIcon';
 import { type RatedDifficulty, RATED_DIFFICULTIES, RATED_DIFFICULTY_LABEL, RATED_DIFFICULTY_OFFSET } from '../utils/ratedDifficulty';
 
 interface FeedbackPanelProps {
@@ -179,14 +180,36 @@ export function FeedbackPanel({
 
       {/* Rating bar (rated mode) */}
       {!classicBoard && playerRating != null && (
-        <div className="nb-panel flex items-center gap-3 py-1.5 px-3">
-          <span className="text-base font-semibold text-gray-700 dark:text-gray-200">
-            Your rating: {(playerRd ?? 350) > 200 ? '~' : ''}{Math.round(ratingDelta != null ? playerRating - ratingDelta : playerRating)}
-          </span>
-          {ratingDelta != null && (
-            <span className={`text-base font-bold ${ratingDelta >= 0 ? 'text-green-600 dark:text-green-400' : 'text-[var(--bad)] dark:text-[var(--bad)]'}`}>
-              {ratingDelta >= 0 ? '+' : ''}{ratingDelta}
-            </span>
+        <div className={`nb-panel flex items-center gap-3 py-1.5 px-3 ${isPixel() ? 'fb-rating flex-wrap' : ''}`}>
+          {isPixel() ? (() => {
+            // The new look: the rating as it stands now, in the home page's LED
+            // digits, with the change beside it.
+            const text = `${(playerRd ?? 350) > 200 ? '~' : ''}${Math.round(playerRating)}`;
+            return (
+              <>
+                <span className="fb-rating-label">Your rating</span>
+                <span className="fb-rating-led">
+                  <span className="off">{'8'.repeat(text.length)}</span>
+                  <span className="on">{text}</span>
+                </span>
+                {ratingDelta != null && (
+                  <span className={`fb-rating-delta ${ratingDelta < 0 ? 'neg' : ''}`}>
+                    {ratingDelta >= 0 ? '+' : '\u2212'}{Math.abs(ratingDelta)}
+                  </span>
+                )}
+              </>
+            );
+          })() : (
+            <>
+              <span className="text-base font-semibold text-gray-700 dark:text-gray-200">
+                Your rating: {(playerRd ?? 350) > 200 ? '~' : ''}{Math.round(ratingDelta != null ? playerRating - ratingDelta : playerRating)}
+              </span>
+              {ratingDelta != null && (
+                <span className={`text-base font-bold ${ratingDelta >= 0 ? 'text-green-600 dark:text-green-400' : 'text-[var(--bad)] dark:text-[var(--bad)]'}`}>
+                  {ratingDelta >= 0 ? '+' : ''}{ratingDelta}
+                </span>
+              )}
+            </>
           )}
           {ratedDifficulty && onChangeDifficulty && (
             <select
