@@ -588,7 +588,10 @@ html.px-skin :is(.ps-solve) .ps-answer .ps-line > button.ps-line-on.ps-line-b.nb
 /* html paints what Safari shows outside the page, above the green header:
    green there, so no black strip sits over the sign. body paints the black. */
 html.px-skin:has(.ps-solve) { background: var(--acid) !important; }
-html.px-skin body:has(.ps-solve) { background: var(--ink) !important; }
+/* iPhone Safari takes the colour around its address bar from body, so body
+   is the sign's green; the page wrapper paints the page's own ground. */
+html.px-skin body:has(.ps-solve) { background: var(--acid) !important; }
+html.px-skin .min-h-dvh:has(.ps-solve) { background: var(--ink); }
 /* The header's -12px top margin collapsed out through the sheet and the page
    wrapper, lifting the page 12px and leaving html showing at the bottom. */
 html.px-skin .min-h-dvh:has(.ps-solve) { display: flow-root; }
@@ -635,5 +638,5 @@ html.px-skin .ps-solve select option { background: var(--surface); color: var(--
    bar, past the ends when bouncing) — the sign's green, like the problem page.
    The page itself keeps its white floor on body. */
 html.px-skin:has(.ha) { background: var(--acid) !important; }
-html.px-skin body:has(.ha) { background: var(--surface) !important; }
-html.px-skin .min-h-dvh:has(.ha) { display: flow-root; }
+html.px-skin body:has(.ha) { background: var(--acid) !important; }
+html.px-skin .min-h-dvh:has(.ha) { display: flow-root; background: var(--surface); }
