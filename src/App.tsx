@@ -3576,7 +3576,7 @@ export default function App() {
               )}
 
               {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
-                <ThemeInsightCards insights={themeInsights} />
+                <ThemeInsightCards insights={themeInsights} grouped={ARCADE_HOME} />
               )}
 
               {!ARCADE_HOME && !enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (

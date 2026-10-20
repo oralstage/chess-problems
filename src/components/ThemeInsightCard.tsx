@@ -122,9 +122,11 @@ function firstSentence(text: string): string {
   return end < 0 ? text : text.slice(0, end + 1);
 }
 
-export function ThemeInsightCards({ insights }: { insights: ThemeInsight[] }) {
+export function ThemeInsightCards({ insights, grouped }: { insights: ThemeInsight[]; grouped?: boolean }) {
   if (insights.length === 0) return null;
-  return (
+  // pixel-redesign: one "Theme spotlight" heading over the cards, each card
+  // named by its theme alone.
+  const cards = (
     <>
       {insights.map(ins => (
         /* Closed, showing its first sentence. Three cards with diagrams put a
@@ -137,7 +139,7 @@ export function ThemeInsightCards({ insights }: { insights: ThemeInsight[] }) {
           <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-3">
             <span className="min-w-0">
               <span className="ps-h-inner block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">
-                Theme spotlight · {ins.title}
+                {grouped ? ins.title : <>Theme spotlight · {ins.title}</>}
               </span>
               <span className="mt-1 block text-sm leading-relaxed text-[var(--ink)] group-open:hidden">
                 {firstSentence(ins.text)}
@@ -173,5 +175,12 @@ export function ThemeInsightCards({ insights }: { insights: ThemeInsight[] }) {
         </details>
       ))}
     </>
+  );
+  if (!grouped) return cards;
+  return (
+    <div className="ps-spotlights space-y-3">
+      <h3 className="ps-h-top nb-panel-label text-[0.7rem]">Theme spotlight</h3>
+      {cards}
+    </div>
   );
 }
