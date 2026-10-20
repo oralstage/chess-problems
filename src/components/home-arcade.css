@@ -84,7 +84,9 @@
 .ha-score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--ha-led-line); }
 .ha-score { padding: 16px 12px 18px; display: grid; gap: 8px; border: 0; border-left: 1px solid var(--ha-led-line); background: transparent; text-align: left; cursor: pointer; min-width: 0; }
 .ha-score:first-child { border-left: 0; padding-left: 0; }
-.ha-score-name { font: 400 14px var(--ha-pixel); letter-spacing: 0.05em; color: var(--ha-floor); }
+.ha-score-name { display: flex; align-items: center; gap: 12px; font: 400 clamp(17px, 2.2vw, 22px) var(--ha-pixel); letter-spacing: 0.05em; color: var(--ha-floor); }
+/* The same dot icon as the genre's row on the board below, so the two read as a pair. */
+.ha-score-name .ha-dot-ico { width: 36px; height: 36px; flex: none; }
 .ha-led-num { position: relative; font: 900 clamp(36px, 10vw, 76px) var(--ha-dot); line-height: 1; font-variant-numeric: tabular-nums; }
 .ha-led-num .off { color: var(--ha-led-off); }
 .ha-led-num .on { position: absolute; inset: 0; color: var(--ha-led); }
@@ -94,9 +96,14 @@
 .ha-score { grid-template-rows: auto auto 1fr auto; }
 .ha-score-play { justify-self: start; align-self: end; margin-top: 4px; }
 .ha-score:hover .ha-chip { background: var(--ha-led) !important; color: var(--ha-ink) !important; }
-.ha-review { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; padding: 4px 0; font: 400 15px var(--ha-pixel) !important; color: var(--ha-floor) !important; cursor: pointer; text-align: left; }
+/* Review is laid out like a pool: icon and name, a short line, then how many
+   are due and the same PLAY button, so it reads as something to press. */
+.ha-review { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px; width: 100%; border: 0; background: transparent; padding: 4px 0; font: 400 15px var(--ha-pixel) !important; color: var(--ha-floor) !important; cursor: pointer; text-align: left; }
 .ha-review:disabled { opacity: 0.4; cursor: not-allowed; }
 .ha-review .n { font: 900 26px var(--ha-dot); color: var(--ha-led); }
+.ha-review-text { display: grid; gap: 8px; min-width: 0; }
+.ha-review-due { display: flex; align-items: baseline; gap: 6px; }
+.ha-review:hover:not(:disabled) .ha-chip { background: var(--ha-led) !important; color: var(--ha-ink) !important; }
 
 /* ── Departure board ── */
 .ha-deps { padding-bottom: 48px; }

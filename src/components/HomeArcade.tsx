@@ -191,7 +191,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
               <div className="ha-score-grid">
                 {RATED_POOLS.map(pool => (
                   <button key={pool.genre} type="button" className="ha-score" onClick={() => startPool(pool)}>
-                    <span className="ha-score-name">{pool.name}</span>
+                    <span className="ha-score-name"><DotIcon name={pool.genre} />{pool.name}</span>
                     <LedRating r={ratingsByGenre?.[pool.genre]} />
                     <span className="ha-score-sub">{pool.sub}</span>
                     <span className="ha-chip ha-score-play">PLAY ▶</span>
@@ -200,8 +200,12 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
               </div>
               {reviewTotalCount > 0 && (
                 <button type="button" className="ha-review" onClick={onStartReview} disabled={reviewDueCount === 0}>
-                  <span>REVIEW · PROBLEMS YOU MISSED COME BACK</span>
-                  {reviewDueCount > 0 ? <span className="n">{reviewDueCount}</span> : <span>▶</span>}
+                  <span className="ha-review-text">
+                    <span className="ha-score-name"><DotIcon name="review" />REVIEW</span>
+                    <span className="ha-score-sub">Problems you missed come back</span>
+                  </span>
+                  <span className="ha-review-due"><span className="n">{reviewDueCount}</span><span className="ha-score-sub">due</span></span>
+                  <span className="ha-chip">PLAY ▶</span>
                 </button>
               )}
             </div>
