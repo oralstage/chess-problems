@@ -255,7 +255,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
             {onShowGuide && (
               <button type="button" className="ha-big-link" onClick={onShowGuide}>
                 <span className="t"><DotIcon name="post" on="#0d0d0b" off="rgba(13,13,11,0.14)" />HOW TO SOLVE ▶</span>
-                <span className="s">What #2, h#2 and s#2 ask, in plain words</span>
+                <span className="s">How each genre works</span>
               </button>
             )}
             {onShowThemes && (
