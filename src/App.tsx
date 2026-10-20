@@ -3104,6 +3104,13 @@ export default function App() {
                   </button>
                 )}
               </div>
+              {/* pixel-redesign: the themes belong to the problem, so once it is
+                  solved its tags sit under its own line, without a heading. */}
+              {ARCADE_HOME && !enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
+                <div className="ps-card-tags">
+                  <ThemeTags bare keywords={problem.problem.keywords.filter(k => !isFlagKeyword(k))} />
+                </div>
+              )}
 
               {showProblemList && currentGenre && (
                 <ProblemList
@@ -3564,7 +3571,7 @@ export default function App() {
                   notes={solutionNotes}
                 />
               )}
-              {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
+              {!ARCADE_HOME && !enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
                 <ThemeTags keywords={problem.problem.keywords.filter(k => !isFlagKeyword(k))} />
               )}
 

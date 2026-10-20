@@ -579,3 +579,6 @@ html.px-skin .ps-answer details .nb-plate span.text-xs { font-size: 13px !import
    here has no fill, so it keeps its own colour. */
 html.px-skin :is(.ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .ps-answer .ps-line > button.ps-line-on.ps-line-w.nb-key:not(.fixed *) { color: var(--px-led) !important; }
 html.px-skin :is(.ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .ps-answer .ps-line > button.ps-line-on.ps-line-b.nb-key:not(.fixed *) { color: rgba(233, 234, 226, 0.75) !important; }
+/* With the theme tags moved up beside the problem, Theme spotlight stands on
+   its own at the bottom: a section heading, the size of Solution. */
+html.px-skin .ps-results > :not(.ps-answer) .ps-h-inner { font-size: 26px !important; line-height: 1.15; letter-spacing: 0.04em; }

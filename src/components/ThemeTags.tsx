@@ -3,6 +3,8 @@ import { findTheme } from '../data/themes';
 
 interface ThemeTagsProps {
   keywords: string[];
+  /** pixel-redesign: the tags alone, under the problem's own line, no heading. */
+  bare?: boolean;
 }
 
 /**
@@ -14,7 +16,7 @@ interface ThemeTagsProps {
  * appears above the board when a problem is solved pushes the board down at
  * the exact moment the reader is looking at it.
  */
-export function ThemeTags({ keywords }: ThemeTagsProps) {
+export function ThemeTags({ keywords, bare }: ThemeTagsProps) {
   const [expandedTag, setExpandedTag] = useState<string | null>(null);
 
   if (keywords.length === 0) return null;
@@ -24,7 +26,7 @@ export function ThemeTags({ keywords }: ThemeTagsProps) {
       {/* Same heading as Solution: the tags sit directly under the button row
           and wear the same outlined pill, so without a break between them the
           two read as one continuous strip of controls. */}
-      <h3 className="ps-h-top nb-panel-label text-[0.7rem]">Themes</h3>
+      {!bare && <h3 className="ps-h-top nb-panel-label text-[0.7rem]">Themes</h3>}
       <div className="ps-theme-chips flex flex-wrap gap-1">
         {keywords.map(kw => {
           const theme = findTheme(kw);
