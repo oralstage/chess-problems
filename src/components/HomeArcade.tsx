@@ -261,7 +261,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
             {onShowThemes && (
               <button type="button" className="ha-big-link" onClick={onShowThemes}>
                 <span className="t"><DotIcon name="bulb" on="#0d0d0b" off="rgba(13,13,11,0.14)" />THEMES ▶</span>
-                <span className="s">Battery, zugzwang, Grimshaw and other tricks, with boards</span>
+                <span className="s">The ideas behind problems</span>
               </button>
             )}
             <a className="ha-big-link" href="https://www.amazon.com/dp/B0GV27N3RM" target="_blank" rel="noopener noreferrer">
