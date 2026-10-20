@@ -656,3 +656,14 @@ html.px-skin .ps-tool[aria-pressed] .ha-dot-ico { width: 22px !important; height
 /* Bookmarked: the dots grow to fill their cells, so the star reads as a solid
    yellow shape instead of a dim scatter. */
 html.px-skin .ps-tool.ps-tool-on .ha-dot-ico circle { r: 0.5px; }
+
+/* Toasts sit on the black page now: a 2px rim so they do not merge into it.
+   Square corners (the rim would be cut by the stepped clip). */
+html.px-skin .ps-toast {
+  clip-path: none !important;
+  border: 2px solid var(--px-led) !important;
+}
+html.px-skin .ps-toast-err {
+  clip-path: none !important;
+  border: 2px solid var(--surface) !important;
+}
