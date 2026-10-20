@@ -583,8 +583,14 @@ html.px-skin :is(.ps-solve) .ps-answer .ps-line > button.ps-line-on.ps-line-b.nb
 /* The whole problem page on the black ground, not only the part after the
    solve: one surface from the header down, as on chess.com. The rules above
    that used to cover the black band now cover all of .ps-solve. */
-html.px-skin:has(.ps-solve), html.px-skin body:has(.ps-solve) { background: var(--ink) !important; }
-html.px-skin .nb-sheet:has(.ps-solve) { background: var(--ink) !important; border-color: var(--ink) !important; box-shadow: none !important; }
+/* html paints what Safari shows outside the page, above the green header:
+   green there, so no black strip sits over the sign. body paints the black. */
+html.px-skin:has(.ps-solve) { background: var(--acid) !important; }
+html.px-skin body:has(.ps-solve) { background: var(--ink) !important; }
+/* The header's -12px top margin collapsed out through the sheet and the page
+   wrapper, lifting the page 12px and leaving html showing at the bottom. */
+html.px-skin .min-h-dvh:has(.ps-solve) { display: flow-root; }
+html.px-skin .nb-sheet:has(.ps-solve) { background: var(--ink) !important; border-color: var(--ink) !important; box-shadow: none !important; margin-top: 0 !important; margin-bottom: 0 !important; }
 html.px-skin .ps-solve .ps-board { background: var(--ink) !important; }
 html.px-skin .ps-solve { color: var(--px-dark-text); }
 /* On the black ground the playback buttons are white squares, like the other
