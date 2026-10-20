@@ -1560,6 +1560,15 @@ function mirrorKindFrom(modLine: string): 'mirrorH' | 'mirrorV' | 'diagA1H8' | '
   const pair = [a, b].sort().join('');
   return pair === 'a1h8' ? 'diagA8H1' : pair === 'a8h1' ? 'diagA1H8' : 'mirrorH';
 }
+/** "PolishType" — every piece changes colour where it stands. */
+const TWIN_POLISH_RE = /\bpolish\s*type\b/i;
+
+function swapColours(fen: string): string {
+  const parts = fen.split(' ');
+  const board = parts[0].replace(/[a-z]/gi, ch => (ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase()));
+  return `${board} ${parts[1] || 'w'} - - 0 1`;
+}
+
 /** "{h#2}" — a twin that also changes the stipulation. */
 const TWIN_STIP_RE = /\{\s*([a-z]*[#=]\d*)\s*\}/i;
 
@@ -1607,6 +1616,7 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
       TWIN_GEO_RE.test(firstLine)
       || TWIN_SHIFT_RE.test(firstLine)
       || TWIN_SQ_EQ_RE.test(firstLine)
+      || TWIN_POLISH_RE.test(firstLine)
       || TWIN_STIP_RE.test(firstLine)
       || new RegExp(`${PIECE_TAG}[a-h][1-8]\\s*<?-{1,2}>|^-\\s*${PIECE_TAG}[a-h][1-8]|^\\+[bw][KQRBSP][a-h]|^${PIECE_TAG}\\s*-{1,2}>\\s*[a-h][1-8]`, 'i').test(firstLine)
       || /^[bw][KQRBSP][a-h][1-8](?:\s+[bw][KQRBSP][a-h][1-8])*$/.test(firstLine)
@@ -1655,6 +1665,7 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
     if (shift) fen = shiftBoard(fen, shift[1].toLowerCase(), shift[2].toLowerCase());
     const eq = twin.modLine.match(TWIN_SQ_EQ_RE);
     if (eq) fen = boardBySquares(fen, eq[1].toLowerCase(), eq[2].toLowerCase());
+    if (TWIN_POLISH_RE.test(twin.modLine)) fen = swapColours(fen);
     const mods = parseTwinMods(twin.modLine);
     if (mods.length > 0) fen = applyTwinMods(fen, mods);
     prevFen = fen;
