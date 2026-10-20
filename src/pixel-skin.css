@@ -687,3 +687,12 @@ html.px-skin .ps-answer div:has(> .ps-line) {
   background: #161a12;
   padding: 10px 14px 12px;
 }
+
+/* The selected twin chip: green fill. On the black ground it had lost its fill
+   and kept black text, so "a)" vanished. */
+html.px-skin .ps-solve .nb-chip.nb-btn-key:not(.fixed *),
+html.px-skin :is(.ps-solve) :is(.nb-chip.nb-btn-key):not(.fixed, .fixed *) {
+  background: var(--acid) !important;
+  color: var(--ink) !important;
+  border-color: var(--acid) !important;
+}
