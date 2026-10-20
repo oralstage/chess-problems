@@ -555,3 +555,27 @@ html.px-skin .ps-theme-chips > * { font-size: 15px !important; padding: 5px 10px
 /* The answer comes first on the black band; one thin line where it ends and
    the themes begin. */
 html.px-skin .ps-results > .ps-answer + * { border-top: 1px solid rgba(166, 227, 107, 0.35); padding-top: 18px; }
+
+/* The solution line is written like the variations under it — no boxes, White's
+   moves green, Black's grey italic — and large, because it is the answer. The
+   move shown on the board is underlined instead of filled. */
+html.px-skin .ps-answer .ps-line { gap: 4px 12px !important; }
+html.px-skin .ps-answer .ps-line > button.ps-line-w,
+html.px-skin .ps-answer .ps-line > button.ps-line-b {
+  border: 0 !important; background: transparent !important; padding: 0 !important;
+  font-size: 22px !important; line-height: 1.3; letter-spacing: 0.02em;
+  color: var(--px-led) !important; font-style: normal;
+}
+html.px-skin .ps-answer .ps-line > button.ps-line-b { color: rgba(233, 234, 226, 0.6) !important; font-style: italic; }
+html.px-skin .ps-answer .ps-line > button.ps-line-on {
+  text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px;
+  text-decoration-color: var(--px-led);
+}
+html.px-skin .ps-answer .ps-line > button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+/* Key variations and Tries: the moves a size up from 14px. */
+html.px-skin .ps-answer details .nb-plate button { font-size: 16px !important; }
+html.px-skin .ps-answer details .nb-plate span.text-xs { font-size: 13px !important; }
+/* The band's rule turns .nb-key text black for green fills; the current move
+   here has no fill, so it keeps its own colour. */
+html.px-skin :is(.ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .ps-answer .ps-line > button.ps-line-on.ps-line-w.nb-key:not(.fixed *) { color: var(--px-led) !important; }
+html.px-skin :is(.ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .ps-answer .ps-line > button.ps-line-on.ps-line-b.nb-key:not(.fixed *) { color: rgba(233, 234, 226, 0.75) !important; }

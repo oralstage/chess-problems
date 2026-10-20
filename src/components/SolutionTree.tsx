@@ -582,14 +582,14 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
       {/* Main line playback */}
       {positions.length > 1 && (
         <div className="space-y-2">
-          <div className="flex items-center gap-1 flex-wrap text-sm">
+          <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
             {/* Number from who actually moves first in THIS line: the
                 White-first half of a duplex helpmate starts with White. */}
             {mainLine.map((node, i, line) => (
               <button
                 key={i}
                 onClick={() => onGoTo(i)}
-                className={`rounded-full px-2 py-0.5 text-xs transition-colors ${
+                className={`rounded-full px-2 py-0.5 text-xs transition-colors ${node.color === 'w' ? 'ps-line-w' : 'ps-line-b'} ${!exploring && i === moveIndex ? 'ps-line-on' : ''} ${
                   !exploring && i === moveIndex
                     ? 'nb-key border-2 border-[var(--ink)]'
                     : node.color === 'w'
