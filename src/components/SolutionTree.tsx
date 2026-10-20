@@ -551,7 +551,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2">
-          <h3 className="nb-panel-label text-[0.7rem]">Solution</h3>
+          <h3 className="ps-h-answer nb-panel-label text-[0.7rem]">Solution</h3>
           {isCooked && (
             <span
               className="nb-chip px-2.5 py-0.5 text-xs bg-[var(--bad-bg)] text-[var(--bad)]"
@@ -610,7 +610,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
       {/* Plain solutions (helpmate-style: no key/try markers) */}
       {plainSolutions.length > 0 && (
         <details className="text-xs" open>
-          <summary className="cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
+          <summary className="ps-h-answer cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
             {duplexLines.length > 0 && duplex ? `Black to play (${plainSolutions.length})` : `Solutions (${plainSolutions.length})`}
           </summary>
           <div className="nb-plate nb-shadow-room mt-2 text-sm p-3 space-y-1">
@@ -629,7 +629,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
 
       {duplexLines.length > 0 && (
         <details className="text-xs" open>
-          <summary className="cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
+          <summary className="ps-h-answer cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
             {duplex
               ? `White to play (${duplexLines.length}) — Black and White mate the white king`
               : `Set play (${duplexLines.length}) — if White were to move first`}
@@ -650,7 +650,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
 
       {setPlayLines.length > 0 && (
         <details className="text-xs" open>
-          <summary className="cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
+          <summary className="ps-h-answer cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
             {`Set play (${setPlayLines.length}) — if ${firstColor === 'w' ? 'Black' : 'White'} were to move first`}
           </summary>
           <div className="nb-plate nb-shadow-room mt-2 text-sm p-3 space-y-1">
@@ -682,7 +682,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
         <details className="group nb-plate nb-shadow-room p-3" style={{ background: 'var(--card-help)' }}>
           <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-3">
             <span className="min-w-0">
-              <span className="block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">
+              <span className="ps-h-sub block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">
                 Commentary · alpha
               </span>
               <span className="mt-1 block text-sm leading-relaxed text-[var(--ink)] group-open:hidden">
@@ -709,7 +709,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
       {/* Key variations (all defenses after the key move) */}
       {keyVariations.length > 0 && keyVariations.some(v => countLeaves([v.rootNode]) > 1) && (
         <details className="text-xs" open>
-          <summary className="cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
+          <summary className="ps-h-answer cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
             Key variations
           </summary>
           <div className="nb-plate nb-shadow-room mt-2 text-sm p-3 space-y-1">
@@ -730,7 +730,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
       {/* Tries */}
       {tryVariations.length > 0 && (
         <details className="text-xs" open>
-          <summary className="cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
+          <summary className="ps-h-answer cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
             Tries ({tryVariations.length})
           </summary>
           <div className="nb-plate nb-shadow-room mt-2 text-sm p-3 space-y-2">

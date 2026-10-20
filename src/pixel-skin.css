@@ -543,3 +543,9 @@ html.px-skin .ps-modal-head :is(h2, h3) {
   text-transform: uppercase;
   color: var(--ink) !important;
 }
+
+/* Section headings after the solve. The answer (Solution, Key variations,
+   Tries) is the largest so it can be found; Themes, Theme spotlight and
+   Commentary one step down. They were all 12px, smaller than the text. */
+html.px-skin .ps-h-answer { font-size: 22px !important; line-height: 1.2; letter-spacing: 0.04em; }
+html.px-skin .ps-h-sub { font-size: 17px !important; line-height: 1.2; }
