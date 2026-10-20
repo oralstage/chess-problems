@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
-  <meta name="theme-color" content="#93ab6a" />
+  <meta name="theme-color" content="#779952" />
   <meta property="og:title" content="Licences — Chess Problems" />
   <meta property="og:description" content="Open-source licences and corresponding source for the software this site runs on." />
   <meta property="og:image" content="https://arcade.chessproblem.org/og-image.png" />
@@ -17,99 +17,80 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
+    /* The site's look (pixel-redesign): a green sign across the top with the page
+       name in pixel type, then the white floor. Black, white and the board green;
+       square corners, no shadows. Running text in Geist, headings in Geist Pixel. */
     :root {
-      --sq-a: #93ab6a;
-      --sq-b: #90a867;
-      --check: 128px;
-      --surface: #fffdf2;
-      --ink: #171d10;
-      --muted: #3b4433;
-      --faint: #667254;
-      --acid: #ffb020;
-      --card-direct: #dfe8cd;
-      --card-help: #cfe0ee;
-      --card-self: #f2ddb4;
-      --card-study: #eecdd6;
-      --card-retro: #dccfea;
-      --soft: 3px 3px 0 var(--ink);
-      --hard: 5px 5px 0 var(--ink);
-      --hard-lg: 8px 8px 0 var(--ink);
+      --sign: #779952;
+      --ink: #0d0d0b;
+      --floor: #fafaf6;
+      --muted: #3d3d37;
+      --grey: #6e6e66;
+      --rule: #d6d6cc;
+      --pixel: 'Geist Pixel', 'Geist Mono', ui-monospace, monospace;
+      --body: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
     }
-    * { box-sizing: border-box; }
-    html { background: var(--sq-a); }
+    * { box-sizing: border-box; border-radius: 0; }
+    html { background: var(--floor); }
     body {
-      margin: 0;
-      color: var(--ink);
-      background-color: var(--sq-a);
-      background-image:
-        linear-gradient(45deg, var(--sq-b) 25%, transparent 25%, transparent 75%, var(--sq-b) 75%),
-        linear-gradient(45deg, var(--sq-b) 25%, transparent 25%, transparent 75%, var(--sq-b) 75%);
-      background-size: var(--check) var(--check);
-      background-position: 0 0, calc(var(--check) / 2) calc(var(--check) / 2);
-      background-attachment: fixed;
-      font-family: 'Baloo 2', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: 17px;
-      line-height: 1.55;
+      margin: 0; color: var(--ink); background: var(--floor);
+      font-family: var(--body); font-size: 16px; line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
-    .card {
-      background: var(--surface); border: 3px solid var(--ink); border-radius: 26px;
-      box-shadow: var(--hard-lg); padding: 1.6rem 1.5rem 2rem; margin-top: 1.2rem;
-    }
-    @media (min-width: 640px) { .card { padding: 2.2rem 2.4rem 2.6rem; } }
-    a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-    a:hover { background: var(--acid); text-decoration: none; }
+    .wrap { max-width: 44rem; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+    .sign { background: var(--sign); color: var(--ink); }
+    .sign .wrap { padding-top: 14px; padding-bottom: 22px; }
     .back {
-      display: inline-flex; align-items: center; gap: .4rem;
-      border: 3px solid var(--ink); border-radius: 999px; background: var(--surface);
-      padding: .3rem 1rem .3rem .8rem; font-weight: 700; font-size: .95rem;
-      text-decoration: none; box-shadow: var(--soft);
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--ink); color: var(--floor); text-decoration: none;
+      font-family: var(--pixel); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+      padding: 7px 12px;
     }
-    .back:hover { background: var(--acid); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
-    h1 { font-size: 2.4rem; line-height: 1.1; font-weight: 800; margin: 1.6rem 0 .4rem; letter-spacing: -.01em; }
-    .lede { font-size: 1.15rem; color: var(--muted); font-weight: 500; margin: 0 0 2rem; }
+    .back:hover { background: #26261f; color: var(--floor); }
+    h1 {
+      font-family: var(--pixel); font-weight: 400; text-transform: uppercase;
+      font-size: clamp(30px, 7vw, 48px); line-height: 1.02; margin: 18px 0 0; letter-spacing: 0;
+    }
+    main { padding-bottom: 4rem; }
+    .card { padding-top: 1.6rem; }
+    a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { background: var(--sign); text-decoration: none; }
+    .lede { font-size: 1.12rem; color: var(--muted); margin: 0 0 2rem; }
     h2 {
-      font-size: 1.05rem; text-transform: uppercase; letter-spacing: .08em;
-      font-weight: 800; margin: 2.4rem 0 .6rem; padding-bottom: .3rem;
-      border-bottom: 3px solid var(--ink);
+      font-family: var(--pixel); font-weight: 400; text-transform: uppercase;
+      font-size: 22px; letter-spacing: .04em; line-height: 1.2;
+      margin: 2.6rem 0 .7rem; padding-bottom: .45rem; border-bottom: 2px solid var(--ink);
     }
     p { margin: .7rem 0; }
     ul { padding-left: 1.2rem; margin: .5rem 0; }
     li { margin: .35rem 0; }
-    code, .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; font-size: .92em; }
-    .genres { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .7rem; margin: 1rem 0; padding: 0; list-style: none; }
-    .genres li {
-      border: 3px solid var(--ink); border-radius: 18px; padding: .7rem .9rem;
-      box-shadow: var(--soft); margin: 0;
-    }
-    .genres b { display: block; font-size: 1.05rem; }
-    .genres small { color: var(--muted); font-weight: 600; }
-    .g-direct { background: var(--card-direct); }
-    .g-help { background: var(--card-help); }
-    .g-self { background: var(--card-self); }
-    .g-study { background: var(--card-study); }
-    .g-retro { background: var(--card-retro); }
-    .note {
-      border: 3px solid var(--ink); border-radius: 18px; background: #fff;
-      padding: .9rem 1.1rem; box-shadow: var(--hard); margin: 1.4rem 0;
-    }
-    footer { margin-top: 3rem; padding-top: 1rem; border-top: 3px solid var(--ink); font-size: .85rem; color: var(--muted); font-weight: 600; }
+    b, strong { font-weight: 700; }
+    code, .mono { font-family: var(--mono); font-size: .9em; }
+    .genres { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 8px; margin: 1rem 0; padding: 0; list-style: none; }
+    .genres li { border: 1px solid var(--ink); border-left: 6px solid var(--sign); padding: .7rem .9rem; margin: 0; background: #fff; }
+    .genres b { display: block; font-family: var(--pixel); font-weight: 400; text-transform: uppercase; font-size: 1rem; letter-spacing: .03em; }
+    .genres small { color: var(--grey); font-size: .85rem; }
+    .note { background: var(--ink); color: var(--floor); padding: 1rem 1.2rem; margin: 1.6rem 0; }
+    .note a { color: var(--floor); }
+    .note a:hover { color: var(--ink); }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .85rem; color: var(--grey); }
     dl { margin: .6rem 0 0; }
-    dt { font-weight: 800; margin-top: .6rem; }
-    dd { margin: .1rem 0 0 0; color: var(--muted); }
+    dt { font-family: var(--pixel); text-transform: uppercase; font-size: 14px; letter-spacing: .05em; color: var(--sign); margin-top: .9rem; }
+    dd { margin: .15rem 0 0 0; color: var(--muted); }
     dd code { color: var(--ink); }
   </style>
   <script defer src="https://stats.chessproblem.org/cp.js" data-website-id="c6d2e472-1454-4710-be79-598e23355e7d" data-domains="arcade.chessproblem.org"></script>
 </head>
 <body>
-<main>
+<header class="sign"><div class="wrap">
   <a class="back" href="/">&larr; Back to the site</a>
-
-  <article class="card">
   <h1>Licences &amp; corresponding source</h1>
+</div></header>
+<main class="wrap">
+  <article class="card">
   <p class="lede">
     Everything this site runs on in your browser is open-source software. The chess engine is distributed
     unmodified; its corresponding source is available from the upstream repositories linked below.
@@ -238,7 +219,7 @@
 
   <h2>Fonts</h2>
   <p>
-    Baloo 2, Inter and IBM Plex Mono are served by Google Fonts under the
+    Geist, Geist Pixel, Geist Mono, Doto, Baloo 2, Inter and IBM Plex Mono are served by Google Fonts under the
     <a href="https://openfontlicense.org" rel="noopener">SIL Open Font License 1.1</a>. They are not redistributed by this site.
   </p>
 
