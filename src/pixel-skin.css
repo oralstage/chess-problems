@@ -621,3 +621,12 @@ html.px-skin .fb-solve-row > div { display: contents; }
 html.px-skin .fb-solve-row .ml-auto { margin-left: 0; }
 html.px-skin :is(.fb-solve-row, .fb-done-row) > :is(button, a),
 html.px-skin :is(.fb-solve-row, .fb-done-row) > div > :is(button, a) { flex: 1 1 auto; justify-content: center; text-align: center; }
+
+/* Form controls on the black ground (the Rated difficulty select): outlined
+   in white with light text; the open list keeps dark text on white. */
+html.px-skin .ps-solve :is(select, input):not(.fixed *) {
+  background-color: transparent !important;
+  color: var(--px-dark-text) !important;
+  border: 1px solid rgba(233, 234, 226, 0.55) !important;
+}
+html.px-skin .ps-solve select option { background: var(--surface); color: var(--ink); }
