@@ -10,6 +10,8 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.classList.remove('dark');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', '#93ab6a');
+    // pixel-redesign: the sign's green, so the browser's own bar matches it.
+    const pixel = document.documentElement.classList.contains('px-skin');
+    if (meta) meta.setAttribute('content', pixel ? '#779952' : '#93ab6a');
   }, []);
 }

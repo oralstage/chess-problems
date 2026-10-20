@@ -630,3 +630,10 @@ html.px-skin .ps-solve :is(select, input):not(.fixed *) {
   border: 1px solid rgba(233, 234, 226, 0.55) !important;
 }
 html.px-skin .ps-solve select option { background: var(--surface); color: var(--ink); }
+
+/* Home: html paints what the browser shows around the page (under the address
+   bar, past the ends when bouncing) — the sign's green, like the problem page.
+   The page itself keeps its white floor on body. */
+html.px-skin:has(.ha) { background: var(--acid) !important; }
+html.px-skin body:has(.ha) { background: var(--surface) !important; }
+html.px-skin .min-h-dvh:has(.ha) { display: flow-root; }
