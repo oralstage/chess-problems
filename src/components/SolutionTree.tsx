@@ -747,7 +747,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
                 />
                 {/* Refutation on separate line — applies to the whole try, not just the last variation */}
                 {v.refutation && (
-                  <div className="flex items-baseline gap-1 ml-4 text-[var(--bad)] dark:text-[var(--bad)]">
+                  <div className="ps-refute flex items-baseline gap-1 ml-4 text-[var(--bad)] dark:text-[var(--bad)]">
                     <span className="text-xs font-medium shrink-0">↳ but</span>
                     <BranchView
                       node={v.refutation.node}

@@ -500,3 +500,10 @@ html.px-skin .ps-tool-stats span.absolute {
   padding: 0 !important; background: transparent !important; color: inherit !important; border: 0 !important;
   font-size: 13px !important;
 }
+
+/* The refuting move in Tries stands out from the defences around it: bold.
+   Geist Pixel has one weight, so the stroke does the thickening. */
+html.px-skin .ps-refute :is(button, span):not(.shrink-0) {
+  font-weight: 700 !important;
+  -webkit-text-stroke: 0.6px currentColor;
+}
