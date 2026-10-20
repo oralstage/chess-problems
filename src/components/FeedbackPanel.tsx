@@ -320,7 +320,7 @@ export function FeedbackPanel({
 
       {/* Solving state */}
       {status === 'solving' && (
-        <div className="flex items-center gap-2">
+        <div className="fb-solve-row flex items-center gap-2">
           {solutionLoading && (
             <span className="text-xs text-gray-400 dark:text-gray-500 animate-pulse">Loading...</span>
           )}

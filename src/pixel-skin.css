@@ -326,31 +326,31 @@ html.px-skin .ps-solve-wide > .ps-top { padding-bottom: 6px; }
 html.px-skin .ps-solve-wide > .ps-rest { margin-top: 0 !important; padding-top: 10px; align-self: stretch; }
 
 /* Type and objects inside the band */
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) {
+html.px-skin :is(.ps-solve) {
   color: var(--px-dark-text);
 }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(:where(*)):not(.fixed, .fixed *) { color: inherit; }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+html.px-skin :is(.ps-solve) :is(:where(*)):not(.fixed, .fixed *) { color: inherit; }
+html.px-skin :is(.ps-solve)
   :is(:is(.nb-key, .nb-btn-key, .rounded-full.nb-key)):not(.fixed, .fixed *) { color: var(--ink) !important; }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-btn:not(.nb-btn-key)):not(.fixed, .fixed *) {
+html.px-skin :is(.ps-solve) :is(.nb-btn:not(.nb-btn-key)):not(.fixed, .fixed *) {
   background: #26281f !important; color: var(--px-dark-text) !important;
 }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+html.px-skin :is(.ps-solve)
   :is(:is(details.nb-plate, div.nb-plate, pre.nb-plate, .nb-panel)):not(.fixed, .fixed *) {
   background: transparent !important;
   border: 0; border-top: 1px solid var(--px-led-line);
   border-radius: 0; box-shadow: none;
   padding-left: 0; padding-right: 0;
 }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(div.nb-plate):not(.fixed, .fixed *) { font-family: 'Geist Mono', ui-monospace, monospace; }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(div.nb-plate :is(.font-extrabold, .font-bold)):not(.fixed, .fixed *) { color: var(--px-led); }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.italic):not(.fixed, .fixed *) { color: rgba(233, 234, 226, 0.6); }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.bg-cp-primary):not(.fixed, .fixed *) { background: var(--px-led) !important; color: var(--ink) !important; }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-chip):not(.fixed, .fixed *) {
+html.px-skin :is(.ps-solve) :is(div.nb-plate):not(.fixed, .fixed *) { font-family: 'Geist Mono', ui-monospace, monospace; }
+html.px-skin :is(.ps-solve) :is(div.nb-plate :is(.font-extrabold, .font-bold)):not(.fixed, .fixed *) { color: var(--px-led); }
+html.px-skin :is(.ps-solve) :is(.italic):not(.fixed, .fixed *) { color: rgba(233, 234, 226, 0.6); }
+html.px-skin :is(.ps-solve) :is(.bg-cp-primary):not(.fixed, .fixed *) { background: var(--px-led) !important; color: var(--ink) !important; }
+html.px-skin :is(.ps-solve) :is(.nb-chip):not(.fixed, .fixed *) {
   background: transparent; border: 1px solid rgba(233, 234, 226, 0.45);
 }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-chip:hover):not(.fixed, .fixed *) { background: var(--px-led); color: var(--ink); }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-icon:hover:not(:disabled)):not(.fixed, .fixed *) { background: rgba(233, 234, 226, 0.1); }
+html.px-skin :is(.ps-solve) :is(.nb-chip:hover):not(.fixed, .fixed *) { background: var(--px-led); color: var(--ink); }
+html.px-skin :is(.ps-solve) :is(.nb-icon:hover:not(:disabled)):not(.fixed, .fixed *) { background: rgba(233, 234, 226, 0.1); }
 html.px-skin .ps-rest summary.underline { color: inherit; }
 html.px-skin .ps-rest details.nb-plate summary .uppercase {
   display: inline-block; background: var(--px-led); color: var(--ink) !important;
@@ -369,7 +369,7 @@ html.px-skin :is(.font-semibold, .font-bold, .font-extrabold, .font-black) {
 /* Selected chip: ink, readable (the surface fill above was hiding its label). */
 html.px-skin .nb-chip.nb-chip-on,
 html.px-skin .nb-chip.nb-chip-on:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) :is(.nb-chip.nb-chip-on):not(.fixed, .fixed *) { background: var(--px-led); color: var(--ink); border-color: var(--px-led); }
+html.px-skin :is(.ps-solve) :is(.nb-chip.nb-chip-on):not(.fixed, .fixed *) { background: var(--px-led); color: var(--ink); border-color: var(--px-led); }
 
 /* Tiles and swatches square. */
 html.px-skin .nb-tile { border-radius: 0; }
@@ -377,7 +377,7 @@ html.px-skin .nb-swatch { border-radius: 0; border-width: 1px; }
 
 /* Light boxes that open inside the black band (a theme's description, notes)
    go dark with it instead of carrying white text on white. */
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+html.px-skin :is(.ps-solve)
   :is([class*="bg-[var(--surface"], [class*="bg-white"], [class*="bg-gray"]):not(.fixed, .fixed *) {
   background: transparent !important;
   border: 1px solid var(--px-led-line);
@@ -467,19 +467,19 @@ html.px-skin :is(.nb-panel-label, .nb-label-key, .ps-rest details.nb-plate summa
   border: 0 !important;
   letter-spacing: 0.08em;
 }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+html.px-skin :is(.ps-solve)
   :is(.nb-panel-label, .nb-label-key, details.nb-plate summary .uppercase):not(.fixed, .fixed *) { color: var(--px-led) !important; }
 html.px-skin .pc-card .rounded-full {
   background: transparent !important;
   color: inherit !important;
   border: 1px solid currentColor !important;
 }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+html.px-skin :is(.ps-solve)
   .nb-btn:not(.nb-btn-key):not(.fixed *) {
   background: var(--surface) !important;
   color: var(--ink) !important;
 }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results)
+html.px-skin :is(.ps-solve)
   .nb-btn:not(.nb-btn-key):not(.fixed *):hover:not(:disabled) { background: #dfe1d6 !important; }
 /* PC: the board stays in view while the right-hand column scrolls. Sticky
    needs no overflow clip on its ancestors, and the sheet had overflow-hidden. */
@@ -525,7 +525,7 @@ html.px-skin .fb-done-row .ml-auto { margin-left: 0; }
 /* While solving, Next is not the thing to press: same fill as the other buttons. */
 html.px-skin .fb-solving-nav .nb-btn.nb-btn-key { background: var(--ink) !important; color: var(--surface) !important; }
 html.px-skin .fb-solving-nav .nb-btn.nb-btn-key:hover:not(:disabled) { background: #26261f !important; }
-html.px-skin :is(.ps-solve-wide > .ps-top, .ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .fb-solving-nav .nb-btn.nb-btn-key { background: var(--surface) !important; color: var(--ink) !important; }
+html.px-skin :is(.ps-solve) .fb-solving-nav .nb-btn.nb-btn-key { background: var(--surface) !important; color: var(--ink) !important; }
 
 /* Menu, Info, Stats and Sync open with the same green sign as the pages, the
    name in large pixel type and the black square Close. */
@@ -577,5 +577,39 @@ html.px-skin .ps-answer details .nb-plate button { font-size: 16px !important; }
 html.px-skin .ps-answer details .nb-plate span.text-xs { font-size: 13px !important; }
 /* The band's rule turns .nb-key text black for green fills; the current move
    here has no fill, so it keeps its own colour. */
-html.px-skin :is(.ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .ps-answer .ps-line > button.ps-line-on.ps-line-w.nb-key:not(.fixed *) { color: var(--px-led) !important; }
-html.px-skin :is(.ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .ps-answer .ps-line > button.ps-line-on.ps-line-b.nb-key:not(.fixed *) { color: rgba(233, 234, 226, 0.75) !important; }
+html.px-skin :is(.ps-solve) .ps-answer .ps-line > button.ps-line-on.ps-line-w.nb-key:not(.fixed *) { color: var(--px-led) !important; }
+html.px-skin :is(.ps-solve) .ps-answer .ps-line > button.ps-line-on.ps-line-b.nb-key:not(.fixed *) { color: rgba(233, 234, 226, 0.75) !important; }
+
+/* The whole problem page on the black ground, not only the part after the
+   solve: one surface from the header down, as on chess.com. The rules above
+   that used to cover the black band now cover all of .ps-solve. */
+html.px-skin:has(.ps-solve), html.px-skin body:has(.ps-solve) { background: var(--ink) !important; }
+html.px-skin .nb-sheet:has(.ps-solve) { background: var(--ink) !important; border-color: var(--ink) !important; box-shadow: none !important; }
+html.px-skin .ps-solve .ps-board { background: var(--ink) !important; }
+html.px-skin .ps-solve { color: var(--px-dark-text); }
+/* On the black ground the playback buttons are white squares, like the other
+   buttons there, and the move counter is light. */
+html.px-skin .ps-solve .ps-playback button { background: var(--surface) !important; color: var(--ink) !important; }
+html.px-skin .ps-solve .ps-playback button:hover:not(:disabled) { background: #dfe1d6 !important; }
+html.px-skin .ps-solve .ps-playback button:disabled { opacity: 0.35; }
+html.px-skin .ps-solve .ps-playback > span { color: var(--px-dark-text) !important; }
+/* Bookmark star on the current (green) tile of the problem list. */
+html.px-skin .nb-tile-current .text-\[var\(--acid\)\] { color: var(--ink) !important; }
+/* The board's wrapper picked up the band's line colour for its border. */
+html.px-skin .ps-solve .ps-board { border: 0 !important; }
+
+/* Buttons under the board: outlined in white on the black ground, the one to
+   press next keeps the green fill. One row that wraps, each row filling the
+   width, instead of white blocks of every size. */
+html.px-skin .ps-solve .fb-panel .nb-btn:not(.nb-btn-key):not(.fixed *) {
+  background: transparent !important;
+  color: var(--px-dark-text) !important;
+  box-shadow: inset 0 0 0 1px rgba(233, 234, 226, 0.55) !important;
+}
+html.px-skin .ps-solve .fb-panel .nb-btn:not(.nb-btn-key):not(.fixed *):hover:not(:disabled) { background: #1f211a !important; }
+html.px-skin .ps-solve .fb-solving-nav .nb-btn.nb-btn-key { background: transparent !important; color: var(--px-dark-text) !important; box-shadow: inset 0 0 0 1px rgba(233, 234, 226, 0.55) !important; }
+html.px-skin .fb-solve-row { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+html.px-skin .fb-solve-row > div { display: contents; }
+html.px-skin .fb-solve-row .ml-auto { margin-left: 0; }
+html.px-skin :is(.fb-solve-row, .fb-done-row) > :is(button, a),
+html.px-skin :is(.fb-solve-row, .fb-done-row) > div > :is(button, a) { flex: 1 1 auto; justify-content: center; text-align: center; }
