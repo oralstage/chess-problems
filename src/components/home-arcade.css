@@ -110,7 +110,7 @@
 .ha-deps .ha-wrap { display: grid; gap: 16px; }
 /* ALL PROBLEMS: one row per genre, two columns on PC. */
 .ha-deps .ha-panel { display: grid; }
-@media (min-width: 900px) { .ha-deps .ha-panel { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+@media (min-width: 1024px) { .ha-deps .ha-panel { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
 .ha-grp { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid rgba(166, 227, 107, 0.12); background: transparent; color: var(--ha-led) !important; text-align: left; text-decoration: none; }
 .ha-grp:last-child { border-bottom: 0; }
 :is(button, a).ha-grp { cursor: pointer; }
