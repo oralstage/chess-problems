@@ -172,17 +172,6 @@ export function GuidePage({ onClose, focus, fromTutorial, onOpenCategory }: Guid
   return (
     <div className="nb-ground fixed inset-0 z-50 flex flex-col overflow-hidden">
       <div className="flex-1 flex flex-col p-4 max-w-2xl mx-auto w-full min-h-0">
-        {fromTutorial && (
-          <button
-            onClick={onClose}
-            className="nb-btn shrink-0 self-start mb-2 flex items-center gap-1.5 px-3 py-1 text-xs"
-          >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            Back to the problem
-          </button>
-        )}
 
         <div className="flex items-center justify-between mb-3 shrink-0">
           <h2 className="nb-shadow-type text-2xl font-extrabold tracking-tight text-[var(--ink)]">
@@ -194,6 +183,17 @@ export function GuidePage({ onClose, focus, fromTutorial, onOpenCategory }: Guid
             </svg>
           </button>
         </div>
+        {fromTutorial && (
+          <button
+            onClick={onClose}
+            className="nb-btn shrink-0 self-start mb-2 flex items-center gap-1.5 px-3 py-1 text-xs"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            Back to the problem
+          </button>
+        )}
 
         <div ref={sheetRef} className="nb-sheet nb-shadow-room flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5">
           {/* Solving championships hand every solver a pocket set; the Analysis
