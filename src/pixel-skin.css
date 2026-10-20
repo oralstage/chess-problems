@@ -400,12 +400,12 @@ html.px-skin *::placeholder {
 html.px-skin :is(p, li, p *, li *):not(.ps-keep-pixel) {
   font-family: var(--px-body) !important;
 }
-html.px-skin :is(.ha-led-num, .ha-led-num *, .ha-dep-code, .ha-dep-code *, .ha-dep-name, .ha-dep-does, .ha-review .n) {
+html.px-skin :is(.ha-led-num, .ha-led-num *, .ha-grp-name, .ha-grp-does, .ha-chip, .ha-review .n) {
   font-family: var(--ha-dot) !important;
 }
 html.px-skin :is(.ha-led-num, .ha-led-num *) { font-weight: 900 !important; }
-html.px-skin :is(.ha-dep-code, .ha-dep-code *, .ha-dep-name) { font-weight: 800 !important; }
-html.px-skin .ha-dep-does { font-weight: 700 !important; }
+html.px-skin :is(.ha-grp-name, .ha-chip) { font-weight: 800 !important; }
+html.px-skin .ha-grp-does { font-weight: 700 !important; }
 html.px-skin .ha-review .n { font-weight: 900 !important; }
 html.px-skin .nb-input { border-radius: 0; }
 /* Square corners everywhere, same reason: set once, nothing left round. */

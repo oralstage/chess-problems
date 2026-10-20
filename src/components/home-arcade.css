@@ -96,17 +96,27 @@
 /* ── Departure board ── */
 .ha-deps { padding-bottom: 48px; }
 .ha-deps .ha-wrap { display: grid; gap: 16px; }
+/* ALL PROBLEMS: one row per genre, two columns on PC. */
+.ha-deps .ha-panel { display: grid; }
+@media (min-width: 900px) { .ha-deps .ha-panel { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+.ha-grp { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid rgba(166, 227, 107, 0.12); background: transparent; color: var(--ha-led) !important; text-align: left; text-decoration: none; }
+.ha-grp:last-child { border-bottom: 0; }
+:is(button, a).ha-grp { cursor: pointer; }
+:is(button, a).ha-grp:hover { background: rgba(166, 227, 107, 0.07); }
+.ha-grp-text { display: grid; gap: 3px; min-width: 0; }
+.ha-grp-name { font: 800 clamp(17px, 2.4vw, 22px) var(--ha-dot) !important; letter-spacing: 0.04em; }
+.ha-grp-does { font: 700 13px var(--ha-dot); color: rgba(166, 227, 107, 0.8); }
+.ha-grp-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ha-chip { font: 800 16px var(--ha-dot) !important; color: var(--ha-led) !important; border: 1px solid rgba(166, 227, 107, 0.55) !important; background: transparent !important; padding: 7px 10px; min-width: 58px; text-align: center; white-space: nowrap; cursor: pointer; }
+button.ha-chip:hover, :is(button, a).ha-grp:hover .ha-chip { background: var(--ha-led) !important; color: var(--ha-ink) !important; }
+.ha-grp.special .ha-grp-name { color: var(--ha-floor); }
+.ha-grp.special .ha-chip { background: var(--ha-led) !important; color: var(--ha-ink) !important; border-color: var(--ha-led) !important; }
+@media (max-width: 560px) {
+  .ha-grp { grid-template-columns: 36px minmax(0, 1fr) auto; row-gap: 8px; }
+  .ha-grp.many .ha-grp-chips { grid-column: 2 / 4; justify-content: flex-start; }
+  .ha-grp.many .ha-chip { flex: 1; }
+}
 .ha-panel { background-color: #050504; background-image: radial-gradient(rgba(166, 227, 107, 0.07) 1px, transparent 1.4px); background-size: 6px 6px; padding: 6px 16px; color: var(--ha-led); }
-.ha-dep-row { display: grid; grid-template-columns: 40px 5.2em minmax(0, 1fr) 1.5em; align-items: center; gap: 12px; width: 100%; padding: 11px 0; border: 0; border-bottom: 1px solid rgba(166, 227, 107, 0.12); background: transparent; color: var(--ha-led) !important; text-align: left; cursor: pointer; text-decoration: none; }
-.ha-dep-row:last-child { border-bottom: 0; }
-.ha-dep-row:hover { background: rgba(166, 227, 107, 0.07); }
-.ha-dep-code, .ha-dep-name { font: 800 clamp(17px, 2.6vw, 24px) var(--ha-dot) !important; letter-spacing: 0.04em; white-space: nowrap; }
-.ha-dep-text { display: grid; gap: 2px; min-width: 0; }
-@media (min-width: 640px) { .ha-dep-text { grid-template-columns: 11em minmax(0, 1fr); align-items: center; gap: 12px; } }
-.ha-dep-does { font: 700 clamp(13px, 1.8vw, 16px) var(--ha-dot); color: rgba(166, 227, 107, 0.8); }
-.ha-dep-go { text-align: right; font: 400 16px var(--ha-pixel); }
-.ha-dep-row.special .ha-dep-name { color: var(--ha-floor); }
-.ha-dep-row.special .ha-dep-code span { background: var(--ha-led); color: var(--ha-ink); padding: 0 6px; }
 .ha-dot-ico { display: block; width: 36px; height: 36px; }
 .ha-dot-ico svg { display: block; width: 100%; height: 100%; }
 

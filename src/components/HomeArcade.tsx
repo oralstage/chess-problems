@@ -34,16 +34,20 @@ const RATED_POOLS: { genre: RatedGenre; name: string; sub: string; progressKey: 
   { genre: 'self', name: 'SELF', sub: 'White gets mated', progressKey: 'self' },
 ];
 
-const BOARD_ROWS: { category: Category; icon: string; code: string; name: string; does: string }[] = [
-  { category: 'twomover', icon: 'direct', code: '#2', name: 'TWOMOVERS', does: 'White mates in 2' },
-  { category: 'threemover', icon: 'direct', code: '#3', name: 'THREEMOVERS', does: 'White mates in 3' },
-  { category: 'moremover', icon: 'direct', code: '#4+', name: 'MOREMOVERS', does: 'White mates in 4 or more' },
-  { category: 'help2', icon: 'help', code: 'h#2', name: 'HELPMATES 2', does: 'Black moves first and helps White mate' },
-  { category: 'help3', icon: 'help', code: 'h#3', name: 'HELPMATES 3', does: 'The same, one move longer' },
-  { category: 'helpmore', icon: 'help', code: 'h#4+', name: 'HELPMATES 4+', does: 'The same, longer still' },
-  { category: 'self', icon: 'self', code: 's#', name: 'SELFMATES', does: 'White forces Black to give mate' },
-  { category: 'study', icon: 'study', code: '+ =', name: 'STUDIES', does: 'Win or draw, no move limit' },
-  { category: 'retro', icon: 'retro', code: 'RETRO', name: 'RETROS', does: 'Work out what happened before' },
+/* One row per genre. Direct mates and helpmates split by length, so their row
+   carries one button per length; every other genre is a single row you press
+   as a whole. The line under the name is the same short phrase the rating
+   panel uses, so the page does not say one thing two ways. */
+const BOARD_GROUPS: { icon: string; name: string; does: string; chips: { code: string; category: Category }[] }[] = [
+  { icon: 'direct', name: 'DIRECT MATES', does: 'White mates', chips: [
+    { code: '#2', category: 'twomover' }, { code: '#3', category: 'threemover' }, { code: '#4+', category: 'moremover' },
+  ] },
+  { icon: 'help', name: 'HELPMATES', does: 'Both sides help', chips: [
+    { code: 'h#2', category: 'help2' }, { code: 'h#3', category: 'help3' }, { code: 'h#4+', category: 'helpmore' },
+  ] },
+  { icon: 'self', name: 'SELFMATES', does: 'White gets mated', chips: [{ code: 's#', category: 'self' }] },
+  { icon: 'study', name: 'STUDIES', does: 'Win or draw', chips: [{ code: '+ =', category: 'study' }] },
+  { icon: 'retro', name: 'RETROS', does: 'Work out the past', chips: [{ code: 'RETRO', category: 'retro' }] },
 ];
 
 /* The black king says "checkmate me" — the side being mated. Same drawing as
@@ -183,7 +187,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
         {onStartRated && (
           <section className="ha-dark ha-scores" aria-labelledby="ha-scores-h">
             <div className="ha-wrap">
-              <div className="ha-head"><h2 id="ha-scores-h">YOUR RATING</h2><span className="ha-hint">Rated play · new players start at 800</span></div>
+              <div className="ha-head"><h2 id="ha-scores-h">RATED PLAY</h2><span className="ha-hint">Matched to your rating</span></div>
               <div className="ha-score-grid">
                 {RATED_POOLS.map(pool => (
                   <button key={pool.genre} type="button" className="ha-score" onClick={() => startPool(pool)}>
@@ -208,26 +212,33 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
             <div className="ha-head"><h2 id="ha-deps-h">ALL PROBLEMS</h2><span className="ha-hint">Pick a line and board</span></div>
             <div className="ha-panel ha-px">
               {onShowWcsc && (
-                <button type="button" className="ha-dep-row special" onClick={onShowWcsc}>
+                <button type="button" className="ha-grp special" onClick={onShowWcsc}>
                   <DotIcon name="event" />
-                  <span className="ha-dep-code"><span>EVENT</span></span>
-                  <span className="ha-dep-text"><span className="ha-dep-name">WCSC 2026</span><span className="ha-dep-does">The world championship set, round by round</span></span>
-                  <span className="ha-dep-go">▶</span>
+                  <span className="ha-grp-text"><span className="ha-grp-name">WCSC 2026</span><span className="ha-grp-does">World championship set</span></span>
+                  <span className="ha-grp-chips"><span className="ha-chip">EVENT ▶</span></span>
                 </button>
               )}
-              {BOARD_ROWS.map(row => (
-                <button key={row.category} type="button" className="ha-dep-row" onClick={() => onSelectMode(row.category)}>
-                  <DotIcon name={row.icon} />
-                  <span className="ha-dep-code">{row.code}</span>
-                  <span className="ha-dep-text"><span className="ha-dep-name">{row.name}</span><span className="ha-dep-does">{row.does}</span></span>
-                  <span className="ha-dep-go">▶</span>
+              {BOARD_GROUPS.map(g => g.chips.length === 1 ? (
+                <button key={g.name} type="button" className="ha-grp" onClick={() => onSelectMode(g.chips[0].category)}>
+                  <DotIcon name={g.icon} />
+                  <span className="ha-grp-text"><span className="ha-grp-name">{g.name}</span><span className="ha-grp-does">{g.does}</span></span>
+                  <span className="ha-grp-chips"><span className="ha-chip">{g.chips[0].code}</span></span>
                 </button>
+              ) : (
+                <div key={g.name} className="ha-grp many">
+                  <DotIcon name={g.icon} />
+                  <span className="ha-grp-text"><span className="ha-grp-name">{g.name}</span><span className="ha-grp-does">{g.does}</span></span>
+                  <span className="ha-grp-chips">
+                    {g.chips.map(c => (
+                      <button key={c.category} type="button" className="ha-chip" onClick={() => onSelectMode(c.category)}>{c.code}</button>
+                    ))}
+                  </span>
+                </div>
               ))}
-              <a className="ha-dep-row" href="https://fairy.chessproblem.org" target="_blank" rel="noopener noreferrer">
+              <a className="ha-grp" href="https://fairy.chessproblem.org" target="_blank" rel="noopener noreferrer">
                 <DotIcon name="fairy" />
-                <span className="ha-dep-code">FAIRY</span>
-                <span className="ha-dep-text"><span className="ha-dep-name">FAIRY</span><span className="ha-dep-does">Extra pieces and changed rules, on a sister site</span></span>
-                <span className="ha-dep-go">↗</span>
+                <span className="ha-grp-text"><span className="ha-grp-name">FAIRY</span><span className="ha-grp-does">Extra pieces, changed rules</span></span>
+                <span className="ha-grp-chips"><span className="ha-chip">FAIRY ↗</span></span>
               </a>
             </div>
           </div>
