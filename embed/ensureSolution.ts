@@ -4,6 +4,7 @@ import { fetchProblem, metaToChessProblem, fixCastlingRights } from '../src/serv
 import { flipDuplexRoots, mainLinePlays } from '../src/utils/duplex';
 import { DUPLEX_IDS } from '../src/data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from '../src/data/cyrillicAsWritten';
+import { TWIN_BOARDS } from '../src/data/twinBoards';
 import type { ChessProblem } from '../src/types';
 import { opensOffNumber } from './problemParams';
 
@@ -145,7 +146,7 @@ export async function ensureSolution(p: ChessProblem): Promise<ChessProblem> {
     }
   }
   // Same as App.tsx: Black mates in a selfmate (solutionParser's ParseOptions).
-  const parseOpts = { selfmate: /^s#/i.test(p.stipulation ?? ''), cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id) };
+  const parseOpts = { selfmate: /^s#/i.test(p.stipulation ?? ''), cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id), twinBoards: TWIN_BOARDS[p.id] };
   const allNodes = parseSolution(p.solutionText, parserColor, parseOpts);
   // Retro + {(illegal)}: flip colors
   if (p.genre === 'retro' && p.solutionText.includes('{(illegal')) {

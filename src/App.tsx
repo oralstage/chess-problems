@@ -62,6 +62,7 @@ import { hasNoRecordedSolution, hasUnsolvableNote, sideWronglyInCheck, yacpdbFla
 import { flipDuplexRoots, mainLinePlays } from './utils/duplex';
 import { DUPLEX_IDS } from './data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from './data/cyrillicAsWritten';
+import { TWIN_BOARDS } from './data/twinBoards';
 import { matchesAwardFilter, type AwardFilter } from './utils/award';
 import { moveFreely, pieceAt } from './utils/freeBoard';
 import { MarkPen } from './components/MarkPen';
@@ -898,7 +899,7 @@ export default function App() {
     }
     // Black mates in a selfmate, which is what a comma list's closing mate
     // means there (solutionParser's ParseOptions).
-    const parseOpts = { selfmate: /^s#/i.test(p.stipulation ?? ''), cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id) };
+    const parseOpts = { selfmate: /^s#/i.test(p.stipulation ?? ''), cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id), twinBoards: TWIN_BOARDS[p.id] };
     const allNodes = parseSolution(p.solutionText, parserColor, parseOpts);
     // Retro + {(illegal)}: flip colors
     if (p.genre === 'retro' && p.solutionText.includes('{(illegal')) {

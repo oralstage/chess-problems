@@ -384,6 +384,10 @@ export interface ParseOptions {
   /** false leaves Cyrillic letters in the moves as written -- for the few
    *  problems the swap reads worse (src/data/cyrillicAsWritten.ts). */
   cyrillic?: boolean;
+  /** Twin boards from YACPDB's own `twins` field, by twin letter, for twins
+   *  whose change the text leaves out: [board, YACPDB's wording of the
+   *  change] (src/data/twinBoards.ts). */
+  twinBoards?: Readonly<Record<string, readonly [string, string]>>;
 }
 
 /* A list of White's moves is only taken as alternatives when it ends in a
@@ -1668,6 +1672,8 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
     if (TWIN_POLISH_RE.test(twin.modLine)) fen = swapColours(fen);
     const mods = parseTwinMods(twin.modLine);
     if (mods.length > 0) fen = applyTwinMods(fen, mods);
+    const given = opts.twinBoards?.[twin.id];
+    if (given) fen = `${given[0]} ${fen.split(' ')[1] || 'w'} - - 0 1`;
     prevFen = fen;
 
     // A twin may set its own stipulation ("b) rotate 90 {h#2}"), and a helpmate
@@ -1679,9 +1685,11 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
 
     // Parse solution for this twin
     const solNodes = parseSolution(twin.solutionText, twinColor, opts);
-    const label = twin.modLine || twin.prefix
-      ? `${twin.id}) ${twin.prefix}${twin.modLine}`.trimEnd()
-      : `${twin.id}) diagram`;
+    const label = given
+      ? `${twin.id}) ${given[1]}`
+      : twin.modLine || twin.prefix
+        ? `${twin.id}) ${twin.prefix}${twin.modLine}`.trimEnd()
+        : `${twin.id}) diagram`;
 
     result.push({
       id: twin.id,
