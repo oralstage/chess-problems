@@ -548,14 +548,10 @@ html.px-skin .ps-modal-head :is(h2, h3) {
    Tries) is the largest so it can be found; Themes, Theme spotlight and
    Commentary one step down. They were all 12px, smaller than the text. */
 html.px-skin .ps-h-answer { font-size: 22px !important; line-height: 1.2; letter-spacing: 0.04em; }
-html.px-skin .ps-h-sub { font-size: 17px !important; line-height: 1.2; }
+html.px-skin .ps-h-sub { font-size: 22px !important; line-height: 1.2; letter-spacing: 0.04em; }
+html.px-skin .ps-theme-chips { gap: 6px; }
+html.px-skin .ps-theme-chips > * { font-size: 15px !important; padding: 5px 10px !important; }
 
-/* The answer (Solution, Commentary, Key variations, Tries) sits in one box of
-   its own on a lighter, greenish ground, so it can be told apart from the
-   themes and spotlights above it on the black band. */
-html.px-skin :is(.ps-solve-wide > .ps-rest, .ps-solve:not(.ps-solve-wide) .ps-results) .ps-answer:not(.fixed *) {
-  background: #1c2316;
-  border: 1px solid rgba(166, 227, 107, 0.35);
-  border-top: 4px solid var(--acid);
-  padding: 16px 16px 20px;
-}
+/* The answer comes first on the black band; one thin line where it ends and
+   the themes begin. */
+html.px-skin .ps-results > .ps-answer + * { border-top: 1px solid rgba(166, 227, 107, 0.35); padding-top: 18px; }
