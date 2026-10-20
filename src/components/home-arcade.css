@@ -89,6 +89,11 @@
 .ha-led-num .off { color: var(--ha-led-off); }
 .ha-led-num .on { position: absolute; inset: 0; color: var(--ha-led); }
 .ha-score-sub { font: 500 12px var(--ha-mono); color: #a3a397; }
+/* The numbers alone did not say they lead anywhere: each pool gets the same
+   button the All problems board uses. The whole cell still opens the pool. */
+.ha-score { grid-template-rows: auto auto 1fr auto; }
+.ha-score-play { justify-self: start; align-self: end; margin-top: 4px; }
+.ha-score:hover .ha-chip { background: var(--ha-led) !important; color: var(--ha-ink) !important; }
 .ha-review { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; padding: 4px 0; font: 400 15px var(--ha-pixel) !important; color: var(--ha-floor) !important; cursor: pointer; text-align: left; }
 .ha-review:disabled { opacity: 0.4; cursor: not-allowed; }
 .ha-review .n { font: 900 26px var(--ha-dot); color: var(--ha-led); }

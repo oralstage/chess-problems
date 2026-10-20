@@ -194,6 +194,7 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
                     <span className="ha-score-name">{pool.name}</span>
                     <LedRating r={ratingsByGenre?.[pool.genre]} />
                     <span className="ha-score-sub">{pool.sub}</span>
+                    <span className="ha-chip ha-score-play">PLAY ▶</span>
                   </button>
                 ))}
               </div>
