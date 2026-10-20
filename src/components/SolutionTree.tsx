@@ -597,10 +597,10 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
                       : 'italic font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)]'
                 }`}
               >
-                {(line[0]?.color ?? firstColor) === 'b'
+                <span className="ps-line-num">{(line[0]?.color ?? firstColor) === 'b'
                   ? (i % 2 === 1 ? `${Math.floor(i / 2) + 2}.` : i === 0 ? '1...' : '')
                   : (i % 2 === 0 ? `${Math.floor(i / 2) + 1}.` : '')
-                }{positions[i + 1]?.san || node.moveSan}
+                }</span>{positions[i + 1]?.san || node.moveSan}
               </button>
             ))}
           </div>

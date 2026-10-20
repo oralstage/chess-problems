@@ -671,3 +671,19 @@ html.px-skin .ps-toast-err {
 /* Key variations, Tries and the notation: room above each heading, so the
    rule under it reads as the heading's own, not as a cut from the part above. */
 html.px-skin .ps-answer > details { margin-top: 32px !important; }
+
+/* The solution line, made to read as the answer: White's moves in bold white
+   (the brightest thing on the band, apart from the green text everywhere
+   else), Black's in bold grey italic, the move numbers small and dim. The move
+   shown on the board stays green and underlined. */
+html.px-skin .ps-answer .ps-line > button.ps-line-w { color: #fafaf6 !important; }
+html.px-skin .ps-answer .ps-line > button:is(.ps-line-w, .ps-line-b) { font-weight: 700 !important; font-synthesis: weight style; }
+html.px-skin .ps-answer .ps-line > button.ps-line-b { font-style: italic; }
+html.px-skin .ps-answer .ps-line .ps-line-num { color: rgba(233, 234, 226, 0.45); font-size: 16px; font-weight: 400; font-style: normal; margin-right: 2px; }
+/* The answer line itself sits in a framed strip, so it is told apart at a
+   glance from the variation lists under it. */
+html.px-skin .ps-answer div:has(> .ps-line) {
+  border: 2px solid var(--px-led);
+  background: #161a12;
+  padding: 10px 14px 12px;
+}
