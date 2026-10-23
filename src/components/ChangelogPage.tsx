@@ -4,6 +4,20 @@ interface ChangelogPageProps {
 
 const CHANGELOG = [
   {
+    date: '2026-10-23',
+    sections: [
+      {
+        title: 'New',
+        items: [
+          'Board menu (the square icon at the top of the problem page): three looks — Green, Wood, and Paper, the white-and-grey board with the pieces used on solving sheets. Your choice is kept.',
+          'Light page. The same menu switches the black problem page to a light one.',
+          'On a wide screen, drag the bottom-right corner of the board to make it as small or as large as you like. The size is kept too.',
+          'After the solve, the solution box now shows the key with every defence, and Black\'s reply to your key is no longer always the same one.',
+        ],
+      },
+    ],
+  },
+  {
     date: '2026-10-20',
     sections: [
       {
