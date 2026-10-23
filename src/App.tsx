@@ -673,10 +673,11 @@ export default function App() {
       if (want) {
         const s = Math.max(0.5, 1 - (y - top0) / Math.max(1, height));
         block.style.setProperty('--dock-s', String(s));
-        // Room beside the board for the name and the buttons: measured off the
-        // board as drawn, so it does not depend on which width this closure saw.
-        const drawn = block.querySelector('.board-sq')?.getBoundingClientRect().width ?? boardWidth * s;
-        block.classList.toggle('ps-dock-room', drawn + 172 <= window.innerWidth);
+        // Room beside the board for the name and the buttons: the board's
+        // layout width (untouched by the transform, which is mid-transition
+        // for 90ms) times the scale it is heading for.
+        const laid = (block.querySelector('.board-sq') as HTMLElement | null)?.offsetWidth ?? boardWidth;
+        block.classList.toggle('ps-dock-room', laid * s + 172 <= window.innerWidth);
       }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
