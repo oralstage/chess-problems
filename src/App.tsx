@@ -77,7 +77,8 @@ import {
   saveRatedProblem as saveRatedProblemSlot,
   clearRatedProblems,
 } from './utils/ratedDifficulty';
-import type { AppView, Genre, Category, ProblemProgress, ChessProblem, PrintMode, SolutionNode } from './types';
+import type { AppView, Genre, Category, ProblemProgress, ChessProblem, BoardTheme, SolutionNode } from './types';
+import { loadBoardTheme, saveBoardTheme } from './utils/boardTheme';
 import { CATEGORY_DEFS } from './types';
 
 // Deepest line in a solution tree, in plies. A threat node counts double: it is
@@ -590,7 +591,9 @@ export default function App() {
       ? windowWidth
       : Math.min(windowWidth, 672) - (16 + 8);
 
-  const [printMode, setPrintMode] = useState<PrintMode>('off');
+  // A setting, not a mode: it survives Home and reloads (cp-board-theme).
+  const [boardTheme, setBoardThemeState] = useState<BoardTheme>(() => loadBoardTheme());
+  const setBoardTheme = useCallback((theme: BoardTheme) => { setBoardThemeState(theme); saveBoardTheme(theme); }, []);
   const stockfish = useStockfish();
   const stockfishRef = useRef(stockfish);
   stockfishRef.current = stockfish;
@@ -2370,7 +2373,6 @@ export default function App() {
     setIsRatedMode(false);
     setIsReviewMode(false);
     setIsWcsc(false);
-    setPrintMode('off');
     setCurrentGenre(null);
     setCurrentCategory(null);
     updateHash(null, null, false);
@@ -2899,8 +2901,8 @@ export default function App() {
           activeFilterCount={(isRatedMode || isReviewMode) ? 0 : activeFilterCount}
           ratedMode={isRatedMode}
           reviewMode={isReviewMode}
-          printMode={printMode}
-          onSetPrintMode={view === 'solving' ? setPrintMode : undefined}
+          boardTheme={boardTheme}
+          onSetBoardTheme={view === 'solving' ? setBoardTheme : undefined}
         />}
 
         <main className={view === 'solving' ? 'px-4 pb-1' : view === 'mode-select' && ARCADE_HOME ? '' : 'px-4 pb-8'}>
@@ -3185,7 +3187,7 @@ export default function App() {
                   freeMove={!enginePlay && analysisFen !== null}
                   marksReset={analysisResets}
                   penColor={analysisPen}
-                  printMode={printMode}
+                  boardTheme={boardTheme}
                 />
               </div>
 
@@ -3343,7 +3345,7 @@ export default function App() {
                   solutions, so each one is played in its own right -- the
                   buttons stay up while solving, not just in the solution.
                   Rated Mode is the exception: see twinsRevealed. */}
-              {problem.problem.twins && problem.problem.twins.length >= 2 && printMode === 'off'
+              {problem.problem.twins && problem.problem.twins.length >= 2
                 && (!isRatedMode || twinsRevealed) && (
                 <div className="flex items-center gap-1 flex-wrap mb-2">
                   {problem.problem.twins.map(twin => {
@@ -3448,7 +3450,6 @@ export default function App() {
                 hideHint={jokeUnplayable}
                 wrongMoveCount={problem.wrongMoveCount}
                 reviewNextDays={isReviewMode && reviewNextInterval != null ? reviewNextInterval : undefined}
-                classicBoard={printMode !== 'off'}
                 ratedDifficulty={isRatedMode ? ratedDifficulty : undefined}
                 onChangeDifficulty={isRatedMode ? handleChangeDifficulty : undefined}
                 solutionsTotal={problem.totalSolutions}

@@ -51,7 +51,6 @@ interface FeedbackPanelProps {
   wrongMoveCount?: number;
   onBackToRated?: () => void;
   reviewNextDays?: number;
-  classicBoard?: boolean;
   ratedDifficulty?: RatedDifficulty;
   onChangeDifficulty?: (d: RatedDifficulty) => void;
   /** Multi-solution helpmates: how many solutions exist / are found. */
@@ -114,7 +113,6 @@ export function FeedbackPanel({
   wrongMoveCount = 0,
   onBackToRated,
   reviewNextDays,
-  classicBoard,
   ratedDifficulty,
   onChangeDifficulty,
   solutionsTotal,
@@ -171,7 +169,7 @@ export function FeedbackPanel({
       )}
 
       {/* Next review interval (review mode only, shown after solving) */}
-      {!classicBoard && reviewNextDays != null && (
+      {reviewNextDays != null && (
         isPixel() ? (
           // The new look: the same label-and-LED shape as the rating row.
           <div className="nb-panel fb-rating flex flex-wrap items-center gap-3 py-1.5 px-3">
@@ -187,7 +185,7 @@ export function FeedbackPanel({
       )}
 
       {/* Rating bar (rated mode) */}
-      {!classicBoard && playerRating != null && (
+      {playerRating != null && (
         <div className={`nb-panel flex items-center gap-3 py-1.5 px-3 ${isPixel() ? 'fb-rating flex-wrap' : ''}`}>
           {isPixel() ? (() => {
             // The new look: the rating as it stands now, in the home page's LED
@@ -355,7 +353,7 @@ export function FeedbackPanel({
           {solutionLoading && (
             <span className="text-xs text-gray-400 dark:text-gray-500 animate-pulse">Loading...</span>
           )}
-          {!classicBoard && !solutionLoading && !hintActive && !hideHint && !(hideHintUntilWrong && wrongMoveCount === 0) && (
+          {!solutionLoading && !hintActive && !hideHint && !(hideHintUntilWrong && wrongMoveCount === 0) && (
             <button
               onClick={onShowHint}
               className="nb-btn px-3 py-1.5 text-xs"
@@ -363,7 +361,7 @@ export function FeedbackPanel({
               Show Hint
             </button>
           )}
-          {!classicBoard && !solutionLoading && hintActive && (
+          {!solutionLoading && hintActive && (
             <button
               onClick={onHideHint}
               className="nb-btn px-3 py-1.5 text-xs"
@@ -379,7 +377,7 @@ export function FeedbackPanel({
               Reset
             </button>
           )}
-          {!classicBoard && !solutionLoading && !hideGiveUp && (
+          {!solutionLoading && !hideGiveUp && (
             <button
               onClick={onShowSolution}
               className="nb-btn px-3 py-1.5 text-xs"
@@ -403,14 +401,14 @@ export function FeedbackPanel({
           )}
           {/* Event problems (WCSC): the way back to the event list stays in
               reach while solving, where Next/Random would otherwise sit. */}
-          {!classicBoard && onGoHome && onMoreProblems && (
+          {onGoHome && onMoreProblems && (
             <div className="ml-auto">
               <button onClick={onMoreProblems} className="nb-btn nb-btn-key px-3 py-1.5 text-xs">
                 {moreCategoryLabel || 'Back'} →
               </button>
             </div>
           )}
-          {!classicBoard && !onGoHome && (
+          {!onGoHome && (
             <div className="fb-solving-nav ml-auto flex items-center gap-1.5">
               {onNextProblem && (
                 <button
@@ -543,7 +541,7 @@ export function FeedbackPanel({
           states rather than inside either: what gets reported is the same
           whether the solve went through or not, and while solving there is
           nothing to tell a broken problem from a hard one. */}
-      {!classicBoard && onReportIssue && (status === 'correct' || status === 'viewing') && (
+      {onReportIssue && (status === 'correct' || status === 'viewing') && (
         <div className="flex justify-end">
           <button
             onClick={onReportIssue}

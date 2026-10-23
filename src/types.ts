@@ -80,11 +80,9 @@ export interface ChessProblem {
 
 export type ProblemStatus = 'solved' | 'skipped' | 'in-progress' | 'failed';
 
-/** Board rendering for print / e-paper screenshots. Everything but 'off'/'bw' targets the BWRY sign. */
-export type PrintMode =
-  | 'off'                                   // screen
-  | 'wood' | 'black' | 'red' | 'yellow'     // e-paper sign
-  | 'bw';                                   // thermal printer
+/** The board's look: square colours and piece set together. Kept in
+    localStorage (cp-board-theme), so it is a setting, not a mode. */
+export type BoardTheme = 'green' | 'wood' | 'paper';
 
 export interface ProblemProgress {
   [problemId: string]: ProblemStatus;

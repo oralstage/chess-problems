@@ -4,7 +4,9 @@ import type { PromotionPieceOption } from 'react-chessboard/dist/chessboard/type
 import { Chess } from 'chess.js';
 import { pieceAt } from '../utils/freeBoard';
 import { MARK_COLORS } from '../utils/boardMarks';
-import type { PrintMode } from '../types';
+import type { BoardTheme } from '../types';
+import { BOARD_THEME_PIECES } from '../utils/boardTheme';
+import type { CustomPieces } from 'react-chessboard/dist/chessboard/types';
 
 interface BoardProps {
   fen: string;
@@ -26,7 +28,7 @@ interface BoardProps {
       the tool in the caller's hand — put a man down, take one off — which is
       not something the board can know. */
   onSquareTool?: (square: string) => void;
-  printMode?: PrintMode; // Print / e-paper diagram style — see PRINT_MODE_CLASS
+  boardTheme?: BoardTheme; // square colours + piece set — see BOARD_THEME_CLASS
   /** Bumped to clear the analysis board's circles and arrows when the
       position does not change -- Reset pressed with nothing moved. */
   marksReset?: number;
@@ -56,16 +58,36 @@ function toggleMark(marks: Mark[], m: Mark): Mark[] {
 // whenever customArrows changes identity.
 const NO_ARROWS: [string, string, string?][] = [];
 
-const PRINT_MODE_CLASS: Record<PrintMode, string> = {
-  off: '',
-  wood: 'board-print-wood',      // flat wood tone
-  black: 'board-print-black',    // solid black dark squares
-  red: 'board-print-red',        // solid red dark squares
-  yellow: 'board-print-yellow',  // solid yellow dark squares
-  bw: 'board-print-bw',          // hatched mono, for the thermal printer
+const BOARD_THEME_CLASS: Record<BoardTheme, string> = {
+  green: 'board-theme-green',
+  wood: 'board-theme-wood',
+  paper: 'board-theme-paper',
 };
 
-export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'white', width, feedbackSquare, feedbackType, hintSquares, arrows, allowAnyColor, freeMove, onSquareTool, printMode = 'off', marksReset, penColor }: BoardProps) {
+/* One customPieces object per set, built once: the library redraws every
+   piece when the object's identity changes. Sets are plain <img>s from
+   public/pieces/<set>/; draggable={false} keeps the browser's own image
+   drag out of the library's. */
+const PIECE_CODES = ['wK', 'wQ', 'wR', 'wB', 'wN', 'wP', 'bK', 'bQ', 'bR', 'bB', 'bN', 'bP'] as const;
+const pieceSetCache = new Map<string, CustomPieces>();
+function customPiecesFor(theme: BoardTheme): CustomPieces | undefined {
+  const set = BOARD_THEME_PIECES[theme];
+  if (!set) return undefined;
+  let pieces = pieceSetCache.get(set);
+  if (!pieces) {
+    pieces = {};
+    for (const code of PIECE_CODES) {
+      const src = `/pieces/${set}/${code}.svg`;
+      pieces[code] = ({ squareWidth }) => (
+        <img src={src} alt="" draggable={false} style={{ width: squareWidth, height: squareWidth, display: 'block' }} />
+      );
+    }
+    pieceSetCache.set(set, pieces);
+  }
+  return pieces;
+}
+
+export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'white', width, feedbackSquare, feedbackType, hintSquares, arrows, allowAnyColor, freeMove, onSquareTool, boardTheme = 'green', marksReset, penColor }: BoardProps) {
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
   // A selection made in one mode must not survive into the other: entering the
   // analysis board with a piece still selected would turn the first tap into
@@ -425,7 +447,7 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
   return (
     <div
       ref={boardRef}
-      className={`relative ${freeMove ? 'board-analysis' : PRINT_MODE_CLASS[printMode]} ${promotionAnchor}`}
+      className={`relative ${BOARD_THEME_CLASS[boardTheme]} ${freeMove ? 'board-analysis' : ''} ${promotionAnchor}`}
       onMouseDownCapture={freeMove ? handleMarkDown : undefined}
       onMouseMove={freeMove ? handleMarkMove : undefined}
       onContextMenu={freeMove ? e => e.preventDefault() : undefined}
@@ -455,6 +477,7 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
         customSquareStyles={customSquareStyles}
         customDarkSquareStyle={{ backgroundColor: 'var(--board-d)' }}
         customLightSquareStyle={{ backgroundColor: 'var(--board-l)' }}
+        customPieces={customPiecesFor(boardTheme)}
         customArrows={(freeMove ? NO_ARROWS : arrows) as never}
         areArrowsAllowed={!freeMove}
         arePiecesDraggable={!disabled && !pen}

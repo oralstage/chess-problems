@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { DotIcon, isPixel } from './DotIcon';
-import type { AppView, Genre, PrintMode } from '../types';
+import type { AppView, Genre, BoardTheme } from '../types';
+import { BOARD_THEMES } from '../utils/boardTheme';
 
 interface HeaderProps {
   view: AppView;
@@ -14,57 +15,27 @@ interface HeaderProps {
   onShowSiteStats?: () => void;
   ratedMode?: boolean;
   reviewMode?: boolean;
-  printMode?: PrintMode;
-  onSetPrintMode?: (mode: PrintMode) => void;
+  boardTheme?: BoardTheme;
+  onSetBoardTheme?: (theme: BoardTheme) => void;
   hasMenuBadge?: boolean;
 }
 
-// Grouped by target device — the hatched mode is for the thermal printer, not
-// the sign, and mixing the two is how it got used on the wrong one.
-// `startsGroup` draws a separator above the entry.
-/* Each row is a name and two squares of the board it actually produces. It
-   used to carry a line of explanation as well, ending in "Solid #000000" — a
-   hex is not something a reader can act on, and once the swatch is there the
-   sentence is describing a thing already visible an inch to its left. The
-   swatch colours are the same literals as .board-print-* in index.css,
-   duplicated on purpose: a shared variable would let the menu and the board
-   drift apart without anything failing. */
-const PRINT_OPTIONS: {
-  value: PrintMode;
-  label: string;
-  light: string;
-  dark: string;
-  startsGroup?: boolean;
-}[] = [
-  { value: 'off', label: 'Normal', light: 'var(--board-l)', dark: 'var(--board-d)' },
-  { value: 'wood', label: 'Wood', light: 'rgb(237, 218, 185)', dark: 'rgb(174, 138, 104)', startsGroup: true },
-  { value: 'black', label: 'Black', light: '#ffffff', dark: '#000000' },
-  { value: 'red', label: 'Red', light: '#ffffff', dark: '#ff0000' },
-  { value: 'yellow', label: 'Yellow', light: '#ffffff', dark: '#ffff00' },
-  { value: 'bw', label: 'Thermal printer', light: '#ffffff', dark: 'HATCH', startsGroup: true },
-];
-
-/* The hatch is the same 10px SVG the board uses, so the swatch is a crop of
-   the real thing rather than an impression of it. */
-const HATCH =
-  "url(\"data:image/svg+xml,%3Csvg width='10' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-2,2 l4,-4 M0,10 l10,-10 M8,12 l4,-4' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E\")";
-
 function Swatch({ light, dark }: { light: string; dark: string }) {
-  const darkCell =
-    dark === 'HATCH'
-      ? { backgroundColor: '#ffffff', backgroundImage: HATCH, backgroundSize: '10px 10px' }
-      : { backgroundColor: dark };
   return (
     <span className="nb-swatch" aria-hidden="true">
-      <i style={darkCell} />
+      <i style={{ backgroundColor: dark }} />
       <i style={{ backgroundColor: light }} />
       <i style={{ backgroundColor: light }} />
-      <i style={darkCell} />
+      <i style={{ backgroundColor: dark }} />
     </span>
   );
 }
 
-function PrintMenu({ printMode, onSetPrintMode }: { printMode: PrintMode; onSetPrintMode: (mode: PrintMode) => void }) {
+/* Board menu: three looks, each a pair of square colours and a piece set,
+   kept in localStorage. It replaced the print/e-paper menu (black, red,
+   yellow, hatched), whose modes hid the rating and the buttons around the
+   board — a solver took that for a bug, and the modes had no users left. */
+function BoardMenu({ boardTheme, onSetBoardTheme }: { boardTheme: BoardTheme; onSetBoardTheme: (theme: BoardTheme) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -77,41 +48,34 @@ function PrintMenu({ printMode, onSetPrintMode }: { printMode: PrintMode; onSetP
     return () => document.removeEventListener('mousedown', handler);
   }, [open]);
 
+  const current = BOARD_THEMES.find(t => t.value === boardTheme) ?? BOARD_THEMES[0];
+
   return (
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(prev => !prev)}
-        className={`nb-icon p-1.5 ${printMode !== 'off' ? 'bg-[var(--surface-2)]' : ''}`}
-        title="Board appearance — print and e-paper"
+        className="nb-icon p-1.5"
+        title="Board"
       >
-        {/* The board in the colours it is currently set to, not a printer.
-            Printing is what one person does with this menu; what it does for
-            everyone else is repaint the board, and the swatch says which paint is
-            on — so the control doubles as the readout for its own state. Values
-            are the ones .board-print-* paints the real squares with. */}
+        {/* The board in the colours it is currently set to: the control is
+            also the readout of its own state. */}
         <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="3" fill={SWATCH[printMode].light} stroke="var(--ink)" strokeWidth={2.5} />
-          <rect x="3.5" y="3.5" width="8.5" height="8.5" fill={SWATCH[printMode].dark} />
-          <rect x="12" y="12" width="8.5" height="8.5" fill={SWATCH[printMode].dark} />
-          {printMode === 'bw' && (
-            <>
-              <path d="M3.5 12L12 3.5M6 12L12 6M3.5 9.5L9.5 3.5" stroke="#000" strokeWidth={1.1} />
-              <path d="M12 20.5L20.5 12M14.5 20.5L20.5 14.5M12 18L18 12" stroke="#000" strokeWidth={1.1} />
-            </>
-          )}
+          <rect x="2" y="2" width="20" height="20" rx="3" fill={current.light} stroke="var(--ink)" strokeWidth={2.5} />
+          <rect x="3.5" y="3.5" width="8.5" height="8.5" fill={current.dark} />
+          <rect x="12" y="12" width="8.5" height="8.5" fill={current.dark} />
         </svg>
       </button>
       {open && (
-        <div className="nb-plate absolute right-0 top-full mt-2 z-50 py-1.5 min-w-[232px] overflow-hidden">
-          {PRINT_OPTIONS.map(opt => (
+        <div className="nb-plate absolute right-0 top-full mt-2 z-50 py-1.5 min-w-[200px] overflow-hidden">
+          {BOARD_THEMES.map(opt => (
             <button
               key={opt.value}
-              onClick={() => { onSetPrintMode(opt.value); setOpen(false); }}
+              onClick={() => { onSetBoardTheme(opt.value); setOpen(false); }}
               className={`w-full text-left px-3.5 py-2.5 text-base font-bold transition-colors flex items-center gap-2.5 hover:bg-[var(--surface-2)] ${
-                opt.startsGroup ? 'mt-1 border-t-2 border-[var(--hairline)] pt-2' : ''
-              } ${printMode === opt.value ? 'text-[var(--ink)] font-extrabold' : 'text-[var(--muted)]'}`}
+                boardTheme === opt.value ? 'text-[var(--ink)] font-extrabold' : 'text-[var(--muted)]'
+              }`}
             >
-              <span className="w-3.5 shrink-0 text-[var(--ink)] text-sm font-extrabold">{printMode === opt.value ? '✓' : ''}</span>
+              <span className="w-3.5 shrink-0 text-[var(--ink)] text-sm font-extrabold">{boardTheme === opt.value ? '✓' : ''}</span>
               <Swatch light={opt.light} dark={opt.dark} />
               <span className="min-w-0">{opt.label}</span>
             </button>
@@ -121,18 +85,6 @@ function PrintMenu({ printMode, onSetPrintMode }: { printMode: PrintMode; onSetP
     </div>
   );
 }
-
-/* What each print mode paints the board's two square colours. Kept beside the
-   button rather than read off the DOM: the swatch has to show the mode the menu
-   would switch to even while the board itself is still the old one. */
-const SWATCH: Record<PrintMode, { light: string; dark: string }> = {
-  off:    { light: 'var(--board-l)', dark: 'var(--board-d)' },
-  wood:   { light: 'rgb(237,218,185)', dark: 'rgb(174,138,104)' },
-  black:  { light: '#ffffff', dark: '#000000' },
-  red:    { light: '#ffffff', dark: '#ff0000' },
-  yellow: { light: '#ffffff', dark: '#ffff00' },
-  bw:     { light: '#ffffff', dark: '#ffffff' },
-};
 
 /* Singular, and the rated header uses these too. A heading names what is in
    front of you — the kind of problem you are solving — where the home page's
@@ -147,7 +99,7 @@ const GENRE_NAMES: Record<Genre, string> = {
   retro: 'Retro',
 };
 
-export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onOpenProblemList, onOpenFilters, activeFilterCount, onShowSiteStats: _onShowSiteStats, ratedMode, reviewMode, printMode, onSetPrintMode, hasMenuBadge }: HeaderProps) {
+export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onOpenProblemList, onOpenFilters, activeFilterCount, onShowSiteStats: _onShowSiteStats, ratedMode, reviewMode, boardTheme, onSetBoardTheme, hasMenuBadge }: HeaderProps) {
   if (view === 'mode-select') {
     return (
       <header className="flex items-center justify-end gap-2 py-3 px-4">
@@ -232,7 +184,7 @@ export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onO
             )}
           </button>
         )}
-        {onSetPrintMode && <PrintMenu printMode={printMode ?? 'off'} onSetPrintMode={onSetPrintMode} />}
+        {onSetBoardTheme && <BoardMenu boardTheme={boardTheme ?? 'green'} onSetBoardTheme={onSetBoardTheme} />}
         {/* Hamburger menu button */}
         {onOpenMenu && (
           <button
