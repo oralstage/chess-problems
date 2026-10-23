@@ -510,7 +510,9 @@ export interface SolveStats {
 
 /** Fetch solve statistics for a problem */
 export async function fetchSolveStats(problemId: number): Promise<SolveStats> {
-  const res = await fetch(`${API_BASE}/solve-stats/${problemId}`);
+  // In dev (localhost, staging) the only records are dev records, so ask
+  // for them; otherwise the statistics button never appears there.
+  const res = await fetch(`${API_BASE}/solve-stats/${problemId}${isDevMode() ? '?includeDev=1' : ''}`);
   if (!res.ok) throw new Error(`Stats API error: ${res.status}`);
   return res.json();
 }
