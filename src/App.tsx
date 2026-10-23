@@ -618,6 +618,8 @@ export default function App() {
      column. */
   const [boardDocked, setBoardDocked] = useState(false);
   const [dockSlotHeight, setDockSlotHeight] = useState<number | null>(null);
+  const dockSlotHeightRef = useRef<number | null>(null);
+  dockSlotHeightRef.current = dockSlotHeight;
   const boardSlotRef = useRef<HTMLDivElement>(null);
   const wideBoardMax = Math.max(wideBoardMin, Math.min(windowWidth - 32 - wideSide - WIDE_GAP - 16, windowHeight - 120));
   const wideBoardDefault = Math.max(wideBoardMin, Math.min(Math.floor((Math.min(windowWidth, 1240) - 64) * 0.58), windowHeight - 120));
@@ -652,13 +654,13 @@ export default function App() {
     const measure = () => {
       const r = el.getBoundingClientRect();
       top0 = r.top + window.scrollY;
-      // The slot's natural height is the block's own in flow. Measuring while
-      // docked (the window changed size mid-scroll) takes the block out of
-      // its fixed position for one layout and puts it back.
-      const wasDocked = block.classList.contains('ps-board-docked');
-      if (wasDocked) block.classList.remove('ps-board-docked');
-      height = block.offsetHeight;
-      if (wasDocked) block.classList.add('ps-board-docked');
+      // The slot's natural height is the block's own while in flow. Never
+      // undock to measure: iPhone Safari fires resize whenever its toolbar
+      // slides in or out, and taking the block out of its fixed position for
+      // a layout made the transitions replay a full-size board every time.
+      // While docked the last in-flow height stands (the slot holds it).
+      if (!block.classList.contains('ps-board-docked')) height = block.offsetHeight;
+      else if (!height) height = dockSlotHeightRef.current ?? block.offsetHeight;
     };
     const update = () => {
       raf = 0;
