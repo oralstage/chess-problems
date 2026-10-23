@@ -13,14 +13,15 @@ const PAPER_NOTATION = { color: '#000' };
    colour) is unreadable on white and grey. Outside the main app there is
    no context and this is the plain green board. */
 export function ThemedChessboard(props: ComponentProps<typeof Chessboard>) {
-  const theme = useBoardThemeContext() ?? 'green';
+  const chosen = useBoardThemeContext();
+  const theme = chosen ?? 'green';
   const colours = BOARD_THEMES.find(t => t.value === theme) ?? BOARD_THEMES[0];
   return (
     <Chessboard
       {...props}
       customDarkSquareStyle={{ backgroundColor: colours.dark }}
       customLightSquareStyle={{ backgroundColor: colours.light }}
-      customPieces={customPiecesFor(theme)}
+      customPieces={chosen ? customPiecesFor(theme) : undefined}
       customNotationStyle={theme === 'paper' ? PAPER_NOTATION : props.customNotationStyle}
     />
   );
