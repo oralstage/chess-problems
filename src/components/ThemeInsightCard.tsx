@@ -113,13 +113,6 @@ function MiniBoard({ fen, marks, arrows }: {
   );
 }
 
-/** The visible line while a card is closed: enough to decide whether to open
- *  it. Splits on a full stop that ends a word, so "1.Qd5!" survives. */
-function firstSentence(text: string): string {
-  const end = text.search(/[.!?](\s|$)/);
-  return end < 0 ? text : text.slice(0, end + 1);
-}
-
 export function ThemeInsightCards({ insights, grouped }: { insights: ThemeInsight[]; grouped?: boolean }) {
   if (insights.length === 0) return null;
   // pixel-redesign: one "Theme spotlight" heading over the cards, each card
@@ -127,25 +120,14 @@ export function ThemeInsightCards({ insights, grouped }: { insights: ThemeInsigh
   const cards = (
     <>
       {insights.map(ins => (
-        /* Open. The cards used to be folded because they stood between the
-           result and the solution; now the solution comes first, and by the
-           time anyone has scrolled down to here they are reading. Close folds
-           one back to its first sentence. */
-        <details key={ins.theme} className="group nb-plate nb-shadow-room p-3" open>
-          <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-3">
-            <span className="min-w-0">
-              <span className="ps-h-inner block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">
-                {grouped ? ins.title : <>Theme spotlight · {ins.title}</>}
-              </span>
-              <span className="mt-1 block text-sm leading-relaxed text-[var(--ink)] group-open:hidden">
-                {firstSentence(ins.text)}
-              </span>
-            </span>
-            <span className="nb-btn shrink-0 py-1 px-3 text-xs font-bold">
-              <span className="group-open:hidden">Read on</span>
-              <span className="hidden group-open:inline">Close</span>
-            </span>
-          </summary>
+        /* A plain card, always open. It used to fold because it stood between
+           the result and the solution; now the solution comes first, and by
+           the time anyone has scrolled down to here they are reading, so
+           there is nothing to open or close. */
+        <div key={ins.theme} className="nb-plate nb-shadow-room p-3">
+          <span className="ps-h-inner block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">
+            {grouped ? ins.title : <>Theme spotlight · {ins.title}</>}
+          </span>
           <div className="space-y-2 mt-2">
             <p className="text-sm leading-relaxed text-[var(--ink)]">{ins.text}</p>
             {ins.fen && !ins.boards && (
@@ -168,7 +150,7 @@ export function ThemeInsightCards({ insights, grouped }: { insights: ThemeInsigh
               </div>
             )}
           </div>
-        </details>
+        </div>
       ))}
     </>
   );
