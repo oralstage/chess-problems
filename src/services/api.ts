@@ -431,7 +431,10 @@ export function getSessionId(): string {
 /** Check if dev_mode flag is set in localStorage */
 export function isDevMode(): boolean {
   try {
-    return localStorage.getItem('cp-dev-mode') === '1' || window.location.hostname.includes('staging');
+    // Local work (npm run dev) is dev too: it talks to the staging DB and
+    // used to land there as real players' records.
+    const host = window.location.hostname;
+    return localStorage.getItem('cp-dev-mode') === '1' || host.includes('staging') || host === 'localhost' || host === '127.0.0.1';
   } catch {
     return false;
   }
