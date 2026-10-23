@@ -788,10 +788,13 @@ html.px-skin.px-light .ps-answer .ps-line .ps-line-num { color: rgba(13, 13, 11,
 html.px-skin.px-light :is(.ps-solve) .ps-answer .ps-line > button.ps-line-on.ps-line-w.nb-key:not(.fixed *) { color: var(--px-led) !important; }
 html.px-skin.px-light :is(.ps-solve) .ps-answer .ps-line > button.ps-line-on.ps-line-b.nb-key:not(.fixed *) { color: rgba(13, 13, 11, 0.75) !important; }
 
-/* The rating keeps the home page's black LED box; its select stays light on it. */
-/* The band's rule paints every panel transparent; the LED box must stay black. */
-html.px-skin.px-light .ps-solve .nb-panel.fb-rating:not(.fixed *) { background: var(--ink) !important; border: 0 !important; padding-left: 16px !important; padding-right: 16px !important; }
-html.px-skin.px-light .fb-rating select { color: #e9eae2 !important; border-color: rgba(233, 234, 226, 0.55) !important; }
+/* The rating on the light page: no black box, the LED digits in a darker
+   green that holds on the pale ground, the label in ink. */
+html.px-skin.px-light .fb-rating-label { color: var(--ink); }
+html.px-skin.px-light .fb-rating-led .on { color: var(--px-led) !important; }
+html.px-skin.px-light .fb-rating-led .off { color: rgba(79, 122, 42, 0.14) !important; }
+html.px-skin.px-light .fb-rating-delta { color: var(--px-led) !important; }
+html.px-skin.px-light .fb-rating-delta.neg { color: #d8381a !important; }
 html.px-skin.px-light .fb-review-days { color: var(--px-led) !important; }
 
 /* Bookmarked star: a yellow that holds on white. */
