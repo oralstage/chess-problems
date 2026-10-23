@@ -30,7 +30,7 @@ interface HomeArcadeProps {
 
 const RATED_POOLS: { genre: RatedGenre; name: string; sub: string; progressKey: string }[] = [
   { genre: 'direct', name: 'DIRECT', sub: 'White mates', progressKey: 'direct' },
-  { genre: 'help', name: 'HELP', sub: 'Both sides help', progressKey: 'help' },
+  { genre: 'help', name: 'HELP', sub: 'Both sides help mate Black', progressKey: 'help' },
   { genre: 'self', name: 'SELF', sub: 'White gets mated', progressKey: 'self' },
 ];
 
@@ -42,7 +42,7 @@ const BOARD_GROUPS: { icon: string; name: string; does: string; chips: { code: s
   { icon: 'direct', name: 'DIRECT MATES', does: 'White mates', chips: [
     { code: '#2', category: 'twomover' }, { code: '#3', category: 'threemover' }, { code: '#4+', category: 'moremover' },
   ] },
-  { icon: 'help', name: 'HELPMATES', does: 'Both sides help', chips: [
+  { icon: 'help', name: 'HELPMATES', does: 'Both sides help mate Black', chips: [
     { code: 'h#2', category: 'help2' }, { code: 'h#3', category: 'help3' }, { code: 'h#4+', category: 'helpmore' },
   ] },
   { icon: 'self', name: 'SELFMATES', does: 'White gets mated', chips: [{ code: 's#', category: 'self' }] },

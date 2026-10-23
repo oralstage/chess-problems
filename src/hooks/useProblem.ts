@@ -1419,7 +1419,9 @@ export function useProblem(stockfish?: StockfishApi) {
         }));
 
         autoPlayTimerRef.current = setTimeout(() => {
-          const defenseNode = defensesToPlay[0];
+          // Any of the recorded defences, not always the first: the same key
+          // then meets a different variation on another attempt.
+          const defenseNode = defensesToPlay[Math.floor(Math.random() * defensesToPlay.length)];
           const defenseChess = new Chess(newFen);
           let defMove: ReturnType<Chess['move']> | null = null;
           if (defenseNode.moveUci === 'any') {

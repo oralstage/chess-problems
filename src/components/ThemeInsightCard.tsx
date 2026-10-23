@@ -127,13 +127,11 @@ export function ThemeInsightCards({ insights, grouped }: { insights: ThemeInsigh
   const cards = (
     <>
       {insights.map(ins => (
-        /* Closed, showing its first sentence. Three cards with diagrams put a
-           screen and a half between the result and the solution, and most
-           people came for the solution — but a bare heading is nothing to
-           open, so the visible line is about this problem, not the theme in
-           general. The default disclosure triangle reads as decoration next to
-           a plate this size, so the affordance is a framed button instead. */
-        <details key={ins.theme} className="group nb-plate nb-shadow-room p-3">
+        /* Open. The cards used to be folded because they stood between the
+           result and the solution; now the solution comes first, and by the
+           time anyone has scrolled down to here they are reading. Close folds
+           one back to its first sentence. */
+        <details key={ins.theme} className="group nb-plate nb-shadow-room p-3" open>
           <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-3">
             <span className="min-w-0">
               <span className="ps-h-inner block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">

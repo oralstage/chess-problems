@@ -116,7 +116,7 @@ html.px-skin .ps-sheet-wide { max-width: 1240px; }
    sheet and its header keep their width whatever size the board is. */
 .ps-solve-wide {
   display: grid;
-  grid-template-columns: auto 480px;
+  grid-template-columns: auto var(--ps-side, 480px);
   justify-content: center;
   grid-template-rows: auto 1fr;
   column-gap: 32px;
@@ -693,13 +693,19 @@ html.px-skin .ps-answer .ps-line > button.ps-line-w { color: #fafaf6 !important;
 html.px-skin .ps-answer .ps-line > button:is(.ps-line-w, .ps-line-b) { font-weight: 700 !important; font-synthesis: weight style; }
 html.px-skin .ps-answer .ps-line > button.ps-line-b { font-style: italic; }
 html.px-skin .ps-answer .ps-line .ps-line-num { color: rgba(233, 234, 226, 0.45); font-size: 16px; font-weight: 400; font-style: normal; margin-right: 2px; }
-/* The answer line itself sits in a framed strip, so it is told apart at a
-   glance from the variation lists under it. */
-html.px-skin .ps-answer div:has(> .ps-line) {
+/* The solution — key and every defence — sits in a framed box, so it is
+   told apart at a glance from the tries and the commentary around it. */
+html.px-skin .ps-answer .ps-answer-box {
   border: 2px solid var(--px-led);
   background: #161a12;
-  padding: 10px 14px 12px;
+  padding: 12px 14px 14px;
 }
+html.px-skin .ps-answer .ps-answer-box button { font-size: 18px !important; }
+html.px-skin .ps-answer .ps-answer-box span.text-xs { font-size: 14px !important; }
+/* The stipulation in the problem header: green type, so it is found at a
+   glance (a solver said it had gone quiet). Type only — green fill means
+   "press this". */
+html.px-skin .ps-solve .pc-card .rounded-full { color: var(--px-led) !important; border-color: var(--px-led) !important; }
 
 /* The selected twin chip: green fill. On the black ground it had lost its fill
    and kept black text, so "a)" vanished. */
@@ -772,7 +778,7 @@ html.px-skin.px-light .ps-solve :is(select, input):not(.fixed *) {
 }
 
 /* The answer line: ink moves on a white strip framed in green. */
-html.px-skin.px-light .ps-answer div:has(> .ps-line) { background: var(--surface); border-color: var(--acid); }
+html.px-skin.px-light .ps-answer .ps-answer-box { background: var(--surface); border-color: var(--acid); }
 html.px-skin.px-light .ps-answer .ps-line > button.ps-line-w { color: var(--ink) !important; }
 html.px-skin.px-light .ps-answer .ps-line > button.ps-line-b { color: var(--muted) !important; }
 html.px-skin.px-light .ps-answer .ps-line .ps-line-num { color: rgba(13, 13, 11, 0.45); }
@@ -786,3 +792,9 @@ html.px-skin.px-light .fb-review-days { color: var(--px-led) !important; }
 
 /* Bookmarked star: a yellow that holds on white. */
 html.px-skin.px-light .ps-solve .ps-tool.ps-tool-on:not(.fixed *) { border-color: #c9a600 !important; color: #c9a600 !important; }
+
+/* The played line inside the solution box (threat-only keys): the same
+   size as the tree's moves, not the old strip's 22px. */
+html.px-skin .ps-answer .ps-answer-box .ps-line > button.ps-line-w,
+html.px-skin .ps-answer .ps-answer-box .ps-line > button.ps-line-b { font-size: 18px !important; }
+html.px-skin .ps-answer .ps-answer-box .ps-line .ps-line-num { font-size: 14px; }

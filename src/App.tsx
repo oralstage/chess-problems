@@ -232,6 +232,7 @@ function useWindowSize() {
 /* Wide layout: the board's smallest size, the column beside it, the gap. */
 const WIDE_BOARD_MIN = 360;
 const WIDE_SIDE = 480;
+const WIDE_SIDE_NARROW = 300;  // phone landscape
 const WIDE_GAP = 32;
 
 export default function App() {
@@ -593,7 +594,12 @@ export default function App() {
   // px-1 with -mx-1, so nothing is left over to clip the a-file label.
   /* pixel-redesign: from 1024px up the problem page puts the board on the left
      and everything else in a column beside it, the way chess.com does. */
-  const wideSolve = ARCADE_HOME && windowWidth >= 1024;
+  // Two columns on a wide window, and on a phone held sideways (wider than
+  // tall from 700px), where the board would otherwise run off the bottom.
+  const wideSolve = ARCADE_HOME && (windowWidth >= 1024 || (windowWidth >= 700 && windowWidth > windowHeight));
+  const wideSide = windowWidth >= 1024 ? WIDE_SIDE : WIDE_SIDE_NARROW;
+  // A phone on its side has some 390px of height: the board must fit in it.
+  const wideBoardMin = windowHeight < 600 ? 240 : WIDE_BOARD_MIN;
   /* The column beside the board keeps a fixed width (WIDE_SIDE); the board
      takes what the solver gave it by dragging the corner (cp-board-size),
      clamped to what the window can hold, and the pair sits centred in the
@@ -601,10 +607,10 @@ export default function App() {
      screen while the header keeps its width. With nothing saved, the old formula — 58% of the sheet, or the
      window's height — decides. */
   const [boardSizePref, setBoardSizePref] = useState<number | null>(() => loadBoardSize());
-  const wideBoardMax = Math.max(WIDE_BOARD_MIN, Math.min(windowWidth - 32 - WIDE_SIDE - WIDE_GAP - 16, windowHeight - 120));
-  const wideBoardDefault = Math.max(WIDE_BOARD_MIN, Math.min(Math.floor((Math.min(windowWidth, 1240) - 64) * 0.58), windowHeight - 120));
+  const wideBoardMax = Math.max(wideBoardMin, Math.min(windowWidth - 32 - wideSide - WIDE_GAP - 16, windowHeight - 120));
+  const wideBoardDefault = Math.max(wideBoardMin, Math.min(Math.floor((Math.min(windowWidth, 1240) - 64) * 0.58), windowHeight - 120));
   const boardWidth = wideSolve
-    ? Math.max(WIDE_BOARD_MIN, Math.min(boardSizePref ?? wideBoardDefault, wideBoardMax))
+    ? Math.max(wideBoardMin, Math.min(boardSizePref ?? wideBoardDefault, wideBoardMax))
     : windowWidth < 640
       ? windowWidth
       : Math.min(windowWidth, 672) - (16 + 8);
@@ -3017,7 +3023,7 @@ export default function App() {
           )}
 
           {view === 'solving' && problem.problem && (
-            <div className={`ps-solve space-y-4 ${wideSolve ? 'ps-solve-wide' : ''}`}>
+            <div className={`ps-solve space-y-4 ${wideSolve ? 'ps-solve-wide' : ''}`} style={wideSolve ? { ['--ps-side' as string]: `${wideSide}px` } as React.CSSProperties : undefined}>
               <div className="ps-top space-y-4">
               {isDaily && dailyDate && (
                 <div className="text-center">
@@ -3221,7 +3227,7 @@ export default function App() {
                 {wideSolve && (
                   <BoardResizeHandle
                     size={boardWidth}
-                    min={WIDE_BOARD_MIN}
+                    min={wideBoardMin}
                     max={wideBoardMax}
                     onChange={setBoardSizePref}
                     onCommit={() => saveBoardSize(boardWidth)}

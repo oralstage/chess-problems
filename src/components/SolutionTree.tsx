@@ -200,16 +200,6 @@ function collectRun(start: SolutionNode, startPath: SolutionNode[], omit?: Solut
   }
 }
 
-/** Number of leaves below these nodes — how many distinct lines they hold. */
-function countLeaves(nodes: SolutionNode[]): number {
-  let total = 0;
-  for (const node of nodes) {
-    const kids = branchChildren(node);
-    total += kids.length === 0 ? 1 : countLeaves(kids);
-  }
-  return total;
-}
-
 /**
  * Move number for the last node of `path`: white moves carry the count, and
  * the black move that follows shares it. When black opens the solution
@@ -258,16 +248,26 @@ function buildRootVariations(fullNodes: SolutionNode[]): RootVariation[] {
 
 // ── Clickable move button ──
 
-function MoveButton({ node, path, onNodeClick, isActive }: {
+/* The moves along a path, as one string: how the move the board is showing
+   (a node of the playback line) is found again in this tree, whose nodes
+   are other objects. */
+function pathKey(path: SolutionNode[]): string {
+  return path.map(n => n.moveSan).join(' ');
+}
+
+function MoveButton({ node, path, onNodeClick, isActive, activeKey }: {
   node: SolutionNode;
   path: SolutionNode[];
   onNodeClick: (path: SolutionNode[]) => void;
   isActive?: boolean;
+  activeKey?: string;
 }) {
-  if (isActive) {
+  const key = pathKey(path);
+  if (isActive || (activeKey !== undefined && key === activeKey)) {
     return (
       <button
         onClick={() => onNodeClick(path)}
+        data-path={key}
         className="nb-key rounded-full px-2 py-0.5 text-xs cursor-pointer border-2 border-[var(--ink)]"
       >
         {node.moveSan}
@@ -282,6 +282,7 @@ function MoveButton({ node, path, onNodeClick, isActive }: {
   return (
     <button
       onClick={() => onNodeClick(path)}
+      data-path={key}
       className={`${moveClasses} hover:bg-green-100 dark:hover:bg-green-900/30 px-0.5 rounded cursor-pointer transition-colors`}
     >
       {node.moveSan}
@@ -330,11 +331,12 @@ function groupForksByMate(forks: SolutionNode[]): SolutionNode[][] {
 }
 
 /** One row for a same-mate group: "1...d5/Re8/Rxd4 2.Rxe3#", every move a button. */
-function SharedMateRow({ heads, lastPath, onNodeClick, activeNode }: {
+function SharedMateRow({ heads, lastPath, onNodeClick, activeNode, activeKey }: {
   heads: SolutionNode[];
   lastPath: SolutionNode[];
   onNodeClick: (path: SolutionNode[]) => void;
   activeNode?: SolutionNode | null;
+  activeKey?: string;
 }) {
   const headNum = moveNumber([...lastPath, heads[0]]);
   // The mates are drawn once, from the first head's copies of them; the other
@@ -350,7 +352,7 @@ function SharedMateRow({ heads, lastPath, onNodeClick, activeNode }: {
             ) : (
               <span className="text-gray-400 mr-0.5">/</span>
             )}
-            <MoveButton node={head} path={[...lastPath, head]} onNodeClick={onNodeClick} isActive={activeNode === head} />
+            <MoveButton node={head} path={[...lastPath, head]} onNodeClick={onNodeClick} isActive={activeNode === head} activeKey={activeKey} />
           </span>
         ))}
         {mates.map((mate, i) => {
@@ -364,7 +366,7 @@ function SharedMateRow({ heads, lastPath, onNodeClick, activeNode }: {
               ) : (
                 <span className="text-gray-400 mr-0.5">/</span>
               )}
-              <MoveButton node={mate} path={matePath} onNodeClick={onNodeClick} isActive={activeNode === mate} />
+              <MoveButton node={mate} path={matePath} onNodeClick={onNodeClick} isActive={activeNode === mate} activeKey={activeKey} />
             </span>
           );
         })}
@@ -375,7 +377,7 @@ function SharedMateRow({ heads, lastPath, onNodeClick, activeNode }: {
 
 // ── Variation display: straight runs on one row, forks on indented rows ──
 
-function BranchView({ node, path, marker, omit, onNodeClick, activeNode, indent = false }: {
+function BranchView({ node, path, marker, omit, onNodeClick, activeNode, activeKey, indent = false }: {
   node: SolutionNode;
   path: SolutionNode[];
   /** "!" on a key, "?" on a try — drawn right after the opening move. */
@@ -383,6 +385,8 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, indent 
   omit?: SolutionNode;
   onNodeClick: (path: SolutionNode[]) => void;
   activeNode?: SolutionNode | null;
+  /** pathKey of the move the board is showing, lit like a clicked one. */
+  activeKey?: string;
   indent?: boolean;
 }) {
   const { run, forks, lastPath } = collectRun(node, path, omit);
@@ -414,8 +418,28 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, indent 
               {showNum && (
                 <span className="text-gray-400 text-xs mr-0.5">{isWhite ? `${num}.` : `${num}...`}</span>
               )}
-              <MoveButton node={m.node} path={m.path} onNodeClick={onNodeClick} isActive={activeNode === m.node} />
+              <MoveButton node={m.node} path={m.path} onNodeClick={onNodeClick} isActive={activeNode === m.node} activeKey={activeKey} />
               {i === 0 && marker && <span className="text-[var(--bad)] font-bold text-xs ml-0.5">{marker}</span>}
+              {/* The threat, in the source's own parentheses after the key or
+                  try: "1.Kf2! (2.Qh6#)". Without it a threat-only solution
+                  showed nothing but the key. Clickable like any move; the
+                  board supplies a reply of its own on the way. */}
+              {i === 0 && m.node.children.some(c => c.isThreat) && (
+                <span className="ps-threat ml-1.5">
+                  <span className="text-gray-400 text-xs">(</span>
+                  {m.node.children.filter(c => c.isThreat).map((t, ti) => {
+                    const tPath = [...m.path, t];
+                    return (
+                      <span key={ti} className="inline">
+                        {ti > 0 && <span className="text-gray-400 mr-0.5">/</span>}
+                        <span className="text-gray-400 text-xs mr-0.5">{`${moveNumber(tPath)}.`}</span>
+                        <MoveButton node={t} path={tPath} onNodeClick={onNodeClick} isActive={activeNode === t} activeKey={activeKey} />
+                      </span>
+                    );
+                  })}
+                  <span className="text-gray-400 text-xs">)</span>
+                </span>
+              )}
             </span>
           );
         })}
@@ -430,7 +454,7 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, indent 
               ) : (
                 <span className="text-gray-400 mr-0.5">/</span>
               )}
-              <MoveButton node={mate} path={matePath} onNodeClick={onNodeClick} isActive={activeNode === mate} />
+              <MoveButton node={mate} path={matePath} onNodeClick={onNodeClick} isActive={activeNode === mate} activeKey={activeKey} />
             </span>
           );
         })}
@@ -443,6 +467,7 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, indent 
             lastPath={lastPath}
             onNodeClick={onNodeClick}
             activeNode={activeNode}
+            activeKey={activeKey}
           />
         ) : (
           <BranchView
@@ -451,6 +476,7 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, indent 
             path={[...lastPath, group[0]]}
             onNodeClick={onNodeClick}
             activeNode={activeNode}
+            activeKey={activeKey}
             indent
           />
         )
@@ -546,6 +572,18 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
   const positions = playback?.positions ?? [];
   const mainLine = playback?.mainLine ?? [];
   const exploring = playback?.exploring ?? false;
+  // A key with a threat and no defence written out — "1.Kf2! (2.Qh6#)" in
+  // the source. Shown as the line the board plays, reply and all
+  // ("1.Kf2 Kh1 2.Qh6#"), not as a bare key with a parenthesis.
+  const threatOnly = keyVariations.length === 1
+    && branchChildren(keyVariations[0].rootNode).length === 0
+    && keyVariations[0].rootNode.children.some(c => c.isThreat)
+    && mainLine.length > 1;
+  // The move the board is showing, lit in the solution below: the playback
+  // line's nodes are not the tree's, so they are matched by their path.
+  // The reply the board made up between a key and its threat ("...") is
+  // not in the tree, so it is left out of the key.
+  const activeKey = !exploring && moveIndex >= 0 ? pathKey(mainLine.slice(0, moveIndex + 1).filter(n => n.moveSan !== '...')) : undefined;
 
   return (
     <div className="ps-answer space-y-3">
@@ -579,52 +617,63 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
         </blockquote>
       )}
 
-      {/* Main line playback */}
-      {positions.length > 1 && (
-        <div className="space-y-2">
-          <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
-            {/* Number from who actually moves first in THIS line: the
-                White-first half of a duplex helpmate starts with White. */}
-            {mainLine.map((node, i, line) => (
-              <button
-                key={i}
-                onClick={() => onGoTo(i)}
-                className={`rounded-full px-2 py-0.5 text-xs transition-colors ${node.color === 'w' ? 'ps-line-w' : 'ps-line-b'} ${!exploring && i === moveIndex ? 'ps-line-on' : ''} ${
-                  !exploring && i === moveIndex
-                    ? 'nb-key border-2 border-[var(--ink)]'
-                    : node.color === 'w'
-                      ? 'font-extrabold text-[var(--ink)] hover:bg-[var(--surface-2)]'
-                      : 'italic font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)]'
-                }`}
-              >
-                <span className="ps-line-num">{(line[0]?.color ?? firstColor) === 'b'
-                  ? (i % 2 === 1 ? `${Math.floor(i / 2) + 2}.` : i === 0 ? '1...' : '')
-                  : (i % 2 === 0 ? `${Math.floor(i / 2) + 1}.` : '')
-                }</span>{positions[i + 1]?.san || node.moveSan}
-              </button>
-            ))}
-          </div>
+      {/* The solution itself, framed: the key and every defence (or, where
+          the source marks no key, the solutions as written). This is what a
+          solver hands in — not the one line that happened to be played, which
+          used to stand here on its own and was easy to take for the whole
+          answer. The move the board is showing is lit; clicking any move
+          takes the board there. */}
+      {(keyVariations.length > 0 || plainSolutions.length > 0) && (
+        <div className="ps-answer-box text-sm p-3 space-y-1" data-active-key={activeKey}>
+          {plainSolutions.length > 0 && (plainSolutions.length > 1 || (duplexLines.length > 0 && duplex)) && (
+            <div className="ps-h-inner text-sm font-bold text-[var(--ink)] mb-1">
+              {duplexLines.length > 0 && duplex ? `Black to play (${plainSolutions.length})` : `Solutions (${plainSolutions.length})`}
+            </div>
+          )}
+          {threatOnly && (
+            <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
+              {mainLine.map((node, i, line) => (
+                <button
+                  key={i}
+                  onClick={() => onGoTo(i)}
+                  className={`rounded-full px-2 py-0.5 text-xs transition-colors ${node.color === 'w' ? 'ps-line-w' : 'ps-line-b'} ${!exploring && i === moveIndex ? 'ps-line-on' : ''} ${
+                    !exploring && i === moveIndex
+                      ? 'nb-key border-2 border-[var(--ink)]'
+                      : node.color === 'w'
+                        ? 'font-extrabold text-[var(--ink)] hover:bg-[var(--surface-2)]'
+                        : 'italic font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)]'
+                  }`}
+                >
+                  <span className="ps-line-num">{(line[0]?.color ?? firstColor) === 'b'
+                    ? (i % 2 === 1 ? `${Math.floor(i / 2) + 2}.` : i === 0 ? '1...' : '')
+                    : (i % 2 === 0 ? `${Math.floor(i / 2) + 1}.` : '')
+                  }</span>{positions[i + 1]?.san || node.moveSan}
+                </button>
+              ))}
+            </div>
+          )}
+          {!threatOnly && keyVariations.map((v, vi) => (
+            <BranchView
+              key={`k${vi}`}
+              node={v.rootNode}
+              path={[v.rootNode]}
+              marker="!"
+              onNodeClick={handleNodeClick}
+              activeNode={activeNode}
+              activeKey={activeKey}
+            />
+          ))}
+          {plainSolutions.map((v, vi) => (
+            <BranchView
+              key={`p${vi}`}
+              node={v.rootNode}
+              path={[v.rootNode]}
+              onNodeClick={handleNodeClick}
+              activeNode={activeNode}
+              activeKey={activeKey}
+            />
+          ))}
         </div>
-      )}
-
-      {/* Plain solutions (helpmate-style: no key/try markers) */}
-      {plainSolutions.length > 0 && (
-        <details className="text-xs" open>
-          <summary className="ps-h-inner cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
-            {duplexLines.length > 0 && duplex ? `Black to play (${plainSolutions.length})` : `Solutions (${plainSolutions.length})`}
-          </summary>
-          <div className="nb-plate nb-shadow-room mt-2 text-sm p-3 space-y-1">
-            {plainSolutions.map((v, vi) => (
-              <BranchView
-                key={vi}
-                node={v.rootNode}
-                path={[v.rootNode]}
-                onNodeClick={handleNodeClick}
-                activeNode={activeNode}
-              />
-            ))}
-          </div>
-        </details>
       )}
 
       {duplexLines.length > 0 && (
@@ -642,6 +691,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
                 path={[v.rootNode]}
                 onNodeClick={handleNodeClick}
                 activeNode={activeNode}
+                activeKey={activeKey}
               />
             ))}
           </div>
@@ -661,6 +711,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
                 path={[root]}
                 onNodeClick={handleNodeClick}
                 activeNode={activeNode}
+                activeKey={activeKey}
               />
             ))}
           </div>
@@ -706,27 +757,6 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
         </details>
       )}
 
-      {/* Key variations (all defenses after the key move) */}
-      {keyVariations.length > 0 && keyVariations.some(v => countLeaves([v.rootNode]) > 1) && (
-        <details className="text-xs" open>
-          <summary className="ps-h-inner cursor-pointer text-sm font-bold text-[var(--ink)] underline decoration-2 underline-offset-2">
-            Key variations
-          </summary>
-          <div className="nb-plate nb-shadow-room mt-2 text-sm p-3 space-y-1">
-            {keyVariations.map((v, vi) => (
-              <BranchView
-                key={vi}
-                node={v.rootNode}
-                path={[v.rootNode]}
-                marker="!"
-                onNodeClick={handleNodeClick}
-                activeNode={activeNode}
-              />
-            ))}
-          </div>
-        </details>
-      )}
-
       {/* Tries */}
       {tryVariations.length > 0 && (
         <details className="text-xs" open>
@@ -744,6 +774,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
                   omit={v.refutation?.node}
                   onNodeClick={handleNodeClick}
                   activeNode={activeNode}
+                  activeKey={activeKey}
                 />
                 {/* Refutation on separate line — applies to the whole try, not just the last variation */}
                 {v.refutation && (
@@ -755,6 +786,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
                       marker={v.refutation.node.isKey ? '!' : undefined}
                       onNodeClick={handleNodeClick}
                       activeNode={activeNode}
+                      activeKey={activeKey}
                     />
                   </div>
                 )}
