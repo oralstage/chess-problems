@@ -606,13 +606,14 @@ export default function App() {
      screen while the header keeps its width. With nothing saved, the old formula — 58% of the sheet, or the
      window's height — decides. */
   const [boardSizePref, setBoardSizePref] = useState<number | null>(() => loadBoardSize());
-  /* Phone: once the solver has scrolled the board off the top to read the
-     solution, a small board and the step buttons dock at the top of the
-     screen, so a tapped move or a step can still be seen. Two states, not a
-     continuous shrink: the switch happens once, when the board's own place
-     (.ps-board-slot) has left the viewport, and the slot keeps its height so
-     the text below does not jump. Never on the wide layout, where the board
-     is sticky in its column. */
+  /* Phone: as the solver scrolls down to read the solution, the board stays
+     at the top of the screen and shrinks with the scroll, down to half, with
+     the step buttons under it, so a tapped move or a step can still be seen.
+     The board's own place (.ps-board-slot) keeps its full height, so the
+     document never changes under the scroll; the block itself is fixed and
+     scaled by a CSS variable written once per frame, with no React render
+     per frame. Never on the wide layout, where the board is sticky in its
+     column. */
   const [boardDocked, setBoardDocked] = useState(false);
   const [dockSlotHeight, setDockSlotHeight] = useState<number | null>(null);
   const boardSlotRef = useRef<HTMLDivElement>(null);
@@ -623,7 +624,6 @@ export default function App() {
     : windowWidth < 640
       ? windowWidth
       : Math.min(windowWidth, 672) - (16 + 8);
-  const dockWidth = Math.min(220, Math.floor(windowWidth * 0.5));
 
   // A setting, not a mode: it survives Home and reloads (cp-board-theme).
   const [boardTheme, setBoardThemeState] = useState<BoardTheme>(() => loadBoardTheme());
@@ -641,18 +641,48 @@ export default function App() {
   const solved = problem.status === 'correct' || problem.status === 'viewing';
   useEffect(() => {
     const el = boardSlotRef.current;
-    if (wideSolve || !solved || !el) { setBoardDocked(false); setDockSlotHeight(null); return; }
-    const io = new IntersectionObserver(([e]) => {
-      const gone = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
-      setBoardDocked(prev => {
-        if (gone && !prev) setDockSlotHeight(e.boundingClientRect.height);
-        if (!gone) setDockSlotHeight(null);
-        return gone;
-      });
-    }, { threshold: 0 });
-    io.observe(el);
-    return () => { io.disconnect(); setBoardDocked(false); setDockSlotHeight(null); };
-  }, [wideSolve, solved, problem.problem?.id]);
+    const block = el?.firstElementChild as HTMLElement | null;
+    if (wideSolve || !solved || !el || !block) { setBoardDocked(false); setDockSlotHeight(null); return; }
+    let raf = 0;
+    let top0 = 0;   // the slot's top in the document: docking starts here
+    let height = 0; // the slot's natural height: the shrink runs over this much scroll
+    let docked = false;
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      top0 = r.top + window.scrollY;
+      // The slot's natural height is the block's own in flow. Measuring while
+      // docked (the window changed size mid-scroll) takes the block out of
+      // its fixed position for one layout and puts it back.
+      const wasDocked = block.classList.contains('ps-board-docked');
+      if (wasDocked) block.classList.remove('ps-board-docked');
+      height = block.offsetHeight;
+      if (wasDocked) block.classList.add('ps-board-docked');
+    };
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      const want = y > top0 + 1;
+      if (want !== docked) {
+        docked = want;
+        setBoardDocked(want);
+        setDockSlotHeight(want ? height : null);
+      }
+      if (want) block.style.setProperty('--dock-s', String(Math.max(0.5, 1 - (y - top0) / Math.max(1, height))));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    measure();
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+      if (raf) cancelAnimationFrame(raf);
+      block.style.removeProperty('--dock-s');
+      setBoardDocked(false);
+      setDockSlotHeight(null);
+    };
+  }, [wideSolve, solved, problem.problem?.id, boardWidth]);
 
   /* Finding one solution of several is a win worth announcing: the quiet
      board reset alone read as "nothing happened". Same toast the rated mode
@@ -3230,7 +3260,7 @@ export default function App() {
 
               </div>
               <div ref={boardSlotRef} className="ps-board-slot" style={boardDocked && dockSlotHeight ? { height: dockSlotHeight } : undefined}>
-              <div className={`ps-board sticky top-0 z-10 bg-[var(--surface)] pb-1 ${boardDocked ? 'ps-board-docked' : ''}`}>
+              <div className={`ps-board sticky top-0 z-10 bg-[var(--surface)] pb-1 ${boardDocked ? 'ps-board-docked' : ''}`} style={{ ['--dock-w' as string]: `${boardWidth}px` } as React.CSSProperties}>
               <div className="flex justify-center -mx-1">
                 <div className="relative">
                 <Board
@@ -3240,7 +3270,7 @@ export default function App() {
                   lastMove={enginePlay ? enginePlay.positions[enginePlay.viewIndex].lastMove : analysisFen !== null ? null : problem.lastMove}
                   disabled={enginePlay ? enginePlay.thinking : analysisFen !== null ? false : problem.waitingForAutoPlay}
                   orientation="white"
-                  width={boardDocked ? dockWidth : boardWidth}
+                  width={boardWidth}
                   feedbackSquare={enginePlay ? (enginePlay.positions[enginePlay.viewIndex].feedback?.square ?? null) : analysisFen !== null ? null : problem.feedbackSquare}
                   feedbackType={enginePlay ? (enginePlay.positions[enginePlay.viewIndex].feedback?.type ?? null) : analysisFen !== null ? null : problem.feedbackType}
                   hintSquares={enginePlay || analysisFen !== null ? null : problem.hintSquares}

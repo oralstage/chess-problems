@@ -122,7 +122,10 @@ html.px-skin .ps-sheet-wide { max-width: 1240px; }
   column-gap: 32px;
   align-items: start;
 }
-.ps-solve-wide > .ps-board { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 12px; margin: 0 !important; }
+/* The board's slot is the grid item (the board sits in it so the phone
+   layout can dock it); the slot is what sticks. */
+.ps-solve-wide > .ps-board-slot { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 12px; margin: 0 !important; }
+.ps-solve-wide > .ps-board-slot > .ps-board { margin: 0 !important; }
 .ps-solve-wide > .ps-top { grid-column: 2; grid-row: 1; margin: 0 !important; }
 .ps-solve-wide > .ps-rest { grid-column: 2; grid-row: 2; margin: 16px 0 0 !important; }
 /* The corner that resizes the board (BoardResizeHandle): a small ink
@@ -818,21 +821,33 @@ html.px-skin.px-light .cp-solve-header .nb-icon:hover:not(:disabled),
 html.px-skin.px-light .cp-solve-header .nb-disc:hover { background: #e4e6dc !important; }
 
 /* ── Phone: the docked board ──
-   Once the board's own place has scrolled off the top, .ps-board is fixed
-   at the top of the screen as a small board on the left with the step
-   buttons stacked beside it (App.tsx, boardDocked). The slot it left keeps
-   its height, so nothing below jumps. */
-html.px-skin .ps-board.ps-board-docked {
+   Past the board's own place, .ps-board is fixed at the top of the screen
+   and the board row is scaled by --dock-s (1 → 0.5, written per frame by
+   App.tsx), centred, with the step buttons under it. The slot it left keeps
+   its full height. The block paints its ground, so what scrolls under it is
+   hidden — the band's "every panel transparent" rule would otherwise strip
+   the background from this box too. */
+html.px-skin .ps-solve .ps-board.ps-board-docked:not(.fixed *) {
   position: fixed !important;
   top: 0; left: 0; right: 0;
   z-index: 40;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 8px 12px 10px !important;
+  background: var(--ink) !important;
+  padding: 6px 0 8px !important;
   border-bottom: 1px solid var(--px-led-line);
 }
-html.px-skin.px-light .ps-board.ps-board-docked { border-bottom-color: var(--hairline); }
-html.px-skin .ps-board-docked > .flex { margin: 0 !important; flex: none; justify-content: flex-start; }
-html.px-skin .ps-board-docked .ps-playback { flex-direction: column; align-items: flex-start; margin-top: 0 !important; gap: 6px; }
-html.px-skin .ps-board-docked .ps-playback > span { width: auto; }
+html.px-skin.px-light .ps-solve .ps-board.ps-board-docked:not(.fixed *) {
+  background: var(--surface) !important;
+  border-bottom-color: var(--hairline);
+}
+/* The row keeps a real height of the scaled board (so the block, and its
+   ground, end where the board ends); the board inside is what is scaled. */
+html.px-skin .ps-board-docked > .flex:first-child {
+  width: var(--dock-w);
+  height: calc(var(--dock-w) * var(--dock-s, 1));
+  margin: 0 auto !important;
+}
+html.px-skin .ps-board-docked > .flex:first-child > .relative {
+  transform: scale(var(--dock-s, 1));
+  transform-origin: top center;
+}
+html.px-skin .ps-board-docked .ps-playback { margin-top: 6px !important; }
