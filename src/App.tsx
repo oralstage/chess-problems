@@ -606,6 +606,16 @@ export default function App() {
      screen while the header keeps its width. With nothing saved, the old formula — 58% of the sheet, or the
      window's height — decides. */
   const [boardSizePref, setBoardSizePref] = useState<number | null>(() => loadBoardSize());
+  /* Phone: once the solver has scrolled the board off the top to read the
+     solution, a small board and the step buttons dock at the top of the
+     screen, so a tapped move or a step can still be seen. Two states, not a
+     continuous shrink: the switch happens once, when the board's own place
+     (.ps-board-slot) has left the viewport, and the slot keeps its height so
+     the text below does not jump. Never on the wide layout, where the board
+     is sticky in its column. */
+  const [boardDocked, setBoardDocked] = useState(false);
+  const [dockSlotHeight, setDockSlotHeight] = useState<number | null>(null);
+  const boardSlotRef = useRef<HTMLDivElement>(null);
   const wideBoardMax = Math.max(wideBoardMin, Math.min(windowWidth - 32 - wideSide - WIDE_GAP - 16, windowHeight - 120));
   const wideBoardDefault = Math.max(wideBoardMin, Math.min(Math.floor((Math.min(windowWidth, 1240) - 64) * 0.58), windowHeight - 120));
   const boardWidth = wideSolve
@@ -613,6 +623,7 @@ export default function App() {
     : windowWidth < 640
       ? windowWidth
       : Math.min(windowWidth, 672) - (16 + 8);
+  const dockWidth = Math.min(220, Math.floor(windowWidth * 0.5));
 
   // A setting, not a mode: it survives Home and reloads (cp-board-theme).
   const [boardTheme, setBoardThemeState] = useState<BoardTheme>(() => loadBoardTheme());
@@ -627,6 +638,21 @@ export default function App() {
   const stockfishRef = useRef(stockfish);
   stockfishRef.current = stockfish;
   const problem = useProblem(stockfish);
+  const solved = problem.status === 'correct' || problem.status === 'viewing';
+  useEffect(() => {
+    const el = boardSlotRef.current;
+    if (wideSolve || !solved || !el) { setBoardDocked(false); setDockSlotHeight(null); return; }
+    const io = new IntersectionObserver(([e]) => {
+      const gone = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
+      setBoardDocked(prev => {
+        if (gone && !prev) setDockSlotHeight(e.boundingClientRect.height);
+        if (!gone) setDockSlotHeight(null);
+        return gone;
+      });
+    }, { threshold: 0 });
+    io.observe(el);
+    return () => { io.disconnect(); setBoardDocked(false); setDockSlotHeight(null); };
+  }, [wideSolve, solved, problem.problem?.id]);
 
   /* Finding one solution of several is a win worth announcing: the quiet
      board reset alone read as "nothing happened". Same toast the rated mode
@@ -3203,7 +3229,8 @@ export default function App() {
               )}
 
               </div>
-              <div className="ps-board sticky top-0 z-10 bg-[var(--surface)] pb-1">
+              <div ref={boardSlotRef} className="ps-board-slot" style={boardDocked && dockSlotHeight ? { height: dockSlotHeight } : undefined}>
+              <div className={`ps-board sticky top-0 z-10 bg-[var(--surface)] pb-1 ${boardDocked ? 'ps-board-docked' : ''}`}>
               <div className="flex justify-center -mx-1">
                 <div className="relative">
                 <Board
@@ -3213,7 +3240,7 @@ export default function App() {
                   lastMove={enginePlay ? enginePlay.positions[enginePlay.viewIndex].lastMove : analysisFen !== null ? null : problem.lastMove}
                   disabled={enginePlay ? enginePlay.thinking : analysisFen !== null ? false : problem.waitingForAutoPlay}
                   orientation="white"
-                  width={boardWidth}
+                  width={boardDocked ? dockWidth : boardWidth}
                   feedbackSquare={enginePlay ? (enginePlay.positions[enginePlay.viewIndex].feedback?.square ?? null) : analysisFen !== null ? null : problem.feedbackSquare}
                   feedbackType={enginePlay ? (enginePlay.positions[enginePlay.viewIndex].feedback?.type ?? null) : analysisFen !== null ? null : problem.feedbackType}
                   hintSquares={enginePlay || analysisFen !== null ? null : problem.hintSquares}
@@ -3382,6 +3409,7 @@ export default function App() {
                   </button>
                 </div>
               )}
+              </div>
               </div>
 
               <div className="ps-rest space-y-4">

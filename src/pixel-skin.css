@@ -816,3 +816,23 @@ html.px-skin.px-light .cp-solve-header .nb-pill {
 }
 html.px-skin.px-light .cp-solve-header .nb-icon:hover:not(:disabled),
 html.px-skin.px-light .cp-solve-header .nb-disc:hover { background: #e4e6dc !important; }
+
+/* ── Phone: the docked board ──
+   Once the board's own place has scrolled off the top, .ps-board is fixed
+   at the top of the screen as a small board on the left with the step
+   buttons stacked beside it (App.tsx, boardDocked). The slot it left keeps
+   its height, so nothing below jumps. */
+html.px-skin .ps-board.ps-board-docked {
+  position: fixed !important;
+  top: 0; left: 0; right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 8px 12px 10px !important;
+  border-bottom: 1px solid var(--px-led-line);
+}
+html.px-skin.px-light .ps-board.ps-board-docked { border-bottom-color: var(--hairline); }
+html.px-skin .ps-board-docked > .flex { margin: 0 !important; flex: none; justify-content: flex-start; }
+html.px-skin .ps-board-docked .ps-playback { flex-direction: column; align-items: flex-start; margin-top: 0 !important; gap: 6px; }
+html.px-skin .ps-board-docked .ps-playback > span { width: auto; }
