@@ -702,10 +702,13 @@ html.px-skin .ps-answer .ps-answer-box {
 }
 html.px-skin .ps-answer .ps-answer-box button { font-size: 18px !important; }
 html.px-skin .ps-answer .ps-answer-box span.text-xs { font-size: 14px !important; }
-/* The stipulation in the problem header: green type, so it is found at a
-   glance (a solver said it had gone quiet). Type only — green fill means
-   "press this". */
-html.px-skin .ps-solve .pc-card .rounded-full { color: var(--px-led) !important; border-color: var(--px-led) !important; }
+/* The stipulation in the problem header: the green tag, as on the home
+   page, so it is found at a glance (a solver said it had gone quiet). */
+html.px-skin .ps-solve .pc-card .rounded-full {
+  background: var(--acid) !important;
+  color: var(--ink) !important;
+  border-color: var(--acid) !important;
+}
 
 /* The selected twin chip: green fill. On the black ground it had lost its fill
    and kept black text, so "a)" vanished. */
