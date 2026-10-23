@@ -280,6 +280,20 @@ interface Segment {
  * Only expands "/" that's NOT followed by a move number (which indicates a full variation split).
  * Does NOT expand "/" inside parentheses (threats).
  */
+/** One item of a "{/…}" note, made a whole move against the move it follows:
+ *  a square ("c4", "xd2") takes the move's piece and starting square, a piece
+ *  letter after a promotion ("R+!", "=B#") takes the promotion's pawn move,
+ *  anything else (a whole move, "~") stays as it is. */
+function completeAlternative(base: string, item: string): string {
+  const long = base.replace(/\s+/g, '').match(/^([KQRBSNDTL]?)([a-h][1-8])([-*x:])([a-h][1-8])(=?[QRBSNDTL])?/);
+  const sq = item.match(/^([-*x:]?)([a-h][1-8])(.*)$/);
+  if (long && sq) return `${long[1]}${long[2]}${sq[1] || '-'}${sq[2]}${sq[3]}`;
+  const promo = item.match(/^=?([QRBSNDTL])([+#!?]*)$/);
+  const basePromo = base.match(/^(.*=)[QRBSNDTL]/);
+  if (promo && basePromo) return `${basePromo[1]}${promo[1]}${promo[2]}`;
+  return item;
+}
+
 function expandSlashAlternatives(line: string): string[] {
   const indent = line.length - line.trimStart().length;
   const prefix = line.slice(0, indent);
@@ -298,6 +312,32 @@ function expandSlashAlternatives(line: string): string[] {
     parenParts.push(match);
     return `__PAREN${parenParts.length - 1}__`;
   });
+
+  // "Move{/alt/alt}" -- a note listing other moves that do the same:
+  // "1...Qd4*c3{/c4/xd2}" (or Qc4, Qxd2), "4.g7-g8=Q+ {/R+!}" (or g8=R+),
+  // "1...Kd2 {/ Kc1}". Splitting on the note's slashes like any other made
+  // halves with an unclosed brace -- "c4", "xd2}", "R+!}" -- that read as
+  // moves no board can play, and cut the promotion out of D683286's main
+  // line. Each item becomes a whole move of its own: the first line keeps the
+  // move as written, one more line per item.
+  const altNote = content.match(/(^|\s)((?:\d+\.+\s*)?)([^\s{}]+?(?:\s+[+#!]+)?)\s*\{\s*\/([^}]*)\}/);
+  if (altNote && altNote.index !== undefined) {
+    const at = altNote.index + altNote[1].length;
+    const whole = altNote[0].slice(altNote[1].length);
+    const num = altNote[2];
+    const base = altNote[3];
+    // An item may repeat the move number ("{/ 3.Qf2+ }") or carry a note in
+    // parentheses ("1.Qc7+ (3 cook)"), which would read as a threat. A "?"
+    // stays: after a try, "{/ 1.Bd5+?}" is another try failing the same way.
+    const items = altNote[4].split('/')
+      .map(x => x.replace(/__PAREN\d+__/g, ' ').trim().replace(/^\d+\.+\s*/, '').replace(/[,;]+$/, '').trim())
+      .filter(Boolean);
+    const before = content.slice(0, at);
+    const after = content.slice(at + whole.length);
+    const restore = (t: string) => t.replace(/__PAREN(\d+)__/g, (_, i) => parenParts[parseInt(i)]);
+    return [base, ...items.map(it => completeAlternative(base, it))]
+      .map(mv => restore(prefix + before + num + mv + ' ' + after.trimStart()).trimEnd());
+  }
 
   // Find "/" that separates alternative moves (not followed by a move number)
   // Pattern: "Move1/Move2 continuation" or "Move1/Move2/Move3 continuation"
@@ -1880,9 +1920,22 @@ export function parseSolution(solutionText: string, firstMoveColor: 'w' | 'b' = 
            the other side -- the one this segment is an answer to. */
         const isTheMoveAnsweredBy = (e: { moveNum: number | null; isBlackNum: boolean }) =>
           seg.isBlackNum && !e.isBlackNum && e.moveNum !== null && e.moveNum === seg.moveNum;
+        /* A line that opens with the other side's "N..." is an alternative
+           answer to move N, however deep it is indented. A study that writes
+           its main line on one line and a side line under it -- the second
+           line opening "3...Kf7-g8", indented to stand under Black's third
+           move (D682853) -- left the stack at the main line's last move,
+           which the indent rule cannot pop (it only pops what sits at or
+           right of the new line), and the side line hung under the final
+           mate. So if the move N it answers is on the stack, pop back to it.
+           Only for a line's first segment: later segments on the same line
+           chain as before. */
+        const answersBelow = seg.segIndex === 0 && !seg.isThreat && seg.isBlackNum
+          && stack.some(isTheMoveAnsweredBy);
         while (stack.length > 0
           && !isTheMoveAnsweredBy(stack[stack.length - 1])
-          && (stack[stack.length - 1].indent >= seg.indent
+          && (answersBelow
+            || stack[stack.length - 1].indent >= seg.indent
             || sameTurnAs(stack[stack.length - 1])
             || threatOfALaterMove(stack[stack.length - 1]))) {
           stack.pop();
