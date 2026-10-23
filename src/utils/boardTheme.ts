@@ -46,3 +46,16 @@ export function loadBoardTheme(): BoardTheme {
 export function saveBoardTheme(theme: BoardTheme): void {
   try { localStorage.setItem(STORAGE_KEY, theme); } catch { /* ignore */ }
 }
+
+/* Board size on the wide (PC) layout, in px, set by dragging the board's
+   corner. null = never dragged: the layout's own formula decides. */
+const SIZE_KEY = 'cp-board-size';
+export function loadBoardSize(): number | null {
+  try {
+    const n = Number(localStorage.getItem(SIZE_KEY));
+    return Number.isFinite(n) && n >= 200 ? n : null;
+  } catch { return null; }
+}
+export function saveBoardSize(px: number): void {
+  try { localStorage.setItem(SIZE_KEY, String(Math.round(px))); } catch { /* ignore */ }
+}

@@ -112,9 +112,12 @@ html.px-skin :where(button, a, input, [tabindex]):focus-visible { outline-color:
 
 /* ── The problem page, wide: board on the left, the rest beside it ── */
 html.px-skin .ps-sheet-wide { max-width: 1240px; }
+/* The board and the 480px column beside it are centred as a pair; the
+   sheet and its header keep their width whatever size the board is. */
 .ps-solve-wide {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto 480px;
+  justify-content: center;
   grid-template-rows: auto 1fr;
   column-gap: 32px;
   align-items: start;
@@ -122,6 +125,16 @@ html.px-skin .ps-sheet-wide { max-width: 1240px; }
 .ps-solve-wide > .ps-board { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 12px; margin: 0 !important; }
 .ps-solve-wide > .ps-top { grid-column: 2; grid-row: 1; margin: 0 !important; }
 .ps-solve-wide > .ps-rest { grid-column: 2; grid-row: 2; margin: 16px 0 0 !important; }
+/* The corner that resizes the board (BoardResizeHandle): a small ink
+   triangle over the h1 square, as on lichess. */
+.ps-resize {
+  position: absolute; right: 0; bottom: 0; z-index: 5;
+  width: 22px; height: 22px; padding: 0; border: 0;
+  cursor: nwse-resize;
+  background: linear-gradient(to top left, var(--ink) 38%, transparent 38%);
+  opacity: 0.55;
+}
+.ps-resize:hover, .ps-resize:active { opacity: 1; }
 
 /* ── The problem page in the daily card's shape ── */
 .ps-head { display: grid; gap: 10px; padding: 4px 0; }

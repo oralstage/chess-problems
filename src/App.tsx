@@ -78,7 +78,8 @@ import {
   clearRatedProblems,
 } from './utils/ratedDifficulty';
 import type { AppView, Genre, Category, ProblemProgress, ChessProblem, BoardTheme, SolutionNode } from './types';
-import { loadBoardTheme, saveBoardTheme, BoardThemeContext } from './utils/boardTheme';
+import { loadBoardTheme, saveBoardTheme, loadBoardSize, saveBoardSize, BoardThemeContext } from './utils/boardTheme';
+import { BoardResizeHandle } from './components/BoardResizeHandle';
 import { CATEGORY_DEFS } from './types';
 
 // Deepest line in a solution tree, in plies. A threat node counts double: it is
@@ -215,15 +216,22 @@ function migrateFilters(raw: unknown): GlobalFilters {
   return { ...defaults, ...obj } as GlobalFilters;
 }
 
-function useWindowWidth() {
-  const [width, setWidth] = useState(window.innerWidth);
+/* Width and height both: the wide layout caps the board at the window's
+   height, so a window that only gets shorter has to re-render too. */
+function useWindowSize() {
+  const [size, setSize] = useState({ width: window.innerWidth, height: window.innerHeight });
   useEffect(() => {
-    const handle = () => setWidth(window.innerWidth);
+    const handle = () => setSize({ width: window.innerWidth, height: window.innerHeight });
     window.addEventListener('resize', handle);
     return () => window.removeEventListener('resize', handle);
   }, []);
-  return width;
+  return size;
 }
+
+/* Wide layout: the board's smallest size, the column beside it, the gap. */
+const WIDE_BOARD_MIN = 360;
+const WIDE_SIDE = 480;
+const WIDE_GAP = 32;
 
 export default function App() {
   useTheme();
@@ -576,7 +584,7 @@ export default function App() {
   }, [filterKey, setAllFilters]);
   const filters = useMemo(() => migrateFilters(filtersRaw), [filtersRaw]);
 
-  const windowWidth = useWindowWidth();
+  const { width: windowWidth, height: windowHeight } = useWindowSize();
   // Below sm the sheet drops its side borders and margin (.nb-sheet-bleed), so
   // the board is exactly the viewport wide. From sm up the sheet keeps its
   // frame and the board fills the inside of it: 8px of outer margin plus two
@@ -585,8 +593,17 @@ export default function App() {
   /* pixel-redesign: from 1024px up the problem page puts the board on the left
      and everything else in a column beside it, the way chess.com does. */
   const wideSolve = ARCADE_HOME && windowWidth >= 1024;
+  /* The column beside the board keeps a fixed width (WIDE_SIDE); the board
+     takes what the solver gave it by dragging the corner (cp-board-size),
+     clamped to what the window can hold, and the pair sits centred in the
+     sheet, so a small board does not leave the column stretched across the
+     screen while the header keeps its width. With nothing saved, the old formula — 58% of the sheet, or the
+     window's height — decides. */
+  const [boardSizePref, setBoardSizePref] = useState<number | null>(() => loadBoardSize());
+  const wideBoardMax = Math.max(WIDE_BOARD_MIN, Math.min(windowWidth - 32 - WIDE_SIDE - WIDE_GAP - 16, windowHeight - 120));
+  const wideBoardDefault = Math.max(WIDE_BOARD_MIN, Math.min(Math.floor((Math.min(windowWidth, 1240) - 64) * 0.58), windowHeight - 120));
   const boardWidth = wideSolve
-    ? Math.max(360, Math.min(Math.floor((Math.min(windowWidth, 1240) - 64) * 0.58), window.innerHeight - 120))
+    ? Math.max(WIDE_BOARD_MIN, Math.min(boardSizePref ?? wideBoardDefault, wideBoardMax))
     : windowWidth < 640
       ? windowWidth
       : Math.min(windowWidth, 672) - (16 + 8);
@@ -3174,6 +3191,7 @@ export default function App() {
               </div>
               <div className="ps-board sticky top-0 z-10 bg-[var(--surface)] pb-1">
               <div className="flex justify-center -mx-1">
+                <div className="relative">
                 <Board
                   key={`${problem.problem?.id ?? 'loading'}:${problem.initialFen}`}
                   fen={enginePlay ? enginePlay.positions[enginePlay.viewIndex].fen : analysisFen ?? problem.fen}
@@ -3191,6 +3209,16 @@ export default function App() {
                   marksReset={analysisResets}
                   penColor={analysisPen}
                 />
+                {wideSolve && (
+                  <BoardResizeHandle
+                    size={boardWidth}
+                    min={WIDE_BOARD_MIN}
+                    max={wideBoardMax}
+                    onChange={setBoardSizePref}
+                    onCommit={() => saveBoardSize(boardWidth)}
+                  />
+                )}
+                </div>
               </div>
 
               {!enginePlay && analysisFen !== null && (
