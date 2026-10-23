@@ -23,7 +23,7 @@ const CHANGELOG = [
       {
         title: 'New',
         items: [
-          'New look. The site has a new design: pixel type, a black board page, and a side-by-side layout on wider screens. If something looks wrong or stops working, please let me know.',
+          <>New look. The site has a new design: pixel type, a black board page, and a side-by-side layout on wider screens. If something looks wrong or stops working, please let me know at <a href="https://ushiyutvj.chessproblem.org" target="_blank" rel="noopener noreferrer" className="font-bold underline decoration-[var(--board-d)] decoration-2 underline-offset-2">ushiyutvj.chessproblem.org</a>.</>,
         ],
       },
     ],
