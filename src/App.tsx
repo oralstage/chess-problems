@@ -235,6 +235,7 @@ const WIDE_BOARD_MIN = 240;  // 30px squares: lichess goes to about 225
 const WIDE_SIDE = 480;
 const WIDE_SIDE_NARROW = 300;  // phone landscape
 const WIDE_GAP = 32;
+const DOCK_ZONE = 160;   // px of scroll over which the phone's docked board shrinks to half
 
 export default function App() {
   useTheme();
@@ -671,7 +672,10 @@ export default function App() {
         requestAnimationFrame(() => requestAnimationFrame(() => { if (!raf) raf = requestAnimationFrame(update); }));
       }
       if (want) {
-        const s = Math.max(0.5, 1 - (y - top0) / Math.max(1, height));
+        // Full size at the board's own place, half size 160px past it, and
+        // the same 160px on the way back: scrolling up from far below leaves
+        // the small board alone until the board's place is nearly back.
+        const s = 1 - 0.5 * Math.min(1, (y - top0) / DOCK_ZONE);
         block.style.setProperty('--dock-s', String(s));
         // Room beside the board for the name and the buttons: the board's
         // layout width (untouched by the transform, which is mid-transition
