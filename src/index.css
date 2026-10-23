@@ -328,9 +328,14 @@ body {
   transform: translate(calc(var(--sq) * -1.5 - 3px), calc(var(--sq) * -1.5 - 3px)) !important;
 }
 
-/* The library's built-in SVG pieces (the Cburnett set) follow the wrapper's
-   --sq too, for the same reason as the image sets: the library's own square
-   box was seen staying at an old size after a resize. */
+/* Every piece follows the wrapper's --sq: the piece box the library draws
+   (a flex item it never sizes itself), its built-in SVG pieces (the
+   Cburnett set) and the image sets. Safari, after a resize that followed
+   Home and back, kept that piece box at its old width even though the
+   square around it and the image inside it had changed — the box then
+   sat centred in the square and the piece drew 15px off to the side.
+   Sizing the box from the same variable as everything else ends that. */
+.board-sq [data-piece] { width: var(--sq); height: var(--sq); }
 .board-sq [data-piece] > svg { width: var(--sq) !important; height: var(--sq) !important; }
 
 [title="Choose promotion piece"] > [data-piece] {
