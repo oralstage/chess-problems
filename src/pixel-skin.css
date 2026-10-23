@@ -706,7 +706,7 @@ html.px-skin .ps-answer .ps-answer-box span.text-xs { font-size: 14px !important
    page, so it is found at a glance (a solver said it had gone quiet). */
 html.px-skin .ps-solve .pc-card .rounded-full {
   background: var(--acid) !important;
-  color: var(--ink) !important;
+  color: #fff !important;
   border-color: var(--acid) !important;
 }
 
@@ -801,3 +801,14 @@ html.px-skin.px-light .ps-solve .ps-tool.ps-tool-on:not(.fixed *) { border-color
 html.px-skin .ps-answer .ps-answer-box .ps-line > button.ps-line-w,
 html.px-skin .ps-answer .ps-answer-box .ps-line > button.ps-line-b { font-size: 18px !important; }
 html.px-skin .ps-answer .ps-answer-box .ps-line .ps-line-num { font-size: 14px; }
+
+/* Light page: the header's buttons (Home, ?, list, filters, board, menu)
+   are white squares on the green sign, as the rest of the page is white. */
+html.px-skin.px-light .cp-solve-header .nb-icon,
+html.px-skin.px-light .cp-solve-header .nb-disc,
+html.px-skin.px-light .cp-solve-header .nb-pill {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+}
+html.px-skin.px-light .cp-solve-header .nb-icon:hover:not(:disabled),
+html.px-skin.px-light .cp-solve-header .nb-disc:hover { background: #e4e6dc !important; }
