@@ -357,6 +357,10 @@ function SharedMateRow({ heads, lastPath, onNodeClick, activeNode, activeKey }: 
         ))}
         {mates.map((mate, i) => {
           const matePath = [...lastPath, heads[0], mate];
+          // The mate is drawn once for every head, so it is lit when the
+          // board shows it after any of them ("1...Ka4/Ka6 2.Qc6#" with Ka6
+          // played), not only after the first.
+          const lit = activeKey !== undefined && heads.some(h => pathKey([...lastPath, h, mate]) === activeKey);
           return (
             <span key={`m${i}`} className="inline">
               {i === 0 ? (
@@ -366,7 +370,7 @@ function SharedMateRow({ heads, lastPath, onNodeClick, activeNode, activeKey }: 
               ) : (
                 <span className="text-gray-400 mr-0.5">/</span>
               )}
-              <MoveButton node={mate} path={matePath} onNodeClick={onNodeClick} isActive={activeNode === mate} activeKey={activeKey} />
+              <MoveButton node={mate} path={matePath} onNodeClick={onNodeClick} isActive={activeNode === mate || lit} activeKey={activeKey} />
             </span>
           );
         })}
