@@ -9,10 +9,20 @@
  * Credits transcribed from the official solution sheets (wfcc.ch →
  * Competitions → ISC → 22nd ISC 2026). YACPDB ids matched against the
  * local copy of the database by author, stipulation and source, then the
- * piece counts checked against the problem sheets. `(mirrored)`,
- * `(version)` and `(version for solving)` on the sheet mean the diagram
- * printed at the contest differs from the composer's original; where
- * YACPDB holds only the original, that is what opens here.
+ * piece counts checked against the problem sheets. `(version)` and
+ * `(version for solving)` on the sheet mean the diagram printed at the
+ * contest differs from the composer's original: YACPDB files those versions
+ * as joint works with the contest's controller, Arvydas Mockus (D670322-7),
+ * or under the original's source (D667699, D667700), and those are what open
+ * here. Three are solved from the sheet's own position on /solve instead:
+ * Wielgos (Cat 1 no. 1, printed mirrored — YACPDB's solution mirrored),
+ * Wainwright (no. 8, printed without YACPDB's h7 pawn — Popeye's solution)
+ * and Kozinka (no. 11, not in YACPDB at all; the nearest diagram there is
+ * nine moves away — Popeye's two solutions).
+ *
+ * None of the 30 is filed in YACPDB under the ISC's name: they are reprints,
+ * filed under their first sources. Only problems composed for an ISC are
+ * (e.g. D413464, D578454, D640269).
  */
 import type { EventDef, EventSection } from './events';
 
@@ -26,7 +36,15 @@ const CATEGORY_1: EventSection = {
     {
       round: 1, title: 'Round 1', minutes: 120,
       problems: [
-        { no: 1, author: 'Oskar Wielgos', source: 'Deutsche Schachblätter 1985 (mirrored)', stipulation: '#2', yacpdbId: 28302, note: 'Printed mirrored at the contest' },
+        { no: 1, author: 'Oskar Wielgos', source: 'Deutsche Schachblätter 1985 (mirrored)', stipulation: '#2', yacpdbId: null,
+          // Printed mirrored (YACPDB D28302 is the original's way round): the
+          // sheet's position, with YACPDB's solution mirrored to match.
+          solve: {
+            fen: '8/p4p2/b1R1pK2/Qp1N1nR1/r2kr3/4N3/2P2B2/q1b3nB w - - 0 1',
+            stip: '#2',
+            sol: "1.Sd5-e7 ? threat:\n       2.Se3*f5 #\n but\n   1...Sf5*e7 !\n1.Sd5-c7 ? threat:\n       2.Se3*f5 #\n but\n   1...Sf5*e3 !\n1.Sd5-c3 ? {(Sb4?)} threat:\n       2.Se3*f5 #\n but\n   1...Bc1*e3 !\n1.Sd5-f4 ? threat:\n       2.Se3*f5 #\n but\n   1...Re4*e3 !\n1.Sd5-b6 ! threat:\n       2.Se3*f5 #\n   1...Sf5*e3\n       2.Rc6-d6 #\n   1...Bc1*e3\n       2.Qa5-d2 #\n   1...Re4*e3\n       2.Rg5-g4 #\n   1...a7*b6\n       2.Qa5*b6 #",
+            author: 'Oskar Wielgos', source: 'Deutsche Schachblätter (mirrored)', year: 1985,
+          } },
         { no: 2, author: 'Johan Scheel', source: 'De Maasbode 1918, 6th HM', stipulation: '#3', yacpdbId: 98620 },
         { no: 3, author: 'Olivier Schmitt', source: 'Probleemblad 1994', stipulation: '#4', yacpdbId: 98737 },
         { no: 4, author: 'Günter Amann', source: 'Schach 2013, 1st HM', stipulation: '=', yacpdbId: 390346 },
@@ -38,7 +56,15 @@ const CATEGORY_1: EventSection = {
       round: 2, title: 'Round 2', minutes: 120,
       problems: [
         { no: 7, author: 'Alessandro Fasano', source: "L'Italia Scacchistica 2000 (mirrored, version)", stipulation: '#2', yacpdbId: 670322 },
-        { no: 8, author: 'Joseph C. J. Wainwright', source: 'The New Zealand Mail 1882', stipulation: '#3', yacpdbId: 622924, note: 'Printed at the contest without the pawn on h7' },
+        { no: 8, author: 'Joseph C. J. Wainwright', source: 'The New Zealand Mail 1882', stipulation: '#3', yacpdbId: null,
+          // Printed without the black pawn on h7 that YACPDB's D622924 has —
+          // another position. The sheet's, with the solution Popeye gives.
+          solve: {
+            fen: 'Q2K2R1/2PPPp2/1p2rk1p/1N5P/1P2p3/3RN2b/B3P1P1/8 w - - 0 1',
+            stip: '#3',
+            sol: "   1.Ba2-b1 ! zugzwang.\n      1...Bh3*g2\n          2.Qa8-a1 +\n              2...Re6-e5\n                  3.Rd3-d6 #\n      1...Bh3-f5\n          2.Se3-d5 +\n              2...Kf6-e5\n                  3.Qa8-a1 #\n      1...Bh3-g4\n          2.Se3*g4 +\n              2...Kf6-f5\n                  3.Rd3-f3 #\n      1...e4*d3\n          2.Qa8-f3 +\n              2...Bh3-f5\n                  3.Qf3*f5 #\n                  3.Se3-g4 #\n              2...Kf6-e5\n                  3.Se3-c4 #\n      1...Re6-e5\n          2.Rd3-d6 +\n              2...Bh3-e6\n                  3.e7-e8=S #\n              2...Re5-e6\n                  3.Qa8-a1 #\n      1...Re6-c6\n          2.Qa8*c6 +\n              2...Bh3-e6\n                  3.Qc6-c3 #\n              2...Kf6-e5\n                  3.Qc6-d6 #\n      1...Re6-d6\n          2.Rd3*d6 +\n              2...Bh3-e6\n                  3.Qa8-a1 #\n              2...Kf6-e5\n                  3.Qa8*e4 #\n      1...Re6*e7\n          2.Rd3-d6 +\n              2...Bh3-e6\n                  3.Qa8-a1 #\n              2...Kf6-e5\n                  3.Qa8*e4 #\n              2...Re7-e6\n                  3.Qa8-a1 #\n      1...Kf6-e5\n          2.Qa8-a1 +\n              2...Ke5-f4\n                  3.g2-g3 #",
+            author: 'Joseph C. J. Wainwright', source: 'The New Zealand Mail', year: 1882,
+          } },
         { no: 9, author: 'Hans Peter Rehm', source: '6th WCCT 1996-2000, 9th place', stipulation: '#5', yacpdbId: 66593 },
         { no: 10, author: 'Emilian Dobrescu', source: 'Gambit (Romania) 1996', stipulation: '+', yacpdbId: 276892 },
         { no: 11, author: 'Ján Kozinka', source: 'Pravda (Bratislava) 2004-2005, 1st-2nd Prize', stipulation: 'h#5', yacpdbId: null,
@@ -111,7 +137,7 @@ export const ISC_2026_EVENT: EventDef = {
   intro: [
     'The exact problems from the 2026 International Solving Contest, in its three categories. The next ISC is on Sunday 24 January 2027 — this is the set to practise on. Pick the category you would enter: 1 for experienced solvers, 2 for anyone rated under 2000, 3 for under-14s.',
     'The ISC is held on one day in local venues all over the world, so you take part in your own country: each national federation runs its own session, starting at 11:00 CET. Each round is two hours against the clock.',
-    'Problem set: WFCC. One of the 30, a helpmate not in YACPDB, opens on a page of its own.',
+    'Problem set: WFCC. Three of the 30 open on a page of their own, as printed on the sheet: one YACPDB does not hold, and two it holds in a different form (one mirrored, one with an extra pawn).',
   ],
   link: { label: 'ISC at WFCC — rules, past sets, where to take part', href: 'https://www.wfcc.ch/competitions/solving/isc/' },
   sections: [CATEGORY_1, CATEGORY_2, CATEGORY_3],
