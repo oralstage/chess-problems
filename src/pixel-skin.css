@@ -723,3 +723,66 @@ html.px-skin .fb-rating-delta.neg { color: #ff5a3c !important; }
 html.px-skin .fb-rating select { align-self: center; }
 /* Review mode: the next interval in the same LED type as the rating. */
 html.px-skin .fb-review-days { font-family: 'Doto', 'Geist Mono', ui-monospace, monospace !important; font-weight: 900 !important; font-size: 28px; line-height: 1; color: #a6e36b !important; }
+
+/* ══ The problem page on the white floor (Page: Light) ══
+   Switched on by px-light on <html> (App.tsx, cp-page-theme). The black
+   page is the design's own; this is the same page for people who solve on
+   a light screen, as on a solving sheet. The band after the solve goes a
+   shade of the floor, the rating keeps its black LED box, as on the home
+   page. Everything else just stops being white-on-black. */
+html.px-skin.px-light .min-h-dvh:has(.ps-solve) { background: var(--surface); }
+html.px-skin.px-light .nb-sheet:has(.ps-solve) { background: var(--surface) !important; border-color: var(--surface) !important; }
+html.px-skin.px-light .ps-solve .ps-board { background: var(--surface) !important; }
+html.px-skin.px-light .ps-solve {
+  --px-dark-text: var(--ink);
+  --px-led-line: rgba(13, 13, 11, 0.16);
+  --px-led: #4f7a2a;
+  color: var(--ink);
+}
+html.px-skin.px-light .ps-solve:not(.ps-solve-wide) .ps-results,
+html.px-skin.px-light .ps-solve-wide > .ps-top,
+html.px-skin.px-light .ps-solve-wide > .ps-rest { background: var(--surface-2); }
+
+/* Type on the light band */
+html.px-skin.px-light :is(.ps-solve) :is(.italic):not(.fixed, .fixed *) { color: var(--muted); }
+html.px-skin.px-light :is(.ps-solve) :is(div.nb-plate :is(.font-extrabold, .font-bold)):not(.fixed, .fixed *) { color: var(--ink); }
+html.px-skin.px-light :is(.ps-solve) :is(.nb-icon:hover:not(:disabled)):not(.fixed, .fixed *) { background: rgba(13, 13, 11, 0.08); }
+html.px-skin.px-light :is(.ps-solve) :is(.nb-chip):not(.fixed, .fixed *) { border-color: rgba(13, 13, 11, 0.45); }
+html.px-skin.px-light :is(.ps-solve) :is(.nb-chip:hover):not(.fixed, .fixed *) { background: var(--ink); color: var(--surface); }
+html.px-skin.px-light :is(.ps-solve) :is(.nb-chip.nb-chip-on):not(.fixed, .fixed *) { background: var(--acid); color: var(--ink); border-color: var(--acid); }
+html.px-skin.px-light :is(.ps-solve) :is(.bg-cp-primary):not(.fixed, .fixed *) { background: var(--acid) !important; color: var(--ink) !important; }
+html.px-skin.px-light .ps-rest details.nb-plate summary .uppercase { background: transparent; color: var(--px-led) !important; }
+
+/* Buttons: ink outline on the floor, the one to press keeps the green fill. */
+html.px-skin.px-light .ps-solve .fb-panel .nb-btn:not(.nb-btn-key):not(.fixed *),
+html.px-skin.px-light .ps-solve .fb-solving-nav .nb-btn.nb-btn-key {
+  color: var(--ink) !important;
+  box-shadow: inset 0 0 0 1px rgba(13, 13, 11, 0.6) !important;
+}
+html.px-skin.px-light .ps-solve .fb-panel .nb-btn:not(.nb-btn-key):not(.fixed *):hover:not(:disabled),
+html.px-skin.px-light .ps-solve .fb-solving-nav .nb-btn.nb-btn-key:hover:not(:disabled) { background: #e4e6dc !important; }
+html.px-skin.px-light :is(.ps-solve) .nb-btn:not(.nb-btn-key):not(.fixed *):not(.fb-panel *) { background: var(--ink) !important; color: var(--surface) !important; }
+html.px-skin.px-light :is(.ps-solve) .nb-btn:not(.nb-btn-key):not(.fixed *):not(.fb-panel *):hover:not(:disabled) { background: #26261f !important; }
+html.px-skin.px-light .ps-solve .ps-playback button { background: var(--ink) !important; color: var(--surface) !important; }
+html.px-skin.px-light .ps-solve .ps-playback button:hover:not(:disabled) { background: #26261f !important; }
+html.px-skin.px-light .ps-solve .ps-playback > span { color: var(--ink) !important; }
+html.px-skin.px-light .ps-solve :is(select, input):not(.fixed *) {
+  color: var(--ink) !important;
+  border-color: rgba(13, 13, 11, 0.55) !important;
+}
+
+/* The answer line: ink moves on a white strip framed in green. */
+html.px-skin.px-light .ps-answer div:has(> .ps-line) { background: var(--surface); border-color: var(--acid); }
+html.px-skin.px-light .ps-answer .ps-line > button.ps-line-w { color: var(--ink) !important; }
+html.px-skin.px-light .ps-answer .ps-line > button.ps-line-b { color: var(--muted) !important; }
+html.px-skin.px-light .ps-answer .ps-line .ps-line-num { color: rgba(13, 13, 11, 0.45); }
+html.px-skin.px-light :is(.ps-solve) .ps-answer .ps-line > button.ps-line-on.ps-line-w.nb-key:not(.fixed *) { color: var(--px-led) !important; }
+html.px-skin.px-light :is(.ps-solve) .ps-answer .ps-line > button.ps-line-on.ps-line-b.nb-key:not(.fixed *) { color: rgba(13, 13, 11, 0.75) !important; }
+
+/* The rating keeps the home page's black LED box; its select stays light on it. */
+html.px-skin.px-light .fb-rating { background: var(--ink); }
+html.px-skin.px-light .fb-rating select { color: #e9eae2 !important; border-color: rgba(233, 234, 226, 0.55) !important; }
+html.px-skin.px-light .fb-review-days { color: var(--px-led) !important; }
+
+/* Bookmarked star: a yellow that holds on white. */
+html.px-skin.px-light .ps-solve .ps-tool.ps-tool-on:not(.fixed *) { border-color: #c9a600 !important; color: #c9a600 !important; }

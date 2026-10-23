@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { DotIcon, isPixel } from './DotIcon';
 import type { AppView, Genre, BoardTheme } from '../types';
-import { BOARD_THEMES } from '../utils/boardTheme';
+import { BOARD_THEMES, PAGE_THEMES } from '../utils/boardTheme';
+import type { PageTheme } from '../utils/boardTheme';
 
 interface HeaderProps {
   view: AppView;
@@ -17,6 +18,8 @@ interface HeaderProps {
   reviewMode?: boolean;
   boardTheme?: BoardTheme;
   onSetBoardTheme?: (theme: BoardTheme) => void;
+  pageTheme?: PageTheme;
+  onSetPageTheme?: (theme: PageTheme) => void;
   hasMenuBadge?: boolean;
 }
 
@@ -35,7 +38,7 @@ function Swatch({ light, dark }: { light: string; dark: string }) {
    kept in localStorage. It replaced the print/e-paper menu (black, red,
    yellow, hatched), whose modes hid the rating and the buttons around the
    board — a solver took that for a bug, and the modes had no users left. */
-function BoardMenu({ boardTheme, onSetBoardTheme }: { boardTheme: BoardTheme; onSetBoardTheme: (theme: BoardTheme) => void }) {
+function BoardMenu({ boardTheme, onSetBoardTheme, pageTheme, onSetPageTheme }: { boardTheme: BoardTheme; onSetBoardTheme: (theme: BoardTheme) => void; pageTheme: PageTheme; onSetPageTheme?: (theme: PageTheme) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -80,6 +83,24 @@ function BoardMenu({ boardTheme, onSetBoardTheme }: { boardTheme: BoardTheme; on
               <span className="min-w-0">{opt.label}</span>
             </button>
           ))}
+          {onSetPageTheme && (
+            <>
+              <div className="mt-1 border-t-2 border-[var(--hairline)] pt-2 px-3.5 pb-1 text-xs tracking-wider text-[var(--muted)]">PAGE</div>
+              {PAGE_THEMES.map(opt => (
+                <button
+                  key={opt.value}
+                  onClick={() => { onSetPageTheme(opt.value); setOpen(false); }}
+                  className={`w-full text-left px-3.5 py-2.5 text-base font-bold transition-colors flex items-center gap-2.5 hover:bg-[var(--surface-2)] ${
+                    pageTheme === opt.value ? 'text-[var(--ink)] font-extrabold' : 'text-[var(--muted)]'
+                  }`}
+                >
+                  <span className="w-3.5 shrink-0 text-[var(--ink)] text-sm font-extrabold">{pageTheme === opt.value ? '✓' : ''}</span>
+                  <Swatch light={opt.light} dark={opt.dark} />
+                  <span className="min-w-0">{opt.label}</span>
+                </button>
+              ))}
+            </>
+          )}
         </div>
       )}
     </div>
@@ -99,7 +120,7 @@ const GENRE_NAMES: Record<Genre, string> = {
   retro: 'Retro',
 };
 
-export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onOpenProblemList, onOpenFilters, activeFilterCount, onShowSiteStats: _onShowSiteStats, ratedMode, reviewMode, boardTheme, onSetBoardTheme, hasMenuBadge }: HeaderProps) {
+export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onOpenProblemList, onOpenFilters, activeFilterCount, onShowSiteStats: _onShowSiteStats, ratedMode, reviewMode, boardTheme, onSetBoardTheme, pageTheme, onSetPageTheme, hasMenuBadge }: HeaderProps) {
   if (view === 'mode-select') {
     return (
       <header className="flex items-center justify-end gap-2 py-3 px-4">
@@ -184,7 +205,7 @@ export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onO
             )}
           </button>
         )}
-        {onSetBoardTheme && <BoardMenu boardTheme={boardTheme ?? 'green'} onSetBoardTheme={onSetBoardTheme} />}
+        {onSetBoardTheme && <BoardMenu boardTheme={boardTheme ?? 'green'} onSetBoardTheme={onSetBoardTheme} pageTheme={pageTheme ?? 'dark'} onSetPageTheme={onSetPageTheme} />}
         {/* Hamburger menu button */}
         {onOpenMenu && (
           <button

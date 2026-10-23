@@ -78,7 +78,8 @@ import {
   clearRatedProblems,
 } from './utils/ratedDifficulty';
 import type { AppView, Genre, Category, ProblemProgress, ChessProblem, BoardTheme, SolutionNode } from './types';
-import { loadBoardTheme, saveBoardTheme, loadBoardSize, saveBoardSize, BoardThemeContext } from './utils/boardTheme';
+import { loadBoardTheme, saveBoardTheme, loadBoardSize, saveBoardSize, loadPageTheme, savePageTheme, BoardThemeContext } from './utils/boardTheme';
+import type { PageTheme } from './utils/boardTheme';
 import { BoardResizeHandle } from './components/BoardResizeHandle';
 import { CATEGORY_DEFS } from './types';
 
@@ -611,6 +612,12 @@ export default function App() {
   // A setting, not a mode: it survives Home and reloads (cp-board-theme).
   const [boardTheme, setBoardThemeState] = useState<BoardTheme>(() => loadBoardTheme());
   const setBoardTheme = useCallback((theme: BoardTheme) => { setBoardThemeState(theme); saveBoardTheme(theme); }, []);
+  // The problem page's ground, black or the white floor (cp-page-theme).
+  const [pageTheme, setPageThemeState] = useState<PageTheme>(() => loadPageTheme());
+  const setPageTheme = useCallback((theme: PageTheme) => { setPageThemeState(theme); savePageTheme(theme); }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle('px-light', ARCADE_HOME && pageTheme === 'light');
+  }, [pageTheme]);
   const stockfish = useStockfish();
   const stockfishRef = useRef(stockfish);
   stockfishRef.current = stockfish;
@@ -2923,6 +2930,8 @@ export default function App() {
           reviewMode={isReviewMode}
           boardTheme={boardTheme}
           onSetBoardTheme={view === 'solving' ? setBoardTheme : undefined}
+          pageTheme={pageTheme}
+          onSetPageTheme={view === 'solving' ? setPageTheme : undefined}
         />}
 
         <main className={view === 'solving' ? 'px-4 pb-1' : view === 'mode-select' && ARCADE_HOME ? '' : 'px-4 pb-8'}>

@@ -59,3 +59,23 @@ export function loadBoardSize(): number | null {
 export function saveBoardSize(px: number): void {
   try { localStorage.setItem(SIZE_KEY, String(Math.round(px))); } catch { /* ignore */ }
 }
+
+/* The problem page's ground: the black page (the design's own), or the
+   same page on the white floor the rest of the site uses. Only the problem
+   page differs; the home page and the sub-pages are light either way. */
+export type PageTheme = 'dark' | 'light';
+export const PAGE_THEMES: { value: PageTheme; label: string; light: string; dark: string }[] = [
+  { value: 'dark', label: 'Dark', light: '#0d0d0b', dark: '#0d0d0b' },
+  { value: 'light', label: 'Light', light: '#fafaf6', dark: '#fafaf6' },
+];
+const PAGE_KEY = 'cp-page-theme';
+export function loadPageTheme(): PageTheme {
+  try {
+    const v = localStorage.getItem(PAGE_KEY);
+    if (v === 'dark' || v === 'light') return v;
+  } catch { /* ignore */ }
+  return 'dark';
+}
+export function savePageTheme(theme: PageTheme): void {
+  try { localStorage.setItem(PAGE_KEY, theme); } catch { /* ignore */ }
+}
