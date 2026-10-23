@@ -618,8 +618,9 @@ export default function App() {
      column. */
   const [boardDocked, setBoardDocked] = useState(false);
   const [dockSlotHeight, setDockSlotHeight] = useState<number | null>(null);
-  const dockSlotHeightRef = useRef<number | null>(null);
-  dockSlotHeightRef.current = dockSlotHeight;
+  // What the block adds below the board in flow (the step buttons' row):
+  // learnt while in flow, used to rebuild the natural height while docked.
+  const dockExtraRef = useRef(50);
   const boardSlotRef = useRef<HTMLDivElement>(null);
   const wideBoardMax = Math.max(wideBoardMin, Math.min(windowWidth - 32 - wideSide - WIDE_GAP - 16, windowHeight - 120));
   const wideBoardDefault = Math.max(wideBoardMin, Math.min(Math.floor((Math.min(windowWidth, 1240) - 64) * 0.58), windowHeight - 120));
@@ -659,8 +660,12 @@ export default function App() {
       // slides in or out, and taking the block out of its fixed position for
       // a layout made the transitions replay a full-size board every time.
       // While docked the last in-flow height stands (the slot holds it).
-      if (!block.classList.contains('ps-board-docked')) height = block.offsetHeight;
-      else if (!height) height = dockSlotHeightRef.current ?? block.offsetHeight;
+      if (!block.classList.contains('ps-board-docked')) {
+        height = block.offsetHeight;
+        dockExtraRef.current = height - boardWidth;
+      } else {
+        height = boardWidth + dockExtraRef.current;
+      }
     };
     const update = () => {
       raf = 0;
