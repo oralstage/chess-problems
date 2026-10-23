@@ -16,8 +16,12 @@ export function customPiecesFor(theme: BoardTheme): CustomPieces | undefined {
     pieces = {};
     for (const code of PIECE_CODES) {
       const src = `/pieces/${set}/${code}.svg`;
+      // Sized by the square it sits in (min/max 100%), with squareWidth only
+      // as the fallback where there is no sized container (the drag layer,
+      // the promotion picker). The library's squareWidth was seen lagging a
+      // resize now and then, leaving pieces small on a board grown large.
       pieces[code] = ({ squareWidth }) => (
-        <img src={src} alt="" draggable={false} style={{ width: squareWidth, height: squareWidth, display: 'block' }} />
+        <img src={src} alt="" draggable={false} style={{ width: squareWidth, minWidth: '100%', maxWidth: '100%', height: 'auto', aspectRatio: '1 / 1', display: 'block' }} />
       );
     }
     pieceSetCache.set(set, pieces);

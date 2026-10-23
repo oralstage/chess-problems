@@ -789,7 +789,8 @@ html.px-skin.px-light :is(.ps-solve) .ps-answer .ps-line > button.ps-line-on.ps-
 html.px-skin.px-light :is(.ps-solve) .ps-answer .ps-line > button.ps-line-on.ps-line-b.nb-key:not(.fixed *) { color: rgba(13, 13, 11, 0.75) !important; }
 
 /* The rating keeps the home page's black LED box; its select stays light on it. */
-html.px-skin.px-light .fb-rating { background: var(--ink); }
+/* The band's rule paints every panel transparent; the LED box must stay black. */
+html.px-skin.px-light .ps-solve .nb-panel.fb-rating:not(.fixed *) { background: var(--ink) !important; border: 0 !important; padding-left: 16px !important; padding-right: 16px !important; }
 html.px-skin.px-light .fb-rating select { color: #e9eae2 !important; border-color: rgba(233, 234, 226, 0.55) !important; }
 html.px-skin.px-light .fb-review-days { color: var(--px-led) !important; }
 
