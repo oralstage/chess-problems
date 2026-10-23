@@ -670,8 +670,8 @@ export default function App() {
       if (want) {
         const s = Math.max(0.5, 1 - (y - top0) / Math.max(1, height));
         block.style.setProperty('--dock-s', String(s));
-        // Room for the step buttons beside the board: two 36px buttons and gaps.
-        block.classList.toggle('ps-dock-room', boardWidth * s + 16 + 84 <= window.innerWidth);
+        // Room for the step buttons beside the board: four 28px buttons, the counter, gaps and margins.
+        block.classList.toggle('ps-dock-room', boardWidth * s + 172 <= window.innerWidth);
       }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
