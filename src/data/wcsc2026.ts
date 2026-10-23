@@ -14,20 +14,9 @@
  * Macedonian Cyrillic as "Јаневски, Живко", which no Latin-script lookup finds.
  * Both were then confirmed square by square against the official diagram.
  */
-export interface WcscProblem {
-  no: number;
-  author: string;
-  source: string;
-  stipulation: string;
-  yacpdbId: number | null;
-}
+import type { EventDef, EventRound } from './events';
 
-export interface WcscRound {
-  round: number;
-  title: string;
-  minutes: number;
-  problems: WcscProblem[];
-}
+export type WcscRound = EventRound;
 
 export const WCSC_2026_TITLE = '49th WCSC 2026';
 export const WCSC_2026_SUBTITLE = 'Magdeburg, 11–12 August 2026';
@@ -82,3 +71,17 @@ export const WCSC_2026_ROUNDS: WcscRound[] = [
     ],
   },
 ];
+
+export const WCSC_2026_EVENT: EventDef = {
+  slug: 'wcsc2026',
+  title: WCSC_2026_TITLE,
+  subtitle: WCSC_2026_SUBTITLE,
+  date: '2026-08-11',
+  intro: [
+    'The exact problems from the 2026 World Chess Solving Championship, round by round. At the event each round is solved against the clock — try giving yourself the same time.',
+    "Problem set: WFCC, wfcc.ch. Two of the 18 are not in YACPDB — both composed for 2026 events — so they can't be solved here yet.",
+  ],
+  sections: [{ rounds: WCSC_2026_ROUNDS }],
+  homeName: 'WCSC 2026',
+  homeDoes: 'World championship set',
+};

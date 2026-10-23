@@ -7,6 +7,7 @@ import type { RatedGenre } from '../services/api';
 import { buildRequestUrl, handoffAnswered } from '../utils/domainHandoff';
 import './home-arcade.css';
 import { DotIcon } from './DotIcon';
+import { HOME_EVENT } from '../data/events';
 
 /* The pixel-type home page being tried on the pixel-redesign branch. Same data
    and the same handlers as ModeSelector; only the look is new. */
@@ -17,7 +18,8 @@ interface HomeArcadeProps {
   onSolveDaily: () => void;
   dailySolved: boolean;
   onShowGuide?: () => void;
-  onShowWcsc?: () => void;
+  onShowEvent?: () => void;
+  onShowEvents?: () => void;
   onShowThemes?: () => void;
   onStartRated?: (genre: RatedGenre, problemId?: number, fromCache?: boolean) => void;
   onStartReview?: () => void;
@@ -92,7 +94,7 @@ function LedRating({ r }: { r?: { rating: number; rd: number } }) {
   );
 }
 
-export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolved, onShowGuide, onShowWcsc, onShowThemes, onStartRated, onStartReview, reviewDueCount = 0, reviewTotalCount = 0, ratingsByGenre, onOpenMenu, hasMenuBadge }: HomeArcadeProps) {
+export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolved, onShowGuide, onShowEvent, onShowEvents, onShowThemes, onStartRated, onStartReview, reviewDueCount = 0, reviewTotalCount = 0, ratingsByGenre, onOpenMenu, hasMenuBadge }: HomeArcadeProps) {
   const slotRef = useRef<HTMLDivElement>(null);
   const [boardSize, setBoardSize] = useState(320);
   useEffect(() => {
@@ -230,12 +232,17 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
           <div className="ha-wrap">
             <div className="ha-head"><h2 id="ha-deps-h">ALL PROBLEMS</h2><span className="ha-hint">Pick a line and board</span></div>
             <div className="ha-panel">
-              {onShowWcsc && (
-                <button type="button" className="ha-grp special" onClick={onShowWcsc}>
+              {/* One event on the home page — the one worth practising for now —
+                  and the rest behind ALL EVENTS, so a new contest never adds a row. */}
+              {onShowEvent && (
+                <div className="ha-grp special many">
                   <DotIcon name="event" />
-                  <span className="ha-grp-text"><span className="ha-grp-name">WCSC 2026</span><span className="ha-grp-does">World championship set</span></span>
-                  <span className="ha-grp-chips"><span className="ha-chip">EVENT ▶</span></span>
-                </button>
+                  <span className="ha-grp-text"><span className="ha-grp-name">{HOME_EVENT.homeName}</span><span className="ha-grp-does">{HOME_EVENT.homeDoes}</span></span>
+                  <span className="ha-grp-chips">
+                    <button type="button" className="ha-chip" onClick={onShowEvent}>SOLVE ▶</button>
+                    {onShowEvents && <button type="button" className="ha-chip ha-chip-plain" onClick={onShowEvents}>ALL EVENTS</button>}
+                  </span>
+                </div>
               )}
               {BOARD_GROUPS.map(g => g.chips.length === 1 ? (
                 <button key={g.name} type="button" className="ha-grp" onClick={() => onSelectMode(g.chips[0].category)}>

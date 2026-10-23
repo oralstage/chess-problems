@@ -31,7 +31,9 @@ import { HamburgerMenu } from './components/HamburgerMenu';
 import { RatingSyncModal } from './components/RatingSyncModal';
 import { SearchPage, type SearchViewState } from './components/SearchPage';
 import { BookmarksPage } from './components/BookmarksPage';
-import { WcscPage } from './components/WcscPage';
+import { EventPage } from './components/EventPage';
+import { EventsPage } from './components/EventsPage';
+import { EVENTS, HOME_EVENT, eventBySlug, type EventDef } from './data/events';
 import { ThemeGuidePage } from './components/ThemeGuidePage';
 import { ChangelogPage, LATEST_CHANGELOG_DATE } from './components/ChangelogPage';
 import { FixesPage } from './components/FixesPage';
@@ -243,7 +245,10 @@ export default function App() {
   /* Problem opened from the WCSC page: the feedback panel swaps Next/Random
      for Home + "Back to WCSC", because Next would walk off into neighbouring
      YACPDB ids and strand the reader outside the event. */
-  const [isWcsc, setIsWcsc] = useState(false);
+  /* The event (its slug) the open problem belongs to: Next / Random give way to
+     the way back to that event's page. */
+  const [eventSlug, setEventSlug] = useState<string | null>(null);
+  const isWcsc = eventSlug !== null;
   /* The free-movement analysis board (null = off). Lives outside useProblem:
      nothing done on it counts as an answer — it is the pocket set a solving
      championship hands out, not the answer sheet. */
@@ -335,7 +340,8 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchView, setSearchView] = useState<SearchViewState | null>(null);
   const [showBookmarksPage, setShowBookmarksPage] = useState(false);
-  const [showWcscPage, setShowWcscPage] = useState(false);
+  const [openEvent, setOpenEvent] = useState<EventDef | null>(null);
+  const [showEventsList, setShowEventsList] = useState(false);
   const [showThemeGuide, setShowThemeGuide] = useState(false);
   const [showChangelog, setShowChangelog] = useState(false);
   const [showFixes, setShowFixes] = useState(false);
@@ -445,7 +451,7 @@ export default function App() {
     setIsRatedMode(false);
     setIsReviewMode(false);
     setIsDaily(false);
-    setIsWcsc(false);
+    setEventSlug(null);
   }, []);
 
   // Per-genre filters (each genre has its own independent filter settings)
@@ -1954,13 +1960,14 @@ export default function App() {
       // Static pages have their own routes — sync the overlays to the hash,
       // so back/forward opens and closes them like real pages.
       const guidePop = hash.match(/^#\/guide(?:\/(direct|help|self))?$/);
-      setShowWcscPage(hash === '#/wcsc2026');
+      setOpenEvent(EVENTS.find(e => hash === `#/${e.slug}`) ?? null);
+      setShowEventsList(hash === '#/events');
       setShowThemeGuide(hash === '#/themes');
       setShowChangelog(hash === '#/whatsnew');
       setShowFixes(hash === '#/fixes');
       setShowGuide(!!guidePop);
       if (guidePop) setGuideFocus((guidePop[1] as Genre) || null);
-      if (hash === '#/wcsc2026' || hash === '#/themes' || hash === '#/whatsnew' || hash === '#/fixes' || guidePop) return;
+      if (EVENTS.some(e => hash === `#/${e.slug}`) || hash === '#/events' || hash === '#/themes' || hash === '#/whatsnew' || hash === '#/fixes' || guidePop) return;
       if (!hash || hash === '#') {
         // Back to home — same reason as goBack: clear before the next open.
         problem.clearProblem();
@@ -2193,7 +2200,9 @@ export default function App() {
       return;
     }
     // Shareable static pages: the event page, the guides, What's new.
-    if (hash === '#/wcsc2026') { setView('mode-select'); setShowWcscPage(true); return; }
+    const hashEvent = EVENTS.find(e => hash === `#/${e.slug}`);
+    if (hashEvent) { setView('mode-select'); setOpenEvent(hashEvent); return; }
+    if (hash === '#/events') { setView('mode-select'); setShowEventsList(true); return; }
     if (hash === '#/themes') { setView('mode-select'); setShowThemeGuide(true); return; }
     if (hash === '#/whatsnew') { setView('mode-select'); setShowChangelog(true); return; }
     if (hash === '#/fixes') { setView('mode-select'); setShowFixes(true); return; }
@@ -2494,7 +2503,7 @@ export default function App() {
     setIsDaily(false);
     setIsRatedMode(false);
     setIsReviewMode(false);
-    setIsWcsc(false);
+    setEventSlug(null);
     setCurrentGenre(null);
     setCurrentCategory(null);
     updateHash(null, null, false);
@@ -2585,14 +2594,14 @@ export default function App() {
   /* Open one problem by its YACPDB id, whatever genre it turns out to be. Used
      by the hamburger's Go to ID and by the guide's worked examples — both hand
      over a bare number and expect to land on that board. */
-  const openProblemById = useCallback(async (id: number, opts?: { fromWcsc?: boolean }) => {
+  const openProblemById = useCallback(async (id: number, opts?: { fromEvent?: string }) => {
     try {
       const full = await fetchProblem(id);
       const p = metaToChessProblem(full, full.solutionText);
       const genre = p.genre as Genre;
       const cat = categoryFromGenreProblem(genre, p.moveCount);
       exitSpecialModes();
-      if (opts?.fromWcsc) setIsWcsc(true);
+      if (opts?.fromEvent) setEventSlug(opts.fromEvent);
       setCurrentGenre(genre);
       setCurrentCategory(cat);
       setView('solving');
@@ -2756,7 +2765,7 @@ export default function App() {
     if (!currentGenre || !problem.problem) return;
     // The header arrows walk the ordinary filtered list, so the problem they
     // land on is no longer the event's — drop the WCSC framing with it.
-    setIsWcsc(false);
+    setEventSlug(null);
     const problems = filteredProblems;
     if (problems.length === 0) {
       fetchRandomFromApi();
@@ -3030,7 +3039,7 @@ export default function App() {
   } : undefined;
   const doneRandom = (isDaily || isRatedMode || isReviewMode || isWcsc) ? undefined : handleRandomProblem;
   const doneHome = isWcsc ? goBack : undefined;
-  const doneMore = isWcsc ? () => openStaticPage('#/wcsc2026', () => setShowWcscPage(true)) : undefined;
+  const doneMore = eventSlug ? () => { const ev = eventBySlug(eventSlug); if (ev) openStaticPage(`#/${ev.slug}`, () => setOpenEvent(ev)); } : undefined;
   const doneMoreLabel = isWcsc ? 'Back to special page' : undefined;
   const donePrevDaily = isDaily && canGoPrevDaily ? handlePrevDaily : undefined;
   const doneNextDaily = isDaily && !isToday ? handleNextDaily : undefined;
@@ -3083,7 +3092,7 @@ export default function App() {
                 onSolveDaily={handleSolveDaily}
                 dailySolved={dailySolved}
                 onShowGuide={() => openGuide()}
-                onShowWcsc={() => openStaticPage('#/wcsc2026', () => setShowWcscPage(true))}
+                onShowWcsc={() => openStaticPage(`#/${HOME_EVENT.slug}`, () => setOpenEvent(HOME_EVENT))}
                 onShowThemes={() => openStaticPage('#/themes', () => setShowThemeGuide(true))}
                 onStartRated={handleStartRated}
                 onStartReview={handleStartReview}
@@ -3100,7 +3109,8 @@ export default function App() {
                 onSolveDaily={handleSolveDaily}
                 dailySolved={dailySolved}
                 onShowGuide={() => openGuide()}
-                onShowWcsc={() => openStaticPage('#/wcsc2026', () => setShowWcscPage(true))}
+                onShowEvent={() => openStaticPage(`#/${HOME_EVENT.slug}`, () => setOpenEvent(HOME_EVENT))}
+                onShowEvents={() => openStaticPage('#/events', () => setShowEventsList(true))}
                 onShowThemes={() => openStaticPage('#/themes', () => setShowThemeGuide(true))}
                 onStartRated={handleStartRated}
                 onStartReview={handleStartReview}
@@ -4021,10 +4031,18 @@ export default function App() {
         />
       )}
 
-      {showWcscPage && (
-        <WcscPage
-          onSelectProblem={id => { setShowWcscPage(false); openProblemById(id, { fromWcsc: true }); }}
-          onClose={() => closeStaticPage('#/wcsc2026', () => setShowWcscPage(false))}
+      {openEvent && (
+        <EventPage
+          event={openEvent}
+          onSelectProblem={id => { const slug = openEvent.slug; setOpenEvent(null); openProblemById(id, { fromEvent: slug }); }}
+          onClose={() => closeStaticPage(`#/${openEvent.slug}`, () => setOpenEvent(null))}
+        />
+      )}
+
+      {showEventsList && (
+        <EventsPage
+          onOpenEvent={ev => { setShowEventsList(false); openStaticPage(`#/${ev.slug}`, () => setOpenEvent(ev)); }}
+          onClose={() => closeStaticPage('#/events', () => setShowEventsList(false))}
         />
       )}
 

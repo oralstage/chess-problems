@@ -760,3 +760,8 @@ textarea.nb-input { border-radius: var(--radius-nb); }
 .board-theme-paper.board-analysis [data-square-color="white"] {
   background-color: #f3f6f9 !important;
 }
+
+/* Event page: a folded category shows ▸, an open one ▾ (the native marker is off). */
+.ev-fold > summary .ev-caret::before { content: '▸ '; }
+.ev-fold[open] > summary .ev-caret::before { content: '▾ '; }
+.ev-fold > summary::-webkit-details-marker { display: none; }

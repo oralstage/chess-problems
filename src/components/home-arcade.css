@@ -125,6 +125,8 @@
 button.ha-chip:hover, :is(button, a).ha-grp:hover .ha-chip { background: var(--ha-led) !important; color: var(--ha-ink) !important; }
 .ha-grp.special .ha-grp-name { color: var(--ha-floor); }
 .ha-grp.special .ha-chip { background: var(--ha-led) !important; color: var(--ha-ink) !important; border-color: var(--ha-led) !important; }
+.ha-grp.special .ha-chip.ha-chip-plain { background: transparent !important; color: var(--ha-led) !important; border-color: rgba(166, 227, 107, 0.55) !important; }
+.ha-grp.special .ha-chip.ha-chip-plain:hover { background: var(--ha-led) !important; color: var(--ha-ink) !important; }
 @media (max-width: 560px) {
   .ha-grp { grid-template-columns: 36px minmax(0, 1fr) auto; row-gap: 8px; }
   .ha-grp.many .ha-grp-chips { grid-column: 2 / 4; justify-content: flex-start; }
