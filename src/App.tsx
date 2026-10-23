@@ -3402,6 +3402,9 @@ export default function App() {
                   )}
                   {/* The same three tools as in the header: bookmark, info, statistics. */}
                   <div className="ps-dock-tools">
+                    <button onClick={goBack} className="ps-tool" title="Home">
+                      <DotIcon name="home" on="currentColor" off="transparent" size={14} />
+                    </button>
                     <button
                       onClick={toggleBookmark}
                       className={`ps-tool ${isBookmarked ? 'ps-tool-on' : ''}`}
