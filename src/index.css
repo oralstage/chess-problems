@@ -738,3 +738,15 @@ textarea.nb-input { border-radius: var(--radius-nb); }
 .board-analysis [data-square-color="white"] {
   background-color: #e4eaf1 !important;
 }
+/* On the paper board the signal has to keep its direction. Green and wood
+   go paler when the analysis board comes up, which reads as "not for real";
+   the white-and-grey sheet has no colour to lose, and the usual blue would
+   come up darker and more vivid than the sheet — the opposite message. So
+   here the analysis board is paler than the sheet itself, with just enough
+   blue left to say it is not the sheet. */
+.board-theme-paper.board-analysis [data-square-color="black"] {
+  background-color: #dde4ec !important;
+}
+.board-theme-paper.board-analysis [data-square-color="white"] {
+  background-color: #f3f6f9 !important;
+}
