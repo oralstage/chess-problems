@@ -426,7 +426,7 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
   return (
     <div
       ref={boardRef}
-      className={`relative ${BOARD_THEME_CLASS[boardTheme]} ${freeMove ? 'board-analysis' : ''} ${promotionAnchor}`}
+      className={`relative board-sq ${BOARD_THEME_CLASS[boardTheme]} ${freeMove ? 'board-analysis' : ''} ${promotionAnchor}`}
       onMouseDownCapture={freeMove ? handleMarkDown : undefined}
       onMouseMove={freeMove ? handleMarkMove : undefined}
       onContextMenu={freeMove ? e => e.preventDefault() : undefined}

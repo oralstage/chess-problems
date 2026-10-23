@@ -328,6 +328,11 @@ body {
   transform: translate(calc(var(--sq) * -1.5 - 3px), calc(var(--sq) * -1.5 - 3px)) !important;
 }
 
+/* The library's built-in SVG pieces (the Cburnett set) follow the wrapper's
+   --sq too, for the same reason as the image sets: the library's own square
+   box was seen staying at an old size after a resize. */
+.board-sq [data-piece] > svg { width: var(--sq) !important; height: var(--sq) !important; }
+
 [title="Choose promotion piece"] > [data-piece] {
   background-color: var(--surface) !important;
   border-radius: 0 !important;

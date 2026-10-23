@@ -16,12 +16,16 @@ export function customPiecesFor(theme: BoardTheme): CustomPieces | undefined {
     pieces = {};
     for (const code of PIECE_CODES) {
       const src = `/pieces/${set}/${code}.svg`;
-      // Sized by the square it sits in (min/max 100%), with squareWidth only
-      // as the fallback where there is no sized container (the drag layer,
-      // the promotion picker). The library's squareWidth was seen lagging a
-      // resize now and then, leaving pieces small on a board grown large.
+      // Sized by --sq, the square size Board.tsx writes on its wrapper, so the
+      // size is a live CSS value and follows a resize whether or not the
+      // library re-renders this piece (it was seen not to, after Home and
+      // back, leaving pieces small on a board grown large). maxWidth: none
+      // undoes Tailwind's img { max-width: 100% }, which clamped the image to
+      // the library's own (then stale) square box. The library's squareWidth
+      // is only the fallback where no wrapper sets --sq (the still boards
+      // drawn through ThemedChessboard).
       pieces[code] = ({ squareWidth }) => (
-        <img src={src} alt="" draggable={false} style={{ width: squareWidth, minWidth: '100%', maxWidth: '100%', height: 'auto', aspectRatio: '1 / 1', display: 'block' }} />
+        <img src={src} alt="" draggable={false} style={{ width: `var(--sq, ${squareWidth}px)`, height: `var(--sq, ${squareWidth}px)`, maxWidth: 'none', display: 'block' }} />
       );
     }
     pieceSetCache.set(set, pieces);
