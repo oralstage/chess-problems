@@ -31,7 +31,7 @@ const GENRES = ['direct', 'help', 'self', 'study', 'retro'];
 export function SearchPage({
   onClose, onSelectResult, initialQuery, onQueryChange, cachedView, onViewChange,
 }: SearchPageProps) {
-  const { columns, boardSize } = useTileGrid(672);
+  const { columns, boardSize } = useTileGrid(1240);
   const [query, setQuery] = useState(initialQuery ?? cachedView?.query ?? '');
   // What was actually searched, as opposed to what is being typed.
   const [submitted, setSubmitted] = useState(cachedView?.query ?? '');
@@ -128,7 +128,7 @@ export function SearchPage({
 
   return (
     <div className="nb-ground fixed inset-0 z-50 flex flex-col overflow-hidden">
-      <div className="flex-1 flex flex-col max-w-2xl mx-auto w-full min-h-0">
+      <div className="flex-1 flex flex-col max-w-[1240px] mx-auto w-full min-h-0">
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b-2 border-[var(--ink)] shrink-0">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">Search by Author</h2>
@@ -241,7 +241,7 @@ export function SearchPage({
               {/* The composer stays on every tile — the search matches on part of
                   a name, so "yama" answers with Yamashita and Yamada together and
                   a result without its name says nothing. */}
-              <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+              <div className="grid sheet-grid" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
                 {rows.map(r => (
                   <ProblemTile key={r.id} result={r} boardSize={boardSize} onSelect={onSelectResult} />
                 ))}

@@ -32,7 +32,7 @@ function formatDateLabel(dateStr: string): string {
 export function DailyHistoryPage({ progress, onSelectProblem, onClose }: DailyHistoryPageProps) {
   const [entries, setEntries] = useState<(DailyHistoryEntry & { problem: ChessProblem })[]>([]);
   const [loading, setLoading] = useState(true);
-  const { columns, boardSize } = useTileGrid(768);
+  const { columns, boardSize } = useTileGrid(1240);
 
   useEffect(() => {
     let cancelled = false;
@@ -53,7 +53,7 @@ export function DailyHistoryPage({ progress, onSelectProblem, onClose }: DailyHi
 
   return (
     <div className="nb-ground fixed inset-0 z-50 flex flex-col overflow-hidden">
-      <div className="flex-1 flex flex-col p-4 max-w-3xl mx-auto w-full min-h-0">
+      <div className="flex-1 flex flex-col p-4 max-w-[1240px] mx-auto w-full min-h-0">
         <div className="flex items-center justify-between mb-3 shrink-0">
           <h3 className="text-xl font-extrabold text-[var(--ink)]">
             Daily Problems
@@ -77,17 +77,17 @@ export function DailyHistoryPage({ progress, onSelectProblem, onClose }: DailyHi
           ) : entries.length === 0 ? (
             <div className="text-center py-12 text-[var(--faint)]">No daily problems available.</div>
           ) : (
-            <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+            <div className="grid sheet-grid" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
               {entries.map((entry) => {
                 const status = directProgress[String(entry.id)];
                 return (
                   <button
                     key={entry.date}
                     onClick={() => onSelectProblem('direct' as Genre, entry.problem, entry.date)}
-                    className="nb-tile nb-shadow-room-sm w-full p-2 flex flex-col items-center gap-1"
+                    className="sheet-cell w-full p-2 flex flex-col items-center gap-1"
                   >
                     <span className="text-sm font-semibold text-green-700 dark:text-green-400">{formatDateLabel(entry.date)}</span>
-                    <LazyBoard size={boardSize} className="rounded-[6px] overflow-hidden relative border-2 border-[var(--ink)]">
+                    <LazyBoard size={boardSize} className="overflow-hidden relative sheet-board">
                       <Chessboard
                         position={entry.problem.fen}
                         boardWidth={boardSize}
@@ -96,7 +96,7 @@ export function DailyHistoryPage({ progress, onSelectProblem, onClose }: DailyHi
                         customBoardStyle={{ borderRadius: '0' }}
                       />
                       {status && (
-                        <span className={`absolute top-0 right-0 w-4 h-4 flex items-center justify-center text-[8px] font-bold text-white rounded-bl ${status === 'solved' ? 'bg-green-500' : 'bg-[var(--bad)]'}`}>
+                        <span className={`sheet-mark ${status === 'solved' ? 'sheet-mark-ok' : 'sheet-mark-bad'}`}>
                           {status === 'solved' ? '✓' : '✗'}
                         </span>
                       )}

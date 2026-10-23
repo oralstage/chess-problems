@@ -63,7 +63,7 @@ export function HistoryPage({
   genreData, genreLoaded, progress, timestamps, onSelectProblem, onClose,
 }: HistoryPageProps) {
   const [filter, setFilter] = useState<HistoryFilter>('all');
-  const { columns, boardSize } = useTileGrid(768);
+  const { columns, boardSize } = useTileGrid(1240);
   const [cacheVersion, forceUpdate] = useReducer(x => x + 1, 0);
 
   // Load rated problem IDs from localStorage
@@ -149,7 +149,7 @@ export function HistoryPage({
 
   return (
     <div className="nb-ground fixed inset-0 z-50 flex flex-col overflow-hidden">
-      <div className="flex-1 flex flex-col p-4 max-w-3xl mx-auto w-full min-h-0">
+      <div className="flex-1 flex flex-col p-4 max-w-[1240px] mx-auto w-full min-h-0">
         <div className="flex items-center justify-between mb-2 shrink-0">
           <h3 className="text-xl font-extrabold text-[var(--ink)]">
             History
@@ -190,7 +190,7 @@ export function HistoryPage({
               {grouped.map((group) => (
                 <div key={group.key}>
                   <div className="text-xs font-extrabold text-[var(--faint)] uppercase tracking-wider px-3 mb-1">{group.label}</div>
-                  <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+                  <div className="grid sheet-grid" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
                     {group.entries.map((entry) => {
                       const p = entry.problem;
                       const prefix = GENRE_PREFIX[entry.genre] || '';
@@ -199,7 +199,7 @@ export function HistoryPage({
                           key={`${entry.genre}-${entry.id}`}
                           onClick={() => { if (p) onSelectProblem(entry.genre, p, ratedIds.has(entry.id)); }}
                           disabled={!p}
-                          className="nb-tile nb-shadow-room-sm w-full p-2 flex flex-col items-center gap-1 disabled:opacity-60"
+                          className="sheet-cell w-full p-2 flex flex-col items-center gap-1 disabled:opacity-60"
                         >
                           <span className="flex items-baseline gap-1.5">
                             <span className="font-mono font-bold text-sm text-gray-700 dark:text-gray-200">{prefix}{entry.id}</span>
@@ -207,7 +207,7 @@ export function HistoryPage({
                               {ratedIds.has(entry.id) ? 'Rated' : GENRE_LABELS[entry.genre]}
                             </span>
                           </span>
-                          <LazyBoard size={boardSize} className="relative rounded-[6px] overflow-hidden border-2 border-[var(--ink)]">
+                          <LazyBoard size={boardSize} className="relative overflow-hidden sheet-board">
                             {p ? (
                               <Chessboard position={p.fen} boardWidth={boardSize} arePiecesDraggable={false} animationDuration={0}
                                 customBoardStyle={{ borderRadius: '0' }} />
@@ -216,7 +216,7 @@ export function HistoryPage({
                                 <span className="text-3xl text-gray-300 dark:text-gray-600">♚</span>
                               </div>
                             )}
-                            <span className={`absolute top-0 right-0 w-4 h-4 flex items-center justify-center text-[8px] font-bold text-white rounded-bl ${entry.status === 'solved' ? 'bg-green-500' : 'bg-[var(--bad)]'}`}>
+                            <span className={`sheet-mark ${entry.status === 'solved' ? 'sheet-mark-ok' : 'sheet-mark-bad'}`}>
                               {entry.status === 'solved' ? '✓' : '✗'}
                             </span>
                           </LazyBoard>

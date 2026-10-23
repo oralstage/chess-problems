@@ -3412,7 +3412,7 @@ export default function App() {
                       {doneHome ? (
                         <>
                           <button onClick={doneHome} className="nb-btn">Home</button>
-                          {doneMore && <button onClick={doneMore} className="nb-btn nb-btn-key">{doneMoreLabel || 'More Problems'} →</button>}
+                          {doneMore && <button onClick={doneMore} className="nb-btn nb-btn-key">Back to event</button>}
                         </>
                       ) : (
                         <>

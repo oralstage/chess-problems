@@ -28,7 +28,7 @@ interface BookmarkEntry {
 
 export function BookmarksPage({ genreData, genreLoaded, bookmarks, onSelectProblem, onClose }: BookmarksPageProps) {
   const [cacheVersion, forceUpdate] = useReducer(x => x + 1, 0);
-  const { columns, boardSize } = useTileGrid(672);
+  const { columns, boardSize } = useTileGrid(1240);
 
   const entries = useMemo(() => {
     const result: BookmarkEntry[] = [];
@@ -72,7 +72,7 @@ export function BookmarksPage({ genreData, genreLoaded, bookmarks, onSelectProbl
 
   return (
     <div className="nb-ground fixed inset-0 z-50 flex flex-col overflow-hidden">
-      <div className="flex-1 flex flex-col max-w-2xl mx-auto w-full min-h-0">
+      <div className="flex-1 flex flex-col max-w-[1240px] mx-auto w-full min-h-0">
         <div className="flex items-center justify-between px-4 py-3 border-b-2 border-[var(--ink)] shrink-0">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">
             Bookmarks
@@ -89,23 +89,23 @@ export function BookmarksPage({ genreData, genreLoaded, bookmarks, onSelectProbl
             sheet carries. No composer — a bookmark is a problem put aside to solve
             later, so this list is read before the attempt, and naming one here
             would hand over the clue the board stops showing. */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto px-4 pt-3">
           {entries.length === 0 ? (
             <div className="text-center py-12 text-[var(--faint)] text-sm">No bookmarked problems yet</div>
           ) : (
-            <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+            <div className="grid sheet-grid" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
               {entries.map(({ id, problem: p, genre }) => (
                 <button
                   key={`${genre}-${id}`}
                   onClick={() => { if (p) onSelectProblem(genre, p); }}
                   disabled={!p}
-                  className="nb-tile nb-shadow-room-sm w-full p-2 flex flex-col items-center gap-1 disabled:opacity-60"
+                  className="sheet-cell w-full p-2 flex flex-col items-center gap-1 disabled:opacity-60"
                 >
                   <span className="flex items-baseline gap-1.5">
                     <span className="font-mono font-bold text-sm text-gray-700 dark:text-gray-200">{GENRE_PREFIX[genre] || ''}{id}</span>
                     <span className="text-[11px] text-gray-400 dark:text-gray-500">{GENRE_LABEL[genre] || genre}</span>
                   </span>
-                  <LazyBoard size={boardSize} className="rounded-[6px] overflow-hidden border-2 border-[var(--ink)]">
+                  <LazyBoard size={boardSize} className="overflow-hidden sheet-board">
                     {p ? (
                       <Chessboard position={p.fen} boardWidth={boardSize} arePiecesDraggable={false} animationDuration={0}
                         customBoardStyle={{ borderRadius: '0' }} />

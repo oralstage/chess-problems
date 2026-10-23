@@ -765,3 +765,36 @@ textarea.nb-input { border-radius: var(--radius-nb); }
 .ev-fold > summary .ev-caret::before { content: '▸ '; }
 .ev-fold[open] > summary .ev-caret::before { content: '▾ '; }
 .ev-fold > summary::-webkit-details-marker { display: none; }
+
+/* Lists of diagrams (event sets, History, Bookmarks, Daily, Search): laid out
+   like a solving sheet — cells edge to edge with dashed lines between them,
+   no boxes. Each cell draws its right and bottom line; the grid clips its own
+   last pixel on the right and at the bottom, so the outer edge has none. */
+.sheet-grid { gap: 0 !important; clip-path: inset(0 1px 1px 0); }
+.sheet-cell {
+  border: 0;
+  border-right: 1px dashed var(--sheet-line, rgba(13, 13, 11, 0.35));
+  border-bottom: 1px dashed var(--sheet-line, rgba(13, 13, 11, 0.35));
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding-top: 10px; padding-bottom: 12px;
+}
+:is(button, a).sheet-cell { cursor: pointer; }
+:is(button, a).sheet-cell:hover:not(:disabled) { background: rgba(127, 127, 120, 0.08); }
+/* The board's frame is drawn outside it (an outline takes no room), so the
+   board keeps every pixel of its box — a 2px border inside the box cut 4px
+   off the bottom rank and the h-file. */
+.sheet-board { outline: 1px solid var(--ink); }
+/* Solved / failed on a list diagram: a square badge with a white rim, so the
+   green tick does not melt into a green board. */
+.sheet-mark {
+  position: absolute; top: 3px; right: 3px;
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(13, 13, 11, 0.85);
+  z-index: 1;
+}
+.sheet-mark-ok { background: #2f7d32; }
+.sheet-mark-bad { background: var(--bad); }

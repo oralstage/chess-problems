@@ -18,7 +18,7 @@ interface ProblemTileProps {
 export function ProblemTile({ result: r, boardSize, onSelect }: ProblemTileProps) {
   const authors: string[] = typeof r.authors === 'string' ? JSON.parse(r.authors) : r.authors;
   return (
-    <div className="nb-tile nb-shadow-room-sm w-full p-2 flex flex-col items-center gap-1">
+    <div className="sheet-cell w-full p-2 flex flex-col items-center gap-1">
       <button
         onClick={() => onSelect(r)}
         className="w-full flex flex-col items-center gap-1"
@@ -31,7 +31,7 @@ export function ProblemTile({ result: r, boardSize, onSelect }: ProblemTileProps
             {GENRE_LABEL[r.genre] || r.genre}
           </span>
         </span>
-        <LazyBoard size={boardSize} className="rounded-[6px] overflow-hidden border-2 border-[var(--ink)]">
+        <LazyBoard size={boardSize} className="overflow-hidden sheet-board">
           <Chessboard
             position={r.fen}
             boardWidth={boardSize}

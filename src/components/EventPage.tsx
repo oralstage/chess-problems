@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
+import { useTileGrid } from '../hooks/useTileGrid';
 import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import { fetchProblemBatch } from '../services/api';
 import { solveUrl, type EventDef } from '../data/events';
@@ -12,6 +13,9 @@ const fenCache = new Map<number, string>();
    opened, so the scroll position lives outside it and is restored on the way
    back — "Back to event" should land on the round being browsed, not the top. */
 const savedScrollTop = new Map<string, number>();
+/* Which categories the reader had open, per event — kept for the same reason,
+   so coming back from a problem shows the set as it was left. */
+const openSections = new Map<string, Set<number>>();
 
 interface EventPageProps {
   event: EventDef;
@@ -23,18 +27,19 @@ export function EventPage({ event, onSelectProblem, onClose }: EventPageProps) {
   const [, forceUpdate] = useReducer(x => x + 1, 0);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  /* Three diagrams across, as the sheet prints them — two on a phone, where a
-     third would leave each board too small to read. The board takes a pixel
-     width, so it is measured off the column rather than left to CSS. */
-  const [viewportWidth, setViewportWidth] = useState(window.innerWidth);
-  useEffect(() => {
-    const onResize = () => setViewportWidth(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-  const columns = viewportWidth < 640 ? 2 : 3;
-  const contentWidth = Math.min(viewportWidth, 672) - 32;
-  const boardSize = Math.floor((contentWidth - 8 * (columns - 1) - 16 * columns) / columns);
+  /* As many diagrams across as fit (two on a phone). A folded category adds
+     its own frame and padding around the grid, so the board is measured
+     inside that. */
+  const manySections = event.sections.length > 1;
+  const { columns, boardSize } = useTileGrid(1240, manySections ? 32 + 28 : 32);
+  const [openSet, setOpenSet] = useState<Set<number>>(() => new Set(openSections.get(event.slug) ?? []));
+  const toggleSection = (si: number, open: boolean) => setOpenSet(prev => {
+    if (prev.has(si) === open) return prev;
+    const next = new Set(prev);
+    if (open) next.add(si); else next.delete(si);
+    openSections.set(event.slug, next);
+    return next;
+  });
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = savedScrollTop.get(event.slug) ?? 0;
@@ -57,11 +62,9 @@ export function EventPage({ event, onSelectProblem, onClose }: EventPageProps) {
     return () => { cancelled = true; };
   }, [event]);
 
-  const manySections = event.sections.length > 1;
-
   return (
     <div className="nb-ground fixed inset-0 z-50 flex flex-col overflow-hidden">
-      <div className="flex-1 flex flex-col max-w-2xl mx-auto w-full min-h-0">
+      <div className="flex-1 flex flex-col max-w-[1240px] mx-auto w-full min-h-0">
         <div className="flex items-center justify-between px-4 py-3 border-b-2 border-[var(--ink)] shrink-0">
           <div>
             <h2 className="text-lg font-bold text-gray-900 dark:text-white">{event.title}</h2>
@@ -80,7 +83,7 @@ export function EventPage({ event, onSelectProblem, onClose }: EventPageProps) {
           className="flex-1 overflow-y-auto px-4 pb-8"
         >
           {event.intro.map((text, i) => (
-            <p key={i} className={i === 0 ? 'text-[15px] text-[var(--ink)] mt-3 mb-1' : 'text-sm text-[var(--ink)] mb-2'}>{text}</p>
+            <p key={i} className={i === 0 ? 'text-[15px] text-[var(--ink)] mt-3 mb-1 max-w-2xl' : 'text-sm text-[var(--ink)] mb-2 max-w-2xl'}>{text}</p>
           ))}
           {event.link && (
             <p className="text-sm mb-2">
@@ -92,7 +95,8 @@ export function EventPage({ event, onSelectProblem, onClose }: EventPageProps) {
           {/* Several sections (the ISC's categories) fold, so the reader sees at
               a glance how many there are and opens the one they would enter. */}
           {event.sections.map((section, si) => manySections ? (
-            <details key={si} className="nb-plate ev-fold mt-3">
+            <details key={si} className="nb-plate ev-fold mt-3" open={openSet.has(si)}
+              onToggle={e => toggleSection(si, (e.currentTarget as HTMLDetailsElement).open)}>
               {/* Who the category is for sits in the folded heading, so the
                   reader picks the one to open without opening them all. */}
               <summary className="cursor-pointer px-3 py-2 list-none">
@@ -133,14 +137,14 @@ export function EventPage({ event, onSelectProblem, onClose }: EventPageProps) {
                       handed out after the round, and this page is for solving the set,
                       not reading about it. The credits stay in the data file and arrive
                       when a problem is decided, like everywhere else on the site. */}
-                  <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+                  <div className="grid sheet-grid" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
                     {round.problems.map(p => {
                       const fen = p.solve ? p.solve.fen : p.yacpdbId !== null ? fenCache.get(p.yacpdbId) : undefined;
-                      const tileClass = 'nb-tile nb-shadow-room-sm w-full p-2 flex flex-col items-center gap-1 disabled:opacity-50';
+                      const tileClass = 'sheet-cell w-full p-2 flex flex-col items-center gap-1 disabled:opacity-50';
                       const body = (
                         <>
                           <span className="text-sm font-bold text-[var(--ink)]">{p.no}.</span>
-                          <div className="rounded-[6px] overflow-hidden border-2 border-[var(--ink)]" style={{ width: boardSize, height: boardSize }}>
+                          <div className="overflow-hidden sheet-board" style={{ width: boardSize, height: boardSize }}>
                             {fen ? (
                               <Chessboard position={fen} boardWidth={boardSize} arePiecesDraggable={false} animationDuration={0}
                                 customBoardStyle={{ borderRadius: '0' }} />
