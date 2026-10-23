@@ -514,13 +514,15 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
   }, [playback?.exploring]);
 
   const handleNodeClick = useCallback((path: SolutionNode[]) => {
-    setActiveNode(path[path.length - 1] || null);
     if (onShowLine) {
-      // The playback line itself switches to this variation, so the strip and
-      // the arrows keep walking the line the solver is actually reading.
+      // The playback line itself switches to this variation, so the arrows
+      // keep walking the line the solver is actually reading — and the
+      // playback position lights the move (activeKey), so no node is pinned
+      // here: a pinned one stayed lit after the next step of the playback.
       onShowLine(path);
       return;
     }
+    setActiveNode(path[path.length - 1] || null);
     const chess = new Chess(initialFen);
     let lastMove: { from: string; to: string } | null = null;
     for (const node of path) {
