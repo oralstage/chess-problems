@@ -618,6 +618,10 @@ export default function App() {
      column. */
   const [boardDocked, setBoardDocked] = useState(false);
   const [dockSlotHeight, setDockSlotHeight] = useState<number | null>(null);
+  // The reader closed the docked board with its triangle; only the triangle
+  // stays. Cleared when the board undocks (back at its own place) and with
+  // every new problem.
+  const [dockHidden, setDockHidden] = useState(false);
   // What the block adds below the board in flow (the step buttons' row):
   // learnt while in flow, used to rebuild the natural height while docked.
   const dockExtraRef = useRef(50);
@@ -685,6 +689,7 @@ export default function App() {
         docked = want;
         setBoardDocked(want);
         setDockSlotHeight(want ? height : null);
+        if (!want) setDockHidden(false);
         // The class lands on the next render; measure the room again then.
         requestAnimationFrame(() => requestAnimationFrame(() => { if (!raf) raf = requestAnimationFrame(update); }));
       }
@@ -3330,8 +3335,16 @@ export default function App() {
               )}
 
               </div>
+              {boardDocked && dockHidden && (
+                <button onClick={() => setDockHidden(false)} className="ps-tool ps-dock-toggle ps-dock-toggle-closed" title="Show the board">
+                  <DotIcon name="down" on="currentColor" off="transparent" size={14} />
+                </button>
+              )}
               <div ref={boardSlotRef} className="ps-board-slot" style={boardDocked && dockSlotHeight ? { height: dockSlotHeight } : undefined}>
-              <div className={`ps-board sticky top-0 z-10 bg-[var(--surface)] pb-1 ${boardDocked ? 'ps-board-docked' : ''}`} style={{ ['--dock-w' as string]: `${boardWidth}px` } as React.CSSProperties}>
+              {/* Hidden by an attribute, not a class: the scroll handler marks
+                  the room beside the board with a class of its own, and a
+                  className rewrite from React would wipe it. */}
+              <div className={`ps-board sticky top-0 z-10 bg-[var(--surface)] pb-1 ${boardDocked ? 'ps-board-docked' : ''}`} data-dock-hidden={boardDocked && dockHidden ? '1' : undefined} style={{ ['--dock-w' as string]: `${boardWidth}px` } as React.CSSProperties}>
               <div className="flex justify-center -mx-1">
                 <div className="relative">
                 <Board
@@ -3368,6 +3381,12 @@ export default function App() {
                   secret here: the dock exists only after the solve. */}
               {boardDocked && problem.problem && (
                 <div className="ps-dock-info">
+                  {/* One triangle opens and closes the dock: up here to close,
+                      and when closed only the same triangle, pointing down,
+                      stays in the corner. */}
+                  <button onClick={() => setDockHidden(true)} className="ps-tool ps-dock-toggle" title="Hide the board">
+                    <DotIcon name="up" on="currentColor" off="transparent" size={14} />
+                  </button>
                   <div className="ps-dock-info-id">
                     {problem.problem.genre === 'help' ? 'H' : problem.problem.genre === 'self' ? 'S' : 'D'}{problem.problem.id}
                     <span className="ps-dock-info-stip">{problem.problem.stipulation}</span>

@@ -917,6 +917,23 @@ html.px-skin .ps-dock-tools .ps-tool {
 html.px-skin .ps-dock-tools .ps-tool.ps-tool-on { border-width: 2px !important; }
 html.px-skin .ps-dock-tools .ps-tool-stats { width: auto !important; padding: 0 6px !important; gap: 4px; }
 html.px-skin .ps-dock-tools-n { font-size: 11px; }
+/* The dock's triangle: top right of the column while the dock is open, and
+   when closed the same triangle alone in the screen's corner; everything
+   else of the dock is hidden (the slot keeps its height, so nothing moves). */
+html.px-skin .ps-dock-toggle {
+  position: absolute; top: 0; right: 16px;
+  width: 26px !important; height: 26px !important; padding: 0 !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid currentColor; border-radius: 0; background: transparent;
+  color: inherit;
+}
+html.px-skin .ps-dock-toggle-closed {
+  position: fixed; top: 4px; right: 16px; z-index: 41;
+  background: var(--ink); color: var(--px-dark-text);
+}
+html.px-skin.px-light .ps-dock-toggle-closed { background: var(--surface); color: var(--ink); }
+html.px-skin .ps-board-docked[data-dock-hidden]::before,
+html.px-skin .ps-board-docked[data-dock-hidden] > * { visibility: hidden; }
 /* Previous / Next / Random beside the docked board, one short row. */
 html.px-skin .ps-dock-nav { display: flex; gap: 4px; margin-top: 6px; }
 html.px-skin .ps-dock-nav .nb-btn { padding: 5px 8px !important; font-size: 11px !important; flex: 1 1 auto; white-space: nowrap; }
