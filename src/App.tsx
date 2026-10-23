@@ -230,7 +230,7 @@ function useWindowSize() {
 }
 
 /* Wide layout: the board's smallest size, the column beside it, the gap. */
-const WIDE_BOARD_MIN = 360;
+const WIDE_BOARD_MIN = 240;  // 30px squares: lichess goes to about 225
 const WIDE_SIDE = 480;
 const WIDE_SIDE_NARROW = 300;  // phone landscape
 const WIDE_GAP = 32;
@@ -598,8 +598,7 @@ export default function App() {
   // tall from 700px), where the board would otherwise run off the bottom.
   const wideSolve = ARCADE_HOME && (windowWidth >= 1024 || (windowWidth >= 700 && windowWidth > windowHeight));
   const wideSide = windowWidth >= 1024 ? WIDE_SIDE : WIDE_SIDE_NARROW;
-  // A phone on its side has some 390px of height: the board must fit in it.
-  const wideBoardMin = windowHeight < 600 ? 240 : WIDE_BOARD_MIN;
+  const wideBoardMin = WIDE_BOARD_MIN;
   /* The column beside the board keeps a fixed width (WIDE_SIDE); the board
      takes what the solver gave it by dragging the corner (cp-board-size),
      clamped to what the window can hold, and the pair sits centred in the
