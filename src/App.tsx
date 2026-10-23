@@ -644,6 +644,16 @@ export default function App() {
   stockfishRef.current = stockfish;
   const problem = useProblem(stockfish);
   const solved = problem.status === 'correct' || problem.status === 'viewing';
+  // A new problem on the stacked layout starts at the top: moving on from
+  // the bottom of a solution would otherwise open it with the board off screen.
+  const scrolledProblemRef = useRef<number | null>(null);
+  useEffect(() => {
+    const id = problem.problem?.id ?? null;
+    if (id === scrolledProblemRef.current) return;
+    const first = scrolledProblemRef.current === null;
+    scrolledProblemRef.current = id;
+    if (!first && !wideSolve && id !== null) window.scrollTo(0, 0);
+  }, [problem.problem?.id, wideSolve]);
   useEffect(() => {
     const el = boardSlotRef.current;
     const block = el?.firstElementChild as HTMLElement | null;
@@ -2981,6 +2991,45 @@ export default function App() {
     } catch { /* ignore */ }
   }, [exitSpecialModes, categoryFromGenreProblem, loadAndStartProblem, cacheProblem, updateHash, loadGenre]);
 
+  /* The navigation the done row offers, computed once and handed both to the
+     done row (FeedbackPanel) and to the phone's docked column, so the column
+     shows exactly the buttons the done row has for this problem. */
+  const doneNext: (() => void) | undefined = (isDaily || isWcsc) ? undefined
+    : isReviewMode ? (problem.status !== 'solving' ? handleReviewNext : undefined)
+    : isRatedMode ? (problem.status !== 'solving' ? (() => {
+        // Show "Next" only if current problem IS the cached rated problem at current difficulty
+        const cached = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty);
+        return cached && cached.id === problem.problem?.id ? handleNextRatedProblem : undefined;
+      })() : undefined)
+    : handleNextProblem;
+  const doneBackToRated: (() => void) | undefined = isRatedMode && problem.status !== 'solving' && (() => {
+    // Show "Back to Rated" if current problem is NOT the cached rated
+    // problem at current difficulty — including when no slot is cached
+    // at all (fresh device opening #/rated/yacpdb/{id}), otherwise the
+    // user gets neither Next nor Back to Rated after solving
+    const cached = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty);
+    return !cached || cached.id !== problem.problem?.id;
+  })() ? () => {
+    const data = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty);
+    if (data) {
+      const pid = String(data.id);
+      try {
+        const prog = JSON.parse(localStorage.getItem('cp-progress') || '{}');
+        if (prog[ratedGenre]?.[pid] !== 'solved' && prog[ratedGenre]?.[pid] !== 'failed') {
+          handleStartRated(ratedGenre, data.id, true);
+          return;
+        }
+      } catch {}
+    }
+    handleStartRated();
+  } : undefined;
+  const doneRandom = (isDaily || isRatedMode || isReviewMode || isWcsc) ? undefined : handleRandomProblem;
+  const doneHome = isWcsc ? goBack : undefined;
+  const doneMore = isWcsc ? () => openStaticPage('#/wcsc2026', () => setShowWcscPage(true)) : undefined;
+  const doneMoreLabel = isWcsc ? 'Back to special page' : undefined;
+  const donePrevDaily = isDaily && canGoPrevDaily ? handlePrevDaily : undefined;
+  const doneNextDaily = isDaily && !isToday ? handleNextDaily : undefined;
+
   return (
     // Every board in the app — solving, the home page's daily, the guides,
     // the lists' thumbnails — reads the saved theme from this context.
@@ -3326,6 +3375,31 @@ export default function App() {
                   </div>
                   <div className="ps-dock-info-name">{composerLine(problem.problem.authors)}</div>
                   <div className="ps-dock-info-src">{problem.problem.sourceName}{problem.problem.sourceYear ? `, ${problem.problem.sourceYear}` : ''}</div>
+                  {/* The done row's own buttons, the same set for this problem:
+                      Home + the way back to the event, or Back to Rated / Next /
+                      Random, and for the daily its Previous / Next. */}
+                  {(doneHome || doneBackToRated || doneNext || doneRandom) && (
+                    <div className="ps-dock-nav">
+                      {doneHome ? (
+                        <>
+                          <button onClick={doneHome} className="nb-btn">Home</button>
+                          {doneMore && <button onClick={doneMore} className="nb-btn nb-btn-key">{doneMoreLabel || 'More Problems'} →</button>}
+                        </>
+                      ) : (
+                        <>
+                          {doneBackToRated && <button onClick={doneBackToRated} className="nb-btn nb-btn-key">Back to Rated</button>}
+                          {doneNext && <button onClick={doneNext} className="nb-btn nb-btn-key">Next</button>}
+                          {doneRandom && <button onClick={doneRandom} className="nb-btn">Random</button>}
+                        </>
+                      )}
+                    </div>
+                  )}
+                  {(donePrevDaily || doneNextDaily) && (
+                    <div className="ps-dock-nav">
+                      {donePrevDaily && <button onClick={donePrevDaily} className="nb-btn">Previous</button>}
+                      {doneNextDaily && <button onClick={doneNextDaily} className="nb-btn">Next</button>}
+                    </div>
+                  )}
                   {/* The same three tools as in the header: bookmark, info, statistics. */}
                   <div className="ps-dock-tools">
                     <button
@@ -3545,37 +3619,12 @@ export default function App() {
                 hideTryAgain={!!problem.problem?._noSolution}
                 onReset={() => { problem.resetProblem(); setLastRatingDelta(null); analysisActiveRef.current = false; setAnalysisActive(false); setAnalysisResult(null); setAnalysisArrow(null); setAnalyzing(false); }}
                 onShowSolution={handleGiveUp}
-                onNextProblem={(isDaily || isWcsc) ? undefined : isReviewMode ? (problem.status !== 'solving' ? handleReviewNext : undefined) : isRatedMode ? (problem.status !== 'solving' ? (() => {
-                  // Show "Next" only if current problem IS the cached rated problem at current difficulty
-                  const cached = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty);
-                  if (cached && cached.id === problem.problem?.id) return handleNextRatedProblem;
-                  return undefined;
-                })() : undefined) : handleNextProblem}
-                onBackToRated={isRatedMode && problem.status !== 'solving' && (() => {
-                  // Show "Back to Rated" if current problem is NOT the cached rated
-                  // problem at current difficulty — including when no slot is cached
-                  // at all (fresh device opening #/rated/yacpdb/{id}), otherwise the
-                  // user gets neither Next nor Back to Rated after solving
-                  const cached = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty);
-                  return !cached || cached.id !== problem.problem?.id;
-                })() ? () => {
-                  const data = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty);
-                  if (data) {
-                    const pid = String(data.id);
-                    try {
-                      const prog = JSON.parse(localStorage.getItem('cp-progress') || '{}');
-                      if (prog[ratedGenre]?.[pid] !== 'solved' && prog[ratedGenre]?.[pid] !== 'failed') {
-                        handleStartRated(ratedGenre, data.id, true);
-                        return;
-                      }
-                    } catch {}
-                  }
-                  handleStartRated();
-                } : undefined}
-                onRandomProblem={(isDaily || isRatedMode || isReviewMode || isWcsc) ? undefined : handleRandomProblem}
-                onGoHome={isWcsc ? goBack : undefined}
-                onMoreProblems={isWcsc ? () => openStaticPage('#/wcsc2026', () => setShowWcscPage(true)) : undefined}
-                moreCategoryLabel={isWcsc ? 'Back to special page' : undefined}
+                onNextProblem={doneNext}
+                onBackToRated={doneBackToRated}
+                onRandomProblem={doneRandom}
+                onGoHome={doneHome}
+                onMoreProblems={doneMore}
+                moreCategoryLabel={doneMoreLabel}
                 onAnalysisBoard={problem.status === 'solving' && problem.problem
                   // Only while nothing is confirmed: at a championship the first
                   // move on the answer sheet is not known to be right, but here
@@ -3595,8 +3644,8 @@ export default function App() {
                 stockfishLoading={stockfish.readyState === 'loading'}
                 refutationText={problem.refutationText}
                 analysisActive={analysisActive}
-                onPrevDaily={isDaily && canGoPrevDaily ? handlePrevDaily : undefined}
-                onNextDaily={isDaily && !isToday ? handleNextDaily : undefined}
+                onPrevDaily={donePrevDaily}
+                onNextDaily={doneNextDaily}
                 onPlayEngine={currentGenre === 'study' && problem.problem ? startEnginePlay : undefined}
                 ratingDelta={isRatedMode ? lastRatingDelta : undefined}
                 playerRating={isRatedMode ? playerRating.rating : undefined}

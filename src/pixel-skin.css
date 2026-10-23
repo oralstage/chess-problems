@@ -917,3 +917,12 @@ html.px-skin .ps-dock-tools .ps-tool {
 html.px-skin .ps-dock-tools .ps-tool.ps-tool-on { border-width: 2px !important; }
 html.px-skin .ps-dock-tools .ps-tool-stats { width: auto !important; padding: 0 6px !important; gap: 4px; }
 html.px-skin .ps-dock-tools-n { font-size: 11px; }
+/* Previous / Next / Random beside the docked board, one short row. */
+html.px-skin .ps-dock-nav { display: flex; gap: 4px; margin-top: 6px; }
+html.px-skin .ps-dock-nav .nb-btn { padding: 5px 8px !important; font-size: 11px !important; flex: 1 1 auto; white-space: nowrap; }
+/* Same look as the done row's buttons: outlined on the ground, the one to
+   press keeps the green fill. */
+html.px-skin .ps-solve .ps-dock-nav .nb-btn:not(.nb-btn-key):not(.fixed *) { background: transparent !important; color: var(--px-dark-text) !important; box-shadow: inset 0 0 0 1px rgba(233, 234, 226, 0.55) !important; }
+html.px-skin .ps-solve .ps-dock-nav .nb-btn:not(.nb-btn-key):not(.fixed *):hover:not(:disabled) { background: #1f211a !important; }
+html.px-skin.px-light :is(.ps-solve) .ps-dock-nav .nb-btn:not(.nb-btn-key):not(.fixed *):not(.fb-panel *) { background: var(--surface) !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px rgba(13, 13, 11, 0.6) !important; }
+html.px-skin.px-light :is(.ps-solve) .ps-dock-nav .nb-btn:not(.nb-btn-key):not(.fixed *):not(.fb-panel *):hover:not(:disabled) { background: #e4e6dc !important; }
