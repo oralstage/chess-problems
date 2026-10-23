@@ -5,8 +5,8 @@ import { Chess } from 'chess.js';
 import { pieceAt } from '../utils/freeBoard';
 import { MARK_COLORS } from '../utils/boardMarks';
 import type { BoardTheme } from '../types';
-import { BOARD_THEME_PIECES } from '../utils/boardTheme';
-import type { CustomPieces } from 'react-chessboard/dist/chessboard/types';
+import { useBoardThemeContext } from '../utils/boardTheme';
+import { customPiecesFor } from './pieceSets';
 
 interface BoardProps {
   fen: string;
@@ -28,7 +28,7 @@ interface BoardProps {
       the tool in the caller's hand — put a man down, take one off — which is
       not something the board can know. */
   onSquareTool?: (square: string) => void;
-  boardTheme?: BoardTheme; // square colours + piece set — see BOARD_THEME_CLASS
+  boardTheme?: BoardTheme; // overrides the app-wide setting (BoardThemeContext); unset outside the main app = green, no piece swap
   /** Bumped to clear the analysis board's circles and arrows when the
       position does not change -- Reset pressed with nothing moved. */
   marksReset?: number;
@@ -59,35 +59,14 @@ function toggleMark(marks: Mark[], m: Mark): Mark[] {
 const NO_ARROWS: [string, string, string?][] = [];
 
 const BOARD_THEME_CLASS: Record<BoardTheme, string> = {
-  green: 'board-theme-green',
+  green: '',   // no class: the page's own --board-l / --board-d apply (index.css, embed.css, sober.css)
   wood: 'board-theme-wood',
   paper: 'board-theme-paper',
 };
 
-/* One customPieces object per set, built once: the library redraws every
-   piece when the object's identity changes. Sets are plain <img>s from
-   public/pieces/<set>/; draggable={false} keeps the browser's own image
-   drag out of the library's. */
-const PIECE_CODES = ['wK', 'wQ', 'wR', 'wB', 'wN', 'wP', 'bK', 'bQ', 'bR', 'bB', 'bN', 'bP'] as const;
-const pieceSetCache = new Map<string, CustomPieces>();
-function customPiecesFor(theme: BoardTheme): CustomPieces | undefined {
-  const set = BOARD_THEME_PIECES[theme];
-  if (!set) return undefined;
-  let pieces = pieceSetCache.get(set);
-  if (!pieces) {
-    pieces = {};
-    for (const code of PIECE_CODES) {
-      const src = `/pieces/${set}/${code}.svg`;
-      pieces[code] = ({ squareWidth }) => (
-        <img src={src} alt="" draggable={false} style={{ width: squareWidth, height: squareWidth, display: 'block' }} />
-      );
-    }
-    pieceSetCache.set(set, pieces);
-  }
-  return pieces;
-}
-
-export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'white', width, feedbackSquare, feedbackType, hintSquares, arrows, allowAnyColor, freeMove, onSquareTool, boardTheme = 'green', marksReset, penColor }: BoardProps) {
+export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'white', width, feedbackSquare, feedbackType, hintSquares, arrows, allowAnyColor, freeMove, onSquareTool, boardTheme: boardThemeProp, marksReset, penColor }: BoardProps) {
+  const contextTheme = useBoardThemeContext();
+  const boardTheme: BoardTheme = boardThemeProp ?? contextTheme ?? 'green';
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
   // A selection made in one mode must not survive into the other: entering the
   // analysis board with a piece still selected would turn the first tap into

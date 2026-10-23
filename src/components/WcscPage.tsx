@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { Chessboard } from 'react-chessboard';
+import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import { fetchProblemBatch } from '../services/api';
 import { WCSC_2026_ROUNDS, WCSC_2026_TITLE, WCSC_2026_SUBTITLE } from '../data/wcsc2026';
 import { pieceCountParts } from '../utils/pieceCount';
@@ -118,7 +118,7 @@ export function WcscPage({ onSelectProblem, onClose }: WcscPageProps) {
                       <div className="rounded-[6px] overflow-hidden border-2 border-[var(--ink)]" style={{ width: boardSize, height: boardSize }}>
                         {fen ? (
                           <Chessboard position={fen} boardWidth={boardSize} arePiecesDraggable={false} animationDuration={0}
-                            customBoardStyle={{ borderRadius: '0' }} customDarkSquareStyle={{ backgroundColor: '#779952' }} customLightSquareStyle={{ backgroundColor: '#edeed1' }} />
+                            customBoardStyle={{ borderRadius: '0' }} />
                         ) : (
                           <div className="w-full h-full bg-[var(--surface-2)] flex items-center justify-center">
                             <span className="text-3xl text-gray-300 dark:text-gray-600">♚</span>

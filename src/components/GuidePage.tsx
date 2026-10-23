@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Chessboard } from 'react-chessboard';
+import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import type { Category, Genre } from '../types';
 import { CategoryMark } from './CategoryMark';
 
@@ -85,8 +85,6 @@ function Board({ fen, move }: { fen: string; move?: { from: string; to: string }
           arePiecesDraggable={false}
           animationDuration={0}
           customBoardStyle={{ borderRadius: '0' }}
-          customDarkSquareStyle={{ backgroundColor: 'var(--board-d)' }}
-          customLightSquareStyle={{ backgroundColor: 'var(--board-l)' }}
           customSquareStyles={move ? { [move.from]: LAST_MOVE_FROM, [move.to]: CORRECT_TO } : undefined}
         />
         {move && (

@@ -1,4 +1,15 @@
+import { createContext, useContext } from 'react';
 import type { BoardTheme } from '../types';
+
+/* The main app provides the saved theme here, and every Board inside it
+   follows. The other entry points (/embed, /solve, /make, the analysis
+   board) provide nothing, so their boards keep the look their own CSS
+   gives them: what a solver sets for themselves must not restyle a diagram
+   on somebody else's page or in a link they sent. */
+export const BoardThemeContext = createContext<BoardTheme | null>(null);
+export function useBoardThemeContext(): BoardTheme | null {
+  return useContext(BoardThemeContext);
+}
 
 /* The three looks a solver can keep. Each is a pair of square colours and a
    piece set, chosen as a unit: the green board with the chess.com-style

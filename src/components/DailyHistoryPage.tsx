@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { pieceCounts } from '../utils/pieceCount';
 import { useTileGrid } from '../hooks/useTileGrid';
-import { Chessboard } from 'react-chessboard';
+import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import { LazyBoard } from './LazyBoard';
 import type { Genre, ChessProblem, ProblemProgress } from '../types';
 import { fetchDailyHistory, metaToChessProblem, type DailyHistoryEntry } from '../services/api';
@@ -94,8 +94,6 @@ export function DailyHistoryPage({ progress, onSelectProblem, onClose }: DailyHi
                         arePiecesDraggable={false}
                         animationDuration={0}
                         customBoardStyle={{ borderRadius: '0' }}
-                        customDarkSquareStyle={{ backgroundColor: '#779952' }}
-                        customLightSquareStyle={{ backgroundColor: '#edeed1' }}
                       />
                       {status && (
                         <span className={`absolute top-0 right-0 w-4 h-4 flex items-center justify-center text-[8px] font-bold text-white rounded-bl ${status === 'solved' ? 'bg-green-500' : 'bg-[var(--bad)]'}`}>

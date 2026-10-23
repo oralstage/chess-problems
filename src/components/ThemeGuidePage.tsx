@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Chessboard } from 'react-chessboard';
+import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import { analyzeMateEconomy, mateMarks } from '../utils/themeInsight';
 import { Arrow } from './ThemeInsightCard';
 
@@ -48,8 +48,6 @@ function Board({ fen, move, marks, arrows }: { fen: string; move?: { from: strin
           arePiecesDraggable={false}
           animationDuration={0}
           customBoardStyle={{ borderRadius: '0' }}
-          customDarkSquareStyle={{ backgroundColor: 'var(--board-d)' }}
-          customLightSquareStyle={{ backgroundColor: 'var(--board-l)' }}
           customSquareStyles={{ ...(marks || {}), ...(move ? { [move.from]: LAST_MOVE_FROM, [move.to]: CORRECT_TO } : {}) }}
         />
         {arrows && arrows.length > 0 && (

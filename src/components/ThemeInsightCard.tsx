@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Chessboard } from 'react-chessboard';
+import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import type { ThemeInsight } from '../utils/themeInsight';
 
 /* Post-solve theme appreciation cards — the verified ones only (the util
@@ -89,8 +89,6 @@ function MiniBoard({ fen, marks, arrows }: {
           arePiecesDraggable={false}
           animationDuration={0}
           customBoardStyle={{ borderRadius: '0' }}
-          customDarkSquareStyle={{ backgroundColor: 'var(--board-d)' }}
-          customLightSquareStyle={{ backgroundColor: 'var(--board-l)' }}
           customSquareStyles={marks || {}}
         />
         {arrows && arrows.length > 0 && (

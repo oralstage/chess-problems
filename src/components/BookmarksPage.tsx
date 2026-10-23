@@ -1,7 +1,7 @@
 import { useMemo, useEffect, useReducer } from 'react';
 import { pieceCounts } from '../utils/pieceCount';
 import { useTileGrid } from '../hooks/useTileGrid';
-import { Chessboard } from 'react-chessboard';
+import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import { LazyBoard } from './LazyBoard';
 import type { Genre, ChessProblem } from '../types';
 import { fetchProblemBatch, metaToChessProblem } from '../services/api';
@@ -108,7 +108,7 @@ export function BookmarksPage({ genreData, genreLoaded, bookmarks, onSelectProbl
                   <LazyBoard size={boardSize} className="rounded-[6px] overflow-hidden border-2 border-[var(--ink)]">
                     {p ? (
                       <Chessboard position={p.fen} boardWidth={boardSize} arePiecesDraggable={false} animationDuration={0}
-                        customBoardStyle={{ borderRadius: '0' }} customDarkSquareStyle={{ backgroundColor: '#779952' }} customLightSquareStyle={{ backgroundColor: '#edeed1' }} />
+                        customBoardStyle={{ borderRadius: '0' }} />
                     ) : (
                       <div className="w-full h-full bg-[var(--surface-2)] flex items-center justify-center">
                         <span className="text-3xl text-gray-300 dark:text-gray-600">♚</span>

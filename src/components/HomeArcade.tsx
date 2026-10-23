@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Chessboard } from 'react-chessboard';
+import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import { pieceCountParts } from '../utils/pieceCount';
 import type { Category, ChessProblem } from '../types';
 import { loadRatedDifficulty, loadRatedProblem as loadRatedProblemSlot } from '../utils/ratedDifficulty';
@@ -181,8 +181,6 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
                     arePiecesDraggable={false}
                     animationDuration={0}
                     customBoardStyle={{ borderRadius: '0' }}
-                    customDarkSquareStyle={{ backgroundColor: 'var(--board-d)' }}
-                    customLightSquareStyle={{ backgroundColor: 'var(--board-l)' }}
                   />
                 ) : <div className="ha-skeleton" />}
               </div>

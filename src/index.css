@@ -714,7 +714,7 @@ textarea.nb-input { border-radius: var(--radius-nb); }
 /* Board themes: square colours as the two variables the board reads, so
    the highlights (last move, correct / wrong, hint) go on top unchanged. The
    same literals sit in src/utils/boardTheme.ts for the menu swatch. */
-.board-theme-green { --board-l: #edeed1; --board-d: #779952; }
+/* green: no class — the page's own --board-l / --board-d (index.css :root, embed.css, sober.css) */
 .board-theme-wood  { --board-l: #f0d9b5; --board-d: #b58863; }
 .board-theme-paper { --board-l: #ffffff; --board-d: #d4d4d4; }
 /* The sheet look: a hairline round the board, black coordinates. The

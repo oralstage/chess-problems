@@ -1,4 +1,4 @@
-import { Chessboard } from 'react-chessboard';
+import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import { LazyBoard } from './LazyBoard';
 import { composerLine } from '../utils/composerName';
 import { pieceCounts } from '../utils/pieceCount';
@@ -38,8 +38,6 @@ export function ProblemTile({ result: r, boardSize, onSelect }: ProblemTileProps
             arePiecesDraggable={false}
             animationDuration={0}
             customBoardStyle={{ borderRadius: '0' }}
-            customDarkSquareStyle={{ backgroundColor: '#779952' }}
-            customLightSquareStyle={{ backgroundColor: '#edeed1' }}
           />
         </LazyBoard>
         <div className="flex w-full items-baseline justify-between text-sm" style={{ maxWidth: boardSize }}>
