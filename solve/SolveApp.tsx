@@ -76,6 +76,9 @@ function SolveProblem() {
   const creditsUpFront = params.get('credits') === '1';
 
   const [error, setError] = useState<string | null>(null);
+  /* Which twin is on the board (null = the first). As on the site: each twin
+     is a position of its own, played in its own right. */
+  const [activeTwinId, setActiveTwinId] = useState<string | null>(null);
   const [dailyDate, setDailyDate] = useState<string | null>(null);
   const [windowWidth, setWindowWidth] = useState(() => window.innerWidth);
 
@@ -412,6 +415,30 @@ function SolveProblem() {
                 )}
               </div>
 
+              {freeFen === null && p.twins && p.twins.length >= 2 && (
+                <div className="px-3 flex items-center gap-1 flex-wrap">
+                  {p.twins.map(twin => {
+                    const active = (activeTwinId ?? p.twins![0].id) === twin.id;
+                    return (
+                      <button
+                        key={twin.id}
+                        onClick={() => {
+                          setActiveTwinId(twin.id);
+                          problem.startTwin(twin.fen, twin.solutionTree, twin.id === p.twins![0].id, twin.firstColor);
+                        }}
+                        className={`nb-chip px-2.5 py-1 text-xs ${active ? 'nb-chip-on' : ''}`}
+                        title={twin.label}
+                      >
+                        {twin.id})
+                      </button>
+                    );
+                  })}
+                  <span className="text-xs text-[var(--faint)] ml-1 truncate">
+                    {(p.twins.find(t => t.id === (activeTwinId ?? p.twins![0].id))?.label || '').replace(/^[a-z]\)\s*/, '')}
+                  </span>
+                </div>
+              )}
+
               {freeFen === null && <div className="px-3">
                 <FeedbackPanel
                   status={problem.status}
@@ -449,10 +476,12 @@ function SolveProblem() {
               {decided && (
                 <div className="px-3">
                   <SolutionTree
-                    fullNodes={p.fullSolutionTree}
+                    fullNodes={activeTwinId && p.twins
+                      ? (p.twins.find(t => t.id === activeTwinId)?.fullSolutionTree || p.fullSolutionTree)
+                      : p.fullSolutionTree}
                     initialFen={problem.initialFen}
                     solutionText={p.solutionText}
-                    stipulation={p.stipulation}
+                    stipulation={activeTwinId ? undefined : p.stipulation}
                     firstColor={(problem.initialFen.split(' ')[1] || 'w') as 'w' | 'b'}
                     duplex={problem.duplex != null}
                     playback={problem.playback}

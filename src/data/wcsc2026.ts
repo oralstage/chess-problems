@@ -5,7 +5,9 @@
  * matched by author + source + year + stipulation + piece count (the Loyd,
  * which YACPDB holds twice, was disambiguated by its diagram position).
  * `yacpdbId: null` marks the two problems YACPDB does not hold, both composed
- * for 2026 events; they may appear there later.
+ * for 2026 events (no. 11 Jones, no. 18 Degenkolbe & Zujev). They open on
+ * /solve with the sheet's position and solution, checked with Popeye; swap
+ * in the YACPDB id once a YACPDB import brings them.
  *
  * Two more had been marked null by a search that missed them. YACPDB files a
  * problem composed for a competition under the event's own name, so Minski's
@@ -50,7 +52,15 @@ export const WCSC_2026_ROUNDS: WcscRound[] = [
     round: 4, title: 'Helpmates', minutes: 50,
     problems: [
       { no: 10, author: 'László Talabér', source: 'Tipográfia Testedző Egyesület, 3rd Pr.', stipulation: 'h#2', yacpdbId: 44829 },
-      { no: 11, author: 'Christopher Jones', source: 'Original for WCSC 2026', stipulation: 'h#3', yacpdbId: null },
+      { no: 11, author: 'Christopher Jones', source: 'Original for WCSC 2026', stipulation: 'h#3', yacpdbId: null,
+        // Not in YACPDB: the sheet's position and twin, with the solutions the
+        // WFCC solution sheet gives (Popeye agrees, both twins).
+        solve: {
+          fen: '1n4b1/2pp1q2/pbnppp2/2k5/1pPRP3/3p4/8/6KB b - - 0 1',
+          stip: 'h#3',
+          sol: "a) diagram\n1.f6-f5 e4*f5 2.d6-d5 f5*e6 3.d5*c4 Rd4-d5 #\nb) bSc6-->b5\n1.Kc5-c6 c4-c5 2.d6*c5 Rd4*d7 3.Sb8*d7 e4-e5 #",
+          author: 'Christopher Jones', source: 'Original for WCSC 2026', year: 2026,
+        } },
       { no: 12, author: 'Yuri G. Fokin', source: 'Die Schwalbe 1983', stipulation: 'h#4', yacpdbId: 682852 },
     ],
   },
@@ -67,7 +77,15 @@ export const WCSC_2026_ROUNDS: WcscRound[] = [
     problems: [
       { no: 16, author: 'Constantin G. Pochtaryov & Yuri G. Fokin', source: 'Revista Română de Şah 1983, 1st HM.', stipulation: 's#2', yacpdbId: 88417 },
       { no: 17, author: 'Zivko Janevski', source: 'Schach 1992, 1st-2nd HM.', stipulation: 's#3', yacpdbId: 379084 },
-      { no: 18, author: 'Mirko Degenkolbe & Nikolaj Zujev', source: 'Original for Schach 2026', stipulation: 's#5', yacpdbId: null },
+      { no: 18, author: 'Mirko Degenkolbe & Nikolaj Zujev', source: 'Original for Schach 2026', stipulation: 's#5', yacpdbId: null,
+        // Not in YACPDB: the sheet's position, with the sheet's three lines
+        // (Popeye agrees; it prints only the two the threat does not cover).
+        solve: {
+          fen: '1b6/8/4Q3/6PP/5k1K/4RP1B/8/6B1 w - - 0 1',
+          stip: 's#5',
+          sol: "1.Re3-e1 ! threat:\n        2.Qe6-c4 +\n            2...Kf4*f3\n                3.Qc4-e2 +\n                    3...Kf3-f4\n                        4.Qe2-h2 +\n                            4...Kf4-f3\n                                5.Qh2-g3 +\n                                    5...Bb8*g3 #\n    1...Bb8-e5\n        2.Qe6-c4 +\n            2...Be5-d4\n                3.g5-g6\n                    3...Kf4*f3\n                        4.Qc4-c6 +\n                            4...Kf3-f4\n                                5.Qc6-f6 +\n                                    5...Bd4*f6 #\n    1...Bb8-a7\n        2.Qe6-e5 +\n            2...Kf4*f3\n                3.Bg1-b6 zugzwang.\n                    3...Ba7*b6\n                        4.Qe5-e2 +\n                            4...Kf3-f4\n                                5.Qe2-f2 +\n                                    5...Bb6*f2 #\n                    3...Ba7-b8\n                        4.Qe5-g3 +\n                            4...Bb8*g3 #",
+          author: 'Mirko Degenkolbe; Nikolaj Zujev', source: 'Original for Schach 2026', year: 2026,
+        } },
     ],
   },
 ];
@@ -79,7 +97,7 @@ export const WCSC_2026_EVENT: EventDef = {
   date: '2026-08-11',
   intro: [
     'The exact problems from the 2026 World Chess Solving Championship, round by round. At the event each round is solved against the clock — try giving yourself the same time.',
-    "Problem set: WFCC, wfcc.ch. Two of the 18 are not in YACPDB — both composed for 2026 events — so they can't be solved here yet.",
+    "Problem set: WFCC, wfcc.ch. Two of the 18, composed for 2026 events and not in YACPDB, open on a page of their own.",
   ],
   sections: [{ rounds: WCSC_2026_ROUNDS }],
   homeName: 'WCSC 2026',
