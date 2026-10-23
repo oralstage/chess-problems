@@ -16,6 +16,7 @@ if (ARCADE_HOME) document.documentElement.classList.add('px-skin');
 import { Board } from './components/Board';
 import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
+import { pieceCountParts } from './utils/pieceCount';
 import { ThemeTags } from './components/ThemeTags';
 import { FeedbackPanel } from './components/FeedbackPanel';
 import { SolutionTree } from './components/SolutionTree';
@@ -666,12 +667,16 @@ export default function App() {
         docked = want;
         setBoardDocked(want);
         setDockSlotHeight(want ? height : null);
+        // The class lands on the next render; measure the room again then.
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (!raf) raf = requestAnimationFrame(update); }));
       }
       if (want) {
         const s = Math.max(0.5, 1 - (y - top0) / Math.max(1, height));
         block.style.setProperty('--dock-s', String(s));
-        // Room for the step buttons beside the board: four 28px buttons, the counter, gaps and margins.
-        block.classList.toggle('ps-dock-room', boardWidth * s + 172 <= window.innerWidth);
+        // Room beside the board for the name and the buttons: measured off the
+        // board as drawn, so it does not depend on which width this closure saw.
+        const drawn = block.querySelector('.board-sq')?.getBoundingClientRect().width ?? boardWidth * s;
+        block.classList.toggle('ps-dock-room', drawn + 172 <= window.innerWidth);
       }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
@@ -3296,6 +3301,39 @@ export default function App() {
                 )}
                 </div>
               </div>
+              {/* Phone, docked: the problem's name beside the shrunken board —
+                  number, stipulation, pieces, composer and source — so the
+                  reader knows what they are reading about. Credits are no
+                  secret here: the dock exists only after the solve. */}
+              {boardDocked && problem.problem && (
+                <div className="ps-dock-info">
+                  <div className="ps-dock-info-id">
+                    {problem.problem.genre === 'help' ? 'H' : problem.problem.genre === 'self' ? 'S' : 'D'}{problem.problem.id}
+                    <span className="ps-dock-info-stip">{problem.problem.stipulation}</span>
+                    {(() => { const c = pieceCountParts(problem.initialFen); return `${c.white}+${c.black}`; })()}
+                  </div>
+                  <div className="ps-dock-info-name">{composerLine(problem.problem.authors)}</div>
+                  <div className="ps-dock-info-src">{problem.problem.sourceName}{problem.problem.sourceYear ? `, ${problem.problem.sourceYear}` : ''}</div>
+                  {/* The same three tools as in the header: bookmark, info, statistics. */}
+                  <div className="ps-dock-tools">
+                    <button
+                      onClick={toggleBookmark}
+                      className={`ps-tool ${isBookmarked ? 'ps-tool-on' : ''}`}
+                      title={isBookmarked ? 'Remove bookmark' : 'Bookmark'}
+                      aria-pressed={isBookmarked}
+                    >
+                      <DotIcon name="star" on="currentColor" off="transparent" size={14} />
+                    </button>
+                    <button onClick={() => setShowProblemInfo(true)} className="ps-tool" title="Problem info">i</button>
+                    {!enginePlay && solveStats && (solveStats.totalAttempts > 0 || (solveStats.movesByNumber && solveStats.movesByNumber.length > 0)) && (
+                      <button onClick={() => setShowSolveStats(true)} className="ps-tool ps-tool-stats" title="Solve statistics">
+                        <DotIcon name="bars" on="currentColor" off="transparent" size={14} />
+                        {solveStats.uniqueSolvers > 0 && <span className="ps-dock-tools-n">{solveStats.uniqueSolvers}</span>}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
 
               {!enginePlay && analysisFen !== null && (
                 <div className="nb-plate nb-shadow-room p-3 mt-2 text-center space-y-2">
