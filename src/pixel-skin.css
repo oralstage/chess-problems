@@ -840,14 +840,32 @@ html.px-skin.px-light .ps-solve .ps-board.ps-board-docked:not(.fixed *) {
   border-bottom-color: var(--hairline);
 }
 /* The row keeps a real height of the scaled board (so the block, and its
-   ground, end where the board ends); the board inside is what is scaled. */
+   ground, end where the board ends — nothing else adds to the height); the
+   board inside is what is scaled, from the top-left corner. */
 html.px-skin .ps-board-docked > .flex:first-child {
-  width: var(--dock-w);
   height: calc(var(--dock-w) * var(--dock-s, 1));
-  margin: 0 auto !important;
+  margin: 0 !important;
+  justify-content: flex-start;
 }
 html.px-skin .ps-board-docked > .flex:first-child > .relative {
   transform: scale(var(--dock-s, 1));
-  transform-origin: top center;
+  transform-origin: top left;
 }
-html.px-skin .ps-board-docked .ps-playback { margin-top: 6px !important; }
+/* The step buttons sit in the room to the right of the shrunken board, a
+   two-by-two block with the counter between, and take no height of their
+   own. They appear once the board has left room for them (ps-dock-room,
+   set by App.tsx). */
+html.px-skin .ps-board-docked .ps-playback {
+  position: absolute;
+  top: 6px;
+  left: calc(var(--dock-w) * var(--dock-s, 1) + 16px);
+  margin: 0 !important;
+  display: grid;
+  grid-template-columns: 36px 36px;
+  gap: 6px;
+  justify-items: center;
+  opacity: 0;
+  pointer-events: none;
+}
+html.px-skin .ps-board-docked.ps-dock-room .ps-playback { opacity: 1; pointer-events: auto; }
+html.px-skin .ps-board-docked .ps-playback > span { grid-column: 1 / -1; width: auto; }
