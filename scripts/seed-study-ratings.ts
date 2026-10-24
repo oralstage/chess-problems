@@ -11,7 +11,7 @@
  *
  * A study goes in only if it can be played as the app plays it: its main
  * line reads, every move of it plays on the board, it gives White at least
- * two moves, its longest line reaches at least half the text's highest move
+ * two moves (or one, where the text has nothing after it), its longest line reaches at least half the text's highest move
  * number (a misread text ends early -- D288355 reads 4 of its 9 moves -- and
  * then a short walk would count as a solve; side lines written after the
  * main line may run longer than it, so not all the way), and it is not a twin. Its rating is studyRating() on
@@ -64,7 +64,13 @@ for (const r of rows) {
   const root = roots[0];
   if (!mainLinePlays(fen, root)) { skip('main line does not play'); continue; }
   const white = mainWhite(root);
-  if (white < 2) { skip('under two White moves'); continue; }
+  /* One White move only when the text itself stops there: its highest move
+     number is that move's ("1.Rd4-d8", or "1... Ka7 2. Kg7 1-0" when Black
+     starts). Otherwise the reading ended early. Most of these are the key
+     alone, the study going on unrecorded; the solve is finding the key, and
+     the problem's rating moves to how hard that is as it is played. */
+  const blackFirst = root.color === 'b';
+  if (white < 1 || (white === 1 && textLength(text) > (blackFirst ? 2 : 1))) { skip('one White move, text goes on'); continue; }
   if (longestWhite(root) < textLength(text) / 2) { skip('reading ends early'); continue; }
   values.push(`(${r.id},${dev},${studyRating(white, r.piece_count)},350,0.06,0,'study')`);
 }

@@ -168,10 +168,14 @@ function solutionSpread(solutionLength: number | undefined, perDoubling: number,
  * (eight moves) at 2,400; 120 a move with the same 50 a piece puts the
  * studies of the 2026 solving sets level with the other problems of their
  * set (ISC Cat 3 about 1,300, Cat 2 about 1,600, Cat 1 and the WCSC about
- * 2,000). Past twenty moves length stops counting.
+ * 2,000). The base, 360, makes the lightest study the pool takes (two White
+ * moves, four pieces) 800, a new player's rating. Past twenty moves length
+ * stops counting.
  */
 export function studyRating(whiteMoves: number, pieceCount: number): number {
-  return Math.min(3200, 400 + 120 * Math.min(whiteMoves, 20) + 50 * pieceCount);
+  // One White move rates as a mate in one does (300 + 50 a piece).
+  if (whiteMoves <= 1) return 300 + 50 * pieceCount;
+  return Math.min(3200, 360 + 120 * Math.min(whiteMoves, 20) + 50 * pieceCount);
 }
 
 export function difficultyToRating(difficultyScore: number, moveCount?: number, pieceCount?: number, genre?: string, solutionLength?: number): number {
