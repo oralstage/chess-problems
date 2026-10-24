@@ -488,6 +488,33 @@ function pickAnyMoveFor(
   return chooseReply(fen, unnamed.length > 0 ? unnamed : ofPiece, onward);
 }
 
+/* The replies the board has already played, per problem and position, so
+   Try again meets a variation not yet seen instead of a fresh coin toss that
+   can land on the same one three times running. Module-level: it outlives
+   the hook's remount when the solver goes home and back. */
+const repliesSeen = new Map<string, Set<string>>();
+
+/** One of `nodes`, preferring one not yet played in this position. When every
+    one has been played the round starts again, but not with the reply just
+    seen (with two or more to choose from). */
+function pickUnseen(problemId: number, fen: string, nodes: SolutionNode[]): SolutionNode {
+  if (nodes.length === 1) return nodes[0];
+  const key = `${problemId}|${fen.split(' ').slice(0, 2).join(' ')}`;
+  const name = (n: SolutionNode) => `${n.color}${n.moveUci}|${n.moveSan}`;
+  const seen = repliesSeen.get(key) ?? new Set<string>();
+  let fresh = nodes.filter(n => !seen.has(name(n)));
+  if (fresh.length === 0) {
+    const last = [...seen].pop();
+    fresh = nodes.filter(n => name(n) !== last);
+    seen.clear();
+  }
+  const pick = fresh[Math.floor(Math.random() * fresh.length)];
+  seen.delete(name(pick));
+  seen.add(name(pick));
+  repliesSeen.set(key, seen);
+  return pick;
+}
+
 /** pickReplyFor's choice, over a given set of candidate replies. */
 function chooseReply(
   fen: string,
@@ -868,7 +895,7 @@ export function useProblem(stockfish?: StockfishApi) {
     if (problem.genre === 'study' && fen.split(' ')[1] === 'b'
         && problem.solutionTree.length > 0 && problem.solutionTree.every(n => n.color === 'b')) {
       const roots = problem.solutionTree;
-      const root = roots[Math.floor(Math.random() * roots.length)];
+      const root = pickUnseen(problem.id, fen, roots);
       try {
         const chess = new Chess(fen);
         const move = tryExecuteNode(chess, root);
@@ -1419,9 +1446,9 @@ export function useProblem(stockfish?: StockfishApi) {
         }));
 
         autoPlayTimerRef.current = setTimeout(() => {
-          // Any of the recorded defences, not always the first: the same key
-          // then meets a different variation on another attempt.
-          const defenseNode = defensesToPlay[Math.floor(Math.random() * defensesToPlay.length)];
+          // Any of the recorded defences, not always the first, and one not
+          // met yet in this position: Try again shows the next variation.
+          const defenseNode = pickUnseen(problem.id, newFen, defensesToPlay);
           const defenseChess = new Chess(newFen);
           let defMove: ReturnType<Chess['move']> | null = null;
           if (defenseNode.moveUci === 'any') {
