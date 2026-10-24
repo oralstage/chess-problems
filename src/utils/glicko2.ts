@@ -161,6 +161,19 @@ function solutionSpread(solutionLength: number | undefined, perDoubling: number,
   return Math.max(lo, Math.min(hi, perDoubling * Math.log2(solutionLength / 200)));
 }
 
+/**
+ * A study's starting rating. Studies have no move count in their
+ * stipulation ("+", "="), so the length is the White moves on the solution's
+ * main line. 300 a move, as the mate formula has, would put the middle study
+ * (eight moves) at 2,400; 120 a move with the same 50 a piece puts the
+ * studies of the 2026 solving sets level with the other problems of their
+ * set (ISC Cat 3 about 1,300, Cat 2 about 1,600, Cat 1 and the WCSC about
+ * 2,000). Past twenty moves length stops counting.
+ */
+export function studyRating(whiteMoves: number, pieceCount: number): number {
+  return Math.min(3200, 400 + 120 * Math.min(whiteMoves, 20) + 50 * pieceCount);
+}
+
 export function difficultyToRating(difficultyScore: number, moveCount?: number, pieceCount?: number, genre?: string, solutionLength?: number): number {
   if (moveCount != null && pieceCount != null) {
     // difficultyScore is built in scripts/fetch-problems.ts as

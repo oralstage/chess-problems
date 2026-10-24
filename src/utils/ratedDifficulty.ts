@@ -24,9 +24,9 @@ const RATED_PROBLEM_KEY_PREFIX = 'cp-rated-problem-';
 /** Pre-split keys: one slot per difficulty, all of them direct. Read, never written. */
 const LEGACY_RATED_PROBLEM_KEY = 'cp-rated-problem';
 
-export type RatedSlotGenre = 'direct' | 'self' | 'help';
+export type RatedSlotGenre = 'direct' | 'self' | 'help' | 'study';
 
-export const RATED_SLOT_GENRES: RatedSlotGenre[] = ['direct', 'self', 'help'];
+export const RATED_SLOT_GENRES: RatedSlotGenre[] = ['direct', 'self', 'help', 'study'];
 
 export function ratedProblemKey(genre: RatedSlotGenre, d: RatedDifficulty): string {
   return `${RATED_PROBLEM_KEY_PREFIX}${genre}-${d}`;

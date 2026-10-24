@@ -1,5 +1,5 @@
 /**
- * GET /api/my-rating?sessionId=xxx&dev=0|1&genre=direct|self|help
+ * GET /api/my-rating?sessionId=xxx&dev=0|1&genre=direct|self|help|study
  *
  * Return the player's current Glicko-2 rating.
  *
@@ -24,7 +24,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const sessionId = url.searchParams.get('sessionId');
   const dev = url.searchParams.get('dev') === '1' ? 1 : 0;
   const genreParam = url.searchParams.get('genre') || 'direct';
-  const genre = ['direct', 'self', 'help'].includes(genreParam) ? genreParam : 'direct';
+  const genre = ['direct', 'self', 'help', 'study'].includes(genreParam) ? genreParam : 'direct';
 
   if (!sessionId || sessionId.length > 64 || sessionId.length < 8) {
     return Response.json({ error: 'Invalid sessionId' }, { status: 400 });

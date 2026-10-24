@@ -18,7 +18,7 @@ interface SaveRatingBody {
   genre?: string;
 }
 
-const RATED_GENRES = ['direct', 'self', 'help'];
+const RATED_GENRES = ['direct', 'self', 'help', 'study'];
 
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 function isRateLimited(ip: string): boolean {

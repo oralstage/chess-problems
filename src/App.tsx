@@ -1284,7 +1284,10 @@ export default function App() {
   const announceStipulation = useCallback((p: { stipulation: string; genre: Genre; moveCount: number }) => {
     if (prevStipulationRef.current === null || p.stipulation !== prevStipulationRef.current) {
       setStipulationToast({
-        label: stipulationPhrase(p.stipulation, p.genre, p.moveCount),
+        // A study's "+" / "=" said in words: a bare sign over the board reads
+        // as nothing.
+        label: p.genre === 'study' ? (p.stipulation.trim() === '=' ? 'White to draw' : 'White to win')
+          : stipulationPhrase(p.stipulation, p.genre, p.moveCount),
         stipulation: p.stipulation,
         genre: p.genre,
       });
@@ -1998,14 +2001,14 @@ export default function App() {
       // The genre segment is optional — links shared before the pools were split
       // have none, and everything rated back then was direct.
       // #/rated without ID is handled by the Rated Mode button click, not popstate
-      const ratedMatch = hash.match(/^#\/rated(?:\/(direct|self|help))?\/yacpdb\/(\d+)$/);
+      const ratedMatch = hash.match(/^#\/rated(?:\/(direct|self|help|study))?\/yacpdb\/(\d+)$/);
       if (ratedMatch) {
         const ratedProblemId = parseInt(ratedMatch[2]);
         handleStartRated((ratedMatch[1] as RatedGenre) || 'direct', ratedProblemId);
         return;
       }
       // #/rated without ID - just set rated mode view without fetching new problem
-      if (/^#\/rated(\/(direct|self|help))?$/.test(hash)) {
+      if (/^#\/rated(\/(direct|self|help|study))?$/.test(hash)) {
         setIsRatedMode(true);
         setIsReviewMode(false);
         setIsDaily(false);
@@ -2225,7 +2228,7 @@ export default function App() {
       return;
     }
     // Rated mode hash: #/rated/{genre} or #/rated/{genre}/yacpdb/123
-    const ratedMatch = hash.match(/^#\/rated(?:\/(direct|self|help))?(?:\/yacpdb\/(\d+))?$/);
+    const ratedMatch = hash.match(/^#\/rated(?:\/(direct|self|help|study))?(?:\/yacpdb\/(\d+))?$/);
     if (ratedMatch) {
       const ratedProblemId = ratedMatch[2] ? parseInt(ratedMatch[2]) : undefined;
       handleStartRated((ratedMatch[1] as RatedGenre) || 'direct', ratedProblemId);

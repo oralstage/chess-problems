@@ -610,9 +610,9 @@ export interface MyRating {
  * ratings — a number from one pool means nothing in another, the same way a
  * blitz rating says nothing about rapid.
  */
-export type RatedGenre = 'direct' | 'self' | 'help';
+export type RatedGenre = 'direct' | 'self' | 'help' | 'study';
 
-export const RATED_GENRES: RatedGenre[] = ['direct', 'self', 'help'];
+export const RATED_GENRES: RatedGenre[] = ['direct', 'self', 'help', 'study'];
 
 /**
  * Reconstruct a player's current rating from server-side rating_events.

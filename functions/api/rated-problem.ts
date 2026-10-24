@@ -8,10 +8,10 @@
  * Query params:
  *   rating     - player's current Glicko-2 rating
  *   sessionId  - session ID to exclude already-solved problems
- *   genre      - which rated pool to draw from (direct | self | help), default direct
+ *   genre      - which rated pool to draw from (direct | self | help | study), default direct
  */
 
-const RATED_GENRES = ['direct', 'self', 'help'];
+const RATED_GENRES = ['direct', 'self', 'help', 'study'];
 
 import { addFairyExclusion } from './fairy-filter';
 import { UNFIT_EXCLUSIONS } from './unfit-problems';
@@ -123,8 +123,11 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       // Shortmate, joke, retractor, unsound, plagiat, YACPDB's flags and the
       // generated unplayable lists: the same problems the daily keeps out of
       // its pick (unfit-problems.ts holds the list and why each is on it).
+      // A study's stipulation ("+", "=") has no length, so its move_count is
+      // 0; the study pool was seeded only with studies that play through
+      // (scripts/seed-study-ratings.ts).
       const conditions: string[] = [
-        'id = ?', 'genre = ?', 'move_count >= 1',
+        'id = ?', 'genre = ?', ...(genre === 'study' ? [] : ['move_count >= 1']),
         ...UNFIT_EXCLUSIONS,
       ];
       const bindings: (string | number)[] = [rated.problem_id, genre];

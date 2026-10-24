@@ -83,9 +83,18 @@
 .ha-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .ha-head h2 { margin: 0; font: 400 clamp(26px, 6vw, 40px) var(--ha-pixel); line-height: 1; }
 .ha-hint { font: 500 12px var(--ha-mono); color: #a3a397; }
-.ha-score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--ha-led-line); }
+/* Four pools: two by two on a phone, where four LED numbers will not fit
+   across, and one row from 820px. */
+.ha-score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--ha-led-line); }
 .ha-score { padding: 16px 12px 18px; display: grid; gap: 8px; border: 0; border-left: 1px solid var(--ha-led-line); background: transparent; text-align: left; cursor: pointer; min-width: 0; }
-.ha-score:first-child { border-left: 0; padding-left: 0; }
+.ha-score:nth-child(odd) { border-left: 0; padding-left: 0; }
+.ha-score:nth-child(n+3) { border-top: 1px solid var(--ha-led-line); }
+@media (min-width: 820px) {
+  .ha-score-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ha-score:nth-child(odd) { border-left: 1px solid var(--ha-led-line); padding-left: 12px; }
+  .ha-score:first-child { border-left: 0; padding-left: 0; }
+  .ha-score:nth-child(n+3) { border-top: 0; }
+}
 .ha-score-name { display: flex; align-items: center; gap: 12px; font: 800 clamp(17px, 2.4vw, 22px) var(--ha-dot) !important; letter-spacing: 0.04em; color: var(--ha-led); }
 /* The same dot icon as the genre's row on the board below, so the two read as a pair. */
 .ha-score-name .ha-dot-ico { width: 36px; height: 36px; flex: none; }

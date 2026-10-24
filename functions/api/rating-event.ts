@@ -27,7 +27,7 @@ interface RatingEventBody {
   genre?: string;
 }
 
-const RATED_GENRES = ['direct', 'self', 'help'];
+const RATED_GENRES = ['direct', 'self', 'help', 'study'];
 
 // Rate limiting (per-isolate)
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
