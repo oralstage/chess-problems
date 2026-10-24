@@ -428,6 +428,9 @@ export interface ParseOptions {
    *  whose change the text leaves out: [board, YACPDB's wording of the
    *  change] (src/data/twinBoards.ts). */
   twinBoards?: Readonly<Record<string, readonly [string, string]>>;
+  /** The problem is a study: a side line in brackets is read as PGN even
+   *  without "$1" or a result to say so (looksLikePgn). */
+  study?: boolean;
 }
 
 /* A list of White's moves is only taken as alternatives when it ends in a
@@ -1062,10 +1065,12 @@ function makeNode(moveText: string, color: 'w' | 'b', isKey: boolean, isTry: boo
 }
 
 /**
- * Parse PGN-style solution text (wrapped in {}) directly into a tree.
- * PGN solutions use line breaks for formatting only and () for side variations.
+ * A solution wrapped whole in {} (the older form), read as before: moves one
+ * after another, () for side lines. Many of these are prose around YACPDB's
+ * indented form rather than PGN; left as they were so this reading does not
+ * change under them (parsePgnSolution reads the PGN written without the braces).
  */
-function parsePgnSolution(text: string, firstMoveColor: 'w' | 'b'): SolutionNode[] {
+function parseWrappedPgn(text: string, firstMoveColor: 'w' | 'b'): SolutionNode[] {
   // Strip outer {} and join all lines into one
   let content = text.replace(/^\{|\}$/g, '').trim();
   // Remove result markers
@@ -1170,6 +1175,175 @@ function parsePgnSolution(text: string, firstMoveColor: 'w' | 'b'): SolutionNode
       currentColor = currentColor === 'w' ? 'b' : 'w';
     }
   }
+
+  return rootNodes;
+}
+
+/* A solution written as PGN, the way a game is: moves in short notation one
+   after another, a side line in parentheses (or square brackets) as another
+   move in place of the one just before it, "$1"/"$2" for "!"/"?", comments in
+   braces, a result at the end. Studies are often given so (13,000 of them),
+   and read as YACPDB's own indented form they came out wrong: the parenthesis
+   was taken for a threat, so "1. Nf8+ Kh6 (1... Kh8 2. Ne6+ ...) 2. Qd6+"
+   hung 2.Qd6+ beside Kh6 instead of under it, and the solve ended after the
+   first move (842 studies). */
+const PGN_RESULT = /(?:^|\s)(?:1-0|0-1|1\/2-1\/2|½-½)\s*$/;
+function withoutBraces(text: string): string {
+  let out = '', depth = 0;
+  for (const c of text) {
+    if (c === '{') depth++;
+    else if (c === '}') { if (depth > 0) depth--; }
+    else if (depth === 0) out += c;
+  }
+  return out;
+}
+function looksLikePgn(text: string, study = false): boolean {
+  if (/^\s*\+?[a-z]\)/im.test(text)) return false; // twins: read by the twin code
+  const bare = withoutBraces(text);
+  // YACPDB's own form writes from-to ("Kh3-g4", "Rh7*h6"); a PGN import, short
+  // notation. A text mostly in the long form stays with the indented reader,
+  // whatever parentheses it has.
+  const long = (bare.match(/(?<![a-h])[KQRBSNDTL]?[a-h][1-8][-*x:][a-h][1-8]/g) ?? []).length;
+  const all = (bare.match(/(?<![A-Za-z])(?:[KQRBSNDTL]?[a-h]?[1-8]?[x*:]?[a-h][1-8]|[O0]-[O0])/g) ?? []).length;
+  if (all === 0 || long > all * 0.3) return false;
+  // PGN gives one main line, its move numbers rising, with the rest in
+  // brackets. A text that starts again from "1." outside them lists its lines
+  // one after another (tries, then the solution) and is the indented form's.
+  let outside = bare, prev = '';
+  while (outside !== prev) { prev = outside; outside = outside.replace(/\([^()]*\)|\[[^[\]]*\]/g, ' '); }
+  const numbers = [...outside.matchAll(/(?<![\d.])(\d+)\s*\./g)].map(m => Number(m[1]));
+  if (numbers.some((n, i) => i > 0 && n < numbers[i - 1])) return false;
+  if (/\$\d/.test(bare) || PGN_RESULT.test(bare.trim())) return true;
+  // Without those, only in a study: a mate problem in short notation brackets
+  // its threats, "[2. Re1, Bd3#]" (D195585), which looks the same.
+  if (!study) return false;
+  // A side line: opens with Black's numbered move, or a White move followed by
+  // an unnumbered reply. A threat in parentheses ("(2.Rd1#)") does neither.
+  return /[([]\s*\d+\s*\.\s*(?:\.{2,3}|…)/.test(bare)
+    || /[([]\s*\d+\s*\.\s*[^\s()[\]]+\s+(?!\d)[KQRBSNDTLa-hO0]/.test(bare);
+}
+
+function parsePgnSolution(text: string, firstMoveColor: 'w' | 'b'): SolutionNode[] {
+  // Castling is sometimes typed with a dash of another kind ("0–0").
+  const content = text.replace(/\s+/g, ' ').replace(/([0O])[–—]([0O])(?:[–—]([0O]))?/g, (_m, a, b, c) => c ? `${a}-${b}-${c}` : `${a}-${b}`).trim();
+
+  type Tok = { kind: 'open' | 'close' | 'num' | 'move' | 'nag' | 'note'; text: string; black?: boolean };
+  const tokens: Tok[] = [];
+  let rest = content;
+  while (rest.length > 0) {
+    rest = rest.trimStart();
+    if (!rest) break;
+    const c = rest[0];
+    if (c === '{') {
+      let depth = 0, i = 0;
+      for (; i < rest.length; i++) {
+        if (rest[i] === '{') depth++;
+        else if (rest[i] === '}' && --depth === 0) break;
+      }
+      tokens.push({ kind: 'note', text: rest.slice(1, i).trim() });
+      rest = rest.slice(i + 1);
+      continue;
+    }
+    if (c === '(' || c === '[') { tokens.push({ kind: 'open', text: c }); rest = rest.slice(1); continue; }
+    if (c === ')' || c === ']') { tokens.push({ kind: 'close', text: c }); rest = rest.slice(1); continue; }
+    const nag = rest.match(/^\$(\d+)/);
+    if (nag) { tokens.push({ kind: 'nag', text: nag[1] }); rest = rest.slice(nag[0].length); continue; }
+    const result = rest.match(/^(?:1-0|0-1|1\/2-1\/2|½-½|\*)(?=\s|$|[)\]])/);
+    if (result) { rest = rest.slice(result[0].length); continue; }
+    const num = rest.match(/^(\d+)\s*(?:\.\s*(\.{2,3}|…)?|(…))/);
+    if (num) { tokens.push({ kind: 'num', text: num[1], black: !!(num[2] || num[3]) }); rest = rest.slice(num[0].length); continue; }
+    const castling = rest.match(CASTLING_RE);
+    if (castling) { tokens.push({ kind: 'move', text: castling[0] }); rest = rest.slice(castling[0].length); continue; }
+    // "~", "K~", "Se~": any move (by that piece), as the indented form reads it.
+    const any = rest.match(/^(?:[KQRBSNDTL][a-h1-8]?)?~[+#]*/);
+    if (any) { tokens.push({ kind: 'move', text: any[0] }); rest = rest.slice(any[0].length); continue; }
+    // A pawn capture without its x: "cb5" for cxb5.
+    const bare = rest.match(/^([a-h])([a-h][1-8](?:=?[QRBNSDTL])?[+#!?]*)(?![A-Za-z0-9])/);
+    if (bare && Math.abs(bare[1].charCodeAt(0) - bare[2].charCodeAt(0)) === 1) {
+      tokens.push({ kind: 'move', text: `${bare[1]}x${bare[2]}` });
+      rest = rest.slice(bare[0].length);
+      continue;
+    }
+    const m = rest.match(ANY_MOVE_RE);
+    if (m && m.index === 0) {
+      // A move ends at a word boundary, or runs straight into the next move or
+      // number ("Ke8Rfe7+", "Nd75."), as typed; "e.p." after it is part of it.
+      const after = rest.slice(m[0].length);
+      if (!/^[a-z0-9]/.test(after) || /^\d+\s*\./.test(after) || /^\s*e\.\s*p\./.test(after)) {
+        tokens.push({ kind: 'move', text: m[0] });
+        rest = after.replace(/^\s*e\.\s*p\./, '');
+        continue;
+      }
+    }
+    // Anything else (an evaluation like "+-", a word): skip it whole, so no
+    // move is read out of the middle of a word.
+    const word = rest.match(/^[A-Za-z0-9]+|^\S/);
+    rest = rest.slice(word ? word[0].length : 1);
+  }
+
+  const rootNodes: SolutionNode[] = [];
+  const ancestors: SolutionNode[] = []; // the line down to lastNode, lastNode excluded
+  let lastNode: SolutionNode | null = null;
+  // Black-to-move texts open with "1...".
+  const firstMove = tokens.findIndex(t => t.kind === 'move');
+  const opener = firstMove > 0 ? tokens[firstMove - 1] : undefined;
+  let currentColor: 'w' | 'b' = opener?.kind === 'num' ? (opener.black ? 'b' : 'w') : firstMoveColor;
+  const saved: { ancestors: SolutionNode[]; lastNode: SolutionNode | null; color: 'w' | 'b' }[] = [];
+  // "!" / "$1" marks the move the source stands by, "?" / "$2" one that fails.
+  const mark = (node: SolutionNode, good: boolean) => { if (good) node.isKey = true; else node.isTry = true; };
+
+  for (const tok of tokens) {
+    if (tok.kind === 'open') {
+      saved.push({ ancestors: [...ancestors], lastNode, color: currentColor });
+      // In place of the last move: back to the position before it.
+      if (lastNode) {
+        currentColor = lastNode.color;
+        lastNode = ancestors.length > 0 ? ancestors.pop()! : null;
+      }
+    } else if (tok.kind === 'close') {
+      const back = saved.pop();
+      if (back) {
+        ancestors.length = 0;
+        ancestors.push(...back.ancestors);
+        lastNode = back.lastNode;
+        currentColor = back.color;
+      }
+    } else if (tok.kind === 'nag') {
+      if (!lastNode) continue;
+      if (tok.text === '1' || tok.text === '3') mark(lastNode, true);
+      else if (tok.text === '2' || tok.text === '4') mark(lastNode, false);
+    } else if (tok.kind === 'note') {
+      if (lastNode && tok.text) {
+        lastNode.annotation = lastNode.annotation ? `${lastNode.annotation} ${tok.text}` : tok.text;
+        // "(1. Ne5 $1 {cook})": another way that works, against the intention.
+        if (COOK_NOTE.test(tok.text)) lastNode.isCook = true;
+      }
+    } else if (tok.kind === 'num') {
+      // The number says whose move comes next. A move this reader could not
+      // make out leaves the turn wrong; the next number puts it right.
+      currentColor = tok.black ? 'b' : 'w';
+    } else if (tok.kind === 'move') {
+      const glyph = tok.text.match(/[!?]+$/)?.[0] ?? '';
+      const node = makeNode(tok.text, currentColor, false, false, false, '');
+      if (lastNode) {
+        lastNode.children.push(node);
+        ancestors.push(lastNode);
+      } else {
+        rootNodes.push(node);
+      }
+      lastNode = node;
+      if (glyph === '!' || glyph === '!!') mark(node, true);
+      else if (glyph === '?' || glyph === '??') mark(node, false);
+      currentColor = currentColor === 'w' ? 'b' : 'w';
+    }
+  }
+
+  /* The main line is the solution the source gives: its first move is the key
+     unless marked as failing. A side line marked good ("$1") at the first move
+     is a cook more often than not ("{cook}" marks it so), and must not stand
+     in for it: without this, the key filter kept only the marked side line. */
+  const main = rootNodes[0];
+  if (main && !main.isTry) main.isKey = true;
 
   return rootNodes;
 }
@@ -1770,11 +1944,13 @@ export function parseSolution(solutionText: string, firstMoveColor: 'w' | 'b' = 
     const afterBrace = closingBrace >= 0 ? trimmedInput.slice(closingBrace + 1).trim() : '';
     // Only use PGN parser if the entire content is within {} (possibly with trailing result marker)
     if (!afterBrace || /^(?:1-0|0-1|1\/2-1\/2)?\s*$/.test(afterBrace)) {
-      return parsePgnSolution(trimmedInput, firstMoveColor);
+      return parseWrappedPgn(trimmedInput, firstMoveColor);
     }
     // Otherwise, strip the leading {comment} and parse the rest as indent-based
     return parseSolution(afterBrace, firstMoveColor, opts);
   }
+
+  if (looksLikePgn(trimmedInput, opts.study)) return parsePgnSolution(trimmedInput, firstMoveColor);
 
   let processedText = trimmedInput;
   // Handle twin problems: strip "a)" prefix and only parse the first twin section

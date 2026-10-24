@@ -54,7 +54,7 @@ type ParsedNode = ReturnType<typeof parseSolution>[number];
 
 /** Read as the app reads it: a selfmate's closing mate is Black's. */
 function parseOptions(stipulation: string) {
-  return { selfmate: stipulation.startsWith('s#') };
+  return { selfmate: stipulation.startsWith('s#'), study: stipulation === '+' || stipulation === '=' };
 }
 
 function solvingRoots(solution: string, stipulation: string): ParsedNode[] {

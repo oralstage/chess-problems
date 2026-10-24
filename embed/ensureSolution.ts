@@ -146,7 +146,7 @@ export async function ensureSolution(p: ChessProblem): Promise<ChessProblem> {
     }
   }
   // Same as App.tsx: Black mates in a selfmate (solutionParser's ParseOptions).
-  const parseOpts = { selfmate: /^s#/i.test(p.stipulation ?? ''), cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id), twinBoards: TWIN_BOARDS[p.id] };
+  const parseOpts = { selfmate: /^s#/i.test(p.stipulation ?? ''), cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id), twinBoards: TWIN_BOARDS[p.id], study: p.genre === 'study' };
   const allNodes = parseSolution(p.solutionText, parserColor, parseOpts);
   // Retro + {(illegal)}: flip colors
   if (p.genre === 'retro' && p.solutionText.includes('{(illegal')) {
