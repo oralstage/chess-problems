@@ -810,13 +810,21 @@ export default function App() {
     // The spotlight cards live below the fold, especially on phones — the
     // toast's second line is the one moment everyone looks at the screen.
     const spotlightNote = themeInsights.length > 0 ? 'Theme spotlight below ↓' : undefined;
+    /* A shortmate reaches normal play (rated play leaves them out): say so
+       here, where the solver is looking, and not only in the note below the
+       buttons. Only once the problem is solved -- before, it would tell the
+       solver a shorter mate exists. */
+    const shortmate = p.keywords?.includes('Shortmate') || SHORTMATE_IDS.has(p.id);
+    const sub = total > 1 ? `All ${total} solutions found!`
+      : shortmate ? 'A flawed problem: it mates in fewer moves'
+        : spotlightNote;
     setStipulationToast({
       label,
-      sub: total > 1 ? `All ${total} solutions found!` : spotlightNote,
-      subSmall: total <= 1 && !!spotlightNote,
+      sub,
+      subSmall: total <= 1 && !!sub,
       stipulation: p.stipulation, genre: p.genre, tone: 'good',
     });
-    setTimeout(() => setStipulationToast(null), total > 1 ? 3500 : 2500);
+    setTimeout(() => setStipulationToast(null), total > 1 || shortmate ? 3500 : 2500);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [problem.status]);
 
