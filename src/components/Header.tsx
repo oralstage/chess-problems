@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { DotIcon, isPixel } from './DotIcon';
-import type { AppView, Genre, BoardTheme } from '../types';
-import { BOARD_THEMES, PAGE_THEMES } from '../utils/boardTheme';
+import type { AppView, Genre, BoardTheme, PieceSet } from '../types';
+import { BOARD_THEMES, PAGE_THEMES, PIECE_SETS } from '../utils/boardTheme';
 import type { PageTheme } from '../utils/boardTheme';
 
 interface HeaderProps {
@@ -18,6 +18,8 @@ interface HeaderProps {
   reviewMode?: boolean;
   boardTheme?: BoardTheme;
   onSetBoardTheme?: (theme: BoardTheme) => void;
+  pieceSet?: PieceSet;
+  onSetPieceSet?: (set: PieceSet) => void;
   pageTheme?: PageTheme;
   onSetPageTheme?: (theme: PageTheme) => void;
   hasMenuBadge?: boolean;
@@ -34,11 +36,16 @@ function Swatch({ light, dark }: { light: string; dark: string }) {
   );
 }
 
-/* Board menu: three looks, each a pair of square colours and a piece set,
-   kept in localStorage. It replaced the print/e-paper menu (black, red,
+/* The knight of each set, as the menu's sample of it. */
+function PieceSample({ set }: { set: PieceSet }) {
+  return <img src={`/pieces/${set}/wN.svg`} alt="" aria-hidden="true" draggable={false} className="w-6 h-6 shrink-0" style={{ maxWidth: 'none' }} />;
+}
+
+/* Board menu: the squares, the pieces and the page, each chosen on its own
+   and kept in localStorage. It replaced the print/e-paper menu (black, red,
    yellow, hatched), whose modes hid the rating and the buttons around the
    board — a solver took that for a bug, and the modes had no users left. */
-function BoardMenu({ boardTheme, onSetBoardTheme, pageTheme, onSetPageTheme }: { boardTheme: BoardTheme; onSetBoardTheme: (theme: BoardTheme) => void; pageTheme: PageTheme; onSetPageTheme?: (theme: PageTheme) => void }) {
+function BoardMenu({ boardTheme, onSetBoardTheme, pieceSet, onSetPieceSet, pageTheme, onSetPageTheme }: { boardTheme: BoardTheme; onSetBoardTheme: (theme: BoardTheme) => void; pieceSet: PieceSet; onSetPieceSet?: (set: PieceSet) => void; pageTheme: PageTheme; onSetPageTheme?: (theme: PageTheme) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -69,7 +76,8 @@ function BoardMenu({ boardTheme, onSetBoardTheme, pageTheme, onSetPageTheme }: {
         </svg>
       </button>
       {open && (
-        <div className="nb-plate absolute right-0 top-full mt-2 z-50 py-1.5 min-w-[200px] overflow-hidden">
+        <div className="nb-plate absolute right-0 top-full mt-2 z-50 py-1.5 min-w-[220px] overflow-hidden">
+          <div className="pt-1 px-3.5 pb-1 text-xs tracking-wider text-[var(--muted)]">BOARD</div>
           {BOARD_THEMES.map(opt => (
             <button
               key={opt.value}
@@ -83,6 +91,24 @@ function BoardMenu({ boardTheme, onSetBoardTheme, pageTheme, onSetPageTheme }: {
               <span className="min-w-0">{opt.label}</span>
             </button>
           ))}
+          {onSetPieceSet && (
+            <>
+              <div className="mt-1 border-t-2 border-[var(--hairline)] pt-2 px-3.5 pb-1 text-xs tracking-wider text-[var(--muted)]">PIECES</div>
+              {PIECE_SETS.map(opt => (
+                <button
+                  key={opt.value}
+                  onClick={() => { onSetPieceSet(opt.value); setOpen(false); }}
+                  className={`w-full text-left px-3.5 py-2 text-base font-bold transition-colors flex items-center gap-2.5 hover:bg-[var(--surface-2)] ${
+                    pieceSet === opt.value ? 'text-[var(--ink)] font-extrabold' : 'text-[var(--muted)]'
+                  }`}
+                >
+                  <span className="w-3.5 shrink-0 text-[var(--ink)] text-sm font-extrabold">{pieceSet === opt.value ? '✓' : ''}</span>
+                  <PieceSample set={opt.value} />
+                  <span className="min-w-0">{opt.label}</span>
+                </button>
+              ))}
+            </>
+          )}
           {onSetPageTheme && (
             <>
               <div className="mt-1 border-t-2 border-[var(--hairline)] pt-2 px-3.5 pb-1 text-xs tracking-wider text-[var(--muted)]">PAGE</div>
@@ -120,7 +146,7 @@ const GENRE_NAMES: Record<Genre, string> = {
   retro: 'Retro',
 };
 
-export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onOpenProblemList, onOpenFilters, activeFilterCount, onShowSiteStats: _onShowSiteStats, ratedMode, reviewMode, boardTheme, onSetBoardTheme, pageTheme, onSetPageTheme, hasMenuBadge }: HeaderProps) {
+export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onOpenProblemList, onOpenFilters, activeFilterCount, onShowSiteStats: _onShowSiteStats, ratedMode, reviewMode, boardTheme, onSetBoardTheme, pieceSet, onSetPieceSet, pageTheme, onSetPageTheme, hasMenuBadge }: HeaderProps) {
   if (view === 'mode-select') {
     return (
       <header className="flex items-center justify-end gap-2 py-3 px-4">
@@ -205,7 +231,7 @@ export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onO
             )}
           </button>
         )}
-        {onSetBoardTheme && <BoardMenu boardTheme={boardTheme ?? 'green'} onSetBoardTheme={onSetBoardTheme} pageTheme={pageTheme ?? 'dark'} onSetPageTheme={onSetPageTheme} />}
+        {onSetBoardTheme && <BoardMenu boardTheme={boardTheme ?? 'green'} onSetBoardTheme={onSetBoardTheme} pieceSet={pieceSet ?? 'mpchess'} onSetPieceSet={onSetPieceSet} pageTheme={pageTheme ?? 'dark'} onSetPageTheme={onSetPageTheme} />}
         {/* Hamburger menu button */}
         {onOpenMenu && (
           <button

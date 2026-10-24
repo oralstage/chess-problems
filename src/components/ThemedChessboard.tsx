@@ -14,14 +14,14 @@ const PAPER_NOTATION = { color: '#000' };
    no context and this is the plain green board. */
 export function ThemedChessboard(props: ComponentProps<typeof Chessboard>) {
   const chosen = useBoardThemeContext();
-  const theme = chosen ?? 'green';
+  const theme = chosen?.board ?? 'green';
   const colours = BOARD_THEMES.find(t => t.value === theme) ?? BOARD_THEMES[0];
   return (
     <Chessboard
       {...props}
       customDarkSquareStyle={{ backgroundColor: colours.dark }}
       customLightSquareStyle={{ backgroundColor: colours.light }}
-      customPieces={chosen ? customPiecesFor(theme) : undefined}
+      customPieces={chosen ? customPiecesFor(chosen.pieces) : undefined}
       customNotationStyle={theme === 'paper' ? PAPER_NOTATION : props.customNotationStyle}
     />
   );

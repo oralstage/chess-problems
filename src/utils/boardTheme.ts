@@ -1,39 +1,55 @@
 import { createContext, useContext } from 'react';
-import type { BoardTheme } from '../types';
+import type { BoardTheme, PieceSet } from '../types';
 
 /* The main app provides the saved theme here, and every Board inside it
    follows. The other entry points (/embed, /solve, /make, the analysis
    board) provide nothing, so their boards keep the look their own CSS
    gives them: what a solver sets for themselves must not restyle a diagram
    on somebody else's page or in a link they sent. */
-export const BoardThemeContext = createContext<BoardTheme | null>(null);
-export function useBoardThemeContext(): BoardTheme | null {
+export interface BoardLook { board: BoardTheme; pieces: PieceSet }
+export const BoardThemeContext = createContext<BoardLook | null>(null);
+export function useBoardThemeContext(): BoardLook | null {
   return useContext(BoardThemeContext);
 }
 
-/* The three looks a solver can keep. Each is a pair of square colours and a
-   piece set, chosen as a unit: the green board with the chess.com-style
-   pieces, the brown board with the Cburnett pieces lichess uses, and the
-   white-and-grey sheet with the Good Companion pieces the WFCC solving
-   sheets and The Problemist's Linares diagrams are drawn in. The square
-   colours here are the same literals as .board-theme-* in index.css,
-   duplicated on purpose so the menu swatch and the board cannot drift
-   apart silently. */
+/* The three boards a solver can keep: green, brown wood, and the
+   white-and-grey sheet. The square colours here are the same literals as
+   .board-theme-* in index.css, duplicated on purpose so the menu swatch and
+   the board cannot drift apart silently. */
 export const BOARD_THEMES: { value: BoardTheme; label: string; light: string; dark: string }[] = [
   { value: 'green', label: 'Green', light: '#edeed1', dark: '#779952' },
   { value: 'wood', label: 'Wood', light: '#f0d9b5', dark: '#b58863' },
   { value: 'paper', label: 'Paper', light: '#ffffff', dark: '#d4d4d4' },
 ];
 
-/* Piece set served from public/pieces/<set>/<wK>.svg; null keeps the
-   library's built-in Cburnett set. */
-export const BOARD_THEME_PIECES: Record<BoardTheme, string | null> = {
+/* The three piece sets, chosen apart from the board: the chess.com-style
+   set, the Cburnett set lichess uses, and the Good Companion set the WFCC
+   solving sheets and The Problemist's Linares diagrams are drawn in. They
+   used to come with a board each (green, wood, paper), which is still the
+   set a solver starts with: the one their board came with. */
+export const PIECE_SETS: { value: PieceSet; label: string }[] = [
+  { value: 'mpchess', label: 'Chess.com style' },
+  { value: 'cburnett', label: 'Lichess style' },
+  { value: 'companion', label: 'Solving sheet' },
+];
+
+/* Served from public/pieces/<set>/<wK>.svg; null keeps the library's
+   built-in Cburnett set (public/pieces/cburnett holds only the knight the
+   menu shows). */
+export const PIECE_SET_DIR: Record<PieceSet, string | null> = {
+  mpchess: 'mpchess',
+  cburnett: null,
+  companion: 'companion',
+};
+
+const PIECES_WITH_BOARD: Record<BoardTheme, PieceSet> = {
   green: 'mpchess',
-  wood: null,
+  wood: 'cburnett',
   paper: 'companion',
 };
 
 const STORAGE_KEY = 'cp-board-theme';
+const PIECES_KEY = 'cp-piece-set';
 
 export function loadBoardTheme(): BoardTheme {
   try {
@@ -45,6 +61,18 @@ export function loadBoardTheme(): BoardTheme {
 
 export function saveBoardTheme(theme: BoardTheme): void {
   try { localStorage.setItem(STORAGE_KEY, theme); } catch { /* ignore */ }
+}
+
+export function loadPieceSet(): PieceSet {
+  try {
+    const v = localStorage.getItem(PIECES_KEY);
+    if (v === 'mpchess' || v === 'cburnett' || v === 'companion') return v;
+  } catch { /* ignore */ }
+  return PIECES_WITH_BOARD[loadBoardTheme()];
+}
+
+export function savePieceSet(set: PieceSet): void {
+  try { localStorage.setItem(PIECES_KEY, set); } catch { /* ignore */ }
 }
 
 /* Board size on the wide (PC) layout, in px, set by dragging the board's
