@@ -40,6 +40,8 @@ export interface EventRound {
 export interface EventSection {
   title?: string;
   intro?: string;
+  /** How hard the set is in this site's ratings, for the folded heading. */
+  level?: string;
   rounds: EventRound[];
 }
 

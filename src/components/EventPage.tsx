@@ -102,6 +102,7 @@ export function EventPage({ event, onSelectProblem, onClose }: EventPageProps) {
               <summary className="cursor-pointer px-3 py-2 list-none">
                 <span className="block font-bold text-xl text-gray-900 dark:text-white"><span className="ev-caret" aria-hidden="true" />{section.title}</span>
                 {section.intro && <span className="block text-[15px] text-[var(--ink)] mt-0.5">{section.intro}</span>}
+                {section.level && <span className="block text-sm text-[var(--ink)] mt-0.5">{section.level}</span>}
                 <span className="block text-sm text-[var(--muted)] mt-0.5">
                   {section.rounds.reduce((n, r) => n + r.problems.length, 0)} problems · {section.rounds.length === 1 ? 'one round' : `${section.rounds.length} rounds`} of {section.rounds[0].minutes / 60} hours
                 </span>
