@@ -21,6 +21,24 @@ interface Fix {
 
 const FIXES: Fix[] = [
   {
+    date: '2026-10-25',
+    problems: [{ id: 371309, genre: 'help', stipulation: 'h#2' }],
+    was: 'In part b) of this twin, Black cannot castle, so b) could not be solved.',
+    now: 'The twin\'s board carries the castling right its solution needs. 705 twins whose b) or later part castles are fixed with it.',
+  },
+  {
+    date: '2026-10-25',
+    problems: [{ id: 153809, genre: 'retro', stipulation: '#1' }],
+    was: 'The try 1.f7# was accepted as the solution, and the real key, Black\'s 1...Qxh7#, was refused. The source gives no note that it is Black to move.',
+    now: 'When the key cannot be played by the side the diagram names but can by the other, the board takes it as that side\'s move. 32 retros are decided this way.',
+  },
+  {
+    date: '2026-10-25',
+    problems: [{ id: 144636, genre: 'retro', stipulation: '#1' }],
+    was: 'Black\'s recorded 1...Kxg8 was refused, and a queen move that is not even check counted as solving it.',
+    now: 'A solution that opens with Black\'s half-move before move 1 ("....Kxg8 1.Qd8#") is read as Black to move, then White\'s mate. 48 retros written this way are fixed with it.',
+  },
+  {
     date: '2026-10-19',
     problems: [
       { id: 54224, genre: 'direct', stipulation: '#3' },
