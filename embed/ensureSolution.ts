@@ -1,11 +1,11 @@
 import { Chess } from 'chess.js';
 import { parseSolution, filterKeyMoves, extractTwinFenMods, applyTwinMods, parseTwins } from '../src/services/solutionParser';
 import { fetchProblem, metaToChessProblem, fixCastlingRights } from '../src/services/api';
-import { flipDuplexRoots, mainLinePlays } from '../src/utils/duplex';
+import { flipDuplexRoots, mainLinePlays, keyPlays } from '../src/utils/duplex';
 import { DUPLEX_IDS } from '../src/data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from '../src/data/cyrillicAsWritten';
 import { TWIN_BOARDS } from '../src/data/twinBoards';
-import type { ChessProblem } from '../src/types';
+import type { ChessProblem, SolutionNode } from '../src/types';
 import { opensOffNumber } from './problemParams';
 
 /* Turning a problem as it comes out of the database into one the solver can
@@ -201,6 +201,43 @@ export async function ensureSolution(p: ChessProblem): Promise<ChessProblem> {
      position it does not start at, and it came out empty. */
   if (p.genre === 'help' && opensOffNumber(p.stipulation) && p.fen.includes(' b ')) {
     p.fen = p.fen.replace(' b ', ' w ');
+  }
+  /* A mate retro with no note of whose move it is, whose key cannot be
+     played by the side the diagram names but can by the other ("1. f6-f7#? /
+     1. Qh8xh7#!" -- the key is Black's, written with White's number): the
+     diagram is the other side's to move. Flip the tree and the turn, as for
+     "{(illegal)}". Otherwise the board accepts the try's mate as the answer
+     (the mate test fires for the side to move) and refuses the key (D153809).
+     Decided on the board, not the text: nothing is flipped while a key plays
+     as written, and only a key written square to square counts for the other
+     side -- a bare "Sd2+" or "Rxe8" can be played by some other piece of that
+     colour, and a retractor's "Kg1-e1" by a king standing elsewhere via its
+     SAN, which flipped problems that are not Black's to move at all. A
+     retractor's moves are taken back, not played, so it is left alone. */
+  if (p.genre === 'retro' && p.stipulation.startsWith('#') && !isRetroBlack
+      && !(p.keywords ?? []).includes('Retractor')
+      && !p.solutionText.includes('{(illegal') && !p.twins && p.solutionTree.length > 0) {
+    const other = p.fen.includes(' w ') ? 'b' : 'w';
+    const playsSquareToSquare = (n: SolutionNode): boolean => {
+      if (n.moveUci.startsWith('san:') || n.moveUci.length < 4) return false;
+      try {
+        return !!new Chess(p.fen.replace(/ [wb] /, ` ${other} `))
+          .move({ from: n.moveUci.slice(0, 2), to: n.moveUci.slice(2, 4), promotion: n.moveUci.length > 4 ? n.moveUci[4] : undefined });
+      } catch { return false; }
+    };
+    const asWritten = p.solutionTree.some(r => keyPlays(p.fen, r));
+    if (!asWritten && p.solutionTree.some(playsSquareToSquare)) {
+      const flipColors = (nodes: typeof allNodes): void => {
+        for (const n of nodes) {
+          n.color = n.color === 'w' ? 'b' : 'w';
+          flipColors(n.children);
+        }
+      };
+      // The tries stay as written: "1. f6-f7#?" is White's move, wrong
+      // because it is not White's turn, and is shown as White's.
+      flipColors(allNodes.filter(n => !n.isTry));
+      p.fen = p.fen.replace(/ [wb] /, ` ${other} `);
+    }
   }
   // Retro: flip FEN turn to black if Black to move
   if (isRetroBlack && p.fen.includes(' w ')) {
