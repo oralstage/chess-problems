@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import type { Category, Genre } from '../types';
 import { CategoryMark } from './CategoryMark';
+import { DotIcon, isPixel } from './DotIcon';
 
 interface GuidePageProps {
   onClose: () => void;
@@ -379,10 +380,10 @@ export function GuidePage({ onClose, focus, fromTutorial, onOpenCategory }: Guid
             ) : (
               <div className="grid grid-cols-3 gap-2.5">
                 {([
-                  { category: 'twomover', label: 'Mate in 2', mark: 'Direct Mates', tint: '--card-direct' },
-                  { category: 'help2', label: 'Helpmate in 2', mark: 'Helpmates', tint: '--card-help' },
-                  { category: 'self', label: 'Selfmates', mark: 'Selfmates', tint: '--card-self' },
-                ] as { category: Category; label: string; mark: string; tint: string }[]).map(link => (
+                  { category: 'twomover', label: 'Mate in 2', mark: 'Direct Mates', dot: 'direct', tint: '--card-direct' },
+                  { category: 'help2', label: 'Helpmate in 2', mark: 'Helpmates', dot: 'help', tint: '--card-help' },
+                  { category: 'self', label: 'Selfmates', mark: 'Selfmates', dot: 'self', tint: '--card-self' },
+                ] as { category: Category; label: string; mark: string; dot: string; tint: string }[]).map(link => (
                   /* The same tile the home page uses, drawing and all, so a reader
                      arriving back at the list recognises what they pressed here. */
                   <button
@@ -392,7 +393,13 @@ export function GuidePage({ onClose, focus, fromTutorial, onOpenCategory }: Guid
                     className={TILE}
                     style={{ backgroundColor: `var(${link.tint})` }}
                   >
-                    <span className="block w-14 h-14 mx-auto" aria-hidden="true"><CategoryMark name={link.mark} /></span>
+                    <span className="block w-14 h-14 mx-auto" aria-hidden="true">
+                      {/* pixel-redesign: the same dot-matrix mark the home page's
+                          genre rows use, so the tile matches where it leads. */}
+                      {isPixel()
+                        ? <DotIcon name={link.dot} size={56} on="#0d0d0b" off="rgba(13,13,11,0.1)" />
+                        : <CategoryMark name={link.mark} />}
+                    </span>
                     <span className="block text-sm sm:text-base font-extrabold leading-tight text-[var(--ink)]">{link.label}</span>
                   </button>
                 ))}
