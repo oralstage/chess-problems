@@ -32,9 +32,12 @@ export const ISC_2026_SUBTITLE = 'International Solving Contest, 25 January 2026
 const CATEGORY_1: EventSection = {
   title: 'Category 1',
   intro: 'For experienced solvers — open to anyone.',
-  // The set's problems as this site rates them (2026-10-24; the studies
-  // have no rating here yet): median 2,062, from 1,548 to 2,800.
-  level: 'On this site: problems rated about 2,100 (1,550–2,800)',
+  // How the site rates the set: the mates, helpmates and selfmates at their
+  // ratings of 2026-10-24 (no. 1, no. 8 and the Kozinka worked out by the same
+  // formula), the studies by studyRating(). Median and middle half (the
+  // quartiles), rounded to 50: one long direct mate at 2,800 would make a
+  // min-max range read as a scatter. All twelve: 1,548-2,800.
+  level: 'On this site: problems rated about 2,050 — half of them 1,700–2,300',
   rounds: [
     {
       round: 1, title: 'Round 1', minutes: 120,
@@ -88,8 +91,8 @@ const CATEGORY_1: EventSection = {
 const CATEGORY_2: EventSection = {
   title: 'Category 2',
   intro: 'For newer solvers: unrated, or rated under 2000.',
-  // Median 1,600, from 1,443 to 2,800 (the #6).
-  level: 'On this site: problems rated about 1,600 (1,450–2,800)',
+  // Counted as for Category 1. All twelve: 1,430-2,800 (the #6).
+  level: 'On this site: problems rated about 1,550 — half of them 1,450–1,800',
   rounds: [
     {
       round: 1, title: 'Round 1', minutes: 120,
@@ -119,8 +122,8 @@ const CATEGORY_2: EventSection = {
 const CATEGORY_3: EventSection = {
   title: 'Category 3',
   intro: 'For young solvers: 13 or under.',
-  // Median 1,300, from 950 to 1,600.
-  level: 'On this site: problems rated about 1,300 (950–1,600)',
+  // Counted as for Category 1. All six: 950-1,600.
+  level: 'On this site: problems rated about 1,300 — half of them 1,200–1,350',
   rounds: [
     {
       round: 1, title: 'Round 1', minutes: 120,
