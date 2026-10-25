@@ -34,7 +34,8 @@ const RATED_POOLS: { genre: RatedGenre; name: string; sub: string; progressKey: 
   { genre: 'direct', name: 'DIRECT', sub: 'White mates', progressKey: 'direct' },
   { genre: 'help', name: 'HELP', sub: 'Both sides help mate Black', progressKey: 'help' },
   { genre: 'self', name: 'SELF', sub: 'White gets mated', progressKey: 'self' },
-  { genre: 'study', name: 'STUDY', sub: 'Win or draw', progressKey: 'study' },
+  // STUDY joins when its pool is in the production database
+  // (scripts/seed-study-ratings.ts; not seeded yet).
 ];
 
 /* One row per genre. Direct mates and helpmates split by length, so their row
