@@ -22,16 +22,15 @@ export const BOARD_THEMES: { value: BoardTheme; label: string; light: string; da
   { value: 'paper', label: 'Paper', light: '#ffffff', dark: '#d4d4d4' },
 ];
 
-/* The three piece sets, chosen apart from the board, by their own names
-   (the menu shows each one's knight beside it): MPChess, close to
-   chess.com's, the Cburnett set lichess uses, and the Good Companion set the WFCC
+/* The three piece sets, chosen apart from the board: the chess.com-style
+   set, the Cburnett set lichess uses, and the Good Companion set the WFCC
    solving sheets and The Problemist's Linares diagrams are drawn in. They
    used to come with a board each (green, wood, paper), which is still the
    set a solver starts with: the one their board came with. */
 export const PIECE_SETS: { value: PieceSet; label: string }[] = [
-  { value: 'mpchess', label: 'MPChess' },
-  { value: 'cburnett', label: 'Cburnett' },
-  { value: 'companion', label: 'Good Companion' },
+  { value: 'mpchess', label: 'Chess.com style' },
+  { value: 'cburnett', label: 'Lichess style' },
+  { value: 'companion', label: 'Solving sheet' },
 ];
 
 /* Served from public/pieces/<set>/<wK>.svg; null keeps the library's
