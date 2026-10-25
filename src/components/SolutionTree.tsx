@@ -210,7 +210,7 @@ function moveNumber(path: SolutionNode[]): number {
   return path[0]?.color === 'b' ? whites + 1 : whites;
 }
 
-function buildRootVariations(fullNodes: SolutionNode[]): RootVariation[] {
+function buildRootVariations(fullNodes: SolutionNode[], firstColor: 'w' | 'b'): RootVariation[] {
   const variations: RootVariation[] = [];
 
   for (let idx = 0; idx < fullNodes.length; idx++) {
@@ -219,7 +219,11 @@ function buildRootVariations(fullNodes: SolutionNode[]): RootVariation[] {
     // Check if this root node is actually a refutation of the previous try.
     // Refutations are root nodes with isKey=true but opposite color from the actual key.
     // They appear right after a try node due to parser section breaks.
-    if (rootNode.isKey && !rootNode.isTry && variations.length > 0) {
+    // A refutation is always the other side's move, so a root of the side that
+    // opens is never one: in a retro that the board decided is Black's to move
+    // ("1. f6-f7#? / 1. Qh8xh7#!"), the black key follows the white try and
+    // was folded into it as "but 1...Qxh7#!", leaving the solution empty.
+    if (rootNode.isKey && !rootNode.isTry && rootNode.color !== firstColor && variations.length > 0) {
       const prev = variations[variations.length - 1];
       if (prev.isTry && rootNode.color !== prev.rootNode.color) {
         // This is a refutation — attach to the previous try.
@@ -536,7 +540,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
   // Fold the slash-expansion copies before grouping, so a try's refutation is
   // still found by identity among the children it is compared against.
   const merged = useMemo(() => fullNodes.map(mergeSameMoveChildren), [fullNodes]);
-  const variations = useMemo(() => buildRootVariations(merged), [merged]);
+  const variations = useMemo(() => buildRootVariations(merged, firstColor), [merged, firstColor]);
   // Prose reading of the tries — it walks the same folded tree, so a defence
   // written several ways in the source is one defence here too.
   // Fail closed: the card is an extra, and no problem — however strange its
