@@ -258,6 +258,8 @@ interface Segment {
   indent: number;
   lineIndex: number;
   segIndex: number;
+  /** The segment opens its line (nothing but whitespace before it). */
+  lineHead: boolean;
   moveNum: number | null;
   isBlackNum: boolean;
   moves: string[];
@@ -841,8 +843,10 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
     // Split on move number patterns
     const parts = trimmedClean.split(/(?<!\d)(?=\d+\.)/); // lookbehind: never split inside a number ("12." must not become "1"+"2.")
     let segIndex = 0;
+    let partIdx = -1;
 
     for (const part of parts) {
+      partIdx++;
       let text = part.trim();
       if (!text) continue;
 
@@ -872,6 +876,23 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
         moveNum = parseInt(moveNumMatch[1]);
         isBlackNum = !!moveNumMatch[2];
         text = text.slice(moveNumMatch[0].length).trim();
+      } else if (segments.length === 0 ? partIdx === 0 : opensWithMoveZero(segments[0])) {
+        /* Dots with no number at the head of the text ("....Kxg8 1.Qd8#",
+           "....Rxa3 1.Qxa3#" on the next line too) are the half-move before
+           move 1 by the side that does not own the numbers: a retro's "Black
+           has just played this, now White mates". Read it as move 0 of that
+           side, so the "1." that follows is its reply rather than a solution
+           of its own. It used to be an unnumbered move of the first side,
+           which left a root the board could not play (D144636 and the other
+           Letters retros). Only in a text that opens this way: elsewhere a
+           line starting with dots is a further defence at the same level
+           ("....,Sc5 .2.Sxc5#"), read as before. */
+        const bareDots = text.match(/^\.{2,}\s*/);
+        if (bareDots) {
+          moveNum = 0;
+          isBlackNum = true;
+          text = text.slice(bareDots[0].length).trim();
+        }
       }
 
       text = text.replace(/^\.\.\.\s*/, '');
@@ -898,6 +919,7 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
         indent: lineIndent,
         lineIndex,
         segIndex,
+        lineHead: partIdx === 0,
         moveNum,
         isBlackNum,
         moves,
@@ -931,6 +953,7 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
           indent: lineIndent + 1,
           lineIndex,
           segIndex,
+          lineHead: false,
           moveNum: null,
           isBlackNum: false,
           moves: threatMoves,
@@ -1042,6 +1065,18 @@ function assignVirtualIndents(segments: Segment[], firstMoveColor: 'w' | 'b'): v
 }
 
 // ── Build solution tree ─────────────────────────────────
+
+/** A text that opens with the other side's move 0 at the head of a line --
+ *  "0. ... Rxa6", "0...h6", or bare dots "....Kxg8" -- is a retro's "Black
+ *  plays this now, then White mates": every move 1 in it answers the move 0
+ *  before it. Not White's own "0. a7-a8S+" (the move that led to the diagram,
+ *  after which move 1 starts as usual), and not a "0...c2-c3" quoted inside a
+ *  sentence of reasoning ("it wasn't 0...c2-c3, so ..."), which is not at the
+ *  head of its line. A move 0 further down an ordinary text ("but 0...gf6!" in
+ *  a direct mate) stays what it was: a fragment that key filtering drops. */
+function opensWithMoveZero(first: { moveNum: number | null; isBlackNum: boolean; lineHead: boolean }): boolean {
+  return first.moveNum === 0 && first.isBlackNum && first.lineHead;
+}
 
 function makeNode(moveText: string, color: 'w' | 'b', isKey: boolean, isTry: boolean, isThreat: boolean, annotation: string, isCook = false): SolutionNode {
   const isMate = moveText.includes('#');
@@ -1986,6 +2021,7 @@ export function parseSolution(solutionText: string, firstMoveColor: 'w' | 'b' = 
   if (segments.length === 0) return [];
 
   assignVirtualIndents(segments, firstMoveColor);
+  const movesZeroFirst = opensWithMoveZero(segments[0]);
 
   const nodes: SolutionNode[] = [];
   // Stack tracks: the last node at each indent level, and where to add children.
@@ -2038,7 +2074,11 @@ export function parseSolution(solutionText: string, firstMoveColor: 'w' | 'b' = 
     // The first mover's move 1 can never continue what precedes it: after
     // "1...a8=Q#" (set play) the next thing on the same line that reads
     // "1.Ka6-b7" is a new line of play, not move 1 following move 1.
-    const restartsAtMoveOne = seg.moveNum === 1 && !seg.isBlackNum && !seg.isThreat;
+    // ...except in a text that opens with the other side's move 0 ("....Kxg8
+    // 1.Qd8#", "0. ... Rxa6" with "1. Kc7+" on the next line, a second
+    // "1.Re6#" under the same move 0): there every move 1 answers a move 0,
+    // and the indent decides which, as for any other move.
+    const restartsAtMoveOne = seg.moveNum === 1 && !seg.isBlackNum && !seg.isThreat && !movesZeroFirst;
     const isSameLineFollow = seg.lineIndex === prevLineIndex && seg.segIndex > 0
       && !seg.isThreat && !restartsAtMoveOne
       && (seg.indent > stackTopIndent || moveNumIncreased || moveNumContinued);
