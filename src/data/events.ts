@@ -32,6 +32,8 @@ export interface EventRound {
   round: number;
   title: string;
   minutes: number;
+  /** How hard the round is in this site's ratings, under its heading. */
+  level?: string;
   problems: EventProblem[];
 }
 

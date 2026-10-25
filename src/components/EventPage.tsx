@@ -132,6 +132,7 @@ export function EventPage({ event, onSelectProblem, onClose }: EventPageProps) {
                     </h4>
                     <span className="nb-chip px-2 py-0.5 text-sm font-mono shrink-0">{round.minutes} min</span>
                   </div>
+                  {round.level && <div className="text-sm text-[var(--ink)] -mt-1 mb-2">{round.level}</div>}
                   {/* The sheet's own arrangement: diagrams across the page, and under
                       each one the number, the stipulation and the piece count. Nothing
                       else — the composers and sources are printed on the solutions

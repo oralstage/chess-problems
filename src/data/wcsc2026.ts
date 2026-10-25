@@ -26,6 +26,8 @@ export const WCSC_2026_SUBTITLE = 'Magdeburg, 11–12 August 2026';
 export const WCSC_2026_ROUNDS: WcscRound[] = [
   {
     round: 1, title: 'Twomovers', minutes: 20,
+    // Median of the round's three as this site rates them (D3684 1400, D170595 1400, D40016 1750), to 50.
+    level: 'On this site: problems rated about 1,400',
     problems: [
       { no: 1, author: 'Touw Hian Bwee', source: 'Neue Zürcher Zeitung 1979-1980, 1st Pr.', stipulation: '#2', yacpdbId: 3684 },
       { no: 2, author: 'Santi Pirrone', source: 'Thèmes-64, 1960', stipulation: '#2', yacpdbId: 170595 },
@@ -34,6 +36,8 @@ export const WCSC_2026_ROUNDS: WcscRound[] = [
   },
   {
     round: 2, title: 'Threemovers', minutes: 60,
+    // Median of the round's three as this site rates them (2150, 1850, 1850), to 50.
+    level: 'On this site: problems rated about 1,850',
     problems: [
       { no: 4, author: 'László Lindner', source: 'The Western Morning News and Daily Gazette 1934', stipulation: '#3', yacpdbId: 213464 },
       { no: 5, author: 'Touw Hian Bwee', source: 'British Chess Federation Tourney 1974-1975, 1st HM.', stipulation: '#3', yacpdbId: 229209 },
@@ -42,6 +46,8 @@ export const WCSC_2026_ROUNDS: WcscRound[] = [
   },
   {
     round: 3, title: 'Endgame studies', minutes: 100,
+    // Median of the round's three as this site rates them (studyRating(): 1840, 1820, 1600), to 50.
+    level: 'On this site: problems rated about 1,800',
     problems: [
       { no: 7, author: 'Vladislav V. Tarasyuk', source: 'Peremoga-45 JT Sportiva Gazeta 1991, 2nd Pr.', stipulation: '+', yacpdbId: 682853 },
       { no: 8, author: 'Martin Minski', source: 'Original for Polish Chess Federation 2026', stipulation: '+', yacpdbId: 683286 },
@@ -50,6 +56,8 @@ export const WCSC_2026_ROUNDS: WcscRound[] = [
   },
   {
     round: 4, title: 'Helpmates', minutes: 50,
+    // Median of the round's three as this site rates them (1744, Jones 1894 (same formula), 1996), to 50.
+    level: 'On this site: problems rated about 1,900',
     problems: [
       { no: 10, author: 'László Talabér', source: 'Tipográfia Testedző Egyesület, 3rd Pr.', stipulation: 'h#2', yacpdbId: 44829 },
       { no: 11, author: 'Christopher Jones', source: 'Original for WCSC 2026', stipulation: 'h#3', yacpdbId: null,
@@ -66,6 +74,8 @@ export const WCSC_2026_ROUNDS: WcscRound[] = [
   },
   {
     round: 5, title: 'Moremovers', minutes: 80,
+    // Median of the round's three as this site rates them (2200, 2700, 3000), to 50.
+    level: 'On this site: problems rated about 2,700',
     problems: [
       { no: 13, author: 'Samuel Loyd', source: 'The Mirror of American Sports 1885 (v)', stipulation: '#4', yacpdbId: 191957 },
       { no: 14, author: 'Mikhailo N. Marandyuk', source: 'The Macedonian Problemist 2009, Pr.', stipulation: '#5', yacpdbId: 682851 },
@@ -74,6 +84,8 @@ export const WCSC_2026_ROUNDS: WcscRound[] = [
   },
   {
     round: 6, title: 'Selfmates', minutes: 50,
+    // Median of the round's three as this site rates them (1808, 2020, Degenkolbe & Zujev 2068 (same formula)), to 50.
+    level: 'On this site: problems rated about 2,000',
     problems: [
       { no: 16, author: 'Constantin G. Pochtaryov & Yuri G. Fokin', source: 'Revista Română de Şah 1983, 1st HM.', stipulation: 's#2', yacpdbId: 88417 },
       { no: 17, author: 'Zivko Janevski', source: 'Schach 1992, 1st-2nd HM.', stipulation: 's#3', yacpdbId: 379084 },
