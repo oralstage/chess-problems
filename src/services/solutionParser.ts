@@ -1,4 +1,5 @@
 import type { SolutionNode } from '../types';
+import { fixCastlingRights } from '../utils/castlingRights';
 
 // ── Move notation conversion ────────────────────────────
 
@@ -1889,6 +1890,13 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
     const given = opts.twinBoards?.[twin.id];
     if (given) fen = `${given[0]} ${fen.split(' ')[1] || 'w'} - - 0 1`;
     prevFen = fen;
+    /* The database stores no castling rights, and the main board only gets
+       them from its own diagram -- a twin that moves the rook into the corner
+       ("b) bRf1-->a8") and then castles was left without them, so 0-0-0 could
+       not be entered (D371309, 705 problems). Read this twin's own moves, so a
+       twin that does not castle is left as it is; the next twin builds on the
+       board without rights (prevFen), as before. */
+    fen = fixCastlingRights(fen, twin.solutionText);
 
     // A twin may set its own stipulation ("b) rotate 90 {h#2}"), and a helpmate
     // is Black to move whatever the problem's own stipulation says.
