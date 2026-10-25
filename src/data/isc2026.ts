@@ -34,10 +34,9 @@ const CATEGORY_1: EventSection = {
   intro: 'For experienced solvers — open to anyone.',
   // How the site rates the set: the mates, helpmates and selfmates at their
   // ratings of 2026-10-24 (no. 1, no. 8 and the Kozinka worked out by the same
-  // formula), the studies by studyRating(). Median and middle half (the
-  // quartiles), rounded to 50: one long direct mate at 2,800 would make a
-  // min-max range read as a scatter. All twelve: 1,548-2,800.
-  level: 'On this site: problems rated about 2,050 (1,700–2,300)',
+  // formula), the studies by studyRating(). The median, rounded to 50 (middle
+  // half 1,700-2,300; all twelve 1,548-2,800).
+  level: 'On this site: problems rated about 2,050',
   rounds: [
     {
       round: 1, title: 'Round 1', minutes: 120,
@@ -91,8 +90,8 @@ const CATEGORY_1: EventSection = {
 const CATEGORY_2: EventSection = {
   title: 'Category 2',
   intro: 'For newer solvers: unrated, or rated under 2000.',
-  // Counted as for Category 1. All twelve: 1,430-2,800 (the #6).
-  level: 'On this site: problems rated about 1,550 (1,450–1,800)',
+  // Counted as for Category 1 (middle half 1,450-1,800; all 1,430-2,800).
+  level: 'On this site: problems rated about 1,550',
   rounds: [
     {
       round: 1, title: 'Round 1', minutes: 120,
@@ -122,8 +121,8 @@ const CATEGORY_2: EventSection = {
 const CATEGORY_3: EventSection = {
   title: 'Category 3',
   intro: 'For young solvers: 13 or under.',
-  // Counted as for Category 1. All six: 950-1,600.
-  level: 'On this site: problems rated about 1,300 (1,200–1,350)',
+  // Counted as for Category 1 (middle half 1,200-1,350; all 950-1,600).
+  level: 'On this site: problems rated about 1,300',
   rounds: [
     {
       round: 1, title: 'Round 1', minutes: 120,
