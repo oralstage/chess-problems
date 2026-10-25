@@ -1,6 +1,6 @@
 import type { CustomPieces } from 'react-chessboard/dist/chessboard/types';
-import type { PieceSet } from '../types';
-import { PIECE_SET_DIR } from '../utils/boardTheme';
+import type { BoardTheme } from '../types';
+import { BOARD_THEME_PIECES } from '../utils/boardTheme';
 
 /* One customPieces object per set, built once: the library redraws every
    piece when the object's identity changes. Sets are plain <img>s from
@@ -8,8 +8,8 @@ import { PIECE_SET_DIR } from '../utils/boardTheme';
    drag out of the library's. */
 const PIECE_CODES = ['wK', 'wQ', 'wR', 'wB', 'wN', 'wP', 'bK', 'bQ', 'bR', 'bB', 'bN', 'bP'] as const;
 const pieceSetCache = new Map<string, CustomPieces>();
-export function customPiecesFor(pieceSet: PieceSet): CustomPieces | undefined {
-  const set = PIECE_SET_DIR[pieceSet];
+export function customPiecesFor(theme: BoardTheme): CustomPieces | undefined {
+  const set = BOARD_THEME_PIECES[theme];
   if (!set) return undefined;
   let pieces = pieceSetCache.get(set);
   if (!pieces) {

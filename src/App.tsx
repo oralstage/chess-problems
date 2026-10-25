@@ -80,8 +80,8 @@ import {
   saveRatedProblem as saveRatedProblemSlot,
   clearRatedProblems,
 } from './utils/ratedDifficulty';
-import type { AppView, Genre, Category, ProblemProgress, ChessProblem, BoardTheme, PieceSet, SolutionNode } from './types';
-import { loadBoardTheme, saveBoardTheme, loadPieceSet, savePieceSet, loadBoardSize, saveBoardSize, loadPageTheme, savePageTheme, BoardThemeContext } from './utils/boardTheme';
+import type { AppView, Genre, Category, ProblemProgress, ChessProblem, BoardTheme, SolutionNode } from './types';
+import { loadBoardTheme, saveBoardTheme, loadBoardSize, saveBoardSize, loadPageTheme, savePageTheme, BoardThemeContext } from './utils/boardTheme';
 import type { PageTheme } from './utils/boardTheme';
 import { BoardResizeHandle } from './components/BoardResizeHandle';
 import { CATEGORY_DEFS } from './types';
@@ -643,9 +643,6 @@ export default function App() {
   // A setting, not a mode: it survives Home and reloads (cp-board-theme).
   const [boardTheme, setBoardThemeState] = useState<BoardTheme>(() => loadBoardTheme());
   const setBoardTheme = useCallback((theme: BoardTheme) => { setBoardThemeState(theme); saveBoardTheme(theme); }, []);
-  const [pieceSet, setPieceSetState] = useState<PieceSet>(() => loadPieceSet());
-  const setPieceSet = useCallback((set: PieceSet) => { setPieceSetState(set); savePieceSet(set); }, []);
-  const boardLook = useMemo(() => ({ board: boardTheme, pieces: pieceSet }), [boardTheme, pieceSet]);
   // The problem page's ground, black or the white floor (cp-page-theme).
   const [pageTheme, setPageThemeState] = useState<PageTheme>(() => loadPageTheme());
   const setPageTheme = useCallback((theme: PageTheme) => { setPageThemeState(theme); savePageTheme(theme); }, []);
@@ -3061,7 +3058,7 @@ export default function App() {
   return (
     // Every board in the app — solving, the home page's daily, the guides,
     // the lists' thumbnails — reads the saved theme from this context.
-    <BoardThemeContext.Provider value={boardLook}>
+    <BoardThemeContext.Provider value={boardTheme}>
     {/* min-h-dvh, not min-h-screen: iOS's 100vh is the URL-bar-collapsed
         height, which keeps the page scrollable by exactly the bar's height
         and lets Safari park it with the header tucked under the bar. */}
@@ -3090,8 +3087,6 @@ export default function App() {
           reviewMode={isReviewMode}
           boardTheme={boardTheme}
           onSetBoardTheme={view === 'solving' ? setBoardTheme : undefined}
-          pieceSet={pieceSet}
-          onSetPieceSet={view === 'solving' ? setPieceSet : undefined}
           pageTheme={pageTheme}
           onSetPageTheme={view === 'solving' ? setPageTheme : undefined}
         />}

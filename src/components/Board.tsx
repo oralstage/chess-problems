@@ -65,12 +65,13 @@ const BOARD_THEME_CLASS: Record<BoardTheme, string> = {
 };
 
 export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'white', width, feedbackSquare, feedbackType, hintSquares, arrows, allowAnyColor, freeMove, onSquareTool, boardTheme: boardThemeProp, marksReset, penColor }: BoardProps) {
-  const look = useBoardThemeContext();
-  const boardTheme: BoardTheme = boardThemeProp ?? look?.board ?? 'green';
-  // Pieces follow the setting only where one is kept (the main app). The
-  // embed, /solve, /make and the analysis pages have none and keep the
-  // library's own Cburnett pieces.
-  const themePieces = look ? customPiecesFor(look.pieces) : undefined;
+  const contextTheme = useBoardThemeContext();
+  const chosenTheme = boardThemeProp ?? contextTheme;
+  const boardTheme: BoardTheme = chosenTheme ?? 'green';
+  // Pieces follow a theme only when one was chosen (the main app's setting,
+  // or a page that passes one). The embed, /solve, /make and the analysis
+  // pages pass none and keep the library's own Cburnett pieces.
+  const themePieces = chosenTheme ? customPiecesFor(chosenTheme) : undefined;
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
   // A selection made in one mode must not survive into the other: entering the
   // analysis board with a piece still selected would turn the first tap into
