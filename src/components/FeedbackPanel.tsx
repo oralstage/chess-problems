@@ -420,6 +420,7 @@ export function FeedbackPanel({
               {refutationText}
             </span>
           )}
+
           {/* Event problems (WCSC): the way back to the event list stays in
               reach while solving, where Next/Random would otherwise sit. */}
           {onGoHome && onMoreProblems && (

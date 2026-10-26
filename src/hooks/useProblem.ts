@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { Chess, type Move } from 'chess.js';
 import { moveSanLenient } from '../utils/sanResolve';
 import { isCookedLine } from '../utils/cookMarker';
+import { tablebaseApplies, tablebaseProbe } from '../utils/tablebase';
 import type { ChessProblem, SolutionNode, Genre } from '../types';
 import { trackEvent } from '../services/api';
 
@@ -39,6 +40,13 @@ interface ProblemState {
   lastWrongMove: { preFen: string; uci: string } | null;
   refutationText: string | null;
   refutationArrow: [string, string] | null;
+  /** A study where the solver has left the recorded line with a move the
+   *  tablebase confirms keeps the stipulated result (a second solution, a
+   *  dual). From here the tablebase judges each move and plays the replies;
+   *  the recorded line only sets how many moves make a solve. */
+  tbOffLine: boolean;
+  /** Told to the solver when that happens. */
+  tablebaseNote: string | null;
   // How many white moves remain for mate (for direct mate tracking)
   movesRemaining: number;
   /** Multi-solution helpmates: how many solutions the diagram has (1 for
@@ -771,6 +779,8 @@ export function useProblem(stockfish?: StockfishApi) {
     userColor: 'w',
     hintSquares: null,
     wrongMoveCount: 0,
+    tbOffLine: false,
+    tablebaseNote: null,
     wrongMoveFen: null,
     wrongMoveLastMove: null,
     lastWrongMove: null,
@@ -922,6 +932,8 @@ export function useProblem(stockfish?: StockfishApi) {
       userColor,
       hintSquares: null,
       wrongMoveCount: 0,
+      tbOffLine: false,
+      tablebaseNote: null,
       wrongMoveFen: null,
       wrongMoveLastMove: null,
       lastWrongMove: null,
@@ -987,6 +999,8 @@ export function useProblem(stockfish?: StockfishApi) {
         waitingForAutoPlay: false,
         hintSquares: null,
         wrongMoveCount: 0,
+        tbOffLine: false,
+        tablebaseNote: null,
         wrongMoveFen: null,
         wrongMoveLastMove: null,
         lastWrongMove: null,
@@ -1263,6 +1277,82 @@ export function useProblem(stockfish?: StockfishApi) {
       }));
       return true;
     }
+
+    // ══════════════════════════════════════════════
+    // TABLEBASE path (studies, seven pieces or fewer)
+    // ══════════════════════════════════════════════
+    /* A study's record is one line; a move off it is not thereby wrong. With
+       seven pieces or fewer the tablebase can say whether the move keeps the
+       stipulated result (a win for "+", at least a draw for "="), and if it
+       does the solver is not marked wrong -- a second solution or a dual is
+       a solve, as it is at a solving championship. From then on the
+       tablebase answers for the other side (its most stubborn reply) and
+       judges each further move the same way; the solve is complete once the
+       solver has made as many moves as the recorded line has, or the game
+       ends. The move is shown on the board while the answer is awaited. */
+    const judgeByTablebase = (): boolean => {
+      const wantsDraw = problem.stipulation === '=';
+      const wrongUciTb = from + to + (move.promotion || '');
+      setState(prev => ({
+        ...prev, wrongMoveFen: newFen, wrongMoveLastMove: { from, to },
+        waitingForAutoPlay: true, hintSquares: null, refutationText: null,
+      }));
+      const needed = Math.max(1, getMainLine(activeTree, false).filter(n => n.color === state.userColor && !n.isThreat).length);
+      const initialTurn = state.initialFen.split(' ')[1] === 'b' ? 'b' : 'w';
+      const colorAt = (i: number) => (i % 2 === 0 ? initialTurn : initialTurn === 'w' ? 'b' : 'w');
+      const played = newHistory.filter((_, i) => colorAt(i) === state.userColor).length;
+      tablebaseProbe(newFen).then(r => {
+        // r speaks for the side now to move, the solver's opponent.
+        const keeps = !!r && (wantsDraw ? r.category !== 'win' : r.category === 'loss');
+        if (!keeps) {
+          setState(prev => ({ ...prev, waitingForAutoPlay: false, wrongMoveFen: null, wrongMoveLastMove: null }));
+          flashWrongMove(to, newFen, from, state.fen, wrongUciTb);
+          if (recordEventsRef.current) trackEvent('move_wrong', problem.id, {
+            san: move.san, fen: state.fen, moveNumber: state.moveHistory.length + 1,
+            wrongMoveCount: state.wrongMoveCount + 1, genre: problem.genre,
+          });
+          return;
+        }
+        emitMoveCorrect();
+        const note = state.tbOffLine ? state.tablebaseNote
+          : wantsDraw ? 'Not the recorded line, but it holds the draw — the tablebase confirms it, so it counts.'
+            : 'Not the recorded line, but it wins — the tablebase confirms it, so it counts.';
+        const finish = (fen: string, history: string[], last: { from: string; to: string }) => {
+          const pb = startPlayback(state.initialFen, activeTree, true, history);
+          setState(prev => ({
+            ...prev, fen, moveHistory: history, status: 'correct', feedback: '', lastMove: last,
+            feedbackSquare: to, feedbackType: 'correct', waitingForAutoPlay: false,
+            wrongMoveFen: null, wrongMoveLastMove: null, hintSquares: null, movesRemaining: 0,
+            currentNodes: [], playback: pb, tbOffLine: true, tablebaseNote: note,
+          }));
+        };
+        const reply = r!.moves[0]?.san;
+        if (played >= needed || !reply) { finish(newFen, newHistory, { from, to }); return; }
+        setState(prev => ({
+          ...prev, fen: newFen, moveHistory: newHistory, currentNodes: [], feedback: '',
+          lastMove: { from, to }, feedbackSquare: to, feedbackType: 'correct', waitingForAutoPlay: true,
+          wrongMoveFen: null, wrongMoveLastMove: null, tbOffLine: true, tablebaseNote: note,
+        }));
+        if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
+        autoPlayTimerRef.current = setTimeout(() => {
+          let replied: { fen: string; san: string; from: string; to: string; over: boolean } | null = null;
+          try {
+            const c = new Chess(newFen);
+            const m = c.move(reply);
+            if (m) replied = { fen: c.fen(), san: m.san, from: m.from, to: m.to, over: c.isCheckmate() || c.isStalemate() || c.isDraw() };
+          } catch { replied = null; }
+          if (!replied) { setState(prev => ({ ...prev, waitingForAutoPlay: false })); return; }
+          const hist = [...newHistory, replied.san];
+          if (replied.over) { finish(replied.fen, hist, { from: replied.from, to: replied.to }); return; }
+          setState(prev => ({
+            ...prev, fen: replied!.fen, moveHistory: hist, lastMove: { from: replied!.from, to: replied!.to },
+            feedbackSquare: null, feedbackType: null, waitingForAutoPlay: false,
+          }));
+        }, AUTO_PLAY_DELAY);
+      });
+      return true;
+    };
+    if (state.tbOffLine && movedColor === state.userColor) return judgeByTablebase();
 
     // ══════════════════════════════════════════════
     // SOLUTION TREE path (all genres)
@@ -1625,7 +1715,10 @@ export function useProblem(stockfish?: StockfishApi) {
       }
     }
 
-    // Wrong move
+    // Wrong move -- unless a study's tablebase says otherwise (above).
+    if (problem.genre === 'study' && movedColor === state.userColor && tablebaseApplies(newFen)) {
+      return judgeByTablebase();
+    }
     const wrongUci = from + to + (move.promotion || '');
 
     // Thematic try? Only at the initial position (tries are first-move
@@ -1695,6 +1788,19 @@ export function useProblem(stockfish?: StockfishApi) {
       genre: problem.genre,
       wrongMoveCount: state.wrongMoveCount,
     });
+
+    // Off the recorded line of a study, the tablebase's best move is the hint.
+    if (state.tbOffLine) {
+      tablebaseProbe(fen).then(r => {
+        const san = r?.moves[0]?.san;
+        if (!san) return;
+        try {
+          const m = new Chess(fen).move(san);
+          if (m) setState(prev => prev.fen === fen ? { ...prev, hintSquares: [m.from, m.to] } : prev);
+        } catch { /* nothing to show */ }
+      });
+      return;
+    }
 
     // Helper: get all legal destination squares for a piece at `from`
     const getAllLegalMoves = (chessFen: string, fromSq: string): string[] => {
@@ -2036,6 +2142,7 @@ export function useProblem(stockfish?: StockfishApi) {
     lastWrongMove: state.lastWrongMove,
     refutationText: state.refutationText,
     refutationArrow: state.refutationArrow,
+    tablebaseNote: state.tablebaseNote,
     playback: state.playback,
     setRefutation: (text: string | null, arrow: [string, string] | null) => {
       setState(prev => ({ ...prev, refutationText: text, refutationArrow: arrow }));

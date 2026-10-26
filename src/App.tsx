@@ -3821,7 +3821,7 @@ export default function App() {
                 onPlayOut={tbCanPlayOut ? handlePlayOut : undefined}
                 playOutLabel="Continuation"
                 playOutLoading={tbLoading}
-                tablebaseNote={tbExploreText}
+                tablebaseNote={tbExploreText ?? problem.tablebaseNote ?? undefined}
                 analyzing={analyzing}
                 analysisResult={analysisResult}
                 stockfishLoading={stockfish.readyState === 'loading'}
