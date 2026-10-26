@@ -28,21 +28,6 @@ function listPieces(types: string[]): string {
   return parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
 }
 
-/** What a known ending is worth, by the winner's and loser's men. */
-function endingLabel(winner: string, loser: string): string | null {
-  const w = winner.split('').sort().join(''), l = loser.split('').sort().join('');
-  if (l === '') {
-    if (w === 'q' || w === 'r' || w === 'bb' || w.includes('q') && w.length === 1) return 'a textbook win';
-    if (w === 'bn') return 'a long but known win';
-    if (/^p+$/.test(w)) return 'the pawn going through';
-    if (w.includes('q') || w.includes('r')) return 'a textbook win';
-    return null;
-  }
-  if (w === 'q' && l === 'r') return 'a known win';
-  if (w === 'q' && (l === 'b' || l === 'n')) return 'a textbook win';
-  return null;
-}
-
 function material(fen: string): { w: string[]; b: string[] } {
   const w: string[] = [], b: string[] = [];
   for (const ch of fen.split(' ')[0]) {
@@ -118,8 +103,7 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
     const left = lm.length === 0
       ? `king and ${listPieces(wm)} against the bare king`
       : `${listPieces(wm)} against ${listPieces(lm)}`;
-    const label = endingLabel(wm.join(''), lm.join(''));
-    sentences.push(`That leaves ${left}${label ? `, ${label}` : ''}.`);
+    sentences.push(`That leaves ${left}.`);
   } else if (mated) {
     const m = material(fen);
     const wm = winner === 'w' ? m.w : m.b;
