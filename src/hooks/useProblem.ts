@@ -58,6 +58,10 @@ interface ProblemState {
     exploring: boolean;
     exploreFen: string;
     exploreLastMove: { from: string; to: string } | null;
+    /** Moves appended after the recorded solution -- a study's win played
+     *  out to mate by a tablebase. `start` is their first index in
+     *  mainLine; before it is what the source wrote. */
+    continuation?: { start: number; source: 'tablebase' };
   } | null;
   /**
    * The tree being solved right now. Normally the problem's own solution, but
@@ -1843,6 +1847,37 @@ export function useProblem(stockfish?: StockfishApi) {
     } : prev);
   }, []);
 
+  /** Append moves to the playback after its last position (a study's win
+   *  carried to mate by a tablebase). Once only, and only as far as the
+   *  moves play: the board must be able to show every position it lists.
+   *  Where a move of the recorded line failed to parse, the positions stop
+   *  short of mainLine; the surplus nodes are dropped so the two stay in
+   *  step from here on. */
+  const extendPlayback = useCallback((sans: string[], source: 'tablebase') => {
+    setState(prev => {
+      const pb = prev.playback;
+      if (!pb || pb.continuation || sans.length === 0 || pb.exploring) return prev;
+      const positions = [...pb.positions];
+      const mainLine = pb.mainLine.slice(0, positions.length - 1);
+      const start = mainLine.length;
+      const chess = new Chess(positions[positions.length - 1].fen);
+      for (const san of sans) {
+        let move: ReturnType<Chess['move']> | null = null;
+        try { move = chess.move(san); } catch { break; }
+        if (!move) break;
+        positions.push({ fen: chess.fen(), lastMove: { from: move.from, to: move.to }, san: move.san });
+        mainLine.push({
+          move: move.san, moveUci: move.from + move.to + (move.promotion || ''),
+          moveSan: move.san, isKey: false, isTry: false, isThreat: false,
+          isMate: chess.isCheckmate(), isCheck: move.san.includes('+') || move.san.includes('#'),
+          annotation: '', children: [], color: move.color,
+        });
+      }
+      if (mainLine.length === start) return prev;
+      return { ...prev, playback: { ...pb, positions, mainLine, continuation: { start, source } } };
+    });
+  }, []);
+
   // ── Playback navigation ──
   const playbackGoTo = useCallback((index: number) => {
     setState(prev => {
@@ -2019,6 +2054,7 @@ export function useProblem(stockfish?: StockfishApi) {
     playbackNext,
     playbackLast,
     playbackShowLine,
+    extendPlayback,
     startTwin,
     playbackExplore: useCallback((fen: string, lastMove: { from: string; to: string } | null) => {
       setState(prev => {

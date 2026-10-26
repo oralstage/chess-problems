@@ -23,6 +23,9 @@ interface SolutionTreeProps {
     mainLine: SolutionNode[];
     moveIndex: number;
     exploring: boolean;
+    /** Moves appended after the recorded solution (a study played out to
+     *  mate by a tablebase); `start` is their first index in mainLine. */
+    continuation?: { start: number; source: 'tablebase' };
   } | null;
   onGoTo: (index: number) => void;
   onFirst: () => void;
@@ -47,6 +50,8 @@ interface SolutionTreeProps {
    *  arrives as whatever Popeye printed for whoever pasted it, and naming a
    *  database it was never in would be a lie about where it came from. */
   notationLabel?: string;
+  /** What the tablebase says of the position the solution ends in. */
+  verdict?: string;
 }
 
 /**
@@ -493,7 +498,7 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, activeK
   );
 }
 
-export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, showSetPlay = false, notes, notationLabel = 'YACPDB original notation' }: SolutionTreeProps) {
+export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict }: SolutionTreeProps) {
   // Keyboard navigation
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -642,7 +647,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
           )}
           {threatOnly && (
             <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
-              {mainLine.map((node, i, line) => (
+              {mainLine.slice(0, playback?.continuation?.start ?? mainLine.length).map((node, i, line) => (
                 <button
                   key={i}
                   onClick={() => onGoTo(i)}
@@ -683,6 +688,39 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
               activeKey={activeKey}
             />
           ))}
+        </div>
+      )}
+
+      {/* Where the source stopped writing, a study is not over: the position
+          it leaves is won or drawn, and the tablebase (every position of
+          seven pieces or fewer, solved) says which and plays the win out to
+          mate. Those moves continue the playback, so the arrows and a click
+          walk them like the solution's own. */}
+      {(verdict || playback?.continuation) && (
+        <div className="nb-panel border-l-[7px] px-3 py-2.5 space-y-1.5">
+          {verdict && <p className="text-sm font-bold text-[var(--ink)] leading-snug">{verdict}</p>}
+          {playback?.continuation && (
+            <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
+              {mainLine.slice(playback.continuation.start).map((node, j) => {
+                const i = playback.continuation!.start + j;
+                const before = positions[i]?.fen.split(' ');
+                const num = !before ? '' : before[1] === 'b' ? (j === 0 ? `${before[5]}...` : '') : `${before[5]}.`;
+                const on = !exploring && i === moveIndex;
+                return (
+                  <button
+                    key={i}
+                    onClick={() => onGoTo(i)}
+                    className={`rounded-full px-2 py-0.5 text-xs transition-colors ${node.color === 'w' ? 'ps-line-w' : 'ps-line-b'} ${on ? 'ps-line-on nb-key border-2 border-[var(--ink)]' : node.color === 'w' ? 'font-extrabold text-[var(--ink)] hover:bg-[var(--surface-2)]' : 'italic font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)]'}`}
+                  >
+                    <span className="ps-line-num">{num}</span>{positions[i + 1]?.san || node.moveSan}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          <p className="text-xs text-[var(--muted)]">
+            {playback?.continuation ? 'Played out by the lichess tablebase, which has every position of seven pieces or fewer solved.' : 'From the lichess tablebase, which has every position of seven pieces or fewer solved.'}
+          </p>
         </div>
       )}
 

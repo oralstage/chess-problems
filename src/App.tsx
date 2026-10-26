@@ -17,6 +17,7 @@ import { Board } from './components/Board';
 import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
 import { pieceCountParts } from './utils/pieceCount';
+import { tablebaseApplies, tablebaseVerdict, type TablebaseVerdict } from './utils/tablebase';
 import { ThemeTags } from './components/ThemeTags';
 import { FeedbackPanel } from './components/FeedbackPanel';
 import { SolutionTree } from './components/SolutionTree';
@@ -908,6 +909,9 @@ export default function App() {
   // move matching the engine's choice can be marked correct instantly.
   const engineBestByFenRef = useRef<Map<string, string>>(new Map());
   const [analysisArrow, setAnalysisArrow] = useState<[string, string] | null>(null);
+  /* What the tablebase says of the position a study's recorded solution
+     ends in, keyed by that position so a stale answer is never shown. */
+  const [tbVerdict, setTbVerdict] = useState<{ fen: string; v: TablebaseVerdict } | null>(null);
   const [genreData, setGenreData] = useState<Record<Genre, ChessProblem[]>>({
     direct: [], help: [], self: [], study: [], retro: [],
   });
@@ -1594,7 +1598,42 @@ export default function App() {
     enginePlayTokenRef.current++;
     setEnginePlay(null);
     setAnalysisFen(null);
+    setTbVerdict(null);
   }, [problem.problem?.id]);
+
+  // A study's recorded solution ends where its composer stopped writing --
+  // a piece is lost, a pawn runs through, the ending is in the books. To a
+  // solver who does not know the books the last position says nothing. With
+  // seven pieces or fewer the tablebase says what it is and plays it out to
+  // mate; those moves go on the end of the playback, so the arrows walk them.
+  useEffect(() => {
+    const pb = problem.playback;
+    if (problem.problem?.genre !== 'study' || !pb || pb.continuation || pb.exploring || enginePlay) return;
+    if (problem.status !== 'correct' && problem.status !== 'viewing') return;
+    const fen = pb.positions[pb.positions.length - 1]?.fen;
+    if (!fen || tbVerdict?.fen === fen || !tablebaseApplies(fen)) return;
+    let cancelled = false;
+    tablebaseVerdict(fen).then(v => {
+      if (cancelled || !v) return;
+      setTbVerdict({ fen, v });
+      if (v.line.length > 0) problem.extendPlayback(v.line, 'tablebase');
+    });
+    return () => { cancelled = true; };
+  }, [problem.problem?.genre, problem.status, problem.playback, enginePlay, tbVerdict?.fen, problem.extendPlayback]);
+
+  const tbVerdictText = useMemo(() => {
+    if (!tbVerdict || problem.problem?.genre !== 'study') return undefined;
+    const { v } = tbVerdict;
+    if (!v.winner) return 'Tablebase: a draw from here.';
+    const side = v.winner === 'w' ? 'White' : 'Black';
+    // The line is the tablebase's own (shortest to the next capture or pawn
+    // move), so the loser's replies in it are not always the stubbornest and
+    // it can run shorter than the mate-in figure, which assumes best defence.
+    const lineMoves = Math.ceil(v.line.length / 2);
+    if (v.mateIn == null) return `Tablebase: ${side} wins — mate in ${lineMoves} along this line.`;
+    if (lineMoves < v.mateIn) return `Tablebase: ${side} wins — mate in ${v.mateIn} against the best defence (the line below gives way sooner, in ${lineMoves}).`;
+    return `Tablebase: ${side} wins — mate in ${v.mateIn}.`;
+  }, [tbVerdict, problem.problem?.genre]);
 
 
   // ── Play-vs-engine mode ──────────────────────────────
@@ -3861,6 +3900,7 @@ export default function App() {
                   isCooked={isCookedProblem(problem.problem.keywords, problem.problem.solutionText)}
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
+                  verdict={tbVerdictText}
                 />
               )}
               {!ARCADE_HOME && !enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
@@ -3892,6 +3932,7 @@ export default function App() {
                   isCooked={isCookedProblem(problem.problem.keywords, problem.problem.solutionText)}
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
+                  verdict={tbVerdictText}
                 />
               )}
               </div>
