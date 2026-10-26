@@ -59,15 +59,28 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
     let mv;
     try { mv = chess.move(v.line[i]); } catch { break; }
     if (!mv) break;
-    if (mv.color === winner && mv.captured && mv.captured !== 'p') events.push({ ply: i, kind: 'capture', piece: PIECE[mv.captured], san: mv.san });
+    if (mv.color === winner && mv.captured) events.push({ ply: i, kind: 'capture', piece: PIECE[mv.captured], san: mv.san });
     else if (mv.color === winner && mv.promotion) events.push({ ply: i, kind: 'promotion', piece: PIECE[mv.promotion], san: mv.san });
   }
   mated = chess.isCheckmate();
   const sentences: string[] = [];
   const first = events[0];
   if (first) {
+    // What is left once the line's last event has happened.
+    const after = new Chess(fen);
+    for (let i = 0; i <= events[events.length - 1].ply; i++) after.move(v.line[i]);
+    const m = material(after.fen());
+    const wm = winner === 'w' ? m.w : m.b, lm = winner === 'w' ? m.b : m.w;
+    const taken = events.filter(e => e.kind === 'capture').map(e => e.piece);
     if (first.kind === 'capture') {
-      sentences.push(`Wins material: ${side(loser)}'s ${first.piece} is lost.`);
+      // Everything the loser had goes (a rook rounding up two pawns): say
+      // so as one; otherwise the first piece lost names the turn.
+      if (lm.length === 0 && taken.length > 1) {
+        const what = listPieces(taken.map(t => Object.keys(PIECE).find(k => PIECE[k] === t) || 'p'));
+        sentences.push(`Wins material: ${side(loser)}'s ${what} are taken.`);
+      } else {
+        sentences.push(`Wins material: ${side(loser)}'s ${first.piece} is lost.`);
+      }
     } else {
       sentences.push(`Promotes: the pawn becomes a ${first.piece}.`);
     }
@@ -77,11 +90,6 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
         ? `Then ${side(loser)}'s ${second.piece} goes too.`
         : 'Then the pawn promotes.');
     }
-    // What is left once the line's last event has happened.
-    const after = new Chess(fen);
-    for (let i = 0; i <= events[events.length - 1].ply; i++) after.move(v.line[i]);
-    const m = material(after.fen());
-    const wm = winner === 'w' ? m.w : m.b, lm = winner === 'w' ? m.b : m.w;
     const left = lm.length === 0
       ? `king and ${listPieces(wm)} against the bare king`
       : `${listPieces(wm)} against ${listPieces(lm)}`;
