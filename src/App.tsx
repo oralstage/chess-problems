@@ -1617,6 +1617,9 @@ export default function App() {
      and after -- the engine button stays away: its number for a won ending
      (E486941 after 1.Bb2+ reads -1.8, mate in 36) answers nothing. */
   const tbSpeaks = problem.problem?.genre === 'study' && (tbCanPlayOut || !!tbVerdict || !!problem.playback?.continuation);
+  // Try again starts the solve over with a fresh playback; the verdict for
+  // the old one would otherwise keep the Continuation button away for good.
+  useEffect(() => { if (problem.status === 'solving') setTbVerdict(null); }, [problem.status]);
   const handlePlayOut = useCallback(() => {
     const pb = problem.playback;
     if (!pb || tbLoading) return;
