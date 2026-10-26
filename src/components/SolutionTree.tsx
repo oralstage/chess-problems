@@ -701,8 +701,8 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
         <div className="ps-answer-box text-sm p-3 space-y-2">
           {onRestoreLine && (
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="text-xs font-bold text-[var(--muted)]">Sideline — your move, then the tablebase's line</span>
-              <button type="button" onClick={onRestoreLine} className="nb-btn py-1 px-3 text-xs font-bold">Back to the solution</button>
+              <span className="text-xs font-bold text-[var(--muted)]">Sideline — your move, then the tablebase’s line</span>
+              <button type="button" onClick={onRestoreLine} className="nb-btn py-1 px-3 text-xs font-bold">Back to the main line</button>
             </div>
           )}
           <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
