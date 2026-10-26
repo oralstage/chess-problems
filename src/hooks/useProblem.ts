@@ -70,6 +70,10 @@ interface ProblemState {
      *  out to mate by a tablebase. `start` is their first index in
      *  mainLine; before it is what the source wrote. */
     continuation?: { start: number; source: 'tablebase' };
+    /** The line on the board is a sideline: the solver left the recorded
+     *  line in free play and the tablebase played the rest out. The arrows
+     *  walk it; playbackRestore brings the recorded line back. */
+    sideline?: { note: string };
   } | null;
   /**
    * The tree being solved right now. Normally the problem's own solution, but
@@ -1984,6 +1988,52 @@ export function useProblem(stockfish?: StockfishApi) {
     });
   }, []);
 
+  /** Put a sideline on the board: the recorded line up to position
+   *  `fromIndex`, then `sans` (the solver's own move and the tablebase's
+   *  line after it). The recorded line is kept aside for playbackRestore;
+   *  a sideline off a sideline keeps the original, not the sideline. */
+  const sidelineRestoreRef = useRef<ProblemState['playback']>(null);
+  const playbackSideline = useCallback((fromIndex: number, sans: string[], note: string) => {
+    setState(prev => {
+      const pb = prev.playback;
+      if (!pb || fromIndex < 0 || fromIndex >= pb.positions.length || sans.length === 0) return prev;
+      if (!pb.sideline) sidelineRestoreRef.current = pb;
+      const positions = pb.positions.slice(0, fromIndex + 1);
+      const mainLine = pb.mainLine.slice(0, fromIndex);
+      const chess = new Chess(positions[fromIndex].fen);
+      for (const san of sans) {
+        let move: ReturnType<Chess['move']> | null = null;
+        try { move = chess.move(san); } catch { break; }
+        if (!move) break;
+        positions.push({ fen: chess.fen(), lastMove: { from: move.from, to: move.to }, san: move.san });
+        mainLine.push({
+          move: move.san, moveUci: move.from + move.to + (move.promotion || ''),
+          moveSan: move.san, isKey: false, isTry: false, isThreat: false,
+          isMate: chess.isCheckmate(), isCheck: move.san.includes('+') || move.san.includes('#'),
+          annotation: '', children: [], color: move.color,
+        });
+      }
+      if (mainLine.length === fromIndex) return prev;
+      return {
+        ...prev, feedbackSquare: null, feedbackType: null,
+        playback: {
+          ...pb, positions, mainLine, moveIndex: fromIndex,
+          exploring: false, exploreFen: '', exploreLastMove: null,
+          continuation: { start: fromIndex, source: 'tablebase' },
+          sideline: { note },
+        },
+      };
+    });
+  }, []);
+  const playbackRestore = useCallback(() => {
+    setState(prev => {
+      const saved = sidelineRestoreRef.current;
+      if (!prev.playback?.sideline || !saved) return prev;
+      sidelineRestoreRef.current = null;
+      return { ...prev, feedbackSquare: null, feedbackType: null, playback: { ...saved, exploring: false, exploreFen: '', exploreLastMove: null } };
+    });
+  }, []);
+
   // ── Playback navigation ──
   const playbackGoTo = useCallback((index: number) => {
     setState(prev => {
@@ -2162,6 +2212,8 @@ export function useProblem(stockfish?: StockfishApi) {
     playbackLast,
     playbackShowLine,
     extendPlayback,
+    playbackSideline,
+    playbackRestore,
     startTwin,
     playbackExplore: useCallback((fen: string, lastMove: { from: string; to: string } | null) => {
       setState(prev => {

@@ -91,7 +91,7 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   } else if (mated) {
     const m = material(fen);
     const wm = winner === 'w' ? m.w : m.b;
-    sentences.push(`Mate: nothing is captured, ${side(winner)} mates with ${listPieces(wm) || 'the king'}.`);
+    sentences.push(`Mate: ${side(winner)} mates with ${listPieces(wm) || 'the king'}.`);
   } else {
     sentences.push(`${side(winner)} wins with best play, says the tablebase.`);
   }

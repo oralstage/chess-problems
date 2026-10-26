@@ -52,6 +52,9 @@ interface SolutionTreeProps {
   notationLabel?: string;
   /** What the tablebase says of the position the solution ends in. */
   verdict?: string;
+  /** The line on the board is a sideline the solver started in free play;
+   *  this brings the recorded line back. */
+  onRestoreLine?: () => void;
 }
 
 /**
@@ -498,7 +501,7 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, activeK
   );
 }
 
-export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict }: SolutionTreeProps) {
+export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict, onRestoreLine }: SolutionTreeProps) {
   // Keyboard navigation
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -695,7 +698,13 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
           fetched on request: its own box under the solution, the same strip
           as a played line, each move a button that takes the board there. */}
       {playback?.continuation && (
-        <div className="ps-answer-box text-sm p-3">
+        <div className="ps-answer-box text-sm p-3 space-y-2">
+          {onRestoreLine && (
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-xs font-bold text-[var(--muted)]">Sideline — your move, then the tablebase's line</span>
+              <button type="button" onClick={onRestoreLine} className="nb-btn py-1 px-3 text-xs font-bold">Back to the solution</button>
+            </div>
+          )}
           <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
             {mainLine.slice(playback.continuation.start).map((node, j) => {
               const i = playback.continuation!.start + j;

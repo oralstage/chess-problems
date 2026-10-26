@@ -17,7 +17,7 @@ import { Board } from './components/Board';
 import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
 import { pieceCountParts } from './utils/pieceCount';
-import { tablebaseApplies, tablebaseVerdict, tablebaseProbe, localVerdict, type TablebaseVerdict } from './utils/tablebase';
+import { tablebaseApplies, tablebaseVerdict, localVerdict, type TablebaseVerdict } from './utils/tablebase';
 import { studyEndingNote } from './utils/studyEnding';
 import { ThemeTags } from './components/ThemeTags';
 import { FeedbackPanel } from './components/FeedbackPanel';
@@ -1642,50 +1642,33 @@ export default function App() {
   }, [problem.playback, problem.extendPlayback, tbLoading]);
 
   /* Free play on a study: the solver has moved a piece to ask "and if this
-     instead?". With seven pieces or fewer the tablebase answers for the
-     position on the board -- result, moves to mate, the best move -- and
-     then plays that move, so the solver can try any defence and watch how
-     it is met, or any other winning try and watch how it is held. Only the
-     solver's moves are answered: the reply's own position is remembered
-     and passed over, or the two would answer each other for ever. */
-  const [tbExplore, setTbExplore] = useState<{ fen: string; text: string } | null>(null);
-  const tbReplyFenRef = useRef<string | null>(null);
+     instead?". With seven pieces or fewer the tablebase answers the whole
+     question: the move and its line to the end go on the board as a
+     sideline the arrows walk, with a word on what the position is, and
+     "Back to the solution" brings the recorded line back. Beyond seven
+     pieces free play stays what it was: a board that answers nothing. */
   useEffect(() => {
     const pb = problem.playback;
     if (problem.problem?.genre !== 'study' || !pb?.exploring || enginePlay) return;
     const fen = pb.exploreFen;
-    if (!fen || fen === tbReplyFenRef.current || !tablebaseApplies(fen)) return;
+    if (!fen || !pb.exploreLastMove) return;
+    const base = pb.positions[pb.moveIndex + 1] ?? pb.positions[0];
+    let userSan: string;
+    try {
+      const mv = new Chess(base.fen).move({ from: pb.exploreLastMove.from, to: pb.exploreLastMove.to, promotion: 'q' });
+      if (!mv) return;
+      userSan = mv.san;
+    } catch { return; }
+    const local = localVerdict(fen);
+    if (!local && !tablebaseApplies(fen)) return;
     let cancelled = false;
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    tablebaseProbe(fen).then(r => {
-      if (cancelled || !r) return;
-      const toMove = fen.split(' ')[1] === 'b' ? 'Black' : 'White';
-      const other = toMove === 'White' ? 'Black' : 'White';
-      const best = r.moves[0]?.san;
-      const n = r.dtm != null ? Math.ceil(r.dtm / 2) : null;
-      const text = r.category === 'draw'
-        ? `Tablebase: a draw with best play.`
-        : r.category === 'win'
-          ? `Tablebase: ${toMove} wins${n != null ? ` — mate in ${n}` : ''}.`
-          : `Tablebase: ${toMove} is lost${n != null ? ` — ${other} mates in ${n}` : ''}.`;
-      setTbExplore({ fen, text });
-      if (!best) return;
-      timer = setTimeout(() => {
-        if (cancelled) return;
-        try {
-          const chess = new Chess(fen);
-          const mv = chess.move(best);
-          if (!mv) return;
-          tbReplyFenRef.current = chess.fen();
-          problem.playbackExplore(chess.fen(), { from: mv.from, to: mv.to });
-        } catch { /* a move the board cannot make: leave the position */ }
-      }, 600);
+    (local ? Promise.resolve(local) : tablebaseVerdict(fen)).then(v => {
+      if (cancelled || !v) return;
+      problem.playbackSideline(pb.moveIndex + 1, [userSan, ...v.line], studyEndingNote(fen, v));
     });
-    return () => { cancelled = true; if (timer) clearTimeout(timer); };
-  }, [problem.problem?.genre, problem.playback?.exploring, problem.playback?.exploreFen, enginePlay, problem.playbackExplore]);
-  const tbExploreText = problem.playback?.exploring
-    && (tbExplore?.fen === problem.playback.exploreFen || problem.playback.exploreFen === tbReplyFenRef.current)
-    ? tbExplore?.text : undefined;
+    return () => { cancelled = true; };
+  }, [problem.problem?.genre, problem.playback?.exploring, problem.playback?.exploreFen, problem.playback?.exploreLastMove, problem.playback?.moveIndex, problem.playback?.positions, enginePlay, problem.playbackSideline]);
+  const tbExploreText = problem.playback?.sideline?.note;
 
   const tbVerdictText = useMemo(() => {
     if (!tbVerdict || problem.problem?.genre !== 'study') return undefined;
@@ -3962,6 +3945,7 @@ export default function App() {
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
+                  onRestoreLine={problem.playback?.sideline ? problem.playbackRestore : undefined}
                 />
               )}
               {!ARCADE_HOME && !enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
@@ -3994,6 +3978,7 @@ export default function App() {
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
+                  onRestoreLine={problem.playback?.sideline ? problem.playbackRestore : undefined}
                 />
               )}
               </div>
