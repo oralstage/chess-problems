@@ -1315,8 +1315,8 @@ export function useProblem(stockfish?: StockfishApi) {
         }
         emitMoveCorrect();
         const note = state.tbOffLine ? state.tablebaseNote
-          : wantsDraw ? 'Not the recorded line, but it holds the draw — the tablebase confirms it, so it counts.'
-            : 'Not the recorded line, but it wins — the tablebase confirms it, so it counts.';
+          : wantsDraw ? "Not YACPDB's line, but it holds the draw too — the tablebase confirms it."
+            : "Not YACPDB's line, but it wins too — the tablebase confirms it.";
         const finish = (fen: string, history: string[], last: { from: string; to: string }) => {
           const pb = startPlayback(state.initialFen, activeTree, true, history);
           setState(prev => ({
