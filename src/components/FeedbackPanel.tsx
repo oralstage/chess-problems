@@ -27,12 +27,6 @@ interface FeedbackPanelProps {
   analysisActive?: boolean;
   lichessAnalysisUrl?: string;
   onPlayEngine?: () => void;
-  /** A study whose final position the tablebase can play out: this stands
-   *  where the engine button would, since an engine's number for a won
-   *  ending answers nothing. */
-  onPlayOut?: () => void;
-  playOutLabel?: string;
-  playOutLoading?: boolean;
   /** The tablebase's word on the position the solver has set up in free
    *  play, shown where the engine's estimate would be. */
   tablebaseNote?: string;
@@ -104,9 +98,6 @@ export function FeedbackPanel({
   analysisActive,
   lichessAnalysisUrl,
   onPlayEngine,
-  onPlayOut,
-  playOutLabel = 'Continuation',
-  playOutLoading = false,
   tablebaseNote,
   onGoHome,
   onMoreProblems,
@@ -261,12 +252,7 @@ export function FeedbackPanel({
       {status === 'correct' && (
         <div className="fb-done-row flex items-center justify-between">
           <div className="flex items-center gap-2">
-            {onPlayOut && (
-              <button onClick={onPlayOut} disabled={playOutLoading} className="nb-btn px-2.5 py-1.5 text-xs">
-                {playOutLoading ? '...' : playOutLabel}
-              </button>
-            )}
-            {onAnalyze && !onPlayOut && (
+            {onAnalyze && (
               <button
                 onClick={onAnalyze}
                 className={`nb-btn px-2.5 py-1.5 text-xs ${
@@ -458,12 +444,7 @@ export function FeedbackPanel({
       {status === 'viewing' && (
         <div className="fb-done-row flex items-center justify-between">
           <div className="flex items-center gap-2">
-            {onPlayOut && (
-              <button onClick={onPlayOut} disabled={playOutLoading} className="nb-btn px-2.5 py-1.5 text-xs">
-                {playOutLoading ? '...' : playOutLabel}
-              </button>
-            )}
-            {onAnalyze && !onPlayOut && (
+            {onAnalyze && (
               <button
                 onClick={onAnalyze}
                 className={`nb-btn px-2.5 py-1.5 text-xs ${

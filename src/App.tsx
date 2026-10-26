@@ -1623,12 +1623,14 @@ export default function App() {
   const tbSpeaks = problem.problem?.genre === 'study' && (tbCanPlayOut || !!tbVerdict || !!problem.playback?.continuation);
   // Try again starts the solve over with a fresh playback; the verdict for
   // the old one would otherwise keep the Continuation button away for good.
-  useEffect(() => { if (problem.status === 'solving') setTbVerdict(null); }, [problem.status]);
+  const tbTriedRef = useRef<string | null>(null);
+  useEffect(() => { if (problem.status === 'solving') { setTbVerdict(null); tbTriedRef.current = null; } }, [problem.status]);
   const handlePlayOut = useCallback(() => {
     const pb = problem.playback;
     if (!pb || tbLoading) return;
     const fen = pb.positions[pb.positions.length - 1]?.fen;
-    if (!fen) return;
+    if (!fen || tbTriedRef.current === fen) return;
+    tbTriedRef.current = fen;
     // Over on the board already (stalemate, bare kings): the board says it.
     const local = localVerdict(fen);
     if (local) { setTbVerdict({ fen, v: local }); return; }
@@ -1640,6 +1642,10 @@ export default function App() {
       if (v.line.length > 0) problem.extendPlayback(v.line, 'tablebase');
     });
   }, [problem.playback, problem.extendPlayback, tbLoading]);
+  // Asked for as soon as the solve ends, solved or given up: everyone was
+  // going to press the button, and the card is the only place the ending is
+  // put into words. One attempt per position; a failed one is not retried.
+  useEffect(() => { if (tbCanPlayOut) handlePlayOut(); }, [tbCanPlayOut, handlePlayOut]);
 
   /* Free play on a study: the solver has moved a piece to ask "and if this
      instead?". With seven pieces or fewer the tablebase answers the whole
@@ -3798,9 +3804,6 @@ export default function App() {
                 onShowHint={() => { hintUsedRef.current = true; problem.showHint(); }}
                 onHideHint={problem.hideHint}
                 onAnalyze={tbSpeaks ? undefined : handleAnalyze}
-                onPlayOut={tbCanPlayOut ? handlePlayOut : undefined}
-                playOutLabel="Continuation"
-                playOutLoading={tbLoading}
                 tablebaseNote={tbExploreText ?? problem.tablebaseNote ?? undefined}
                 analyzing={analyzing}
                 analysisResult={analysisResult}
