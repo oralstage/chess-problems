@@ -38,12 +38,12 @@ function material(fen: string): { w: string[]; b: string[] } {
 }
 
 const DRAW_TEXT: Record<NonNullable<TablebaseVerdict['draw']>, string> = {
-  stalemate: 'Drawn by stalemate.',
-  insufficient: 'Drawn: not enough material left to mate.',
-  perpetual: 'Drawn by perpetual check.',
-  repetition: 'Drawn by repetition.',
-  fifty: 'Drawn by the fifty-move rule: the win is there, but too long to claim.',
-  held: 'Drawn: the tablebase holds the position with best play.',
+  stalemate: 'Stalemate.',
+  insufficient: 'Insufficient material: no mate is possible.',
+  perpetual: 'Perpetual check.',
+  repetition: 'Repetition.',
+  fifty: 'Fifty-move rule: the win is there, but too long to claim.',
+  held: 'Held with best play, says the tablebase.',
 };
 
 export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
@@ -69,9 +69,9 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   const first = events[0];
   if (first) {
     if (first.kind === 'capture') {
-      sentences.push(`Won by material: ${side(loser)}'s ${first.piece} is lost.`);
+      sentences.push(`Material: ${side(loser)}'s ${first.piece} is lost.`);
     } else {
-      sentences.push(`Won by promotion: the pawn becomes a ${first.piece}.`);
+      sentences.push(`Promotion: the pawn becomes a ${first.piece}.`);
     }
     const second = events[1];
     if (second && second.kind !== first.kind) {
@@ -91,9 +91,9 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   } else if (mated) {
     const m = material(fen);
     const wm = winner === 'w' ? m.w : m.b;
-    sentences.push(`Won by mate: nothing is captured, ${side(winner)} mates with ${listPieces(wm) || 'the king'}.`);
+    sentences.push(`Mate: nothing is captured, ${side(winner)} mates with ${listPieces(wm) || 'the king'}.`);
   } else {
-    sentences.push(`Won: ${side(winner)} wins with best play.`);
+    sentences.push(`${side(winner)} wins with best play, says the tablebase.`);
   }
   sentences.push(mate);
   return sentences.join(' ');
