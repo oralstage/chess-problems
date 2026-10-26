@@ -8,10 +8,15 @@ const execFileAsync = promisify(execFile);
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const generatorPath = resolve(projectRoot, 'scripts/generate-daily-post.mjs');
 const outputRoot = resolve(process.env.DAILY_POST_OUTPUT_DIR || resolve(projectRoot, 'daily-posts'));
-// --fill keeps this many days ahead of today ready (today included). Seven
-// would be the whole next week, but /api/daily only answers up to today+7
-// measured in UTC, which a morning run in Japan trips over; six is always in.
-const FILL_DAYS_AHEAD = 6;
+// --fill keeps the days ahead of today ready, today included. Seven ahead is
+// the whole next week when run on a Sunday, but /api/daily only answers up to
+// today+7 measured in UTC: the seventh day is inside that window only once
+// the UTC date has caught up with the local one (09:00 in Japan). Before
+// that, stop at six — the next run picks the seventh up.
+function fillDaysAhead(now = new Date()) {
+  const utcDate = now.toISOString().slice(0, 10);
+  return utcDate === localDateKey(now) ? 7 : 6;
+}
 const OUTPUT_FILES = ['board.png', 'post.txt', 'link.txt', 'problem.json'];
 
 function localDateKey(date) {
@@ -45,10 +50,11 @@ function isGenerated(dateKey) {
 
 /** Today through today + FILL_DAYS_AHEAD, skipping days already on disk. */
 function missingDaysAhead() {
+  const ahead = fillDaysAhead();
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const dates = [];
-  for (let offset = 0; offset <= FILL_DAYS_AHEAD; offset++) {
+  for (let offset = 0; offset <= ahead; offset++) {
     const date = new Date(today);
     date.setDate(date.getDate() + offset);
     const key = localDateKey(date);
@@ -67,18 +73,17 @@ function nextMonday() {
 
 async function main() {
   const argument = process.argv[2];
-  // --fill is what the LaunchAgent runs, at login and once a day: whatever
-  // the next days are missing gets made, whatever exists is left alone. A
-  // Sunday the Mac spent switched off then costs nothing — the first login
-  // after it catches up. (A fixed Sunday slot was skipped outright whenever
-  // the Mac was off or logged out at that minute; launchd only replays a
-  // slot missed in sleep.) --next and an explicit Monday still rebuild a
-  // whole week, existing files included.
+  // --fill is what the LaunchAgent runs, Sunday evening and at login:
+  // whatever the next days are missing gets made, whatever exists is left
+  // alone. A Sunday the Mac spent switched off then costs nothing — the
+  // first login after it catches up. (launchd only replays a slot missed in
+  // sleep, not one missed powered off or logged out.) --next and an explicit
+  // Monday still rebuild a whole week, existing files included.
   let dates;
   if (argument === '--fill') {
     dates = missingDaysAhead();
     if (dates.length === 0) {
-      console.log(`Daily posts up to date through ${localDateKey(new Date(Date.now() + FILL_DAYS_AHEAD * 86_400_000))}; nothing to generate.`);
+      console.log(`Daily posts up to date through ${localDateKey(new Date(Date.now() + fillDaysAhead() * 86_400_000))}; nothing to generate.`);
       return;
     }
   } else {

@@ -4,12 +4,12 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 
-// Installs a LaunchAgent that runs generate-weekly-daily-posts.mjs --fill at
-// login (RunAtLoad) and once a day. Until 2026-10-26 it ran once, Sunday
-// evening; a Sunday the Mac was off or logged out at that minute was simply
-// lost (launchd replays a slot missed in sleep, not one missed powered off),
-// which is how 2026-10-18 and 10-25 went by with no posts made. Now any run
-// fills in whatever the next six days lack, and leaves the rest alone.
+// Installs a LaunchAgent that runs generate-weekly-daily-posts.mjs --fill
+// every Sunday evening and at login (RunAtLoad). A Sunday the Mac is off or
+// logged out at that minute is simply lost (launchd replays a slot missed in
+// sleep, not one missed powered off), which is how 2026-10-18 and 10-25 went
+// by with no posts made; the login run now makes up for it. Either run fills
+// in only the days not yet on disk, so the extra runs cost nothing.
 const LABEL = 'com.chess-problems.daily-post';
 const time = process.argv[2] || '18:45';
 const match = time.match(/^([01]\d|2[0-3]):([0-5]\d)$/);
@@ -67,6 +67,8 @@ const plist = `<?xml version="1.0" encoding="UTF-8"?>
     <integer>${Number(hour)}</integer>
     <key>Minute</key>
     <integer>${Number(minute)}</integer>
+    <key>Weekday</key>
+    <integer>0</integer>
   </dict>
   <key>StandardOutPath</key>
   <string>${xml(resolve(outputRoot, 'launchd.log'))}</string>
@@ -86,6 +88,6 @@ writeFileSync(plistPath, plist);
 execFileSync('plutil', ['-lint', plistPath], { stdio: 'inherit' });
 execFileSync('launchctl', ['bootstrap', `gui/${uid}`, plistPath], { stdio: 'inherit' });
 
-console.log(`Daily post generator installed: runs at login and every day at ${time}, making only the days not yet on disk.`);
+console.log(`Daily post generator installed: runs every Sunday at ${time} and at login, making only the days not yet on disk.`);
 console.log(`LaunchAgent: ${plistPath}`);
 console.log(`Output: ${outputRoot}`);
