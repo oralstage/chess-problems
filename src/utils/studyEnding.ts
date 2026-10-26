@@ -1,7 +1,9 @@
 /**
  * A sentence on how a study's won ending is won, read off the tablebase's
  * line: what changes hands (a piece is lost, a pawn promotes), what is left
- * (king and rook against the bare king), how far the mate is. Like the
+ * (king and rook against the bare king). No mate count: the tablebase's
+ * line is its shortest to the next capture, not the best defence, and a
+ * figure the moves contradict reads as wrong. Like the
  * commentary card, it says only what the data shows -- the line's events
  * and the material -- never why a piece is trapped: the Continuation shows
  * that on the board.
@@ -61,16 +63,6 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
     else if (mv.color === winner && mv.promotion) events.push({ ply: i, kind: 'promotion', piece: PIECE[mv.promotion], san: mv.san });
   }
   mated = chess.isCheckmate();
-  const toMove = fen.split(' ')[1] === 'b' ? 'b' : 'w';
-  const lineMoves = v.line.filter((_, i) => (i % 2 === 0 ? toMove : toMove === 'w' ? 'b' : 'w') === winner).length;
-  // The line is the tablebase's shortest to the next capture or pawn move,
-  // so the loser's replies in it are not always the stubbornest; the mate
-  // figure is against the best defence, and when the line runs shorter
-  // the note says both, or the number looks wrong beside the moves.
-  const mate = v.mateIn == null ? `Mate in ${lineMoves} along this line.`
-    : lineMoves < v.mateIn ? `Mate in ${v.mateIn} against the best defence; ${lineMoves} in the line here.`
-      : `Mate in ${v.mateIn}.`;
-
   const sentences: string[] = [];
   const first = events[0];
   if (first) {
@@ -101,6 +93,5 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   } else {
     sentences.push(`${side(winner)} wins with best play, says the tablebase.`);
   }
-  sentences.push(mate);
   return sentences.join(' ');
 }

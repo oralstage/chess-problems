@@ -158,6 +158,9 @@ export function tablebaseVerdict(fen: string): Promise<TablebaseVerdict | null> 
       ? (ml.mainline as { san: string }[]).map(m => m.san)
       : [];
     // dtm is in plies; the mating side's move count is what a solver reads.
+    // (Kept for the free-play note; the ending note quotes no count, since
+    // the line above is the shortest to the next capture, not the best
+    // defence, and following that is a request a ply -- 72 for one study.)
     return { winner, mateIn: dtm != null ? Math.ceil(dtm / 2) : null, line };
   })().catch(() => null);
   cache.set(key, p);
