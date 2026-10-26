@@ -688,6 +688,28 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
               activeKey={activeKey}
             />
           ))}
+          {/* A study's continuation past the recorded line (the tablebase's,
+              fetched on request): the same strip as a played line, each
+              move a button that takes the board there. */}
+          {playback?.continuation && (
+            <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
+              {mainLine.slice(playback.continuation.start).map((node, j) => {
+                const i = playback.continuation!.start + j;
+                const before = positions[i]?.fen.split(' ');
+                const num = !before ? '' : before[1] === 'b' ? (j === 0 ? `${before[5]}...` : '') : `${before[5]}.`;
+                const on = !exploring && i === moveIndex;
+                return (
+                  <button
+                    key={i}
+                    onClick={() => onGoTo(i)}
+                    className={`rounded-full px-2 py-0.5 text-xs transition-colors ${node.color === 'w' ? 'ps-line-w' : 'ps-line-b'} ${on ? 'ps-line-on nb-key border-2 border-[var(--ink)]' : node.color === 'w' ? 'font-extrabold text-[var(--ink)] hover:bg-[var(--surface-2)]' : 'italic font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)]'}`}
+                  >
+                    <span className="ps-line-num">{num}</span>{positions[i + 1]?.san || node.moveSan}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 
@@ -695,28 +717,16 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
           the source stopped writing, the tablebase (every position of seven
           pieces or fewer, solved) says what the position is -- what is lost,
           what is left, how far the mate -- and its line to mate continues the
-          playback, so the arrows walk it. The card says only what the ending
-          is; the line itself is on the board, not here. */}
-      {(verdict || playback?.continuation) && (
-        <details className="group nb-plate nb-shadow-room p-3" style={{ background: 'var(--card-help)' }}>
-          <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-3">
-            <span className="min-w-0">
-              <span className="ps-h-inner block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">
-                Commentary · alpha
-              </span>
-              <span className="mt-1 block text-sm leading-relaxed text-[var(--ink)] group-open:hidden">
-                {teaser(verdict ?? '')}
-              </span>
-            </span>
-            <span className="nb-btn shrink-0 py-1 px-3 text-xs font-bold">
-              <span className="group-open:hidden">Read on</span>
-              <span className="hidden group-open:inline">Close</span>
-            </span>
-          </summary>
-          <div className="space-y-2 mt-2">
-            {verdict && <p className="text-sm leading-relaxed text-[var(--ink)]">{verdict}</p>}
-          </div>
-        </details>
+          playback, so the arrows walk it, and its moves join the solution box
+          above. The card says only what the ending is, and being a line or
+          two it stands open, unlike the folded essay below. */}
+      {verdict && (
+        <div className="nb-plate nb-shadow-room p-3" style={{ background: 'var(--card-help)' }}>
+          <span className="ps-h-inner block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">
+            Commentary · alpha
+          </span>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]">{verdict}</p>
+        </div>
       )}
 
       {duplexLines.length > 0 && (
