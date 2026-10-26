@@ -53,14 +53,16 @@ const DRAW_TEXT: Record<NonNullable<TablebaseVerdict['draw']>, string> = {
  *  contradicts the stipulation -- Black wins, or a win is only a draw --
  *  the study is unsound, and the note says so first instead of cheering a
  *  gain of material that is the solver's loss. */
-export function studyEndingNote(fen: string, v: TablebaseVerdict, stipulation?: string): string {
+export function studyEndingNote(fen: string, v: TablebaseVerdict, stipulation?: string, unsoundTag = false): string {
+  // "Unsound" is YACPDB's word, said only where YACPDB marks the problem.
+  // Elsewhere a result against the stipulation is stated plainly.
   if (!v.winner) {
     const draw = DRAW_TEXT[v.draw ?? 'held'];
-    return stipulation === '+' ? `Unsound: only a draw. ${draw}` : draw;
+    return stipulation === '+' ? `${unsoundTag ? 'Unsound: only' : 'Only'} a draw. ${draw}` : draw;
   }
   const winner = v.winner, loser = winner === 'w' ? 'b' : 'w';
-  const unsound = winner === 'b' ? 'Unsound: Black wins. '
-    : stipulation === '=' ? 'Unsound: White even wins. ' : '';
+  const unsound = winner === 'b' ? `${unsoundTag ? 'Unsound: ' : ''}Black wins. `
+    : stipulation === '=' ? `${unsoundTag ? 'Unsound: ' : ''}White even wins. ` : '';
   const chess = new Chess(fen);
   type Event = { ply: number; kind: 'capture' | 'promotion'; piece: string; san: string };
   const events: Event[] = [];
