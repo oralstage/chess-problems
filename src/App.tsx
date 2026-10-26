@@ -1603,23 +1603,29 @@ export default function App() {
 
   // A study's recorded solution ends where its composer stopped writing --
   // a piece is lost, a pawn runs through, the ending is in the books. To a
-  // solver who does not know the books the last position says nothing. With
-  // seven pieces or fewer the tablebase says what it is and plays it out to
-  // mate; those moves go on the end of the playback, so the arrows walk them.
-  useEffect(() => {
+  // solver who does not know the books the last position says nothing. The
+  // page shows the source's solution and no more; a solver who wonders why
+  // it is a win presses for the rest, and with seven pieces or fewer the
+  // tablebase says what the position is and plays it out to mate, those
+  // moves going on the end of the playback so the arrows walk them.
+  const [tbLoading, setTbLoading] = useState(false);
+  const tbCanPlayOut = problem.problem?.genre === 'study' && !enginePlay
+    && (problem.status === 'correct' || problem.status === 'viewing')
+    && !!problem.playback && !problem.playback.continuation && !tbVerdict
+    && tablebaseApplies(problem.playback.positions[problem.playback.positions.length - 1]?.fen ?? '');
+  const handlePlayOut = useCallback(() => {
     const pb = problem.playback;
-    if (problem.problem?.genre !== 'study' || !pb || pb.continuation || pb.exploring || enginePlay) return;
-    if (problem.status !== 'correct' && problem.status !== 'viewing') return;
+    if (!pb || tbLoading) return;
     const fen = pb.positions[pb.positions.length - 1]?.fen;
-    if (!fen || tbVerdict?.fen === fen || !tablebaseApplies(fen)) return;
-    let cancelled = false;
+    if (!fen) return;
+    setTbLoading(true);
     tablebaseVerdict(fen).then(v => {
-      if (cancelled || !v) return;
+      setTbLoading(false);
+      if (!v) return;
       setTbVerdict({ fen, v });
       if (v.line.length > 0) problem.extendPlayback(v.line, 'tablebase');
     });
-    return () => { cancelled = true; };
-  }, [problem.problem?.genre, problem.status, problem.playback, enginePlay, tbVerdict?.fen, problem.extendPlayback]);
+  }, [problem.playback, problem.extendPlayback, tbLoading]);
 
   const tbVerdictText = useMemo(() => {
     if (!tbVerdict || problem.problem?.genre !== 'study') return undefined;
@@ -1629,7 +1635,8 @@ export default function App() {
     // The line is the tablebase's own (shortest to the next capture or pawn
     // move), so the loser's replies in it are not always the stubbornest and
     // it can run shorter than the mate-in figure, which assumes best defence.
-    const lineMoves = Math.ceil(v.line.length / 2);
+    const toMove = tbVerdict.fen.split(' ')[1] === 'b' ? 'b' : 'w';
+    const lineMoves = v.line.filter((_, i) => (i % 2 === 0 ? toMove : toMove === 'w' ? 'b' : 'w') === v.winner).length;
     if (v.mateIn == null) return `Tablebase: ${side} wins — mate in ${lineMoves} along this line.`;
     if (lineMoves < v.mateIn) return `Tablebase: ${side} wins — mate in ${v.mateIn} against the best defence (the line below gives way sooner, in ${lineMoves}).`;
     return `Tablebase: ${side} wins — mate in ${v.mateIn}.`;
@@ -3901,6 +3908,9 @@ export default function App() {
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
+                  onPlayOut={tbCanPlayOut ? handlePlayOut : undefined}
+                  playOutLabel={problem.problem.stipulation === '=' ? 'Why is this a draw?' : 'Why is this a win?'}
+                  playOutLoading={tbLoading}
                 />
               )}
               {!ARCADE_HOME && !enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
@@ -3933,6 +3943,9 @@ export default function App() {
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
+                  onPlayOut={tbCanPlayOut ? handlePlayOut : undefined}
+                  playOutLabel={problem.problem.stipulation === '=' ? 'Why is this a draw?' : 'Why is this a win?'}
+                  playOutLoading={tbLoading}
                 />
               )}
               </div>

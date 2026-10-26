@@ -52,6 +52,11 @@ interface SolutionTreeProps {
   notationLabel?: string;
   /** What the tablebase says of the position the solution ends in. */
   verdict?: string;
+  /** Ask the tablebase about the position the solution ends in. Given only
+   *  while that question is still open and answerable. */
+  onPlayOut?: () => void;
+  playOutLabel?: string;
+  playOutLoading?: boolean;
 }
 
 /**
@@ -498,7 +503,7 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, activeK
   );
 }
 
-export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict }: SolutionTreeProps) {
+export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict, onPlayOut, playOutLabel = 'Why is this a win?', playOutLoading = false }: SolutionTreeProps) {
   // Keyboard navigation
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -696,6 +701,13 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
           seven pieces or fewer, solved) says which and plays the win out to
           mate. Those moves continue the playback, so the arrows and a click
           walk them like the solution's own. */}
+      {onPlayOut && !verdict && (
+        <div>
+          <button type="button" onClick={onPlayOut} disabled={playOutLoading} className="nb-btn py-1.5 px-3 text-sm font-bold">
+            {playOutLoading ? 'Asking the tablebase…' : `${playOutLabel} ▸`}
+          </button>
+        </div>
+      )}
       {(verdict || playback?.continuation) && (
         <div className="nb-panel border-l-[7px] px-3 py-2.5 space-y-1.5">
           {verdict && <p className="text-sm font-bold text-[var(--ink)] leading-snug">{verdict}</p>}
