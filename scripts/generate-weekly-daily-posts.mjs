@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -6,6 +7,12 @@ import { promisify } from 'node:util';
 const execFileAsync = promisify(execFile);
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const generatorPath = resolve(projectRoot, 'scripts/generate-daily-post.mjs');
+const outputRoot = resolve(process.env.DAILY_POST_OUTPUT_DIR || resolve(projectRoot, 'daily-posts'));
+// --fill keeps this many days ahead of today ready (today included). Seven
+// would be the whole next week, but /api/daily only answers up to today+7
+// measured in UTC, which a morning run in Japan trips over; six is always in.
+const FILL_DAYS_AHEAD = 6;
+const OUTPUT_FILES = ['board.png', 'post.txt', 'link.txt', 'problem.json'];
 
 function localDateKey(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -20,6 +27,36 @@ function parseMonday(value) {
   return date;
 }
 
+/** The folder generate-daily-post.mjs writes a date into (same layout). */
+function outputDirFor(dateKey) {
+  const day = new Date(`${dateKey}T00:00:00`);
+  const monday = new Date(day);
+  monday.setDate(day.getDate() - ((day.getDay() + 6) % 7));
+  const sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  const monthDay = (d) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return resolve(outputRoot, String(monday.getFullYear()), `${monthDay(monday)}_${monthDay(sunday)}`, dateKey);
+}
+
+function isGenerated(dateKey) {
+  const dir = outputDirFor(dateKey);
+  return OUTPUT_FILES.every(name => existsSync(resolve(dir, name)));
+}
+
+/** Today through today + FILL_DAYS_AHEAD, skipping days already on disk. */
+function missingDaysAhead() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const dates = [];
+  for (let offset = 0; offset <= FILL_DAYS_AHEAD; offset++) {
+    const date = new Date(today);
+    date.setDate(date.getDate() + offset);
+    const key = localDateKey(date);
+    if (!isGenerated(key)) dates.push(key);
+  }
+  return dates;
+}
+
 function nextMonday() {
   const date = new Date();
   date.setHours(0, 0, 0, 0);
@@ -30,12 +67,28 @@ function nextMonday() {
 
 async function main() {
   const argument = process.argv[2];
-  const monday = argument === '--next' ? nextMonday() : parseMonday(argument);
-  const dates = Array.from({ length: 7 }, (_, offset) => {
-    const date = new Date(monday);
-    date.setDate(date.getDate() + offset);
-    return localDateKey(date);
-  });
+  // --fill is what the LaunchAgent runs, at login and once a day: whatever
+  // the next days are missing gets made, whatever exists is left alone. A
+  // Sunday the Mac spent switched off then costs nothing — the first login
+  // after it catches up. (A fixed Sunday slot was skipped outright whenever
+  // the Mac was off or logged out at that minute; launchd only replays a
+  // slot missed in sleep.) --next and an explicit Monday still rebuild a
+  // whole week, existing files included.
+  let dates;
+  if (argument === '--fill') {
+    dates = missingDaysAhead();
+    if (dates.length === 0) {
+      console.log(`Daily posts up to date through ${localDateKey(new Date(Date.now() + FILL_DAYS_AHEAD * 86_400_000))}; nothing to generate.`);
+      return;
+    }
+  } else {
+    const monday = argument === '--next' ? nextMonday() : parseMonday(argument);
+    dates = Array.from({ length: 7 }, (_, offset) => {
+      const date = new Date(monday);
+      date.setDate(date.getDate() + offset);
+      return localDateKey(date);
+    });
+  }
   // One bad day (the generator refuses a "To delete" pick, or the API fails)
   // must not cost the other six, so each day is run and reported on its own.
   const failed = [];
@@ -53,7 +106,9 @@ async function main() {
   if (failed.length > 0) {
     throw new Error(`Daily posts not generated for: ${failed.join(', ')}`);
   }
-  console.log(`Weekly Daily posts generated: ${dates[0]} through ${dates.at(-1)}`);
+  console.log(argument === '--fill'
+    ? `Daily posts filled in: ${dates.join(', ')}`
+    : `Weekly Daily posts generated: ${dates[0]} through ${dates.at(-1)}`);
 }
 
 main().catch(error => {
