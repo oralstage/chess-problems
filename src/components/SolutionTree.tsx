@@ -688,28 +688,31 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
               activeKey={activeKey}
             />
           ))}
-          {/* A study's continuation past the recorded line (the tablebase's,
-              fetched on request): the same strip as a played line, each
-              move a button that takes the board there. */}
-          {playback?.continuation && (
-            <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
-              {mainLine.slice(playback.continuation.start).map((node, j) => {
-                const i = playback.continuation!.start + j;
-                const before = positions[i]?.fen.split(' ');
-                const num = !before ? '' : before[1] === 'b' ? (j === 0 ? `${before[5]}...` : '') : `${before[5]}.`;
-                const on = !exploring && i === moveIndex;
-                return (
-                  <button
-                    key={i}
-                    onClick={() => onGoTo(i)}
-                    className={`rounded-full px-2 py-0.5 text-xs transition-colors ${node.color === 'w' ? 'ps-line-w' : 'ps-line-b'} ${on ? 'ps-line-on nb-key border-2 border-[var(--ink)]' : node.color === 'w' ? 'font-extrabold text-[var(--ink)] hover:bg-[var(--surface-2)]' : 'italic font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)]'}`}
-                  >
-                    <span className="ps-line-num">{num}</span>{positions[i + 1]?.san || node.moveSan}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+        </div>
+      )}
+
+      {/* A study's continuation past the recorded line, the tablebase's,
+          fetched on request: its own box under the solution, the same strip
+          as a played line, each move a button that takes the board there. */}
+      {playback?.continuation && (
+        <div className="ps-answer-box text-sm p-3">
+          <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
+            {mainLine.slice(playback.continuation.start).map((node, j) => {
+              const i = playback.continuation!.start + j;
+              const before = positions[i]?.fen.split(' ');
+              const num = !before ? '' : before[1] === 'b' ? (j === 0 ? `${before[5]}...` : '') : `${before[5]}.`;
+              const on = !exploring && i === moveIndex;
+              return (
+                <button
+                  key={i}
+                  onClick={() => onGoTo(i)}
+                  className={`rounded-full px-2 py-0.5 text-xs transition-colors ${node.color === 'w' ? 'ps-line-w' : 'ps-line-b'} ${on ? 'ps-line-on nb-key border-2 border-[var(--ink)]' : node.color === 'w' ? 'font-extrabold text-[var(--ink)] hover:bg-[var(--surface-2)]' : 'italic font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)]'}`}
+                >
+                  <span className="ps-line-num">{num}</span>{positions[i + 1]?.san || node.moveSan}
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
