@@ -604,7 +604,12 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
   // line's nodes are not the tree's, so they are matched by their path.
   // The reply the board made up between a key and its threat ("...") is
   // not in the tree, so it is left out of the key.
-  const activeKey = !exploring && moveIndex >= 0 ? pathKey(mainLine.slice(0, moveIndex + 1).filter(n => n.moveSan !== '...')) : undefined;
+  // On a sideline the main line keeps the move it branched from lit (as
+  // chessgames marks the branch point), wherever the board is on the sideline.
+  const branchIndex = playback?.sideline ? (playback.continuation?.start ?? 0) - 1 : null;
+  const activeKey = branchIndex != null
+    ? (branchIndex >= 0 ? pathKey(playback!.sideline!.base.mainLine.slice(0, branchIndex + 1).filter(n => n.moveSan !== '...')) : undefined)
+    : !exploring && moveIndex >= 0 ? pathKey(mainLine.slice(0, moveIndex + 1).filter(n => n.moveSan !== '...')) : undefined;
 
   return (
     <div className="ps-answer space-y-3">
@@ -733,7 +738,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
             {side?.base.continuation && (
               <div className="ps-answer-box text-sm p-3">
                 {strip(side.base.mainLine, side.base.positions, side.base.continuation.start,
-                  i => { onRestoreLine?.(); onGoTo(i); }, null)}
+                  i => { onRestoreLine?.(); onGoTo(i); }, branchIndex)}
               </div>
             )}
             {playback?.continuation && (
