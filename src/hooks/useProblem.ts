@@ -1949,19 +1949,26 @@ export function useProblem(stockfish?: StockfishApi) {
     if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
     setState(prev => prev.problem ? {
       ...prev, status: 'viewing',
-      // A playback holding the diagram and nothing else. The strip and the
-      // « ‹ › » bar both ask for more than one position, so neither appears
-      // -- but the moves in the solution view are clicked through this, and
-      // with no playback at all they would be dead text.
-      playback: {
-        positions: [{ fen: prev.initialFen, lastMove: null, san: '' }],
-        mainLine: [], mainLineLength: 0, moveIndex: -1,
-        exploring: false, exploreFen: '', exploreLastMove: null,
-      },
+      // Where the source does record a line that plays (an Unsound problem:
+      // the composer's answer, refuted), the playback is that line, so the
+      // board walks it and a continuation starts after it, not from the
+      // diagram. Otherwise a playback holding the diagram and nothing else:
+      // the strip and the « ‹ › » bar both ask for more than one position,
+      // so neither appears -- but the moves in the solution view are clicked
+      // through this, and with no playback at all they would be dead text.
+      playback: (() => {
+        const recorded = prev.activeTree.length > 0 ? startPlayback(prev.initialFen, prev.activeTree) : null;
+        if (recorded && recorded.positions.length > 1) return recorded;
+        return {
+          positions: [{ fen: prev.initialFen, lastMove: null, san: '' }],
+          mainLine: [], mainLineLength: 0, moveIndex: -1,
+          exploring: false, exploreFen: '', exploreLastMove: null,
+        };
+      })(),
       feedback: '', feedbackSquare: null, feedbackType: null, hintSquares: null,
       refutationText: null, refutationArrow: null,
     } : prev);
-  }, []);
+  }, [startPlayback]);
 
   /** Append moves to the playback after its last position (a study's win
    *  carried to mate by a tablebase). Once only, and only as far as the
