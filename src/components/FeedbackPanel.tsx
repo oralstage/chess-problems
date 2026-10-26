@@ -105,7 +105,7 @@ export function FeedbackPanel({
   lichessAnalysisUrl,
   onPlayEngine,
   onPlayOut,
-  playOutLabel = 'Why is this a win?',
+  playOutLabel = 'Continuation',
   playOutLoading = false,
   tablebaseNote,
   onGoHome,

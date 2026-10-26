@@ -3816,7 +3816,7 @@ export default function App() {
                 onHideHint={problem.hideHint}
                 onAnalyze={tbSpeaks ? undefined : handleAnalyze}
                 onPlayOut={tbCanPlayOut ? handlePlayOut : undefined}
-                playOutLabel={problem.problem.stipulation === '=' ? 'Why is this a draw?' : 'Why is this a win?'}
+                playOutLabel="Continuation"
                 playOutLoading={tbLoading}
                 tablebaseNote={tbExploreText}
                 analyzing={analyzing}
