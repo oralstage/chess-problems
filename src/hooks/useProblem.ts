@@ -2128,10 +2128,14 @@ export function useProblem(stockfish?: StockfishApi) {
         cur = next;
       }
       if (positions.length <= 1) return prev;
+      sidelineRestoreRef.current = null;
       return {
         ...prev, feedbackSquare: null, feedbackType: null,
         playback: {
           ...prev.playback,
+          // A line from the tree is the recorded line again: whatever was
+          // appended (a continuation) or branched (a sideline) is gone.
+          continuation: undefined, sideline: undefined,
           positions,
           mainLine: line,
           mainLineLength: line.length,
