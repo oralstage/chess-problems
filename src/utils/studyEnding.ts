@@ -37,22 +37,6 @@ function material(fen: string): { w: string[]; b: string[] } {
   return { w, b };
 }
 
-/** "3...Nc1 4.Kxc1" for plies [from, to] of the line. */
-function excerpt(fen: string, line: string[], from: number, to: number): string {
-  const chess = new Chess(fen);
-  const out: string[] = [];
-  for (let i = 0; i <= to; i++) {
-    const turn = chess.turn();
-    const num = chess.fen().split(' ')[5];
-    const mv = chess.move(line[i]);
-    if (!mv) break;
-    if (i < from) continue;
-    const prefix = turn === 'w' ? `${num}.` : i === from ? `${num}...` : '';
-    out.push(prefix + mv.san);
-  }
-  return out.join(' ');
-}
-
 export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   if (!v.winner) return 'The tablebase holds this as a draw with best play.';
   const winner = v.winner, loser = winner === 'w' ? 'b' : 'w';
@@ -70,30 +54,21 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   mated = chess.isCheckmate();
   const toMove = fen.split(' ')[1] === 'b' ? 'b' : 'w';
   const lineMoves = v.line.filter((_, i) => (i % 2 === 0 ? toMove : toMove === 'w' ? 'b' : 'w') === winner).length;
-  const mate = v.mateIn != null
-    ? (lineMoves < v.mateIn
-      ? `Mate in ${v.mateIn} against the best defence; the line below gets there in ${lineMoves}.`
-      : `Mate in ${v.mateIn}.`)
-    : `Mate in ${lineMoves} along this line.`;
+  const mate = v.mateIn != null ? `Mate in ${v.mateIn}.` : `Mate in ${lineMoves} along this line.`;
 
   const sentences: string[] = [];
   const first = events[0];
   if (first) {
     if (first.kind === 'capture') {
-      const text = first.ply <= 5
-        ? `${side(loser)}'s ${first.piece} is lost — ${excerpt(fen, v.line, 0, first.ply)}.`
-        : `${side(loser)}'s ${first.piece} falls on move ${Math.floor((first.ply + (toMove === 'b' ? 1 : 0)) / 2) + Number(fen.split(' ')[5])} (${first.san}).`;
-      sentences.push(text);
+      sentences.push(`${side(loser)}'s ${first.piece} is lost.`);
     } else {
-      sentences.push(first.ply <= 5
-        ? `The pawn promotes — ${excerpt(fen, v.line, 0, first.ply)}.`
-        : `The pawn promotes on ${first.san}.`);
+      sentences.push('The pawn promotes.');
     }
     const second = events[1];
     if (second && second.kind !== first.kind) {
       sentences.push(second.kind === 'capture'
-        ? `Then ${side(loser)}'s ${second.piece} goes too (${second.san}).`
-        : `Then the pawn promotes (${second.san}).`);
+        ? `Then ${side(loser)}'s ${second.piece} goes too.`
+        : 'Then the pawn promotes.');
     }
     // What is left once the line's last event has happened.
     const after = new Chess(fen);

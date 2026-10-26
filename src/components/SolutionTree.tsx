@@ -695,8 +695,8 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
           the source stopped writing, the tablebase (every position of seven
           pieces or fewer, solved) says what the position is -- what is lost,
           what is left, how far the mate -- and its line to mate continues the
-          playback, so the arrows walk it. Prose only, as in the commentary:
-          the moves here are read, the arrows play them. */}
+          playback, so the arrows walk it. The card says only what the ending
+          is; the line itself is on the board, not here. */}
       {(verdict || playback?.continuation) && (
         <details className="group nb-plate nb-shadow-room p-3" style={{ background: 'var(--card-help)' }}>
           <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-3">
@@ -715,17 +715,6 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
           </summary>
           <div className="space-y-2 mt-2">
             {verdict && <p className="text-sm leading-relaxed text-[var(--ink)]">{verdict}</p>}
-            {playback?.continuation && (
-              <p className="text-sm leading-relaxed text-[var(--ink)]">
-                The tablebase's line, which the arrows above walk:{' '}
-                {mainLine.slice(playback.continuation.start).map((node, j) => {
-                  const i = playback.continuation!.start + j;
-                  const before = positions[i]?.fen.split(' ');
-                  const num = !before ? '' : before[1] === 'b' ? (j === 0 ? `${before[5]}...` : '') : `${before[5]}.`;
-                  return `${num}${positions[i + 1]?.san || node.moveSan}`;
-                }).join(' ')}.
-              </p>
-            )}
           </div>
         </details>
       )}
