@@ -2135,14 +2135,23 @@ export function useProblem(stockfish?: StockfishApi) {
         cur = next;
       }
       if (positions.length <= 1) return prev;
+      // A line from the tree is the recorded line again, and a sideline is
+      // left. A continuation stays when the line reaches the position it
+      // grew from (the solution's own line, clicked again): it is that
+      // line's ending, not a branch, and it is fetched once only.
+      const base = prev.playback.sideline ? prev.playback.sideline.base : prev.playback;
+      let continuation: { start: number; source: 'tablebase' } | undefined;
+      if (base.continuation && positions[positions.length - 1]?.fen === base.positions[base.continuation.start]?.fen) {
+        continuation = { start: line.length, source: base.continuation.source };
+        positions.push(...base.positions.slice(base.continuation.start + 1));
+        line.push(...base.mainLine.slice(base.continuation.start));
+      }
       sidelineRestoreRef.current = null;
       return {
         ...prev, feedbackSquare: null, feedbackType: null,
         playback: {
           ...prev.playback,
-          // A line from the tree is the recorded line again: whatever was
-          // appended (a continuation) or branched (a sideline) is gone.
-          continuation: undefined, sideline: undefined,
+          continuation, sideline: undefined,
           positions,
           mainLine: line,
           mainLineLength: line.length,
