@@ -26,6 +26,9 @@ interface SolutionTreeProps {
     /** Moves appended after the recorded solution (a study played out to
      *  mate by a tablebase); `start` is their first index in mainLine. */
     continuation?: { start: number; source: 'tablebase' };
+    /** The board is on a sideline the solver started in free play; `base`
+     *  is the line it left, still shown above it. */
+    sideline?: { note: string; base: { positions: { fen: string; san: string }[]; mainLine: SolutionNode[]; continuation?: { start: number; source: 'tablebase' } } };
   } | null;
   onGoTo: (index: number) => void;
   onFirst: () => void;
@@ -696,34 +699,57 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
 
       {/* A study's continuation past the recorded line, the tablebase's,
           fetched on request: its own box under the solution, the same strip
-          as a played line, each move a button that takes the board there. */}
-      {playback?.continuation && (
-        <div className="ps-answer-box text-sm p-3 space-y-2">
-          {onRestoreLine && (
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="text-xs font-bold text-[var(--muted)]">Sideline — your move, then the tablebase’s line</span>
-              <button type="button" onClick={onRestoreLine} className="nb-btn py-1 px-3 text-xs font-bold">Back to the main line</button>
-            </div>
-          )}
+          as a played line, each move a button that takes the board there.
+          When the solver has gone off on a sideline, the line they left
+          stays here (its moves bring it back and jump there), and the
+          sideline has a box of its own below. */}
+      {(() => {
+        const strip = (
+          line: SolutionNode[], pos: { fen: string; san: string }[], start: number,
+          onClick: (i: number) => void, lit: number | null,
+        ) => (
           <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
-            {mainLine.slice(playback.continuation.start).map((node, j) => {
-              const i = playback.continuation!.start + j;
-              const before = positions[i]?.fen.split(' ');
+            {line.slice(start).map((node, j) => {
+              const i = start + j;
+              const before = pos[i]?.fen.split(' ');
               const num = !before ? '' : before[1] === 'b' ? (j === 0 ? `${before[5]}...` : '') : `${before[5]}.`;
-              const on = !exploring && i === moveIndex;
+              const on = lit === i;
               return (
                 <button
                   key={i}
-                  onClick={() => onGoTo(i)}
+                  onClick={() => onClick(i)}
                   className={`rounded-full px-2 py-0.5 text-xs transition-colors ${node.color === 'w' ? 'ps-line-w' : 'ps-line-b'} ${on ? 'ps-line-on nb-key border-2 border-[var(--ink)]' : node.color === 'w' ? 'font-extrabold text-[var(--ink)] hover:bg-[var(--surface-2)]' : 'italic font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)]'}`}
                 >
-                  <span className="ps-line-num">{num}</span>{positions[i + 1]?.san || node.moveSan}
+                  <span className="ps-line-num">{num}</span>{pos[i + 1]?.san || node.moveSan}
                 </button>
               );
             })}
           </div>
-        </div>
-      )}
+        );
+        const side = playback?.sideline;
+        const lit = exploring ? null : moveIndex;
+        return (
+          <>
+            {side?.base.continuation && (
+              <div className="ps-answer-box text-sm p-3">
+                {strip(side.base.mainLine, side.base.positions, side.base.continuation.start,
+                  i => { onRestoreLine?.(); onGoTo(i); }, null)}
+              </div>
+            )}
+            {playback?.continuation && (
+              <div className="ps-answer-box text-sm p-3 space-y-2">
+                {side && onRestoreLine && (
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="text-xs font-bold text-[var(--muted)]">Sideline — your move, then the tablebase’s line</span>
+                    <button type="button" onClick={onRestoreLine} className="nb-btn py-1 px-3 text-xs font-bold">Back to the main line</button>
+                  </div>
+                )}
+                {strip(mainLine, positions, playback.continuation.start, onGoTo, lit)}
+              </div>
+            )}
+          </>
+        );
+      })()}
 
       {/* A study's ending, in the same card as the commentary below: where
           the source stopped writing, the tablebase (every position of seven

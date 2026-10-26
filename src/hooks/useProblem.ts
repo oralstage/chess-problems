@@ -73,7 +73,13 @@ interface ProblemState {
     /** The line on the board is a sideline: the solver left the recorded
      *  line in free play and the tablebase played the rest out. The arrows
      *  walk it; playbackRestore brings the recorded line back. */
-    sideline?: { note: string };
+    sideline?: {
+      note: string;
+      /** The line the sideline left (the recorded line and, if asked for,
+       *  its continuation), kept so it can still be shown beside the
+       *  sideline, and so a sideline off a sideline keeps the original. */
+      base: { positions: PlaybackPosition[]; mainLine: SolutionNode[]; continuation?: { start: number; source: 'tablebase' } };
+    };
   } | null;
   /**
    * The tree being solved right now. Normally the problem's own solution, but
@@ -1998,6 +2004,7 @@ export function useProblem(stockfish?: StockfishApi) {
       const pb = prev.playback;
       if (!pb || fromIndex < 0 || fromIndex >= pb.positions.length || sans.length === 0) return prev;
       if (!pb.sideline) sidelineRestoreRef.current = pb;
+      const base = pb.sideline ? pb.sideline.base : { positions: pb.positions, mainLine: pb.mainLine, continuation: pb.continuation };
       const positions = pb.positions.slice(0, fromIndex + 1);
       const mainLine = pb.mainLine.slice(0, fromIndex);
       const chess = new Chess(positions[fromIndex].fen);
@@ -2020,7 +2027,7 @@ export function useProblem(stockfish?: StockfishApi) {
           ...pb, positions, mainLine, moveIndex: fromIndex,
           exploring: false, exploreFen: '', exploreLastMove: null,
           continuation: { start: fromIndex, source: 'tablebase' },
-          sideline: { note },
+          sideline: { note, base },
         },
       };
     });
