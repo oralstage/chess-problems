@@ -10,6 +10,7 @@ const CHANGELOG = [
         title: 'New',
         items: [
           'Rated play: studies. A fourth pool next to Direct, Help and Self — White to win or to draw, matched to your rating like the others, with its own rating. Studies with a single move on record count as solved once you find it.',
+          'Studies: after the solve, the ending is played out to mate from the lichess tablebase, and a move off the recorded line that still wins counts. Seven pieces or fewer.',
         ],
       },
     ],

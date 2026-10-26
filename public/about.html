@@ -126,7 +126,8 @@
       program, works out its solution in your browser.</li>
     <li>Hints come from Stockfish running in your browser. An <b>analysis board</b> lets you move pieces freely
       while thinking, without affecting your answer. Where YACPDB's solution stops early, or in studies, you can
-      play the position out against the engine.</li>
+      play the position out against the engine. A study's ending (seven pieces or fewer) is played out to mate
+      from the lichess tablebase once you have solved it, with a line on what decides it.</li>
     <li>While you are solving, the composer, source and award are hidden, as at a solving tournament. They are
       shown once you have finished.</li>
     <li>Filters by stipulation, piece count, year, theme and award; search by composer; bookmarks; a history of
@@ -160,6 +161,10 @@
     Solutions in YACPDB are written by hand in a range of notations, and the site parses them into move trees
     so they can be played on the board. Where a solution cannot be read or played, the problem is kept out of
     the rated pool, but it remains in the lists.
+  </p>
+  <p>
+    Study endings are looked up on <a href="https://lichess.org" rel="noopener">lichess.org</a>'s public
+    tablebase (the Syzygy tables, every position of seven pieces or fewer solved); see <a href="/licenses">Licences</a>.
   </p>
 
   <h2>Who made it</h2>
