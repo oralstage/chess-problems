@@ -121,16 +121,26 @@ export function sideWronglyInCheck(
  * does not keep. Nobody sets out to solve a problem the source itself doubts,
  * so these get the same page as one with no solution at all.
  */
-export type YacpdbFlag = 'delete' | 'doubtful' | 'wrong';
+export type YacpdbFlag = 'delete' | 'doubtful' | 'wrong' | 'unsound';
 
+/* "Unsound" is a verdict on the problem, not on the diagram: the stipulation
+   does not hold. Popeye on a random sample (2026-10-26): of 30 direct #2s
+   marked Unsound and not Cooked, none has a mate in two; of 15 #3s, 13 have
+   no mate in three; where a mate does exist it is not the composer's key.
+   E414230 (=, Loyd) is lost for White whatever is played. Solving one was a
+   string of wrong answers, or a "correct" composer's key that does not work.
+   It stays a theme tag (it is a term a solver may want explained), unlike
+   the bookkeeping marks below. */
 const FLAG_KEYWORDS: Record<string, YacpdbFlag> = {
   'To delete': 'delete',
   'Position?': 'doubtful',
   'Wrong position (see References)': 'wrong',
+  'Unsound': 'unsound',
 };
 
+/** YACPDB's bookkeeping marks, kept out of the theme list. */
 export function isFlagKeyword(keyword: string): boolean {
-  return keyword in FLAG_KEYWORDS;
+  return keyword in FLAG_KEYWORDS && keyword !== 'Unsound';
 }
 
 export function yacpdbFlag(p: ChessProblem): YacpdbFlag | null {
@@ -156,5 +166,10 @@ export const FLAG_TEXT: Record<YacpdbFlag, { label: string; sub: string; notice:
     label: 'Wrong diagram',
     sub: 'YACPDB marks this diagram as wrong — see below.',
     notice: 'YACPDB marks this diagram as wrong, so it is not offered for solving here. What the source does have is below.',
+  },
+  unsound: {
+    label: 'Unsound',
+    sub: 'YACPDB marks this problem as unsound — see below.',
+    notice: 'YACPDB marks this problem as unsound: the stipulation does not hold, so it is not offered for solving here. What the source does have is below.',
   },
 };
