@@ -69,9 +69,9 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   const first = events[0];
   if (first) {
     if (first.kind === 'capture') {
-      sentences.push(`Material: ${side(loser)}'s ${first.piece} is lost.`);
+      sentences.push(`Wins material: ${side(loser)}'s ${first.piece} is lost.`);
     } else {
-      sentences.push(`Promotion: the pawn becomes a ${first.piece}.`);
+      sentences.push(`Promotes: the pawn becomes a ${first.piece}.`);
     }
     const second = events[1];
     if (second && second.kind !== first.kind) {
@@ -91,7 +91,7 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   } else if (mated) {
     const m = material(fen);
     const wm = winner === 'w' ? m.w : m.b;
-    sentences.push(`Mate: ${side(winner)} mates with ${listPieces(wm) || 'the king'}.`);
+    sentences.push(`Mates: ${side(winner)} mates with ${listPieces(wm) || 'the king'}.`);
   } else {
     sentences.push(`${side(winner)} wins with best play, says the tablebase.`);
   }
