@@ -25,9 +25,19 @@ export interface TablebaseVerdict {
   line: string[];
 }
 
+export interface TablebaseProbe {
+  /** 'win' | 'draw' | 'loss', for the side to move. */
+  category: 'win' | 'draw' | 'loss';
+  /** Plies to mate when known exactly (five pieces or fewer). */
+  dtm: number | null;
+  /** The legal moves, best first as the tablebase ranks them. */
+  moves: { san: string; category: string; dtm: number | null }[];
+}
+
 const BASE = 'https://tablebase.lichess.ovh/standard';
 const MAX_PIECES = 7;
 const cache = new Map<string, Promise<TablebaseVerdict | null>>();
+const probes = new Map<string, Promise<TablebaseProbe | null>>();
 
 export function pieceCountOf(fen: string): number {
   return (fen.split(' ')[0].match(/[prnbqkPRNBQK]/g) || []).length;
@@ -49,22 +59,41 @@ async function getJson(url: string): Promise<Record<string, unknown> | null> {
   return r.json() as Promise<Record<string, unknown>>;
 }
 
+const keyOf = (fen: string) => fen.split(' ').slice(0, 4).join(' ');
+
+/** What the tablebase says of one position: result, plies to mate, and the
+ *  moves ranked. One request, kept. */
+export function tablebaseProbe(fen: string): Promise<TablebaseProbe | null> {
+  const key = keyOf(fen);
+  const hit = probes.get(key);
+  if (hit) return hit;
+  const p = (async (): Promise<TablebaseProbe | null> => {
+    const main = await getJson(`${BASE}?fen=${encodeURIComponent(fen.replace(/ /g, '_'))}`);
+    if (!main || typeof main.category !== 'string') return null;
+    const cat = main.category as string;
+    if (cat !== 'win' && cat !== 'draw' && cat !== 'loss') return null;
+    const moves = Array.isArray(main.moves)
+      ? (main.moves as { san: string; category: string; dtm: number | null }[]).map(m => ({ san: m.san, category: m.category, dtm: typeof m.dtm === 'number' ? m.dtm : null }))
+      : [];
+    return { category: cat, dtm: typeof main.dtm === 'number' ? Math.abs(main.dtm) : null, moves };
+  })().catch(() => null);
+  probes.set(key, p);
+  return p;
+}
+
 export function tablebaseVerdict(fen: string): Promise<TablebaseVerdict | null> {
-  const key = fen.split(' ').slice(0, 4).join(' ');
+  const key = keyOf(fen);
   const hit = cache.get(key);
   if (hit) return hit;
   const p = (async (): Promise<TablebaseVerdict | null> => {
-    const q = encodeURIComponent(fen.replace(/ /g, '_'));
-    const main = await getJson(`${BASE}?fen=${q}`);
-    if (!main || typeof main.category !== 'string') return null;
+    const probe = await tablebaseProbe(fen);
+    if (!probe) return null;
     const toMove = fen.split(' ')[1] === 'b' ? 'b' : 'w';
     const other = toMove === 'w' ? 'b' : 'w';
-    const cat = main.category as string;
-    if (cat === 'draw') return { winner: null, mateIn: null, line: [] };
-    if (cat !== 'win' && cat !== 'loss') return null;
-    const winner = cat === 'win' ? toMove : other;
-    const dtm = typeof main.dtm === 'number' ? Math.abs(main.dtm) : null;
-    const ml = await getJson(`${BASE}/mainline?fen=${q}`);
+    if (probe.category === 'draw') return { winner: null, mateIn: null, line: [] };
+    const winner = probe.category === 'win' ? toMove : other;
+    const dtm = probe.dtm;
+    const ml = await getJson(`${BASE}/mainline?fen=${encodeURIComponent(fen.replace(/ /g, '_'))}`);
     const line = ml && Array.isArray(ml.mainline)
       ? (ml.mainline as { san: string }[]).map(m => m.san)
       : [];

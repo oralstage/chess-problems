@@ -27,6 +27,15 @@ interface FeedbackPanelProps {
   analysisActive?: boolean;
   lichessAnalysisUrl?: string;
   onPlayEngine?: () => void;
+  /** A study whose final position the tablebase can play out: this stands
+   *  where the engine button would, since an engine's number for a won
+   *  ending answers nothing. */
+  onPlayOut?: () => void;
+  playOutLabel?: string;
+  playOutLoading?: boolean;
+  /** The tablebase's word on the position the solver has set up in free
+   *  play, shown where the engine's estimate would be. */
+  tablebaseNote?: string;
   onGoHome?: () => void;
   onMoreProblems?: () => void;
   onPrevDaily?: () => void;
@@ -95,6 +104,10 @@ export function FeedbackPanel({
   analysisActive,
   lichessAnalysisUrl,
   onPlayEngine,
+  onPlayOut,
+  playOutLabel = 'Why is this a win?',
+  playOutLoading = false,
+  tablebaseNote,
   onGoHome,
   onMoreProblems,
   onPrevDaily,
@@ -248,7 +261,12 @@ export function FeedbackPanel({
       {status === 'correct' && (
         <div className="fb-done-row flex items-center justify-between">
           <div className="flex items-center gap-2">
-            {onAnalyze && (
+            {onPlayOut && (
+              <button onClick={onPlayOut} disabled={playOutLoading} className="nb-btn px-2.5 py-1.5 text-xs">
+                {playOutLoading ? '...' : playOutLabel}
+              </button>
+            )}
+            {onAnalyze && !onPlayOut && (
               <button
                 onClick={onAnalyze}
                 className={`nb-btn px-2.5 py-1.5 text-xs ${
@@ -274,6 +292,9 @@ export function FeedbackPanel({
             )}
             {analysisResult && !analyzing && (
               <span className="text-xs text-[var(--ink)] dark:text-[var(--ink)]">{analysisResult}</span>
+            )}
+            {tablebaseNote && (
+              <span className="text-xs font-bold text-[var(--ink)]">{tablebaseNote}</span>
             )}
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -436,7 +457,12 @@ export function FeedbackPanel({
       {status === 'viewing' && (
         <div className="fb-done-row flex items-center justify-between">
           <div className="flex items-center gap-2">
-            {onAnalyze && (
+            {onPlayOut && (
+              <button onClick={onPlayOut} disabled={playOutLoading} className="nb-btn px-2.5 py-1.5 text-xs">
+                {playOutLoading ? '...' : playOutLabel}
+              </button>
+            )}
+            {onAnalyze && !onPlayOut && (
               <button
                 onClick={onAnalyze}
                 className={`nb-btn px-2.5 py-1.5 text-xs ${
@@ -462,6 +488,9 @@ export function FeedbackPanel({
             )}
             {analysisResult && !analyzing && (
               <span className="text-xs text-[var(--ink)] dark:text-[var(--ink)]">{analysisResult}</span>
+            )}
+            {tablebaseNote && (
+              <span className="text-xs font-bold text-[var(--ink)]">{tablebaseNote}</span>
             )}
           </div>
           <div className="flex items-center gap-2 flex-wrap">

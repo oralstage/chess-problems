@@ -17,7 +17,7 @@ import { Board } from './components/Board';
 import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
 import { pieceCountParts } from './utils/pieceCount';
-import { tablebaseApplies, tablebaseVerdict, type TablebaseVerdict } from './utils/tablebase';
+import { tablebaseApplies, tablebaseVerdict, tablebaseProbe, type TablebaseVerdict } from './utils/tablebase';
 import { ThemeTags } from './components/ThemeTags';
 import { FeedbackPanel } from './components/FeedbackPanel';
 import { SolutionTree } from './components/SolutionTree';
@@ -1613,6 +1613,10 @@ export default function App() {
     && (problem.status === 'correct' || problem.status === 'viewing')
     && !!problem.playback && !problem.playback.continuation && !tbVerdict
     && tablebaseApplies(problem.playback.positions[problem.playback.positions.length - 1]?.fen ?? '');
+  /* While the tablebase can speak to a study's ending -- before it is asked
+     and after -- the engine button stays away: its number for a won ending
+     (E486941 after 1.Bb2+ reads -1.8, mate in 36) answers nothing. */
+  const tbSpeaks = problem.problem?.genre === 'study' && (tbCanPlayOut || !!tbVerdict || !!problem.playback?.continuation);
   const handlePlayOut = useCallback(() => {
     const pb = problem.playback;
     if (!pb || tbLoading) return;
@@ -1626,6 +1630,52 @@ export default function App() {
       if (v.line.length > 0) problem.extendPlayback(v.line, 'tablebase');
     });
   }, [problem.playback, problem.extendPlayback, tbLoading]);
+
+  /* Free play on a study: the solver has moved a piece to ask "and if this
+     instead?". With seven pieces or fewer the tablebase answers for the
+     position on the board -- result, moves to mate, the best move -- and
+     then plays that move, so the solver can try any defence and watch how
+     it is met, or any other winning try and watch how it is held. Only the
+     solver's moves are answered: the reply's own position is remembered
+     and passed over, or the two would answer each other for ever. */
+  const [tbExplore, setTbExplore] = useState<{ fen: string; text: string } | null>(null);
+  const tbReplyFenRef = useRef<string | null>(null);
+  useEffect(() => {
+    const pb = problem.playback;
+    if (problem.problem?.genre !== 'study' || !pb?.exploring || enginePlay) return;
+    const fen = pb.exploreFen;
+    if (!fen || fen === tbReplyFenRef.current || !tablebaseApplies(fen)) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    tablebaseProbe(fen).then(r => {
+      if (cancelled || !r) return;
+      const toMove = fen.split(' ')[1] === 'b' ? 'Black' : 'White';
+      const other = toMove === 'White' ? 'Black' : 'White';
+      const best = r.moves[0]?.san;
+      const n = r.dtm != null ? Math.ceil(r.dtm / 2) : null;
+      const text = r.category === 'draw'
+        ? `Tablebase: a draw with best play.`
+        : r.category === 'win'
+          ? `Tablebase: ${toMove} wins${n != null ? ` — mate in ${n}` : ''}.`
+          : `Tablebase: ${toMove} is lost${n != null ? ` — ${other} mates in ${n}` : ''}.`;
+      setTbExplore({ fen, text });
+      if (!best) return;
+      timer = setTimeout(() => {
+        if (cancelled) return;
+        try {
+          const chess = new Chess(fen);
+          const mv = chess.move(best);
+          if (!mv) return;
+          tbReplyFenRef.current = chess.fen();
+          problem.playbackExplore(chess.fen(), { from: mv.from, to: mv.to });
+        } catch { /* a move the board cannot make: leave the position */ }
+      }, 600);
+    });
+    return () => { cancelled = true; if (timer) clearTimeout(timer); };
+  }, [problem.problem?.genre, problem.playback?.exploring, problem.playback?.exploreFen, enginePlay, problem.playbackExplore]);
+  const tbExploreText = problem.playback?.exploring
+    && (tbExplore?.fen === problem.playback.exploreFen || problem.playback.exploreFen === tbReplyFenRef.current)
+    ? tbExplore?.text : undefined;
 
   const tbVerdictText = useMemo(() => {
     if (!tbVerdict || problem.problem?.genre !== 'study') return undefined;
@@ -3764,7 +3814,11 @@ export default function App() {
                 } : undefined}
                 onShowHint={() => { hintUsedRef.current = true; problem.showHint(); }}
                 onHideHint={problem.hideHint}
-                onAnalyze={handleAnalyze}
+                onAnalyze={tbSpeaks ? undefined : handleAnalyze}
+                onPlayOut={tbCanPlayOut ? handlePlayOut : undefined}
+                playOutLabel={problem.problem.stipulation === '=' ? 'Why is this a draw?' : 'Why is this a win?'}
+                playOutLoading={tbLoading}
+                tablebaseNote={tbExploreText}
                 analyzing={analyzing}
                 analysisResult={analysisResult}
                 stockfishLoading={stockfish.readyState === 'loading'}
@@ -3908,9 +3962,6 @@ export default function App() {
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
-                  onPlayOut={tbCanPlayOut ? handlePlayOut : undefined}
-                  playOutLabel={problem.problem.stipulation === '=' ? 'Why is this a draw?' : 'Why is this a win?'}
-                  playOutLoading={tbLoading}
                 />
               )}
               {!ARCADE_HOME && !enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (
@@ -3943,9 +3994,6 @@ export default function App() {
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
-                  onPlayOut={tbCanPlayOut ? handlePlayOut : undefined}
-                  playOutLabel={problem.problem.stipulation === '=' ? 'Why is this a draw?' : 'Why is this a win?'}
-                  playOutLoading={tbLoading}
                 />
               )}
               </div>
