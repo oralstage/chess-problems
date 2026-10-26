@@ -63,7 +63,13 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   mated = chess.isCheckmate();
   const toMove = fen.split(' ')[1] === 'b' ? 'b' : 'w';
   const lineMoves = v.line.filter((_, i) => (i % 2 === 0 ? toMove : toMove === 'w' ? 'b' : 'w') === winner).length;
-  const mate = v.mateIn != null ? `Mate in ${v.mateIn}.` : `Mate in ${lineMoves} along this line.`;
+  // The line is the tablebase's shortest to the next capture or pawn move,
+  // so the loser's replies in it are not always the stubbornest; the mate
+  // figure is against the best defence, and when the line runs shorter
+  // the note says both, or the number looks wrong beside the moves.
+  const mate = v.mateIn == null ? `Mate in ${lineMoves} along this line.`
+    : lineMoves < v.mateIn ? `Mate in ${v.mateIn} against the best defence; ${lineMoves} in the line here.`
+      : `Mate in ${v.mateIn}.`;
 
   const sentences: string[] = [];
   const first = events[0];
