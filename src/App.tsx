@@ -18,7 +18,7 @@ import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
 import { pieceCountParts } from './utils/pieceCount';
 import { tablebaseApplies, tablebaseVerdict, localVerdict, type TablebaseVerdict } from './utils/tablebase';
-import { studyEndingNote } from './utils/studyEnding';
+import { studyEndingNote, studyEndingTheory } from './utils/studyEnding';
 import { ThemeTags } from './components/ThemeTags';
 import { FeedbackPanel } from './components/FeedbackPanel';
 import { SolutionTree } from './components/SolutionTree';
@@ -1676,6 +1676,10 @@ export default function App() {
   }, [problem.problem?.genre, problem.playback?.exploring, problem.playback?.exploreFen, problem.playback?.exploreLastMove, problem.playback?.moveIndex, problem.playback?.positions, enginePlay, problem.playbackSideline]);
   const tbExploreText = problem.playback?.sideline?.note;
 
+  const tbTheory = useMemo(() => {
+    if (!tbVerdict || problem.problem?.genre !== 'study') return undefined;
+    return studyEndingTheory(tbVerdict.fen, tbVerdict.v) ?? undefined;
+  }, [tbVerdict, problem.problem?.genre]);
   const tbVerdictText = useMemo(() => {
     if (!tbVerdict || problem.problem?.genre !== 'study') return undefined;
     return studyEndingNote(tbVerdict.fen, tbVerdict.v, problem.problem?.stipulation, !!problem.problem?.keywords?.includes('Unsound'));
@@ -3948,6 +3952,7 @@ export default function App() {
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
+                  theory={tbTheory}
                   onRestoreLine={problem.playback?.sideline ? problem.playbackRestore : undefined}
                 />
               )}
@@ -3981,6 +3986,7 @@ export default function App() {
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
+                  theory={tbTheory}
                   onRestoreLine={problem.playback?.sideline ? problem.playbackRestore : undefined}
                 />
               )}

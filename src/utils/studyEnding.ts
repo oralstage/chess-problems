@@ -116,3 +116,95 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict, stipulation?: 
   }
   return sentences.join(' ');
 }
+
+/** A theoretical ending the study ends in, named with its one rule and a
+ *  link to the Wikipedia section that explains it. Only the ones a solver
+ *  cannot see by looking: a queen or rook against a bare king needs no
+ *  name, the wrong bishop or the Philidor position does. Read from the
+ *  material left once the tablebase line's last capture or promotion has
+ *  happened (or the position itself if there is none), and only where the
+ *  tablebase's result agrees with what the rule says. */
+export interface EndingTheory { text: string; label: string; url: string }
+
+const WP = 'https://en.wikipedia.org/wiki/';
+
+export function studyEndingTheory(fen: string, v: TablebaseVerdict): EndingTheory | null {
+  // Read first the position the solution ends in (Lucena is Lucena before
+  // the pawn queens), then the one left after the line's last capture or
+  // promotion (bishop and knight against a king whose last piece was taken).
+  const chess = new Chess(fen);
+  let after: string | null = null;
+  for (const san of v.line) {
+    let mv;
+    try { mv = chess.move(san); } catch { break; }
+    if (!mv) break;
+    if (mv.captured || mv.promotion) after = chess.fen();
+  }
+  return classifyEnding(fen, v) ?? (after ? classifyEnding(after, v) : null);
+}
+
+function classifyEnding(at: string, v: TablebaseVerdict): EndingTheory | null {
+  const board = new Chess(at).board();
+  type Man = { type: string; color: 'w' | 'b'; file: number; rank: number; dark: boolean };
+  const men: Man[] = [];
+  board.forEach((row, r) => row.forEach((sq, f) => {
+    // a1 is dark: file index 0, rank 1, an odd sum.
+    if (sq && sq.type !== 'k') men.push({ type: sq.type, color: sq.color, file: f, rank: 8 - r, dark: (f + (8 - r)) % 2 === 1 });
+  }));
+  const of = (c: 'w' | 'b') => men.filter(m => m.color === c);
+  const kinds = (c: 'w' | 'b') => of(c).map(m => m.type).sort().join('');
+  const sides: ('w' | 'b')[] = ['w', 'b'];
+  const draw = v.winner === null;
+
+  for (const a of sides) {
+    const d = a === 'w' ? 'b' : 'w';
+    const A = of(a), D = of(d), ka = kinds(a), kd = kinds(d);
+    const wins = v.winner === a;
+
+    // Bishop and rook pawn(s) on one rook file, against the bare king, the
+    // bishop not covering the promotion corner: a draw.
+    const pawns = A.filter(m => m.type === 'p');
+    const bishops = A.filter(m => m.type === 'b');
+    if (draw && D.length === 0 && bishops.length === 1 && pawns.length > 0 && A.length === pawns.length + 1
+      && pawns.every(p => p.file === pawns[0].file) && (pawns[0].file === 0 || pawns[0].file === 7)) {
+      const promoRank = a === 'w' ? 8 : 1;
+      const cornerDark = (pawns[0].file + promoRank) % 2 === 1;
+      if (bishops[0].dark !== cornerDark) {
+        return { text: 'The wrong bishop: it cannot cover the corner the pawn queens on, so the defending king sits there and the extra material does not win.', label: 'Wikipedia: Wrong bishop', url: `${WP}Wrong_bishop#Bishop_and_rook_pawn` };
+      }
+    }
+    if (draw && ka === 'nn' && kd === '') {
+      return { text: 'Two knights cannot force mate against a bare king.', label: 'Wikipedia: Two knights endgame', url: `${WP}Two_knights_endgame#Two_knights` };
+    }
+    if (wins && ka === 'bn' && kd === '') {
+      return { text: 'Bishop and knight mate: the king has to be driven into a corner of the bishop’s colour.', label: 'Wikipedia: Bishop and knight checkmate', url: `${WP}Bishop_and_knight_checkmate#Method` };
+    }
+    if (ka === 'pr' && kd === 'r') {
+      return wins
+        ? { text: 'Rook and pawn against rook: the winning method is the Lucena position — building a bridge.', label: 'Wikipedia: Lucena position', url: `${WP}Lucena_position#The_winning_method:_building_a_bridge` }
+        : draw ? { text: 'Rook and pawn against rook: the defending method is the Philidor position.', label: 'Wikipedia: Philidor position', url: `${WP}Rook_and_pawn_versus_rook_endgame#Philidor_position` } : null;
+    }
+    if (ka === 'q' && kd === 'p') {
+      const p = D[0];
+      const seventh = d === 'w' ? p.rank === 7 : p.rank === 2;
+      if (seventh) {
+        if (draw && (p.file === 0 || p.file === 7)) return { text: `Queen against a rook pawn on the seventh: the defending king hides in the corner and stalemate saves it.`, label: 'Wikipedia: Queen versus pawn endgame', url: `${WP}Queen_versus_pawn_endgame#Rook_pawn` };
+        if (draw && (p.file === 2 || p.file === 5)) return { text: `Queen against a bishop pawn on the seventh: the defending king steps into the corner, and taking the pawn would then be stalemate, so the queen cannot win.`, label: 'Wikipedia: Queen versus pawn endgame', url: `${WP}Queen_versus_pawn_endgame#Bishop_pawn` };
+        if (wins) return { text: 'Queen against a centre or knight pawn on the seventh: the queen wins by forcing the king in front of the pawn.', label: 'Wikipedia: Queen versus pawn endgame', url: `${WP}Queen_versus_pawn_endgame#Central_pawn_or_knight_pawn` };
+      }
+    }
+    if (wins && ka === 'q' && kd === 'r') {
+      return { text: 'Queen against rook: a win, but a long one.', label: 'Wikipedia: Queen versus rook', url: `${WP}Pawnless_chess_endgame#Queen_versus_rook` };
+    }
+    if (draw && ka === 'r' && (kd === 'b' || kd === 'n')) {
+      return { text: `Rook against ${kd === 'b' ? 'bishop' : 'knight'}: usually a draw, even a piece up.`, label: 'Wikipedia: Pawnless endings', url: `${WP}Pawnless_chess_endgame#Common_pawnless_endings_(rook_and_minor_pieces)` };
+    }
+  }
+  // Bishops of opposite colours, pawns or not: a strong drawing tendency.
+  const wb = of('w').filter(m => m.type === 'b'), bb = of('b').filter(m => m.type === 'b');
+  if (draw && wb.length === 1 && bb.length === 1 && wb[0].dark !== bb[0].dark
+    && men.every(m => m.type === 'b' || m.type === 'p') && men.some(m => m.type === 'p')) {
+    return { text: 'Bishops of opposite colours: the defender blockades the pawns on squares the other bishop cannot attack, and even extra pawns often do not win.', label: 'Wikipedia: Opposite-coloured bishops', url: `${WP}Opposite-colored_bishops_endgame#Drawing_tendency` };
+  }
+  return null;
+}

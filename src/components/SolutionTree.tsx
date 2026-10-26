@@ -55,6 +55,9 @@ interface SolutionTreeProps {
   notationLabel?: string;
   /** What the tablebase says of the position the solution ends in. */
   verdict?: string;
+  /** The theoretical ending it is, named, with a link to where it is
+   *  explained. */
+  theory?: { text: string; label: string; url: string };
   /** The line on the board is a sideline the solver started in free play;
    *  this brings the recorded line back. */
   onRestoreLine?: () => void;
@@ -504,7 +507,7 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, activeK
   );
 }
 
-export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict, onRestoreLine }: SolutionTreeProps) {
+export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict, theory, onRestoreLine }: SolutionTreeProps) {
   // Keyboard navigation
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -769,6 +772,12 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
             Commentary · alpha
           </span>
           <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]">{verdict}</p>
+          {theory && (
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]">
+              {theory.text}{' '}
+              <a href={theory.url} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-2">{theory.label} ↗</a>
+            </p>
+          )}
         </div>
       )}
 
