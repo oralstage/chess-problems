@@ -691,37 +691,43 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
         </div>
       )}
 
-      {/* Where the source stopped writing, a study is not over: the position
-          it leaves is won or drawn, and the tablebase (every position of
-          seven pieces or fewer, solved) says which and plays the win out to
-          mate. Those moves continue the playback, so the arrows and a click
-          walk them like the solution's own. */}
+      {/* A study's ending, in the same card as the commentary below: where
+          the source stopped writing, the tablebase (every position of seven
+          pieces or fewer, solved) says what the position is -- what is lost,
+          what is left, how far the mate -- and its line to mate continues the
+          playback, so the arrows walk it. Prose only, as in the commentary:
+          the moves here are read, the arrows play them. */}
       {(verdict || playback?.continuation) && (
-        <div className="nb-panel border-l-[7px] px-3 py-2.5 space-y-1.5">
-          {verdict && <p className="text-sm font-bold text-[var(--ink)] leading-snug">{verdict}</p>}
-          {playback?.continuation && (
-            <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
-              {mainLine.slice(playback.continuation.start).map((node, j) => {
-                const i = playback.continuation!.start + j;
-                const before = positions[i]?.fen.split(' ');
-                const num = !before ? '' : before[1] === 'b' ? (j === 0 ? `${before[5]}...` : '') : `${before[5]}.`;
-                const on = !exploring && i === moveIndex;
-                return (
-                  <button
-                    key={i}
-                    onClick={() => onGoTo(i)}
-                    className={`rounded-full px-2 py-0.5 text-xs transition-colors ${node.color === 'w' ? 'ps-line-w' : 'ps-line-b'} ${on ? 'ps-line-on nb-key border-2 border-[var(--ink)]' : node.color === 'w' ? 'font-extrabold text-[var(--ink)] hover:bg-[var(--surface-2)]' : 'italic font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)]'}`}
-                  >
-                    <span className="ps-line-num">{num}</span>{positions[i + 1]?.san || node.moveSan}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-          <p className="text-xs text-[var(--muted)]">
-            From the lichess tablebase, which has every position of seven pieces or fewer solved.{playback?.continuation ? ' The moves above continue the playback: the arrows walk them.' : ''}
-          </p>
-        </div>
+        <details className="group nb-plate nb-shadow-room p-3" style={{ background: 'var(--card-help)' }}>
+          <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-3">
+            <span className="min-w-0">
+              <span className="ps-h-inner block text-xs font-extrabold tracking-widest uppercase text-[var(--muted)]">
+                Commentary · alpha
+              </span>
+              <span className="mt-1 block text-sm leading-relaxed text-[var(--ink)] group-open:hidden">
+                {teaser(verdict ?? '')}
+              </span>
+            </span>
+            <span className="nb-btn shrink-0 py-1 px-3 text-xs font-bold">
+              <span className="group-open:hidden">Read on</span>
+              <span className="hidden group-open:inline">Close</span>
+            </span>
+          </summary>
+          <div className="space-y-2 mt-2">
+            {verdict && <p className="text-sm leading-relaxed text-[var(--ink)]">{verdict}</p>}
+            {playback?.continuation && (
+              <p className="text-sm leading-relaxed text-[var(--ink)]">
+                The tablebase's line, which the arrows above walk:{' '}
+                {mainLine.slice(playback.continuation.start).map((node, j) => {
+                  const i = playback.continuation!.start + j;
+                  const before = positions[i]?.fen.split(' ');
+                  const num = !before ? '' : before[1] === 'b' ? (j === 0 ? `${before[5]}...` : '') : `${before[5]}.`;
+                  return `${num}${positions[i + 1]?.san || node.moveSan}`;
+                }).join(' ')}.
+              </p>
+            )}
+          </div>
+        </details>
       )}
 
       {duplexLines.length > 0 && (
