@@ -719,7 +719,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
             </div>
           )}
           <p className="text-xs text-[var(--muted)]">
-            {playback?.continuation ? 'Played out by the lichess tablebase, which has every position of seven pieces or fewer solved.' : 'From the lichess tablebase, which has every position of seven pieces or fewer solved.'}
+            From the lichess tablebase, which has every position of seven pieces or fewer solved.{playback?.continuation ? ' The moves above continue the playback: the arrows walk them.' : ''}
           </p>
         </div>
       )}

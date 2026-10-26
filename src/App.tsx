@@ -18,6 +18,7 @@ import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
 import { pieceCountParts } from './utils/pieceCount';
 import { tablebaseApplies, tablebaseVerdict, tablebaseProbe, type TablebaseVerdict } from './utils/tablebase';
+import { studyEndingNote } from './utils/studyEnding';
 import { ThemeTags } from './components/ThemeTags';
 import { FeedbackPanel } from './components/FeedbackPanel';
 import { SolutionTree } from './components/SolutionTree';
@@ -1682,17 +1683,7 @@ export default function App() {
 
   const tbVerdictText = useMemo(() => {
     if (!tbVerdict || problem.problem?.genre !== 'study') return undefined;
-    const { v } = tbVerdict;
-    if (!v.winner) return 'Tablebase: a draw from here.';
-    const side = v.winner === 'w' ? 'White' : 'Black';
-    // The line is the tablebase's own (shortest to the next capture or pawn
-    // move), so the loser's replies in it are not always the stubbornest and
-    // it can run shorter than the mate-in figure, which assumes best defence.
-    const toMove = tbVerdict.fen.split(' ')[1] === 'b' ? 'b' : 'w';
-    const lineMoves = v.line.filter((_, i) => (i % 2 === 0 ? toMove : toMove === 'w' ? 'b' : 'w') === v.winner).length;
-    if (v.mateIn == null) return `Tablebase: ${side} wins — mate in ${lineMoves} along this line.`;
-    if (lineMoves < v.mateIn) return `Tablebase: ${side} wins — mate in ${v.mateIn} against the best defence (the line below gives way sooner, in ${lineMoves}).`;
-    return `Tablebase: ${side} wins — mate in ${v.mateIn}.`;
+    return studyEndingNote(tbVerdict.fen, tbVerdict.v);
   }, [tbVerdict, problem.problem?.genre]);
 
 
