@@ -37,8 +37,17 @@ function material(fen: string): { w: string[]; b: string[] } {
   return { w, b };
 }
 
+const DRAW_TEXT: Record<NonNullable<TablebaseVerdict['draw']>, string> = {
+  stalemate: 'Drawn by stalemate.',
+  insufficient: 'Drawn: not enough material left to mate.',
+  perpetual: 'Drawn by perpetual check.',
+  repetition: 'Drawn by repetition.',
+  fifty: 'Drawn by the fifty-move rule: the win is there, but too long to claim.',
+  held: 'Drawn: the tablebase holds the position with best play.',
+};
+
 export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
-  if (!v.winner) return 'The tablebase holds this as a draw with best play.';
+  if (!v.winner) return DRAW_TEXT[v.draw ?? 'held'];
   const winner = v.winner, loser = winner === 'w' ? 'b' : 'w';
   const chess = new Chess(fen);
   type Event = { ply: number; kind: 'capture' | 'promotion'; piece: string; san: string };
@@ -60,9 +69,9 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   const first = events[0];
   if (first) {
     if (first.kind === 'capture') {
-      sentences.push(`${side(loser)}'s ${first.piece} is lost.`);
+      sentences.push(`Won by material: ${side(loser)}'s ${first.piece} is lost.`);
     } else {
-      sentences.push('The pawn promotes.');
+      sentences.push(`Won by promotion: the pawn becomes a ${first.piece}.`);
     }
     const second = events[1];
     if (second && second.kind !== first.kind) {
@@ -82,7 +91,9 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   } else if (mated) {
     const m = material(fen);
     const wm = winner === 'w' ? m.w : m.b;
-    sentences.push(`Nothing is captured: ${side(winner)} mates with ${listPieces(wm) || 'the king'}.`);
+    sentences.push(`Won by mate: nothing is captured, ${side(winner)} mates with ${listPieces(wm) || 'the king'}.`);
+  } else {
+    sentences.push(`Won: ${side(winner)} wins with best play.`);
   }
   sentences.push(mate);
   return sentences.join(' ');
