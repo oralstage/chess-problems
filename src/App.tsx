@@ -17,7 +17,7 @@ import { Board } from './components/Board';
 import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
 import { pieceCountParts } from './utils/pieceCount';
-import { tablebaseApplies, tablebaseVerdict, tablebaseProbe, type TablebaseVerdict } from './utils/tablebase';
+import { tablebaseApplies, tablebaseVerdict, tablebaseProbe, localVerdict, type TablebaseVerdict } from './utils/tablebase';
 import { studyEndingNote } from './utils/studyEnding';
 import { ThemeTags } from './components/ThemeTags';
 import { FeedbackPanel } from './components/FeedbackPanel';
@@ -1613,7 +1613,10 @@ export default function App() {
   const tbCanPlayOut = problem.problem?.genre === 'study' && !enginePlay
     && (problem.status === 'correct' || problem.status === 'viewing')
     && !!problem.playback && !problem.playback.continuation && !tbVerdict
-    && tablebaseApplies(problem.playback.positions[problem.playback.positions.length - 1]?.fen ?? '');
+    && (() => {
+      const fen = problem.playback.positions[problem.playback.positions.length - 1]?.fen ?? '';
+      return tablebaseApplies(fen) || localVerdict(fen) != null;
+    })();
   /* While the tablebase can speak to a study's ending -- before it is asked
      and after -- the engine button stays away: its number for a won ending
      (E486941 after 1.Bb2+ reads -1.8, mate in 36) answers nothing. */
@@ -1626,6 +1629,9 @@ export default function App() {
     if (!pb || tbLoading) return;
     const fen = pb.positions[pb.positions.length - 1]?.fen;
     if (!fen) return;
+    // Over on the board already (stalemate, bare kings): the board says it.
+    const local = localVerdict(fen);
+    if (local) { setTbVerdict({ fen, v: local }); return; }
     setTbLoading(true);
     tablebaseVerdict(fen).then(v => {
       setTbLoading(false);

@@ -52,6 +52,18 @@ export function pieceCountOf(fen: string): number {
   return (fen.split(' ')[0].match(/[prnbqkPRNBQK]/g) || []).length;
 }
 
+/** A position the board itself can judge -- the game is over on it -- so
+ *  no tablebase is needed: stalemate, or too little material to mate. Null
+ *  for anything still in play. */
+export function localVerdict(fen: string): TablebaseVerdict | null {
+  try {
+    const c = new Chess(fen);
+    if (c.isStalemate()) return { winner: null, mateIn: null, line: [], draw: 'stalemate' };
+    if (c.isInsufficientMaterial()) return { winner: null, mateIn: null, line: [], draw: 'insufficient' };
+  } catch { /* not a position */ }
+  return null;
+}
+
 /** Is this a position the tablebase can answer, and one worth asking about
  *  (not already over)? */
 export function tablebaseApplies(fen: string): boolean {
