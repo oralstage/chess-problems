@@ -48,9 +48,19 @@ const DRAW_TEXT: Record<NonNullable<TablebaseVerdict['draw']>, string> = {
   held: 'Held with best play, says the tablebase.',
 };
 
-export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
-  if (!v.winner) return DRAW_TEXT[v.draw ?? 'held'];
+/** `stipulation` is the study's: "+" (White to win) or "=" (White to draw).
+ *  The note speaks from White's side, the solver's. Where the tablebase
+ *  contradicts the stipulation -- Black wins, or a win is only a draw --
+ *  the study is unsound, and the note says so first instead of cheering a
+ *  gain of material that is the solver's loss. */
+export function studyEndingNote(fen: string, v: TablebaseVerdict, stipulation?: string): string {
+  if (!v.winner) {
+    const draw = DRAW_TEXT[v.draw ?? 'held'];
+    return stipulation === '+' ? `Unsound: only a draw. ${draw}` : draw;
+  }
   const winner = v.winner, loser = winner === 'w' ? 'b' : 'w';
+  const unsound = winner === 'b' ? 'Unsound: Black wins. '
+    : stipulation === '=' ? 'Unsound: White even wins. ' : '';
   const chess = new Chess(fen);
   type Event = { ply: number; kind: 'capture' | 'promotion'; piece: string; san: string };
   const events: Event[] = [];
@@ -75,14 +85,15 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
     if (first.kind === 'capture') {
       // Everything the loser had goes (a rook rounding up two pawns): say
       // so as one; otherwise the first piece lost names the turn.
+      const lead = unsound ? unsound : 'Wins material: ';
       if (lm.length === 0 && taken.length > 1) {
         const what = listPieces(taken.map(t => Object.keys(PIECE).find(k => PIECE[k] === t) || 'p'));
-        sentences.push(`Wins material: ${side(loser)}'s ${what} are taken.`);
+        sentences.push(`${lead}${side(loser)}'s ${what} are taken.`);
       } else {
-        sentences.push(`Wins material: ${side(loser)}'s ${first.piece} is lost.`);
+        sentences.push(`${lead}${side(loser)}'s ${first.piece} is lost.`);
       }
     } else {
-      sentences.push(`Promotes: the pawn becomes a ${first.piece}.`);
+      sentences.push(`${unsound || 'Promotes: '}the pawn becomes a ${first.piece}.`);
     }
     const second = events[1];
     if (second && second.kind !== first.kind) {
@@ -97,9 +108,9 @@ export function studyEndingNote(fen: string, v: TablebaseVerdict): string {
   } else if (mated) {
     const m = material(fen);
     const wm = winner === 'w' ? m.w : m.b;
-    sentences.push(`Mates: ${side(winner)} mates with ${listPieces(wm) || 'the king'}.`);
+    sentences.push(`${unsound || 'Mates: '}${side(winner)} mates with ${listPieces(wm) || 'the king'}.`);
   } else {
-    sentences.push(`${side(winner)} wins with best play, says the tablebase.`);
+    sentences.push(`${unsound}${side(winner)} wins with best play, says the tablebase.`);
   }
   return sentences.join(' ');
 }

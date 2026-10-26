@@ -1670,7 +1670,7 @@ export default function App() {
     let cancelled = false;
     (local ? Promise.resolve(local) : tablebaseVerdict(fen)).then(v => {
       if (cancelled || !v) return;
-      problem.playbackSideline(pb.moveIndex + 1, [userSan, ...v.line], studyEndingNote(fen, v));
+      problem.playbackSideline(pb.moveIndex + 1, [userSan, ...v.line], studyEndingNote(fen, v, problem.problem?.stipulation));
     });
     return () => { cancelled = true; };
   }, [problem.problem?.genre, problem.playback?.exploring, problem.playback?.exploreFen, problem.playback?.exploreLastMove, problem.playback?.moveIndex, problem.playback?.positions, enginePlay, problem.playbackSideline]);
@@ -1678,8 +1678,8 @@ export default function App() {
 
   const tbVerdictText = useMemo(() => {
     if (!tbVerdict || problem.problem?.genre !== 'study') return undefined;
-    return studyEndingNote(tbVerdict.fen, tbVerdict.v);
-  }, [tbVerdict, problem.problem?.genre]);
+    return studyEndingNote(tbVerdict.fen, tbVerdict.v, problem.problem?.stipulation);
+  }, [tbVerdict, problem.problem?.genre, problem.problem?.stipulation]);
 
 
   // ── Play-vs-engine mode ──────────────────────────────
