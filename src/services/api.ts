@@ -24,7 +24,7 @@ export function serverDownMessage(now: Date = new Date()): string {
   const reset = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
   const hours = Math.max(1, Math.ceil((reset.getTime() - now.getTime()) / 3_600_000));
   const local = reset.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-  return `The server is not answering — its database may be down for the day. It should be back in about ${hours} hour${hours === 1 ? '' : 's'} (around ${local} your time).`;
+  return `The server is not answering — its database may be down for the day. Please try again in about ${hours} hour${hours === 1 ? '' : 's'} (around ${local} your time).`;
 }
 /** Marks the server-down toast apart from the others (same text as serverDownMessage). */
 export function isServerDownMessage(text: string | null): boolean {
