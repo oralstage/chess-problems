@@ -8,6 +8,24 @@ import { fixCastlingRights } from '../utils/castlingRights';
 import { PROBLEM_INDEX_VERSION } from '../data/problemIndexVersion';
 
 const API_BASE = '/api';
+
+/* What the page says when the API itself fails: a 5xx means the Worker
+   threw, most often because the day's D1 read quota is spent, and the
+   reader's connection has nothing to do with it. The quota comes back at
+   00:00 UTC, hence "tomorrow". Every fetcher below reports a 5xx through
+   SERVER_DOWN_EVENT, so the page shows this once wherever the failure came
+   from (the rated pick, a problem, the daily). */
+export const SERVER_DOWN_MESSAGE = 'The server is not answering — its database may be down for the day. Please try again tomorrow.';
+export const SERVER_DOWN_EVENT = 'cp-server-down';
+export class ApiError extends Error {
+  status: number;
+  constructor(message: string, status: number) { super(message); this.status = status; }
+}
+/** Throws for a failed response; a 5xx also tells the page. */
+function failed(res: Response, what: string): never {
+  if (res.status >= 500 && typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(SERVER_DOWN_EVENT));
+  throw new ApiError(`${what}: ${res.status}`, res.status);
+}
 // Bump the version suffix after every data import: entries have no expiry, so
 // returning browsers would otherwise keep stale problem lists and solutions
 // forever. Old versions are deleted below so storage doesn't accumulate.
@@ -73,7 +91,7 @@ export interface StatsResponse {
 export async function fetchStats(genre?: string): Promise<StatsResponse> {
   const url = genre ? `${API_BASE}/stats?genre=${genre}` : `${API_BASE}/stats`;
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Stats API error: ${res.status}`);
+  if (!res.ok) failed(res, `Stats API error`);
   return res.json();
 }
 
@@ -91,7 +109,7 @@ export async function fetchAllProblems(
 
   // First page (cached)
   const res = await cachedFetch(`${API_BASE}/problems?genre=${genre}&pageSize=${PAGE_SIZE}&page=0&sortBy=difficulty&sortOrder=asc`);
-  if (!res.ok) throw new Error(`Problems API error: ${res.status}`);
+  if (!res.ok) failed(res, `Problems API error`);
   const data: { problems: ProblemMeta[]; total: number } = await res.json();
   allProblems.push(...data.problems);
 
@@ -139,7 +157,7 @@ export async function fetchProblemsPage(genre: string, page: number, pageSize = 
     }
   }
   const res = await fetch(`${API_BASE}/problems?${params}`);
-  if (!res.ok) throw new Error(`Problems API error: ${res.status}`);
+  if (!res.ok) failed(res, `Problems API error`);
   return res.json();
 }
 
@@ -148,14 +166,14 @@ export async function fetchProblemsPage(genre: string, page: number, pageSize = 
  */
 export async function fetchProblem(id: number): Promise<ProblemMeta & { solutionText: string }> {
   const res = await cachedFetch(`${API_BASE}/problems/${id}`);
-  if (!res.ok) throw new Error(`Problem ${id} not found: ${res.status}`);
+  if (!res.ok) failed(res, `Problem ${id} not found`);
   return res.json();
 }
 
 /** Fetch problem metadata only (cached, lightweight — for thumbnails/history) */
 export async function fetchProblemMeta(id: number): Promise<ProblemMeta> {
   const res = await cachedFetch(`${API_BASE}/problems/${id}`);
-  if (!res.ok) throw new Error(`Problem ${id} not found: ${res.status}`);
+  if (!res.ok) failed(res, `Problem ${id} not found`);
   return res.json();
 }
 
@@ -167,7 +185,7 @@ export async function fetchProblemBatch(ids: number[]): Promise<(ProblemMeta & {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ids }),
   });
-  if (!res.ok) throw new Error(`Batch API error: ${res.status}`);
+  if (!res.ok) failed(res, `Batch API error`);
   const data: { problems: (ProblemMeta & { solutionText: string })[] } = await res.json();
   // Cache individual results for future use
   try {
@@ -244,7 +262,7 @@ export async function fetchProblemIndex(genre: string, filters?: Record<string, 
     }
   }
   const res = await cachedFetch(`${API_BASE}/problems/ids?${params}`);
-  if (!res.ok) throw new Error(`Index API error: ${res.status}`);
+  if (!res.ok) failed(res, `Index API error`);
   const data: { problems: ProblemStub[] } = await res.json();
   return data.problems;
 }
@@ -268,7 +286,7 @@ export async function fetchDaily(): Promise<ProblemMeta & { solutionText: string
     } catch { /* fall through to a fresh fetch */ }
   }
   const res = await fetch(`${API_BASE}/daily?date=${dateStr}`);
-  if (!res.ok) throw new Error(`Daily API error: ${res.status}`);
+  if (!res.ok) failed(res, `Daily API error`);
   return res.json();
 }
 
@@ -277,7 +295,7 @@ export async function fetchDaily(): Promise<ProblemMeta & { solutionText: string
  */
 export async function fetchDailyByDate(date: string): Promise<ProblemMeta & { solutionText: string }> {
   const res = await fetch(`${API_BASE}/daily?date=${date}`);
-  if (!res.ok) throw new Error(`Daily API error: ${res.status}`);
+  if (!res.ok) failed(res, `Daily API error`);
   return res.json();
 }
 
@@ -290,7 +308,7 @@ export interface DailyHistoryEntry extends ProblemMeta {
  */
 export async function fetchDailyHistory(days = 30): Promise<DailyHistoryEntry[]> {
   const res = await fetch(`${API_BASE}/daily/history?days=${days}`);
-  if (!res.ok) throw new Error(`Daily history API error: ${res.status}`);
+  if (!res.ok) failed(res, `Daily history API error`);
   return res.json();
 }
 
@@ -332,7 +350,7 @@ export const SEARCH_GENRE: Record<string, string> = {
  */
 export async function searchByAuthor(author: string): Promise<SearchListEntry[]> {
   const res = await fetch(`${API_BASE}/search?author=${encodeURIComponent(author)}`);
-  if (!res.ok) throw new Error(`Search API error: ${res.status}`);
+  if (!res.ok) failed(res, `Search API error`);
   const data: { list?: SearchListEntry[] } = await res.json();
   return data.list ?? [];
 }
@@ -341,7 +359,7 @@ export async function searchByAuthor(author: string): Promise<SearchListEntry[]>
 export async function fetchSearchPage(ids: number[]): Promise<SearchResult[]> {
   if (ids.length === 0) return [];
   const res = await fetch(`${API_BASE}/search?ids=${ids.join(',')}`);
-  if (!res.ok) throw new Error(`Search API error: ${res.status}`);
+  if (!res.ok) failed(res, `Search API error`);
   const data: { results: SearchResult[] } = await res.json();
   return data.results;
 }
@@ -465,7 +483,7 @@ export async function fetchSolveStats(problemId: number): Promise<SolveStats> {
   // In dev (localhost, staging) the only records are dev records, so ask
   // for them; otherwise the statistics button never appears there.
   const res = await fetch(`${API_BASE}/solve-stats/${problemId}${isDevMode() ? '?includeDev=1' : ''}`);
-  if (!res.ok) throw new Error(`Stats API error: ${res.status}`);
+  if (!res.ok) failed(res, `Stats API error`);
   return res.json();
 }
 
@@ -542,7 +560,7 @@ export interface MyProgressEntry {
 /** Fetch all solve events for a session (latest per problem) */
 export async function fetchMyProgress(sessionId: string): Promise<Record<string, MyProgressEntry>> {
   const res = await fetch(`${API_BASE}/my-progress?sessionId=${encodeURIComponent(sessionId)}`);
-  if (!res.ok) throw new Error(`My progress API error: ${res.status}`);
+  if (!res.ok) failed(res, `My progress API error`);
   return res.json();
 }
 
@@ -574,7 +592,7 @@ export async function fetchMyRating(sessionId: string, genre: RatedGenre = 'dire
   const dev = isDevMode() ? 1 : 0;
   const res = await fetch(`${API_BASE}/my-rating?sessionId=${encodeURIComponent(sessionId)}&dev=${dev}&genre=${genre}`);
   if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`My rating API error: ${res.status}`);
+  if (!res.ok) failed(res, `My rating API error`);
   return res.json();
 }
 
@@ -614,7 +632,7 @@ export async function fetchMySnapshot(sessionId: string): Promise<MySnapshot | n
   // 404 = no data for this code; 400 = malformed code (e.g. too short).
   // Both mean "invalid code" to the user, not a connection problem.
   if (res.status === 404 || res.status === 400) return null;
-  if (!res.ok) throw new Error(`My snapshot API error: ${res.status}`);
+  if (!res.ok) failed(res, `My snapshot API error`);
   return res.json();
 }
 
@@ -715,7 +733,7 @@ export interface SiteStats {
 /** Fetch aggregate site statistics for the home page */
 export async function fetchSiteStats(): Promise<SiteStats> {
   const res = await fetch(`${API_BASE}/site-stats`);
-  if (!res.ok) throw new Error(`Site stats API error: ${res.status}`);
+  if (!res.ok) failed(res, `Site stats API error`);
   return res.json();
 }
 
@@ -784,7 +802,7 @@ export async function fetchRatedProblem(
   // 404 = genuinely no problems in the rating range; anything else is a
   // server/network failure and must not be reported as "no problems found"
   if (res.status === 404) throw new Error('no-problems-in-range');
-  if (!res.ok) throw new Error(`Rated problem API error: ${res.status}`);
+  if (!res.ok) failed(res, `Rated problem API error`);
   return res.json();
 }
 
@@ -792,7 +810,7 @@ export async function fetchProblemRating(problemId: number): Promise<{ rating: n
   const params = new URLSearchParams({ id: String(problemId) });
   if (isDevMode()) params.set('dev', '1');
   const res = await fetch(`${API_BASE}/problem-rating?${params}`);
-  if (!res.ok) throw new Error(`Problem rating API error: ${res.status}`);
+  if (!res.ok) failed(res, `Problem rating API error`);
   return res.json();
 }
 

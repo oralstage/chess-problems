@@ -55,7 +55,7 @@ function currentBuild(): string {
 import { DailyHistoryPage } from './components/DailyHistoryPage';
 import { useSolveStats, SolveStatsModal } from './components/SolveStatsPanel';
 import { parseSolution, filterKeyMoves, extractTwinFenMods, applyTwinMods, parseTwins, extractSolutionNotes } from './services/solutionParser';
-import { fetchAllProblems, fetchProblemsPage, fetchProblem, fetchProblemIndex, fetchDaily, fetchDailyByDate, fetchStats, metaToChessProblem, fixCastlingRights, submitSolveEvent, submitRatingEvent, fetchRatedProblem, fetchProblemRating, trackEvent, fetchMyProgress, getSessionId, fetchSiteStats, pushBookmark, pushPlayerRating, uploadLocalSyncData, RATED_GENRES, type RatedGenre, type SyncReviewCard, type SearchResult, fetchMySnapshot, type MySnapshot } from './services/api';
+import { fetchAllProblems, fetchProblemsPage, fetchProblem, fetchProblemIndex, fetchDaily, fetchDailyByDate, fetchStats, metaToChessProblem, fixCastlingRights, submitSolveEvent, submitRatingEvent, fetchRatedProblem, fetchProblemRating, trackEvent, fetchMyProgress, getSessionId, fetchSiteStats, pushBookmark, pushPlayerRating, uploadLocalSyncData, RATED_GENRES, type RatedGenre, type SyncReviewCard, type SearchResult, fetchMySnapshot, type MySnapshot, ApiError, SERVER_DOWN_MESSAGE, SERVER_DOWN_EVENT } from './services/api';
 import { usePlayerRating } from './hooks/usePlayerRating';
 import type { Glicko2Rating } from './utils/glicko2';
 import { buildHandoffUrl, buildRequestUrl, consumeHandoff, hasLocalAccountData, isHandoffRequest,
@@ -443,6 +443,17 @@ export default function App() {
   const [reviewNextInterval, setReviewNextInterval] = useState<number | null>(null);
   const [stipulationToast, setStipulationToast] = useState<{ label: string; sub?: string; stipulation: string; genre: Genre; tone?: 'good' | 'bad'; subSmall?: boolean } | null>(null);
   const [fetchErrorToast, setFetchErrorToast] = useState<string | null>(null);
+  // The API's own failures (a 5xx: the Worker threw, usually a spent D1 day)
+  // surface as one toast wherever they came from, saying the server is down
+  // rather than telling the reader to check their connection.
+  useEffect(() => {
+    const onDown = () => {
+      setFetchErrorToast(SERVER_DOWN_MESSAGE);
+      setTimeout(() => setFetchErrorToast(t => (t === SERVER_DOWN_MESSAGE ? null : t)), 8000);
+    };
+    window.addEventListener(SERVER_DOWN_EVENT, onDown);
+    return () => window.removeEventListener(SERVER_DOWN_EVENT, onDown);
+  }, []);
   const [activeTwinId, setActiveTwinId] = useState<string | null>(null);
   /* In Rated Mode the twin buttons stay down until the problem is over.
      Only a) is the graded problem — solving b) records nothing and moves no
@@ -1321,6 +1332,8 @@ export default function App() {
       setRecentRatedIds(prev => [...prev.slice(-49), data.id]);
       updateHash(null, data.id, true, undefined, true);
     } catch (e) {
+      // A 5xx has already put the server-down toast up (SERVER_DOWN_EVENT).
+      if (e instanceof ApiError && e.status >= 500) return;
       const noneInRange = e instanceof Error && e.message === 'no-problems-in-range';
       // Name the rating as shown and the offset apart: "near 768" under a
       // rating of 968 read as a wrong number (the Easy setting takes 200 off).
