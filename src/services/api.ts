@@ -771,12 +771,14 @@ export interface RatedProblemResponse extends ProblemMeta {
 export async function fetchRatedProblem(
   rating: number,
   genre: RatedGenre = 'direct',
+  moves: '2' | '3' | '4' | null = null,
 ): Promise<RatedProblemResponse> {
   const params = new URLSearchParams({
     rating: String(rating),
     sessionId: getSessionId(),
     genre,
   });
+  if (moves) params.set('moves', moves);
   if (isDevMode()) params.set('dev', '1');
   const res = await fetch(`${API_BASE}/rated-problem?${params}`);
   // 404 = genuinely no problems in the rating range; anything else is a

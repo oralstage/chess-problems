@@ -75,9 +75,13 @@ import { useTouchOnly } from './hooks/useTouchOnly';
 import { isCookedProblem } from './utils/cookMarker';
 import {
   type RatedDifficulty,
+  type RatedMoves,
   RATED_DIFFICULTY_OFFSET,
+  RATED_DIFFICULTY_LABEL,
   loadRatedDifficulty,
   saveRatedDifficulty as saveRatedDifficultyPref,
+  loadRatedMoves,
+  saveRatedMoves,
   loadRatedProblem as loadRatedProblemSlot,
   saveRatedProblem as saveRatedProblemSlot,
   clearRatedProblems,
@@ -419,7 +423,15 @@ export default function App() {
     const d = loadRatedDifficulty(genre);
     ratedDifficultyRef.current = d;
     setRatedDifficultyState(d);
+    const m = loadRatedMoves(genre);
+    ratedMovesRef.current = m;
+    setRatedMovesState(m);
   }, []);
+  // The length the pool is narrowed to (#2, #3, #4+ or any), per pool like
+  // the difficulty (cp-rated-moves-<genre>).
+  const [ratedMoves, setRatedMovesState] = useState<RatedMoves>(() => loadRatedMoves(ratedGenre));
+  const ratedMovesRef = useRef(ratedMoves);
+  ratedMovesRef.current = ratedMoves;
 
   // Review Mode (spaced repetition)
   // cp-rated-ids: problem IDs played in Rated Mode (source of truth for review queue)
@@ -1297,20 +1309,23 @@ export default function App() {
     // a helpmate rating, and landing hundreds of points off.
     const g = ratedGenreRef.current;
     const base = ratingsByGenreRef.current[g].rating;
+    const m = ratedMovesRef.current;
     try {
-      const data = await fetchRatedProblem(base + offset, g);
+      const data = await fetchRatedProblem(base + offset, g, g === 'study' || m === 'any' ? null : m);
       const p = metaToChessProblem(data, data.solutionText);
       announceStipulationRef.current(p);
       loadAndStartProblem(p);
       cacheProblem(p);
-      saveRatedProblemSlot(g, d, data);
+      saveRatedProblemSlot(g, d, data, m);
       setLastProblemRating(data.problemRating);
       setRecentRatedIds(prev => [...prev.slice(-49), data.id]);
       updateHash(null, data.id, true, undefined, true);
     } catch (e) {
       const noneInRange = e instanceof Error && e.message === 'no-problems-in-range';
+      // Name the rating as shown and the offset apart: "near 768" under a
+      // rating of 968 read as a wrong number (the Easy setting takes 200 off).
       setFetchErrorToast(noneInRange
-        ? `No problems found near rating ${Math.round(base + offset)}. Try a different difficulty.`
+        ? `No problems found near rating ${Math.round(base)}${offset ? ` (${RATED_DIFFICULTY_LABEL[d]} ${offset > 0 ? '+' : '−'}${Math.abs(offset)})` : ''}. Try a different difficulty${m !== 'any' ? ' or length' : ''}.`
         : 'Could not load a problem. Check your connection and try again.');
       setTimeout(() => setFetchErrorToast(null), 4000);
     }
@@ -1404,7 +1419,7 @@ export default function App() {
 
     // Cache path — read from current difficulty's slot
     try {
-      const data = loadRatedProblemSlot<import('./services/api').RatedProblemResponse>(genre, ratedDifficultyRef.current);
+      const data = loadRatedProblemSlot<import('./services/api').RatedProblemResponse>(genre, ratedDifficultyRef.current, ratedMovesRef.current);
       if (data) {
         const pid = String(data.id);
         const currentProgress = JSON.parse(localStorage.getItem('cp-progress') || '{}');
@@ -1514,7 +1529,7 @@ export default function App() {
     if (d === ratedDifficultyRef.current) return;
     setRatedDifficulty(d);
     try {
-      const data = loadRatedProblemSlot<import('./services/api').RatedProblemResponse>(ratedGenreRef.current, d);
+      const data = loadRatedProblemSlot<import('./services/api').RatedProblemResponse>(ratedGenreRef.current, d, ratedMovesRef.current);
       if (data) {
         const pid = String(data.id);
         const currentProgress = JSON.parse(localStorage.getItem('cp-progress') || '{}');
@@ -1533,6 +1548,39 @@ export default function App() {
     } catch {}
     fetchAndStartRatedProblem(d);
   }, [setRatedDifficulty, fetchAndStartRatedProblem]);
+
+  /**
+   * Narrow the pool to one length (or open it again). Same rule as the
+   * difficulty: the slot for this difficulty and length gives back the
+   * problem left there, if any, else a fresh one is fetched, and the other
+   * slots keep theirs — so #2 → #3 → #2 lands on the same #2 problem, and no
+   * setting is a way to re-roll a hard problem (the user's rule).
+   */
+  const handleChangeMoves = useCallback((m: RatedMoves) => {
+    if (m === ratedMovesRef.current) return;
+    ratedMovesRef.current = m;
+    setRatedMovesState(m);
+    saveRatedMoves(ratedGenreRef.current, m);
+    try {
+      const g = ratedGenreRef.current;
+      const data = loadRatedProblemSlot<import('./services/api').RatedProblemResponse>(g, ratedDifficultyRef.current, m);
+      if (data) {
+        const pid = String(data.id);
+        const currentProgress = JSON.parse(localStorage.getItem('cp-progress') || '{}');
+        const alreadyAttempted = currentProgress[g]?.[pid] === 'solved' || currentProgress[g]?.[pid] === 'failed';
+        if (!alreadyAttempted) {
+          const p = metaToChessProblem(data, data.solutionText);
+          announceStipulationRef.current(p);
+          loadAndStartProblemRef.current(p);
+          cacheProblemRef.current(p);
+          if (data.problemRating) setLastProblemRating(data.problemRating);
+          updateHashRef.current(null, data.id, true, undefined, true);
+          return;
+        }
+      }
+    } catch {}
+    fetchAndStartRatedProblem();
+  }, [fetchAndStartRatedProblem]);
 
   // Run analysis when position changes and analysis mode is active
   useEffect(() => {
@@ -3157,7 +3205,7 @@ export default function App() {
     : isReviewMode ? (problem.status !== 'solving' ? handleReviewNext : undefined)
     : isRatedMode ? (problem.status !== 'solving' ? (() => {
         // Show "Next" only if current problem IS the cached rated problem at current difficulty
-        const cached = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty);
+        const cached = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty, ratedMoves);
         return cached && cached.id === problem.problem?.id ? handleNextRatedProblem : undefined;
       })() : undefined)
     : handleNextProblem;
@@ -3166,10 +3214,10 @@ export default function App() {
     // problem at current difficulty — including when no slot is cached
     // at all (fresh device opening #/rated/yacpdb/{id}), otherwise the
     // user gets neither Next nor Back to Rated after solving
-    const cached = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty);
+    const cached = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty, ratedMoves);
     return !cached || cached.id !== problem.problem?.id;
   })() ? () => {
-    const data = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty);
+    const data = loadRatedProblemSlot<{ id: number }>(ratedGenre, ratedDifficulty, ratedMoves);
     if (data) {
       const pid = String(data.id);
       try {
@@ -3839,6 +3887,9 @@ export default function App() {
                 reviewNextDays={isReviewMode && reviewNextInterval != null ? reviewNextInterval : undefined}
                 ratedDifficulty={isRatedMode ? ratedDifficulty : undefined}
                 onChangeDifficulty={isRatedMode ? handleChangeDifficulty : undefined}
+                ratedMoves={isRatedMode && ratedGenre !== 'study' ? ratedMoves : undefined}
+                onChangeMoves={isRatedMode && ratedGenre !== 'study' ? handleChangeMoves : undefined}
+                ratedGenre={isRatedMode ? ratedGenre : undefined}
                 solutionsTotal={problem.totalSolutions}
                 solutionsFound={problem.foundSolutionCount}
                 duplex={problem.duplex}

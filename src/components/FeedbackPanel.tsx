@@ -1,6 +1,6 @@
 import type { SolveStatus } from '../hooks/useProblem';
 import { isPixel } from './DotIcon';
-import { type RatedDifficulty, RATED_DIFFICULTIES, RATED_DIFFICULTY_LABEL, RATED_DIFFICULTY_OFFSET } from '../utils/ratedDifficulty';
+import { type RatedDifficulty, type RatedMoves, RATED_DIFFICULTIES, RATED_DIFFICULTY_LABEL, RATED_DIFFICULTY_OFFSET, RATED_MOVES } from '../utils/ratedDifficulty';
 
 interface FeedbackPanelProps {
   status: SolveStatus;
@@ -56,6 +56,12 @@ interface FeedbackPanelProps {
   reviewNextDays?: number;
   ratedDifficulty?: RatedDifficulty;
   onChangeDifficulty?: (d: RatedDifficulty) => void;
+  /** The length the rated pool is narrowed to, a dropdown beside the
+   *  difficulty's (#2 / #3 / #4+, the problem list's three groups). */
+  ratedMoves?: RatedMoves;
+  onChangeMoves?: (m: RatedMoves) => void;
+  /** Names the chips: #2 for direct mates, h#2 for helpmates, s#2 for selfmates. */
+  ratedGenre?: 'direct' | 'self' | 'help' | 'study';
   /** Multi-solution helpmates: how many solutions exist / are found. */
   solutionsTotal?: number;
   solutionsFound?: number;
@@ -121,6 +127,9 @@ export function FeedbackPanel({
   reviewNextDays,
   ratedDifficulty,
   onChangeDifficulty,
+  ratedMoves,
+  onChangeMoves,
+  ratedGenre,
   solutionsTotal,
   solutionsFound = 0,
   duplex = null,
@@ -224,13 +233,32 @@ export function FeedbackPanel({
               )}
             </>
           )}
+          {ratedMoves && onChangeMoves && (
+            // A dropdown like the difficulty's, not chips: chips invite a tap,
+            // and this is a setting that, like the difficulty, is mostly left
+            // alone (the user's call).
+            <select
+              value={ratedMoves}
+              onChange={(e) => onChangeMoves(e.target.value as RatedMoves)}
+              disabled={difficultyLocked}
+              title={difficultyLocked ? 'Finish this problem (or give up) first' : undefined}
+              className="nb-input ml-auto text-xs px-2.5 py-1 focus:outline-none disabled:opacity-50"
+              aria-label="Length"
+            >
+              {RATED_MOVES.map(m => {
+                const prefix = ratedGenre === 'help' ? 'h#' : ratedGenre === 'self' ? 's#' : '#';
+                const label = m === 'any' ? 'Any length' : m === '4' ? `${prefix}4+` : `${prefix}${m}`;
+                return <option key={m} value={m}>{label}</option>;
+              })}
+            </select>
+          )}
           {ratedDifficulty && onChangeDifficulty && (
             <select
               value={ratedDifficulty}
               onChange={(e) => onChangeDifficulty(e.target.value as RatedDifficulty)}
               disabled={difficultyLocked}
               title={difficultyLocked ? 'Finish this problem (or give up) first' : undefined}
-              className="nb-input ml-auto text-xs px-2.5 py-1 focus:outline-none disabled:opacity-50"
+              className={`nb-input ${ratedMoves && onChangeMoves ? '' : 'ml-auto'} text-xs px-2.5 py-1 focus:outline-none disabled:opacity-50`}
               aria-label="Difficulty"
             >
               {RATED_DIFFICULTIES.map(d => {

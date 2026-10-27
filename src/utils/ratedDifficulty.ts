@@ -26,10 +26,34 @@ const LEGACY_RATED_PROBLEM_KEY = 'cp-rated-problem';
 
 export type RatedSlotGenre = 'direct' | 'self' | 'help' | 'study';
 
+/* The length a rated pool is narrowed to: any, or one of the three groups
+   the problem list uses (#2, #3, #4 and more). Per pool, like the
+   difficulty, and for the same reason. Studies have no length. */
+export type RatedMoves = 'any' | '2' | '3' | '4';
+export const RATED_MOVES: RatedMoves[] = ['any', '2', '3', '4'];
+function movesKey(genre: RatedSlotGenre): string {
+  return `cp-rated-moves-${genre}`;
+}
+export function loadRatedMoves(genre: RatedSlotGenre): RatedMoves {
+  try {
+    const saved = localStorage.getItem(movesKey(genre));
+    if (saved && (RATED_MOVES as string[]).includes(saved)) return saved as RatedMoves;
+  } catch {}
+  return 'any';
+}
+export function saveRatedMoves(genre: RatedSlotGenre, m: RatedMoves): void {
+  try { localStorage.setItem(movesKey(genre), m); } catch {}
+}
+
 export const RATED_SLOT_GENRES: RatedSlotGenre[] = ['direct', 'self', 'help', 'study'];
 
-export function ratedProblemKey(genre: RatedSlotGenre, d: RatedDifficulty): string {
-  return `${RATED_PROBLEM_KEY_PREFIX}${genre}-${d}`;
+/* One slot per pool, difficulty and length. The length is left off the key
+   for "any", so the slots from before the length setting existed stay where
+   they are. A slot holds the problem a solver walked away from by switching
+   a setting, and switching back finds it again: nobody re-rolls their way
+   past a hard problem by flipping a setting and flipping it back. */
+export function ratedProblemKey(genre: RatedSlotGenre, d: RatedDifficulty, m: RatedMoves = 'any'): string {
+  return `${RATED_PROBLEM_KEY_PREFIX}${genre}-${d}${m === 'any' ? '' : `-m${m}`}`;
 }
 
 /* The difficulty offset is per pool. The pools are separate games with separate
@@ -69,11 +93,11 @@ function isJokeProblem(data: unknown): boolean {
   return Array.isArray(keywords) && keywords.includes('Joke problem');
 }
 
-export function loadRatedProblem<T = unknown>(genre: RatedSlotGenre, d: RatedDifficulty): T | null {
+export function loadRatedProblem<T = unknown>(genre: RatedSlotGenre, d: RatedDifficulty, m: RatedMoves = 'any'): T | null {
   try {
-    const keys = [ratedProblemKey(genre, d)];
+    const keys = [ratedProblemKey(genre, d, m)];
     // Everything stored before the split was direct, so only direct inherits it.
-    if (genre === 'direct') {
+    if (genre === 'direct' && m === 'any') {
       keys.push(`${RATED_PROBLEM_KEY_PREFIX}${d}`);
       if (d === 'normal') keys.push(LEGACY_RATED_PROBLEM_KEY);
     }
@@ -91,15 +115,15 @@ export function loadRatedProblem<T = unknown>(genre: RatedSlotGenre, d: RatedDif
   return null;
 }
 
-export function saveRatedProblem<T>(genre: RatedSlotGenre, d: RatedDifficulty, data: T): void {
-  try { localStorage.setItem(ratedProblemKey(genre, d), JSON.stringify(data)); } catch {}
+export function saveRatedProblem<T>(genre: RatedSlotGenre, d: RatedDifficulty, data: T, m: RatedMoves = 'any'): void {
+  try { localStorage.setItem(ratedProblemKey(genre, d, m), JSON.stringify(data)); } catch {}
 }
 
 /** Clear every slot in one genre — used when that genre's rating moved, which
  *  invalidates the matchmaking that produced its cached problems. */
 export function clearRatedProblems(genre: RatedSlotGenre): void {
   try {
-    for (const d of RATED_DIFFICULTIES) localStorage.removeItem(ratedProblemKey(genre, d));
+    for (const d of RATED_DIFFICULTIES) for (const m of RATED_MOVES) localStorage.removeItem(ratedProblemKey(genre, d, m));
     if (genre === 'direct') {
       for (const d of RATED_DIFFICULTIES) localStorage.removeItem(`${RATED_PROBLEM_KEY_PREFIX}${d}`);
       localStorage.removeItem(LEGACY_RATED_PROBLEM_KEY);
