@@ -64,6 +64,8 @@ interface FeedbackPanelProps {
    *  as Black's turn): the first entry is "1..." and White's moves carry
    *  the numbers. Helpmates keep their own convention (Black's move is 1.). */
   blackToMoveFirst?: boolean;
+  /** Moves the solver played themselves (the automatic black opening of a study is not one). */
+  userMoveCount?: number;
   /** Rated multi-solution problem underway: the pool can't be changed
    *  mid-match, or switching would be a free escape from the hard half. */
   difficultyLocked?: boolean;
@@ -123,6 +125,7 @@ export function FeedbackPanel({
   solutionsFound = 0,
   duplex = null,
   blackToMoveFirst = false,
+  userMoveCount = moveHistory.length,
   difficultyLocked,
   onReportIssue,
 }: FeedbackPanelProps) {
@@ -376,7 +379,7 @@ export function FeedbackPanel({
               Hide Hint
             </button>
           )}
-          {moveHistory.length > 0 && !waitingForAutoPlay && (
+          {userMoveCount > 0 && !waitingForAutoPlay && (
             <button
               onClick={onReset}
               className="nb-btn px-3 py-1.5 text-xs"

@@ -1621,6 +1621,10 @@ export default function App() {
      and after -- the engine button stays away: its number for a won ending
      (E486941 after 1.Bb2+ reads -1.8, mate in 36) answers nothing. */
   const tbSpeaks = problem.problem?.genre === 'study' && (tbCanPlayOut || !!tbVerdict || !!problem.playback?.continuation);
+  // A black-to-move study opens with Black's move played for the solver, so
+  // that first entry in the history is not a move of theirs.
+  const blackOpensFirst = !!problem.problem && problem.problem.genre !== 'help' && problem.initialFen.split(' ')[1] === 'b';
+  const userMoveCount = blackOpensFirst ? Math.max(0, problem.moveHistory.length - 1) : problem.moveHistory.length;
   // Try again starts the solve over with a fresh playback; the verdict for
   // the old one would otherwise keep the Continuation button away for good.
   const tbTriedRef = useRef<string | null>(null);
@@ -3801,7 +3805,8 @@ export default function App() {
                   // board would be an aid the real event cannot give. The board
                   // is available again whenever the line is empty (fresh
                   // problem, after a wrong first move, between solutions).
-                  && problem.moveHistory.length === 0 ? () => {
+                  // Black's automatic opening move in a study does not count.
+                  && userMoveCount === 0 ? () => {
                   analysisStartFenRef.current = problem.fen;
                   setAnalysisFen(problem.fen);
                 } : undefined}
@@ -3831,7 +3836,8 @@ export default function App() {
                 solutionsTotal={problem.totalSolutions}
                 solutionsFound={problem.foundSolutionCount}
                 duplex={problem.duplex}
-                blackToMoveFirst={problem.problem.genre !== 'help' && problem.initialFen.split(' ')[1] === 'b'}
+                blackToMoveFirst={blackOpensFirst}
+                userMoveCount={userMoveCount}
                 difficultyLocked={isRatedMode && problem.totalSolutions > 1 && problem.status === 'solving'
                   && (problem.moveHistory.length > 0 || problem.foundSolutionCount > 0)}
                 onReportIssue={openReportSheet}
