@@ -55,16 +55,10 @@ export const PIECE_SET_DIR: Record<PieceSet, string | null> = {
   alpha: 'alpha',
 };
 
-/* The three presets: a board and its piece set as a unit, which is how the
-   menu offered them before the two could be chosen apart. Picking one sets
-   both; either can then be changed on its own. A solver who never picked a
-   piece set keeps the one their board came with, so nobody's board changed
-   when the choice was split. */
-export const BOARD_PRESETS: { value: BoardTheme; label: string; pieces: PieceSet }[] = [
-  { value: 'green', label: 'Green', pieces: 'mpchess' },
-  { value: 'wood', label: 'Wood', pieces: 'cburnett' },
-  { value: 'paper', label: 'Paper', pieces: 'companion' },
-];
+/* The piece set each board came with while the menu offered the two as a
+   unit (green with mpchess, wood with Cburnett, paper with Good Companion).
+   A solver who never picked a piece set keeps that one, so nobody's board
+   changed when the choice was split. */
 const PIECES_WITH_BOARD: Record<BoardTheme, PieceSet> = {
   green: 'mpchess',
   wood: 'cburnett',

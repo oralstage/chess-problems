@@ -83,7 +83,7 @@ import {
   clearRatedProblems,
 } from './utils/ratedDifficulty';
 import type { AppView, Genre, Category, ProblemProgress, ChessProblem, BoardTheme, PieceSet, SolutionNode } from './types';
-import { loadBoardTheme, saveBoardTheme, loadPieceSet, savePieceSet, loadBoardSize, saveBoardSize, loadPageTheme, savePageTheme, BoardThemeContext, BOARD_PRESETS } from './utils/boardTheme';
+import { loadBoardTheme, saveBoardTheme, loadPieceSet, savePieceSet, loadBoardSize, saveBoardSize, loadPageTheme, savePageTheme, BoardThemeContext } from './utils/boardTheme';
 import type { PageTheme } from './utils/boardTheme';
 import { BoardResizeHandle } from './components/BoardResizeHandle';
 import { CATEGORY_DEFS } from './types';
@@ -645,15 +645,9 @@ export default function App() {
   // A setting, not a mode: it survives Home and reloads (cp-board-theme).
   const [boardTheme, setBoardThemeState] = useState<BoardTheme>(() => loadBoardTheme());
   const setBoardTheme = useCallback((theme: BoardTheme) => { setBoardThemeState(theme); saveBoardTheme(theme); }, []);
-  // The piece set, chosen apart from the board (cp-piece-set); a preset
-  // sets the two together, after which either can be changed on its own.
+  // The piece set, chosen apart from the board (cp-piece-set).
   const [pieceSet, setPieceSetState] = useState<PieceSet>(() => loadPieceSet());
   const setPieceSet = useCallback((set: PieceSet) => { setPieceSetState(set); savePieceSet(set); }, []);
-  const setBoardPreset = useCallback((theme: BoardTheme) => {
-    const preset = BOARD_PRESETS.find(p => p.value === theme);
-    setBoardTheme(theme);
-    if (preset) setPieceSet(preset.pieces);
-  }, [setBoardTheme, setPieceSet]);
   const boardLook = useMemo(() => ({ board: boardTheme, pieces: pieceSet }), [boardTheme, pieceSet]);
   // The problem page's ground, black or the white floor (cp-page-theme).
   const [pageTheme, setPageThemeState] = useState<PageTheme>(() => loadPageTheme());
@@ -3229,7 +3223,6 @@ export default function App() {
           onSetBoardTheme={view === 'solving' ? setBoardTheme : undefined}
           pieceSet={pieceSet}
           onSetPieceSet={view === 'solving' ? setPieceSet : undefined}
-          onSetPreset={view === 'solving' ? setBoardPreset : undefined}
           pageTheme={pageTheme}
           onSetPageTheme={view === 'solving' ? setPageTheme : undefined}
         />}
