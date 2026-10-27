@@ -55,7 +55,7 @@ function currentBuild(): string {
 import { DailyHistoryPage } from './components/DailyHistoryPage';
 import { useSolveStats, SolveStatsModal } from './components/SolveStatsPanel';
 import { parseSolution, filterKeyMoves, extractTwinFenMods, applyTwinMods, parseTwins, extractSolutionNotes } from './services/solutionParser';
-import { fetchAllProblems, fetchProblemsPage, fetchProblem, fetchProblemIndex, fetchDaily, fetchDailyByDate, fetchStats, metaToChessProblem, fixCastlingRights, submitSolveEvent, submitRatingEvent, fetchRatedProblem, fetchProblemRating, trackEvent, fetchMyProgress, getSessionId, fetchSiteStats, pushBookmark, pushPlayerRating, uploadLocalSyncData, RATED_GENRES, type RatedGenre, type SyncReviewCard, type SearchResult, fetchMySnapshot, type MySnapshot, ApiError, SERVER_DOWN_MESSAGE, SERVER_DOWN_EVENT } from './services/api';
+import { fetchAllProblems, fetchProblemsPage, fetchProblem, fetchProblemIndex, fetchDaily, fetchDailyByDate, fetchStats, metaToChessProblem, fixCastlingRights, submitSolveEvent, submitRatingEvent, fetchRatedProblem, fetchProblemRating, trackEvent, fetchMyProgress, getSessionId, fetchSiteStats, pushBookmark, pushPlayerRating, uploadLocalSyncData, RATED_GENRES, type RatedGenre, type SyncReviewCard, type SearchResult, fetchMySnapshot, type MySnapshot, ApiError, serverDownMessage, isServerDownMessage, SERVER_DOWN_EVENT } from './services/api';
 import { usePlayerRating } from './hooks/usePlayerRating';
 import type { Glicko2Rating } from './utils/glicko2';
 import { buildHandoffUrl, buildRequestUrl, consumeHandoff, hasLocalAccountData, isHandoffRequest,
@@ -448,8 +448,8 @@ export default function App() {
   // rather than telling the reader to check their connection.
   useEffect(() => {
     const onDown = () => {
-      setFetchErrorToast(SERVER_DOWN_MESSAGE);
-      setTimeout(() => setFetchErrorToast(t => (t === SERVER_DOWN_MESSAGE ? null : t)), 8000);
+      setFetchErrorToast(serverDownMessage());
+      setTimeout(() => setFetchErrorToast(t => (isServerDownMessage(t) ? null : t)), 8000);
     };
     window.addEventListener(SERVER_DOWN_EVENT, onDown);
     return () => window.removeEventListener(SERVER_DOWN_EVENT, onDown);

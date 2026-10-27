@@ -15,8 +15,21 @@ const API_BASE = '/api';
    00:00 UTC, hence "tomorrow". Every fetcher below reports a 5xx through
    SERVER_DOWN_EVENT, so the page shows this once wherever the failure came
    from (the rated pick, a problem, the daily). */
-export const SERVER_DOWN_MESSAGE = 'The server is not answering — its database may be down for the day. Please try again tomorrow.';
 export const SERVER_DOWN_EVENT = 'cp-server-down';
+/** The message, worked out at the moment it is shown: the quota resets at
+    00:00 UTC, so it says how long that is from now and what time that is
+    on the reader's own clock. Hedged ("may", "should"), since a 5xx can
+    have another cause and then the hours would be wrong. */
+export function serverDownMessage(now: Date = new Date()): string {
+  const reset = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
+  const hours = Math.max(1, Math.ceil((reset.getTime() - now.getTime()) / 3_600_000));
+  const local = reset.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  return `The server is not answering — its database may be down for the day. It should be back in about ${hours} hour${hours === 1 ? '' : 's'} (around ${local} your time).`;
+}
+/** Marks the server-down toast apart from the others (same text as serverDownMessage). */
+export function isServerDownMessage(text: string | null): boolean {
+  return !!text && text.startsWith('The server is not answering');
+}
 export class ApiError extends Error {
   status: number;
   constructor(message: string, status: number) { super(message); this.status = status; }
