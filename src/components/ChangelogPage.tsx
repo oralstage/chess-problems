@@ -4,6 +4,18 @@ interface ChangelogPageProps {
 
 const CHANGELOG = [
   {
+    date: '2026-10-27',
+    sections: [
+      {
+        title: 'New',
+        items: [
+          'Rated play: choose the length. A dropdown next to the difficulty narrows the pool to #2, #3 or #4+ (h# and s# in the Help and Self pools). Any length is the default. Your choice is kept, and the problem you leave by changing a setting is waiting when you change it back.',
+          'Board menu: the board and the pieces are now chosen apart. Four boards — Green, Wood, Paper, and Classic, the hatched diagram of a printed book — and five piece sets: mpchess, Cburnett, Good Companion, Merida and Alpha.',
+        ],
+      },
+    ],
+  },
+  {
     date: '2026-10-26',
     sections: [
       {
