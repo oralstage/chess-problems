@@ -9,8 +9,11 @@
  *   rating     - player's current Glicko-2 rating
  *   sessionId  - session ID to exclude already-solved problems
  *   genre      - which rated pool to draw from (direct | self | help | study), default direct
- *   moves      - 2 | 3 | 4: only problems of that length (4 = four or more),
- *                the three groups the problem list has (#2, #3, #4+). Ignored
+ *   moves      - 2 | 3 | 4: only problems of that length, the three groups
+ *                the problem list has (#2, #3, #4+). 4 is four or more; 2 is
+ *                two or fewer, so the mate-in-ones — the entry rung for a
+ *                player who cannot yet solve a #2, rated 450-900 — still
+ *                reach the player who picked #2 because #3 is too hard. Ignored
  *                for studies, which have no length. Absent = any length.
  */
 
@@ -83,7 +86,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   // the usual bands open from there. The rating maths copes with the
   // mismatch (little lost, much gained). The wider bands at the end are
   // the safety net for a pool thinner than the seed suggests.
-  const LENGTH_FLOOR = moves ? 600 + (moves - 2) * 300 + 4 * 50 : -Infinity;
+  // #2 takes in the mate-in-ones, so its floor is theirs.
+  const LENGTH_FLOOR = moves ? 600 + ((moves === 2 ? 1 : moves) - 2) * 300 + 4 * 50 : -Infinity;
   const LENGTH_CEIL = moves && moves < 4 ? 600 + (moves - 2) * 300 + 32 * 50 + 75 : Infinity;
   const centre = Math.min(Math.max(rating, LENGTH_FLOOR), LENGTH_CEIL);
   const ranges = moves ? [50, 100, 150, 200, 250, 300, 400, 600, 800, 1200] : [50, 100, 150, 200, 250, 300, 400];
@@ -161,11 +165,22 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       [pool[i], pool[j]] = [pool[j], pool[i]];
     }
 
-    // Fetch problem data from main DB: one query over the candidates, by
-    // primary key, keeping one that passes the checks below. Five candidates
-    // are plenty when any length will do; with a length asked for, most of
-    // the band is the other lengths, so every row the strata gave is
-    // offered (up to three hundred rows by id).
+    // Fetch problem data from main DB, one statement per candidate, each
+    // `WHERE id = ?` -- a lookup by rowid, which reads one row. The
+    // statements go to D1 in batches (one round trip each), in the shuffled
+    // order, and the first that passes the checks below is the pick.
+    //
+    // !! Never fold these into one `WHERE id IN (...)` with the genre and
+    // length conditions beside it. That was deployed on 2026-10-27, and D1's
+    // planner chose idx_genre_moves_diff over the rowid lookup: 135k rows
+    // for a #3 request, 408k for a plain one, 6.6M rows in 39 calls, the
+    // day's quota gone and the site down until the reset. A local SQLite
+    // chose the rowid for the same statement, so the local plan proves
+    // nothing; only `id = ?` is known to read one row on D1.
+    //
+    // Five candidates are plenty when any length will do; with a length
+    // asked for, most of the band is the other lengths, so up to
+    // SIEVE_MAX of the strata's rows are tried.
     //
     // move_count >= 1: mate-in-1 is the entry rung for players who cannot yet
     // solve a #2. Only sound ones are reachable — the task/record problems that
@@ -177,30 +192,35 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     // A study's stipulation ("+", "=") has no length, so its move_count is
     // 0; the study pool was seeded only with studies that play through
     // (scripts/seed-study-ratings.ts).
-    const candidates = moves ? pool : pool.slice(0, 5);
+    const SIEVE_MAX = 120;
+    const BATCH = 40;
+    const candidates = moves ? pool.slice(0, SIEVE_MAX) : pool.slice(0, 5);
     const lengthCondition = moves == null
       ? (genre === 'study' ? [] : ['move_count >= 1'])
-      : moves === 4 ? ['move_count >= 4'] : ['move_count = ?'];
-    const conditions: string[] = [
-      `id IN (${candidates.map(c => c.problem_id).join(',')})`, 'genre = ?', ...lengthCondition,
-      ...UNFIT_EXCLUSIONS,
-    ];
-    const bindings: (string | number)[] = [genre, ...(moves != null && moves !== 4 ? [moves] : [])];
-    addFairyExclusion(conditions, bindings);
-
-    // The candidates are already shuffled; RANDOM() keeps the pick fair
-    // among those that pass, instead of the lowest id every time.
-    const row = await context.env.DB.prepare(
-      `SELECT id, fen, authors, source_name, source_year, stipulation, move_count,
+      : moves === 4 ? ['move_count >= 4'] : moves === 2 ? ['move_count >= 1', 'move_count <= 2'] : ['move_count = ?'];
+    const conditions: string[] = ['id = ?', 'genre = ?', ...lengthCondition, ...UNFIT_EXCLUSIONS];
+    const baseBindings: (string | number)[] = [genre, ...(moves === 3 ? [moves] : [])];
+    addFairyExclusion(conditions, baseBindings);
+    const sql = `SELECT id, fen, authors, source_name, source_year, stipulation, move_count,
               genre, difficulty, difficulty_score, piece_count, keywords, award, solution_text
        FROM problems
        WHERE ${conditions.join(' AND ')}
-       ORDER BY RANDOM()
-       LIMIT 1`
-    ).bind(...bindings).first<Record<string, unknown>>();
+       LIMIT 1`;
+
+    let row: Record<string, unknown> | null = null;
+    for (let i = 0; i < candidates.length && !row; i += BATCH) {
+      const chunk = candidates.slice(i, i + BATCH);
+      const results = await context.env.DB.batch<Record<string, unknown>>(
+        chunk.map(c => context.env.DB.prepare(sql).bind(c.problem_id, ...baseBindings))
+      );
+      for (const r of results) {
+        const hit = r.results[0];
+        if (hit) { row = hit; break; }
+      }
+    }
 
     if (row) {
-      const rated = candidates.find(c => c.problem_id === row.id);
+      const rated = candidates.find(c => c.problem_id === row!.id);
       // Solutions live in their own DB; the old column is the fallback.
       try {
         const sol = await context.env.SOLUTIONS_DB.prepare(

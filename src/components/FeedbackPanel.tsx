@@ -233,43 +233,47 @@ export function FeedbackPanel({
               )}
             </>
           )}
-          {ratedMoves && onChangeMoves && (
-            // A dropdown like the difficulty's, not chips: chips invite a tap,
-            // and this is a setting that, like the difficulty, is mostly left
-            // alone (the user's call).
-            <select
-              value={ratedMoves}
-              onChange={(e) => onChangeMoves(e.target.value as RatedMoves)}
-              disabled={difficultyLocked}
-              title={difficultyLocked ? 'Finish this problem (or give up) first' : undefined}
-              className="nb-input ml-auto text-xs px-2.5 py-1 focus:outline-none disabled:opacity-50"
-              aria-label="Length"
-            >
-              {RATED_MOVES.map(m => {
-                const prefix = ratedGenre === 'help' ? 'h#' : ratedGenre === 'self' ? 's#' : '#';
-                const label = m === 'any' ? 'Any length' : m === '4' ? `${prefix}4+` : `${prefix}${m}`;
-                return <option key={m} value={m}>{label}</option>;
-              })}
-            </select>
-          )}
           {ratedDifficulty && onChangeDifficulty && (
-            <select
-              value={ratedDifficulty}
-              onChange={(e) => onChangeDifficulty(e.target.value as RatedDifficulty)}
-              disabled={difficultyLocked}
-              title={difficultyLocked ? 'Finish this problem (or give up) first' : undefined}
-              className={`nb-input ${ratedMoves && onChangeMoves ? '' : 'ml-auto'} text-xs px-2.5 py-1 focus:outline-none disabled:opacity-50`}
-              aria-label="Difficulty"
-            >
-              {RATED_DIFFICULTIES.map(d => {
-                const o = RATED_DIFFICULTY_OFFSET[d];
-                return (
-                  <option key={d} value={d}>
-                    {RATED_DIFFICULTY_LABEL[d]}{o === 0 ? '' : ` (${o > 0 ? '+' : ''}${o})`}
-                  </option>
-                );
-              })}
-            </select>
+            // The two settings travel as one group, so on a phone they wrap
+            // to the next line together rather than one each side of it.
+            <span className="ml-auto flex items-center gap-2">
+              {ratedMoves && onChangeMoves && (
+                // A dropdown like the difficulty's, not chips: chips invite a
+                // tap, and this is a setting that, like the difficulty, is
+                // mostly left alone (the user's call).
+                <select
+                  value={ratedMoves}
+                  onChange={(e) => onChangeMoves(e.target.value as RatedMoves)}
+                  disabled={difficultyLocked}
+                  title={difficultyLocked ? 'Finish this problem (or give up) first' : undefined}
+                  className="nb-input text-xs px-2.5 py-1 focus:outline-none disabled:opacity-50"
+                  aria-label="Length"
+                >
+                  {RATED_MOVES.map(m => {
+                    const prefix = ratedGenre === 'help' ? 'h#' : ratedGenre === 'self' ? 's#' : '#';
+                    const label = m === 'any' ? 'Any' : m === '4' ? `${prefix}4+` : `${prefix}${m}`;
+                    return <option key={m} value={m}>{label}</option>;
+                  })}
+                </select>
+              )}
+              <select
+                value={ratedDifficulty}
+                onChange={(e) => onChangeDifficulty(e.target.value as RatedDifficulty)}
+                disabled={difficultyLocked}
+                title={difficultyLocked ? 'Finish this problem (or give up) first' : undefined}
+                className="nb-input text-xs px-2.5 py-1 focus:outline-none disabled:opacity-50"
+                aria-label="Difficulty"
+              >
+                {RATED_DIFFICULTIES.map(d => {
+                  const o = RATED_DIFFICULTY_OFFSET[d];
+                  return (
+                    <option key={d} value={d}>
+                      {RATED_DIFFICULTY_LABEL[d]}{o === 0 ? '' : ` (${o > 0 ? '+' : ''}${o})`}
+                    </option>
+                  );
+                })}
+              </select>
+            </span>
           )}
           {problemRating != null && (status === 'correct' || status === 'viewing') && (
             <span className={`text-xs text-gray-500 dark:text-gray-300 ${ratedDifficulty && onChangeDifficulty ? '' : 'ml-auto'}`}>

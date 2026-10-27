@@ -27,8 +27,10 @@ const LEGACY_RATED_PROBLEM_KEY = 'cp-rated-problem';
 export type RatedSlotGenre = 'direct' | 'self' | 'help' | 'study';
 
 /* The length a rated pool is narrowed to: any, or one of the three groups
-   the problem list uses (#2, #3, #4 and more). Per pool, like the
-   difficulty, and for the same reason. Studies have no length. */
+   the problem list uses (#2, #3, #4 and more). '2' is two moves or fewer:
+   the mate-in-ones stay in for the player who picked #2 because #3 is too
+   hard (they rate 450-900, so nobody above that sees them). Per pool, like
+   the difficulty, and for the same reason. Studies have no length. */
 export type RatedMoves = 'any' | '2' | '3' | '4';
 export const RATED_MOVES: RatedMoves[] = ['any', '2', '3', '4'];
 function movesKey(genre: RatedSlotGenre): string {
