@@ -80,9 +80,13 @@ export interface ChessProblem {
 
 export type ProblemStatus = 'solved' | 'skipped' | 'in-progress' | 'failed';
 
-/** The board's look: square colours and piece set together. Kept in
-    localStorage (cp-board-theme), so it is a setting, not a mode. */
-export type BoardTheme = 'green' | 'wood' | 'paper';
+/** The board's square colours. Kept in localStorage (cp-board-theme), so
+    it is a setting, not a mode. 'classic' is the printed diagram: white
+    squares, the dark ones hatched, as a thermal printer would put it out. */
+export type BoardTheme = 'green' | 'wood' | 'paper' | 'classic';
+
+/** The piece set, chosen apart from the squares (cp-piece-set). */
+export type PieceSet = 'mpchess' | 'cburnett' | 'companion' | 'merida' | 'alpha';
 
 export interface ProblemProgress {
   [problemId: string]: ProblemStatus;

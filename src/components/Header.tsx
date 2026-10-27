@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { DotIcon, isPixel } from './DotIcon';
-import type { AppView, Genre, BoardTheme } from '../types';
-import { BOARD_THEMES, PAGE_THEMES } from '../utils/boardTheme';
+import type { AppView, Genre, BoardTheme, PieceSet } from '../types';
+import { BOARD_THEMES, BOARD_PRESETS, PIECE_SETS, PAGE_THEMES } from '../utils/boardTheme';
 import type { PageTheme } from '../utils/boardTheme';
 
 interface HeaderProps {
@@ -18,27 +18,53 @@ interface HeaderProps {
   reviewMode?: boolean;
   boardTheme?: BoardTheme;
   onSetBoardTheme?: (theme: BoardTheme) => void;
+  pieceSet?: PieceSet;
+  onSetPieceSet?: (set: PieceSet) => void;
+  /** A preset: the board and its piece set together. */
+  onSetPreset?: (theme: BoardTheme) => void;
   pageTheme?: PageTheme;
   onSetPageTheme?: (theme: PageTheme) => void;
   hasMenuBadge?: boolean;
 }
 
-function Swatch({ light, dark }: { light: string; dark: string }) {
+/* Hatched dark squares, for the classic board's swatch: the same lines as
+   HATCH_IMAGE, drawn with a gradient so the swatch's 0.8rem cell gets two
+   or three of them. */
+const HATCH_SWATCH = 'repeating-linear-gradient(135deg, #000 0 1px, #fff 1px 4px)';
+
+function Swatch({ light, dark, hatched }: { light: string; dark: string; hatched?: boolean }) {
+  const darkStyle = hatched ? { background: HATCH_SWATCH } : { backgroundColor: dark };
   return (
     <span className="nb-swatch" aria-hidden="true">
-      <i style={{ backgroundColor: dark }} />
+      <i style={darkStyle} />
       <i style={{ backgroundColor: light }} />
       <i style={{ backgroundColor: light }} />
-      <i style={{ backgroundColor: dark }} />
+      <i style={darkStyle} />
     </span>
   );
 }
 
-/* Board menu: three looks, each a pair of square colours and a piece set,
-   kept in localStorage. It replaced the print/e-paper menu (black, red,
-   yellow, hatched), whose modes hid the rating and the buttons around the
-   board — a solver took that for a bug, and the modes had no users left. */
-function BoardMenu({ boardTheme, onSetBoardTheme, pageTheme, onSetPageTheme }: { boardTheme: BoardTheme; onSetBoardTheme: (theme: BoardTheme) => void; pageTheme: PageTheme; onSetPageTheme?: (theme: PageTheme) => void }) {
+/* The knight of each set, as the menu's sample of it. */
+function PieceSample({ set }: { set: PieceSet }) {
+  return <img src={`/pieces/${set}/wN.svg`} alt="" aria-hidden="true" draggable={false} className="w-6 h-6 shrink-0" style={{ maxWidth: 'none' }} />;
+}
+
+const SECTION_CLASS = 'mt-1 border-t-2 border-[var(--hairline)] pt-2 px-3.5 pb-1 text-xs tracking-wider text-[var(--muted)]';
+function menuRowClass(active: boolean): string {
+  return `w-full text-left px-3.5 py-2 text-base font-bold transition-colors flex items-center gap-2.5 hover:bg-[var(--surface-2)] ${active ? 'text-[var(--ink)] font-extrabold' : 'text-[var(--muted)]'}`;
+}
+function Tick({ on }: { on: boolean }) {
+  return <span className="w-3.5 shrink-0 text-[var(--ink)] text-sm font-extrabold">{on ? '✓' : ''}</span>;
+}
+
+/* Board menu, kept in localStorage: three presets (a board with its piece
+   set, as the menu first offered them), then the board and the pieces each
+   on their own, then the page. A preset is ticked while the board and the
+   pieces are still its pair. It replaced the print/e-paper menu (black,
+   red, yellow, hatched), whose modes hid the rating and the buttons around
+   the board — a solver took that for a bug, and the modes had no users
+   left; the hatched board is back as the Classic board. */
+function BoardMenu({ boardTheme, onSetBoardTheme, pieceSet, onSetPieceSet, onSetPreset, pageTheme, onSetPageTheme }: { boardTheme: BoardTheme; onSetBoardTheme: (theme: BoardTheme) => void; pieceSet: PieceSet; onSetPieceSet?: (set: PieceSet) => void; onSetPreset?: (theme: BoardTheme) => void; pageTheme: PageTheme; onSetPageTheme?: (theme: PageTheme) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -63,38 +89,64 @@ function BoardMenu({ boardTheme, onSetBoardTheme, pageTheme, onSetPageTheme }: {
         {/* The board in the colours it is currently set to: the control is
             also the readout of its own state. */}
         <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" aria-hidden="true">
+          {current.hatched && (
+            <defs>
+              <pattern id="board-menu-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="3" height="3" fill="#fff" />
+                <rect width="1" height="3" fill="#000" />
+              </pattern>
+            </defs>
+          )}
           <rect x="2" y="2" width="20" height="20" rx="3" fill={current.light} stroke="var(--ink)" strokeWidth={2.5} />
-          <rect x="3.5" y="3.5" width="8.5" height="8.5" fill={current.dark} />
-          <rect x="12" y="12" width="8.5" height="8.5" fill={current.dark} />
+          <rect x="3.5" y="3.5" width="8.5" height="8.5" fill={current.hatched ? 'url(#board-menu-hatch)' : current.dark} />
+          <rect x="12" y="12" width="8.5" height="8.5" fill={current.hatched ? 'url(#board-menu-hatch)' : current.dark} />
         </svg>
       </button>
       {open && (
-        <div className="nb-plate absolute right-0 top-full mt-2 z-50 py-1.5 min-w-[200px] overflow-hidden">
+        <div className="nb-plate absolute right-0 top-full mt-2 z-50 py-1.5 min-w-[220px] max-h-[80vh] overflow-y-auto">
+          {onSetPreset && (
+            <>
+              <div className="pt-1 px-3.5 pb-1 text-xs tracking-wider text-[var(--muted)]">THEME</div>
+              {BOARD_PRESETS.map(opt => {
+                const colours = BOARD_THEMES.find(t => t.value === opt.value) ?? BOARD_THEMES[0];
+                const on = boardTheme === opt.value && pieceSet === opt.pieces;
+                return (
+                  <button key={opt.value} onClick={() => { onSetPreset(opt.value); setOpen(false); }} className={menuRowClass(on)}>
+                    <Tick on={on} />
+                    <Swatch light={colours.light} dark={colours.dark} hatched={colours.hatched} />
+                    <PieceSample set={opt.pieces} />
+                    <span className="min-w-0">{opt.label}</span>
+                  </button>
+                );
+              })}
+            </>
+          )}
+          <div className={onSetPreset ? SECTION_CLASS : 'pt-1 px-3.5 pb-1 text-xs tracking-wider text-[var(--muted)]'}>BOARD</div>
           {BOARD_THEMES.map(opt => (
-            <button
-              key={opt.value}
-              onClick={() => { onSetBoardTheme(opt.value); setOpen(false); }}
-              className={`w-full text-left px-3.5 py-2.5 text-base font-bold transition-colors flex items-center gap-2.5 hover:bg-[var(--surface-2)] ${
-                boardTheme === opt.value ? 'text-[var(--ink)] font-extrabold' : 'text-[var(--muted)]'
-              }`}
-            >
-              <span className="w-3.5 shrink-0 text-[var(--ink)] text-sm font-extrabold">{boardTheme === opt.value ? '✓' : ''}</span>
-              <Swatch light={opt.light} dark={opt.dark} />
+            <button key={opt.value} onClick={() => { onSetBoardTheme(opt.value); setOpen(false); }} className={menuRowClass(boardTheme === opt.value)}>
+              <Tick on={boardTheme === opt.value} />
+              <Swatch light={opt.light} dark={opt.dark} hatched={opt.hatched} />
               <span className="min-w-0">{opt.label}</span>
             </button>
           ))}
+          {onSetPieceSet && (
+            <>
+              <div className={SECTION_CLASS}>PIECES</div>
+              {PIECE_SETS.map(opt => (
+                <button key={opt.value} onClick={() => { onSetPieceSet(opt.value); setOpen(false); }} className={menuRowClass(pieceSet === opt.value)}>
+                  <Tick on={pieceSet === opt.value} />
+                  <PieceSample set={opt.value} />
+                  <span className="min-w-0">{opt.label}</span>
+                </button>
+              ))}
+            </>
+          )}
           {onSetPageTheme && (
             <>
-              <div className="mt-1 border-t-2 border-[var(--hairline)] pt-2 px-3.5 pb-1 text-xs tracking-wider text-[var(--muted)]">PAGE</div>
+              <div className={SECTION_CLASS}>PAGE</div>
               {PAGE_THEMES.map(opt => (
-                <button
-                  key={opt.value}
-                  onClick={() => { onSetPageTheme(opt.value); setOpen(false); }}
-                  className={`w-full text-left px-3.5 py-2.5 text-base font-bold transition-colors flex items-center gap-2.5 hover:bg-[var(--surface-2)] ${
-                    pageTheme === opt.value ? 'text-[var(--ink)] font-extrabold' : 'text-[var(--muted)]'
-                  }`}
-                >
-                  <span className="w-3.5 shrink-0 text-[var(--ink)] text-sm font-extrabold">{pageTheme === opt.value ? '✓' : ''}</span>
+                <button key={opt.value} onClick={() => { onSetPageTheme(opt.value); setOpen(false); }} className={menuRowClass(pageTheme === opt.value)}>
+                  <Tick on={pageTheme === opt.value} />
                   <Swatch light={opt.light} dark={opt.dark} />
                   <span className="min-w-0">{opt.label}</span>
                 </button>
@@ -120,7 +172,7 @@ const GENRE_NAMES: Record<Genre, string> = {
   retro: 'Retro',
 };
 
-export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onOpenProblemList, onOpenFilters, activeFilterCount, onShowSiteStats: _onShowSiteStats, ratedMode, reviewMode, boardTheme, onSetBoardTheme, pageTheme, onSetPageTheme, hasMenuBadge }: HeaderProps) {
+export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onOpenProblemList, onOpenFilters, activeFilterCount, onShowSiteStats: _onShowSiteStats, ratedMode, reviewMode, boardTheme, onSetBoardTheme, pieceSet, onSetPieceSet, onSetPreset, pageTheme, onSetPageTheme, hasMenuBadge }: HeaderProps) {
   if (view === 'mode-select') {
     return (
       <header className="flex items-center justify-end gap-2 py-3 px-4">
@@ -205,7 +257,7 @@ export function Header({ view, currentGenre, onBack, onShowHelp, onOpenMenu, onO
             )}
           </button>
         )}
-        {onSetBoardTheme && <BoardMenu boardTheme={boardTheme ?? 'green'} onSetBoardTheme={onSetBoardTheme} pageTheme={pageTheme ?? 'dark'} onSetPageTheme={onSetPageTheme} />}
+        {onSetBoardTheme && <BoardMenu boardTheme={boardTheme ?? 'green'} onSetBoardTheme={onSetBoardTheme} pieceSet={pieceSet ?? 'mpchess'} onSetPieceSet={onSetPieceSet} onSetPreset={onSetPreset} pageTheme={pageTheme ?? 'dark'} onSetPageTheme={onSetPageTheme} />}
         {/* Hamburger menu button */}
         {onOpenMenu && (
           <button

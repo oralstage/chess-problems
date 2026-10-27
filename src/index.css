@@ -736,6 +736,29 @@ textarea.nb-input { border-radius: var(--radius-nb); }
   color: #000 !important;
 }
 
+/* The classic look: the printed diagram, as a thermal printer puts it out.
+   Both squares white, the dark ones hatched with 1px diagonals (the image
+   is the same literal as HATCH_IMAGE in src/utils/boardTheme.ts, which the
+   still boards and the menu swatch use). The square's colour is the inline
+   background-color the board sets, so the highlights (last move, correct /
+   wrong, hint) still paint under the hatching. */
+.board-theme-classic { --board-l: #ffffff; --board-d: #ffffff; box-shadow: 0 0 0 1px #000; }
+.board-theme-classic [data-square-color="black"] {
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-2,2 l4,-4 M0,10 l10,-10 M8,12 l4,-4' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 10px 10px;
+}
+/* Pieces need a white halo to stay readable on top of the hatching. */
+.board-theme-classic [data-piece] > svg,
+.board-theme-classic [data-piece] > img {
+  filter: drop-shadow(1px 0 0 white) drop-shadow(-1px 0 0 white) drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 white) drop-shadow(1px 1px 0 white) drop-shadow(-1px -1px 0 white) drop-shadow(1px -1px 0 white) drop-shadow(-1px 1px 0 white);
+}
+/* Coordinates: black, outlined in white where they sit on the hatching. */
+.board-theme-classic div[style*="z-index: 3"],
+.board-theme-classic div[style*="zIndex"] {
+  color: #000 !important;
+  text-shadow: 1px 0 0 white, -1px 0 0 white, 0 1px 0 white, 0 -1px 0 white;
+}
+
 /* cp-bounce: now using Web Animations API in App.tsx (CSS @keyframes didn't work on Safari) */
 
 
@@ -754,10 +777,13 @@ textarea.nb-input { border-radius: var(--radius-nb); }
    come up darker and more vivid than the sheet — the opposite message. So
    here the analysis board is paler than the sheet itself, with just enough
    blue left to say it is not the sheet. */
-.board-theme-paper.board-analysis [data-square-color="black"] {
+.board-theme-paper.board-analysis [data-square-color="black"],
+.board-theme-classic.board-analysis [data-square-color="black"] {
   background-color: #dde4ec !important;
+  background-image: none;
 }
-.board-theme-paper.board-analysis [data-square-color="white"] {
+.board-theme-paper.board-analysis [data-square-color="white"],
+.board-theme-classic.board-analysis [data-square-color="white"] {
   background-color: #f3f6f9 !important;
 }
 
