@@ -75,6 +75,9 @@ interface FeedbackPanelProps {
   /** Rated multi-solution problem underway: the pool can't be changed
    *  mid-match, or switching would be a free escape from the hard half. */
   difficultyLocked?: boolean;
+  /** Replies to the first move not met yet: Try again shows the number,
+   *  "Try Again (2)", so the solver knows another variation is there. */
+  repliesLeft?: number;
   /** Opens the report sheet. Offered only once the solve is decided:
    *  while solving, nobody can tell a broken problem from a hard one. */
   onReportIssue?: () => void;
@@ -136,8 +139,11 @@ export function FeedbackPanel({
   blackToMoveFirst = false,
   userMoveCount = moveHistory.length,
   difficultyLocked,
+  repliesLeft,
   onReportIssue,
 }: FeedbackPanelProps) {
+  const tryAgainLabel = repliesLeft ? `Try Again (${repliesLeft})` : 'Try Again';
+  const tryAgainTitle = repliesLeft ? `${repliesLeft} more ${repliesLeft === 1 ? 'defence' : 'defences'} to see` : undefined;
   return (
     <div className="fb-panel space-y-3">
       {/* Move history (only during solving — after solving, Solution section shows same info) */}
@@ -322,8 +328,9 @@ export function FeedbackPanel({
             <button
               onClick={onReset}
               className="nb-btn px-4 py-2 text-sm"
+              title={tryAgainTitle}
             >
-              Try Again
+              {tryAgainLabel}
             </button>
             {onGoHome ? (
               <>
@@ -515,8 +522,9 @@ export function FeedbackPanel({
               <button
                 onClick={onReset}
                 className="nb-btn px-3 py-1.5 text-xs"
+                title={tryAgainTitle}
               >
-                Try Again
+                {tryAgainLabel}
               </button>
             )}
             {onGoHome ? (

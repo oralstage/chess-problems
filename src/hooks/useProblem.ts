@@ -58,6 +58,10 @@ interface ProblemState {
   /** When the solver last replayed a solution they had already found
    *  (a timestamp so the UI can toast each occurrence). */
   replayNoticeAt: number | null;
+  /** Recorded replies to the solver's first move not met yet in this
+   *  problem (Try again picks among them); null until the first reply is
+   *  played, 0 when there is one reply or every one has been seen. */
+  repliesLeft: number | null;
   playback: {
     positions: PlaybackPosition[];
     mainLine: SolutionNode[];
@@ -519,13 +523,27 @@ const repliesSeen = new Map<string, Set<string>>();
 /** One of `nodes`, preferring one not yet played in this position. When every
     one has been played the round starts again, but not with the reply just
     seen (with two or more to choose from). */
+/* The positions whose every reply has been met once: from then on the
+   count of replies still to see stays at zero, even as the round starts
+   over, so a "(2)" on Try again never promises a reply already seen. */
+const roundsDone = new Set<string>();
+const seenKey = (problemId: number, fen: string) => `${problemId}|${fen.split(' ').slice(0, 2).join(' ')}`;
+const nodeName = (n: SolutionNode) => `${n.color}${n.moveUci}|${n.moveSan}`;
+/** How many of `nodes` have not been played in this position yet (0 once a full round is done). */
+function unseenCount(problemId: number, fen: string, nodes: SolutionNode[]): number {
+  const key = seenKey(problemId, fen);
+  if (nodes.length <= 1 || roundsDone.has(key)) return 0;
+  const seen = repliesSeen.get(key) ?? new Set<string>();
+  return nodes.filter(n => !seen.has(nodeName(n))).length;
+}
 function pickUnseen(problemId: number, fen: string, nodes: SolutionNode[]): SolutionNode {
   if (nodes.length === 1) return nodes[0];
-  const key = `${problemId}|${fen.split(' ').slice(0, 2).join(' ')}`;
-  const name = (n: SolutionNode) => `${n.color}${n.moveUci}|${n.moveSan}`;
+  const key = seenKey(problemId, fen);
+  const name = nodeName;
   const seen = repliesSeen.get(key) ?? new Set<string>();
   let fresh = nodes.filter(n => !seen.has(name(n)));
   if (fresh.length === 0) {
+    roundsDone.add(key);
     const last = [...seen].pop();
     fresh = nodes.filter(n => name(n) !== last);
     seen.clear();
@@ -801,6 +819,7 @@ export function useProblem(stockfish?: StockfishApi) {
     foundSolutions: [],
     currentRootIndex: null,
     replayNoticeAt: null,
+    repliesLeft: null,
     playback: null,
     activeTree: [],
   });
@@ -954,6 +973,7 @@ export function useProblem(stockfish?: StockfishApi) {
       foundSolutions: [],
       currentRootIndex: null,
       replayNoticeAt: null,
+      repliesLeft: null,
       playback: null,
       activeTree: problem.solutionTree,
     });
@@ -1022,6 +1042,7 @@ export function useProblem(stockfish?: StockfishApi) {
         foundSolutions: [],
         currentRootIndex: null,
         replayNoticeAt: null,
+        repliesLeft: null,
         playback: null,
         activeTree: twinTree,
       };
@@ -1553,6 +1574,9 @@ export function useProblem(stockfish?: StockfishApi) {
           // Any of the recorded defences, not always the first, and one not
           // met yet in this position: Try again shows the next variation.
           const defenseNode = pickUnseen(problem.id, newFen, defensesToPlay);
+          // After the solver's first move, count the replies still to see:
+          // Try again shows it on the button, the solve toast says it once.
+          const leftPatch = newHistory.length === 1 ? { repliesLeft: unseenCount(problem.id, newFen, defensesToPlay) } : {};
           const defenseChess = new Chess(newFen);
           let defMove: ReturnType<Chess['move']> | null = null;
           if (defenseNode.moveUci === 'any') {
@@ -1586,7 +1610,7 @@ export function useProblem(stockfish?: StockfishApi) {
               setState(prev => ({
                 ...prev, fen: afterDefenseFen,
                 currentNodes: [], feedback: '', lastMove: defLastMove,
-                waitingForAutoPlay: true,
+                waitingForAutoPlay: true, ...leftPatch,
               }));
               solveHoldRef.current = true;
               autoPlayTimerRef.current = setTimeout(() => {
@@ -1601,7 +1625,7 @@ export function useProblem(stockfish?: StockfishApi) {
                 ...prev, fen: afterDefenseFen, moveHistory: [...newHistory, defMove.san],
                 currentNodes: defenseNode.children, feedback: '', lastMove: defLastMove,
                 feedbackSquare: null, feedbackType: null, waitingForAutoPlay: false,
-                movesRemaining: movesRemaining - 1,
+                movesRemaining: movesRemaining - 1, ...leftPatch,
               }));
             }
           } else {
@@ -2197,6 +2221,7 @@ export function useProblem(stockfish?: StockfishApi) {
     totalSolutions: state.totalSolutions,
     foundSolutionCount: state.foundSolutions.length,
     replayNoticeAt: state.replayNoticeAt,
+    repliesLeft: state.repliesLeft,
     /** Duplex helpmate: how many solutions start with each side. Non-null
      *  only when the tree really holds a White-to-play line, so the label
      *  never promises what the board cannot do. */

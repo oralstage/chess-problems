@@ -824,6 +824,9 @@ export default function App() {
      matter-of-fact "Solved!" so the praise keeps meaning something. */
   const prevStatusRef = useRef(problem.status);
   const lastPraiseRef = useRef<string | null>(null);
+  // Problems whose solve toast has said how many other defences there are:
+  // once per problem, not on every Try again.
+  const repliesToldRef = useRef<Set<number>>(new Set());
   useEffect(() => {
     const was = prevStatusRef.current;
     prevStatusRef.current = problem.status;
@@ -844,16 +847,24 @@ export default function App() {
        buttons. Only once the problem is solved -- before, it would tell the
        solver a shorter mate exists. */
     const shortmate = p.keywords?.includes('Shortmate') || SHORTMATE_IDS.has(p.id);
+    // Other recorded defences to the key (direct and self, where Black
+    // replies by itself): said once, the first time the problem is solved;
+    // the Try again button carries the count after that.
+    const left = (p.genre === 'direct' || p.genre === 'self') && !repliesToldRef.current.has(p.id) ? (problem.repliesLeft ?? 0) : 0;
+    if (left > 0) repliesToldRef.current.add(p.id);
+    const repliesNote = left > 0
+      ? `Black has ${left} more ${left === 1 ? 'defence' : 'defences'} — try again to see ${left === 1 ? 'it' : 'them'}.`
+      : undefined;
     const sub = total > 1 ? `All ${total} solutions found!`
       : shortmate ? 'A flawed problem: it mates in fewer moves'
-        : spotlightNote;
+        : repliesNote ?? spotlightNote;
     setStipulationToast({
       label,
       sub,
       subSmall: total <= 1 && !!sub,
       stipulation: p.stipulation, genre: p.genre, tone: 'good',
     });
-    setTimeout(() => setStipulationToast(null), total > 1 || shortmate ? 3500 : 2500);
+    setTimeout(() => setStipulationToast(null), total > 1 || shortmate || repliesNote ? 3500 : 2500);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [problem.status]);
 
@@ -3910,6 +3921,7 @@ export default function App() {
                 userMoveCount={userMoveCount}
                 difficultyLocked={isRatedMode && problem.totalSolutions > 1 && problem.status === 'solving'
                   && (problem.moveHistory.length > 0 || problem.foundSolutionCount > 0)}
+                repliesLeft={(problem.problem.genre === 'direct' || problem.problem.genre === 'self') ? problem.repliesLeft ?? undefined : undefined}
                 onReportIssue={openReportSheet}
               />}
 
