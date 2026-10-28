@@ -10,6 +10,7 @@ const CHANGELOG = [
         title: 'New',
         items: [
           'After the solve, a message tells you how many of Black\'s recorded defences you have not met yet. The Try Again button after the solve plays one you have not seen, and shows how many are left.',
+          'Ask before the first move and Give up — a checkbox under the buttons on the problem page, for anyone who thinks on the analysis board and now and then plays a move on the real board without noticing, or presses Give Up reaching for Analysis board beside it. With it on, Give Up asks first, so a slip of the finger does not show you the solution. In rated play your first move is held and asked about too, while your rating is still at stake. Off unless you tick it, and your choice is kept.',
         ],
       },
     ],
