@@ -443,6 +443,14 @@ export function Board({ fen, onPieceDrop, lastMove, disabled, orientation = 'whi
       style={{ touchAction: pen ? 'none' : 'manipulation', ['--sq' as string]: `${boardWidth / 8}px` } as React.CSSProperties}
     >
       <Chessboard
+        // Mounted afresh when free movement starts or ends. The library
+        // works out whether a piece can be dragged inside each piece's drag
+        // hook, and redoes that only when the piece, its square or the
+        // position changes -- not when isDraggablePiece does. Entering the
+        // analysis board on an untouched position left the other colour's
+        // men undraggable until some drag refreshed them (Andrii's report,
+        // 2026-10-28); clicking to move was never affected.
+        key={freeMove ? 'free' : 'play'}
         position={fen}
         onPieceDrop={handlePieceDrop}
         onSquareClick={handleSquareClick}
