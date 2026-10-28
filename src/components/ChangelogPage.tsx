@@ -9,7 +9,7 @@ const CHANGELOG = [
       {
         title: 'New',
         items: [
-          'Try Again shows how many of Black\'s recorded defences you have not met yet \u2014 "Try Again (2)" \u2014 and the solve message says so the first time. Each Try Again brings a defence you have not played, until you have seen them all. Direct mates and selfmates.',
+          'After the solve, a message tells you how many of Black\'s recorded defences you have not met yet. The Try Again button after the solve plays one you have not seen, and shows how many are left.',
         ],
       },
     ],
