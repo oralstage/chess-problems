@@ -20,7 +20,7 @@ interface FeedbackPanelProps {
   onAnalyze?: () => void;
   /** Opens the free-movement analysis board (solving state only). */
   onAnalysisBoard?: () => void;
-  /** The "ask before the first move and Give Up" setting. Undefined hides the checkbox. */
+  /** The "ask before Give Up" setting (in rated play, before the first move too). Undefined hides the checkbox. */
   askBefore?: boolean;
   onChangeAskBefore?: (on: boolean) => void;
   analyzing?: boolean;
@@ -488,7 +488,10 @@ export function FeedbackPanel({
       )}
       {status === 'solving' && askBefore !== undefined && onChangeAskBefore && !solutionLoading && !hideGiveUp && (
         // Right under the buttons it guards. A checkbox, in the ordinary
-        // weight: a setting to be read, not a footnote.
+        // weight: a setting to be read, not a footnote. In rated play the
+        // first move is asked about too, but only while the rating is at
+        // stake -- "(while it counts)" is there so that nobody who slipped
+        // and was not asked thinks the setting is broken.
         <label className="fb-confirm-row flex items-center gap-2 text-sm text-[var(--ink)] cursor-pointer select-none">
           <input
             type="checkbox"
@@ -496,7 +499,7 @@ export function FeedbackPanel({
             onChange={(e) => onChangeAskBefore(e.target.checked)}
             className="w-4 h-4 accent-[var(--ink)]"
           />
-          Ask before the first move and Give up
+          {ratedDifficulty && onChangeDifficulty ? 'Ask before the first move (while it counts) and Give up' : 'Ask before Give up'}
         </label>
       )}
 

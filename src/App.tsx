@@ -2847,13 +2847,15 @@ export default function App() {
     // promotion dialog. Only attach promotion data when the source is a pawn;
     // ordinary pieces moving to the first/eighth rank are normal moves.
     const promoPiece = getPromotionForMove(problem.fen, source, target, piece);
-    // With the setting on, the first move is held back and asked about, in
-    // every mode (the user's call): the slip it guards against is playing on
-    // the real board without noticing, which costs a rating in rated play and
-    // the clean solve anywhere. Whenever the line is empty, like the analysis
-    // board. Only a legal move is worth asking about; anything else goes
-    // through and is refused as usual.
-    if (askBefore && problem.status === 'solving' && !problem.waitingForAutoPlay && userMoveCount === 0) {
+    // Rated play, with the setting on: the first move is held back and asked
+    // about, while the rating is still at stake (no mistake, no hint). After
+    // a slip there is nothing left to guard, so no question -- the checkbox
+    // says "while it counts". Not in the other modes: a wrong move costs
+    // nothing there, only Give Up does (the user's call). Only a legal move
+    // is worth asking about; anything else goes through and is refused as
+    // usual.
+    if (isRatedMode && askBefore && problem.status === 'solving' && !problem.waitingForAutoPlay
+      && userMoveCount === 0 && problem.wrongMoveCount === 0 && !hintUsedRef.current) {
       const san = (() => {
         try {
           const c = new Chess(problem.fen);
@@ -2866,7 +2868,7 @@ export default function App() {
       }
     }
     return problem.tryMove(source, target, promoPiece);
-  }, [problem, askBefore, userMoveCount]);
+  }, [problem, isRatedMode, askBefore, userMoveCount]);
 
   const handleSelectProblem = useCallback((selected: ChessProblem) => {
     if (!currentGenre) return;
@@ -4186,7 +4188,7 @@ export default function App() {
           that has been played at here — the automatic trip never touches one of
           those, so this is someone who pressed the notice — and what comes over
           replaces what is here, which is not something to do quietly. */}
-      {/* With "ask before" on, the first move waits here. Yes
+      {/* Rated play, with "ask before" on: the first move waits here. Yes
           plays it; No withdraws it (so does the backdrop), and the solver
           goes to the analysis board themselves if that is where they meant
           to be. Just the question: no word about the rating or the real
