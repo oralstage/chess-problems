@@ -470,6 +470,12 @@ function EmbedProblem({ variant }: { variant: EmbedVariant }) {
   /* What the board is saying: Solved!, or how many of several solutions are
      found. Nothing for a solve that was given up -- the replay controls are
      already standing there. It goes on the way-out line when there is one. */
+  // The recorded defences not met yet (direct and self, where Black replies
+  // by itself) go on the Try again button alone, "Try again (2)": the one
+  // line the verdict has is too short for a sentence in a narrow frame
+  // ("Solved! · 2 more defences" was cut off at 280px and pushed the site
+  // link onto a second line).
+  const repliesLeft = p && (p.genre === 'direct' || p.genre === 'self') ? (problem.repliesLeft ?? 0) : 0;
   const verdict = problem.status === 'correct' ? 'Solved!'
     : problem.status === 'viewing' ? ''
     : problem.totalSolutions > 1
@@ -600,7 +606,9 @@ function EmbedProblem({ variant }: { variant: EmbedVariant }) {
             <span className="emb-count">0/0</span>
             <button className="nb-btn emb-nav" tabIndex={-1}>▶</button>
             <button className="nb-btn emb-nav emb-nav-edge" tabIndex={-1}>▶|</button>
-            <button className="nb-btn emb-btn" tabIndex={-1}>Try again</button>
+            {/* The widest form the button takes, so a count arriving after
+                the solve never widens the row. */}
+            <button className="nb-btn emb-btn" tabIndex={-1}>Try again (9)</button>
             {/* The verdict sits at the far end of the row, so on a narrow frame
                 it is pushed onto a second line -- and that line costs the gap
                 above it whether anything is written on it or not. Empty here
@@ -642,7 +650,9 @@ function EmbedProblem({ variant }: { variant: EmbedVariant }) {
                   <button className="nb-btn emb-nav emb-nav-edge" onClick={problem.playbackLast} aria-label="Last move">▶|</button>
                 </>
               )}
-              <button className="nb-btn nb-btn-key emb-btn" onClick={problem.resetProblem}>Try again</button>
+              <button className="nb-btn nb-btn-key emb-btn" onClick={problem.resetProblem} title={repliesLeft > 0 ? `${repliesLeft} more ${repliesLeft === 1 ? 'defence' : 'defences'} to see` : undefined}>
+                {repliesLeft > 0 ? `Try again (${repliesLeft})` : 'Try again'}
+              </button>
             </>
           )}
 
