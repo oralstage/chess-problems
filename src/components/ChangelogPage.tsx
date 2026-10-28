@@ -4,6 +4,17 @@ interface ChangelogPageProps {
 
 const CHANGELOG = [
   {
+    date: '2026-10-28',
+    sections: [
+      {
+        title: 'New',
+        items: [
+          'Try Again shows how many of Black\'s recorded defences you have not met yet \u2014 "Try Again (2)" \u2014 and the solve message says so the first time. Each Try Again brings a defence you have not played, until you have seen them all. Direct mates and selfmates.',
+        ],
+      },
+    ],
+  },
+  {
     date: '2026-10-27',
     sections: [
       {
