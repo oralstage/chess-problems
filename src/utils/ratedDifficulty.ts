@@ -136,3 +136,17 @@ export function clearRatedProblems(genre: RatedSlotGenre): void {
 export function clearAllRatedProblems(): void {
   for (const g of RATED_SLOT_GENRES) clearRatedProblems(g);
 }
+
+/* Ask before the two moves that settle a rated problem — the first move on the
+   board and Give Up. For the solver who thinks on the analysis board and now
+   and then plays a move on the real board without noticing, or presses Give
+   Up reaching for Analysis board beside it. Off by default: everyone else
+   keeps the board as it is. One setting for every pool, since the slip is
+   not about the genre. */
+const RATED_CONFIRM_KEY = 'cp-rated-confirm';
+export function loadRatedConfirm(): boolean {
+  try { return localStorage.getItem(RATED_CONFIRM_KEY) === '1'; } catch { return false; }
+}
+export function saveRatedConfirm(on: boolean): void {
+  try { localStorage.setItem(RATED_CONFIRM_KEY, on ? '1' : '0'); } catch { /* no localStorage */ }
+}

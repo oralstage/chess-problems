@@ -81,6 +81,8 @@ import {
   loadRatedDifficulty,
   saveRatedDifficulty as saveRatedDifficultyPref,
   loadRatedMoves,
+  loadRatedConfirm,
+  saveRatedConfirm,
   saveRatedMoves,
   loadRatedProblem as loadRatedProblemSlot,
   saveRatedProblem as saveRatedProblemSlot,
@@ -432,6 +434,13 @@ export default function App() {
   const [ratedMoves, setRatedMovesState] = useState<RatedMoves>(() => loadRatedMoves(ratedGenre));
   const ratedMovesRef = useRef(ratedMoves);
   ratedMovesRef.current = ratedMoves;
+  // Ask before the first move and before Give Up, in rated play, for whoever
+  // switched it on (cp-rated-confirm). The move or the Give Up waits in one
+  // of these until answered.
+  const [ratedConfirm, setRatedConfirmState] = useState<boolean>(() => loadRatedConfirm());
+  const setRatedConfirm = useCallback((on: boolean) => { setRatedConfirmState(on); saveRatedConfirm(on); }, []);
+  const [pendingFirstMove, setPendingFirstMove] = useState<{ source: string; target: string; promoPiece?: string; san: string } | null>(null);
+  const [pendingGiveUp, setPendingGiveUp] = useState(false);
 
   // Review Mode (spaced repetition)
   // cp-rated-ids: problem IDs played in Rated Mode (source of truth for review queue)
@@ -1676,6 +1685,8 @@ export default function App() {
     setEnginePlay(null);
     setAnalysisFen(null);
     setTbVerdict(null);
+    setPendingFirstMove(null);
+    setPendingGiveUp(false);
   }, [problem.problem?.id]);
 
   // A study's recorded solution ends where its composer stopped writing --
@@ -2837,8 +2848,25 @@ export default function App() {
     // promotion dialog. Only attach promotion data when the source is a pawn;
     // ordinary pieces moving to the first/eighth rank are normal moves.
     const promoPiece = getPromotionForMove(problem.fen, source, target, piece);
+    // Rated play, with the setting on: the first move is held back and asked
+    // about, while the rating is still at stake (nothing played yet, no
+    // mistake, no hint). Only a legal move is worth asking about; anything
+    // else goes through and is refused as usual.
+    if (isRatedMode && ratedConfirm && problem.status === 'solving' && !problem.waitingForAutoPlay
+      && problem.moveHistory.length === 0 && problem.wrongMoveCount === 0 && !hintUsedRef.current) {
+      const san = (() => {
+        try {
+          const c = new Chess(problem.fen);
+          return c.move({ from: source, to: target, promotion: promoPiece as 'q' | 'r' | 'b' | 'n' | undefined })?.san ?? null;
+        } catch { return null; }
+      })();
+      if (san) {
+        setPendingFirstMove({ source, target, promoPiece, san });
+        return false;
+      }
+    }
     return problem.tryMove(source, target, promoPiece);
-  }, [problem]);
+  }, [problem, isRatedMode, ratedConfirm]);
 
   const handleSelectProblem = useCallback((selected: ChessProblem) => {
     if (!currentGenre) return;
@@ -3869,7 +3897,7 @@ export default function App() {
                 solutionLoading={!problem.problem?.solutionText && (problem.problem?.solutionTree?.length ?? 0) === 0}
                 hideTryAgain={!!problem.problem?._noSolution}
                 onReset={() => { problem.resetProblem(); setLastRatingDelta(null); analysisActiveRef.current = false; setAnalysisActive(false); setAnalysisResult(null); setAnalysisArrow(null); setAnalyzing(false); }}
-                onShowSolution={handleGiveUp}
+                onShowSolution={isRatedMode && ratedConfirm ? () => setPendingGiveUp(true) : handleGiveUp}
                 onNextProblem={doneNext}
                 onBackToRated={doneBackToRated}
                 onRandomProblem={doneRandom}
@@ -3888,6 +3916,8 @@ export default function App() {
                   analysisStartFenRef.current = problem.fen;
                   setAnalysisFen(problem.fen);
                 } : undefined}
+                ratedConfirm={isRatedMode ? ratedConfirm : undefined}
+                onChangeRatedConfirm={isRatedMode ? setRatedConfirm : undefined}
                 onShowHint={() => { hintUsedRef.current = true; problem.showHint(); }}
                 onHideHint={problem.hideHint}
                 onAnalyze={tbSpeaks ? undefined : handleAnalyze}
@@ -4156,6 +4186,75 @@ export default function App() {
           that has been played at here — the automatic trip never touches one of
           those, so this is someone who pressed the notice — and what comes over
           replaces what is here, which is not something to do quietly. */}
+      {/* Rated play, with "ask before" on: the first move waits here. Playing
+          it is what would have happened; the other way out is the analysis
+          board, which is where the solver meant to be. The move is not put on
+          the analysis board -- it is withdrawn, and the thinking starts from
+          the diagram. The backdrop withdraws it too. */}
+      {pendingFirstMove && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[var(--ink)]/45" onClick={() => setPendingFirstMove(null)}>
+          <div className="nb-card nb-shadow-nudge w-full max-w-sm px-6 py-5" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-xl font-extrabold tracking-tight text-[var(--ink)] mb-2">
+              Play {pendingFirstMove.san}?
+            </h2>
+            <p className="text-sm font-medium text-[var(--muted)] leading-snug mb-5">
+              This is the real board. The first move counts for your rating.
+            </p>
+            <div className="flex gap-2 flex-wrap">
+              <button
+                onClick={() => {
+                  const m = pendingFirstMove;
+                  setPendingFirstMove(null);
+                  problem.tryMove(m.source, m.target, m.promoPiece);
+                }}
+                className="nb-btn nb-btn-key px-4 py-2 text-sm"
+              >
+                Play it
+              </button>
+              <button
+                onClick={() => {
+                  setPendingFirstMove(null);
+                  analysisStartFenRef.current = problem.fen;
+                  setAnalysisFen(problem.fen);
+                }}
+                className="nb-btn px-4 py-2 text-sm"
+              >
+                Analysis board first
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {pendingGiveUp && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[var(--ink)]/45" onClick={() => setPendingGiveUp(false)}>
+          <div className="nb-card nb-shadow-nudge w-full max-w-sm px-6 py-5" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-xl font-extrabold tracking-tight text-[var(--ink)] mb-2">
+              Give up?
+            </h2>
+            <p className="text-sm font-medium text-[var(--muted)] leading-snug mb-5">
+              {problem.wrongMoveCount === 0 && !hintUsedRef.current
+                ? 'It counts as a loss, and the solution is shown.'
+                : 'The solution is shown.'}
+            </p>
+            <div className="flex gap-2 flex-wrap">
+              <button
+                onClick={() => { setPendingGiveUp(false); handleGiveUp(); }}
+                className="nb-btn px-4 py-2 text-sm"
+              >
+                Give up
+              </button>
+              <button
+                onClick={() => setPendingGiveUp(false)}
+                className="nb-btn nb-btn-key px-4 py-2 text-sm"
+              >
+                Keep solving
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {pendingHandoff && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[var(--ink)]/45">
           <div className="nb-card nb-shadow-nudge w-full max-w-md px-6 py-5">
