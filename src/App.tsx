@@ -438,7 +438,7 @@ export default function App() {
   // one of these until answered.
   const [askBefore, setAskBeforeState] = useState<boolean>(() => loadAskBefore());
   const setAskBefore = useCallback((on: boolean) => { setAskBeforeState(on); saveAskBefore(on); }, []);
-  const [pendingFirstMove, setPendingFirstMove] = useState<{ source: string; target: string; promoPiece?: string; san: string } | null>(null);
+  const [pendingFirstMove, setPendingFirstMove] = useState<{ source: string; target: string; promoPiece?: string; san: string; fen: string } | null>(null);
   const [pendingGiveUp, setPendingGiveUp] = useState(false);
 
   // Review Mode (spaced repetition)
@@ -2856,14 +2856,17 @@ export default function App() {
     // usual.
     if (isRatedMode && askBefore && problem.status === 'solving' && !problem.waitingForAutoPlay
       && userMoveCount === 0 && problem.wrongMoveCount === 0 && !hintUsedRef.current) {
-      const san = (() => {
+      const played = (() => {
         try {
           const c = new Chess(problem.fen);
-          return c.move({ from: source, to: target, promotion: promoPiece as 'q' | 'r' | 'b' | 'n' | undefined })?.san ?? null;
+          const m = c.move({ from: source, to: target, promotion: promoPiece as 'q' | 'r' | 'b' | 'n' | undefined });
+          return m ? { san: m.san, fen: c.fen() } : null;
         } catch { return null; }
       })();
-      if (san) {
-        setPendingFirstMove({ source, target, promoPiece, san });
+      if (played) {
+        // The board shows the move while the question is up, so the solver
+        // sees where the man went (the user's call).
+        setPendingFirstMove({ source, target, promoPiece, san: played.san, fen: played.fen });
         return false;
       }
     }
@@ -3608,9 +3611,9 @@ export default function App() {
                 <div className="relative">
                 <Board
                   key={`${problem.problem?.id ?? 'loading'}:${problem.initialFen}`}
-                  fen={enginePlay ? enginePlay.positions[enginePlay.viewIndex].fen : analysisFen ?? problem.fen}
+                  fen={enginePlay ? enginePlay.positions[enginePlay.viewIndex].fen : analysisFen ?? pendingFirstMove?.fen ?? problem.fen}
                   onPieceDrop={enginePlay ? handleEnginePlayDrop : analysisFen !== null ? handleFreeDrop : handlePieceDrop}
-                  lastMove={enginePlay ? enginePlay.positions[enginePlay.viewIndex].lastMove : analysisFen !== null ? null : problem.lastMove}
+                  lastMove={enginePlay ? enginePlay.positions[enginePlay.viewIndex].lastMove : analysisFen !== null ? null : pendingFirstMove ? { from: pendingFirstMove.source, to: pendingFirstMove.target } : problem.lastMove}
                   disabled={enginePlay ? enginePlay.thinking : analysisFen !== null ? false : problem.waitingForAutoPlay}
                   orientation="white"
                   width={boardWidth}
