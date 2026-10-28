@@ -4194,11 +4194,11 @@ export default function App() {
           want?" (the user's call). */}
       {pendingFirstMove && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[var(--ink)]/45" onClick={() => setPendingFirstMove(null)}>
-          <div className="nb-card nb-shadow-nudge w-full max-w-sm px-6 py-5" onClick={(e) => e.stopPropagation()}>
-            <h2 className="text-xl font-extrabold tracking-tight text-[var(--ink)] mb-2">
+          <div className="nb-card nb-shadow-nudge max-w-sm px-5 py-4" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-xl font-extrabold tracking-tight text-[var(--ink)] mb-1">
               Play {pendingFirstMove.san}?
             </h2>
-            <p className="text-sm font-medium text-[var(--muted)] leading-snug mb-5">
+            <p className="text-sm font-medium text-[var(--muted)] leading-snug mb-3">
               Is this the move you want to play?
             </p>
             <div className="flex gap-2 flex-wrap">
@@ -4225,11 +4225,11 @@ export default function App() {
 
       {pendingGiveUp && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[var(--ink)]/45" onClick={() => setPendingGiveUp(false)}>
-          <div className="nb-card nb-shadow-nudge w-full max-w-sm px-6 py-5" onClick={(e) => e.stopPropagation()}>
-            <h2 className="text-xl font-extrabold tracking-tight text-[var(--ink)] mb-2">
+          <div className="nb-card nb-shadow-nudge max-w-sm px-5 py-4" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-xl font-extrabold tracking-tight text-[var(--ink)] mb-1">
               Give up?
             </h2>
-            <p className="text-sm font-medium text-[var(--muted)] leading-snug mb-5">
+            <p className="text-sm font-medium text-[var(--muted)] leading-snug mb-3">
               {isRatedMode && problem.wrongMoveCount === 0 && !hintUsedRef.current
                 ? 'It counts as a loss, and the solution is shown.'
                 : 'The solution is shown.'}
