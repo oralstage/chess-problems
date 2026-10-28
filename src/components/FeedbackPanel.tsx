@@ -20,9 +20,9 @@ interface FeedbackPanelProps {
   onAnalyze?: () => void;
   /** Opens the free-movement analysis board (solving state only). */
   onAnalysisBoard?: () => void;
-  /** Rated play: the "ask before the first move and Give Up" setting. Undefined hides the checkbox. */
-  ratedConfirm?: boolean;
-  onChangeRatedConfirm?: (on: boolean) => void;
+  /** The "ask before the first move and Give Up" setting. Undefined hides the checkbox. */
+  askBefore?: boolean;
+  onChangeAskBefore?: (on: boolean) => void;
   analyzing?: boolean;
   analysisResult?: string | null;
   stockfishLoading?: boolean;
@@ -105,8 +105,8 @@ export function FeedbackPanel({
   onHideHint,
   onAnalyze,
   onAnalysisBoard,
-  ratedConfirm,
-  onChangeRatedConfirm,
+  askBefore,
+  onChangeAskBefore,
   analyzing,
   analysisResult,
   stockfishLoading,
@@ -486,14 +486,14 @@ export function FeedbackPanel({
           )}
         </div>
       )}
-      {status === 'solving' && ratedConfirm !== undefined && onChangeRatedConfirm && (
+      {status === 'solving' && askBefore !== undefined && onChangeAskBefore && !solutionLoading && !hideGiveUp && (
         // Right under the buttons it guards. A checkbox, in the ordinary
         // weight: a setting to be read, not a footnote.
         <label className="fb-confirm-row flex items-center gap-2 text-sm text-[var(--ink)] cursor-pointer select-none">
           <input
             type="checkbox"
-            checked={ratedConfirm}
-            onChange={(e) => onChangeRatedConfirm(e.target.checked)}
+            checked={askBefore}
+            onChange={(e) => onChangeAskBefore(e.target.checked)}
             className="w-4 h-4 accent-[var(--ink)]"
           />
           Ask before the first move and Give up
