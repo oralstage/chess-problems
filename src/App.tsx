@@ -4190,8 +4190,8 @@ export default function App() {
           plays it; No withdraws it (so does the backdrop), and the solver
           goes to the analysis board themselves if that is where they meant
           to be. Just the question: no word about the rating or the real
-          board, no detour to the analysis board, just "is this the move you
-          want?" (the user's call). */}
+          board, no detour to the analysis board, just "sure about this
+          one?" (the user's call). */}
       {pendingFirstMove && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[var(--ink)]/45" onClick={() => setPendingFirstMove(null)}>
           <div className="nb-card nb-shadow-nudge max-w-sm px-5 py-4" onClick={(e) => e.stopPropagation()}>
@@ -4199,7 +4199,7 @@ export default function App() {
               Play {pendingFirstMove.san}?
             </h2>
             <p className="text-sm font-medium text-[var(--muted)] leading-snug mb-3">
-              Is this the move you want to play?
+              Sure about this one?
             </p>
             <div className="flex gap-2 flex-wrap">
               <button
