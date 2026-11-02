@@ -42,8 +42,39 @@ const COUNTRY: Record<string, string> = {
 };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
+/** The WFCC's own page for each tournament (wfcc.ch/category/wsc/), saved
+ *  as [title, url] pairs: the event page links there. */
+async function downloadPosts() {
+  const posts: [string, string][] = [];
+  for (let page = 1; page <= 10; page++) {
+    const res = await fetch(page === 1 ? 'https://www.wfcc.ch/category/wsc/' : `https://www.wfcc.ch/category/wsc/page/${page}/`);
+    if (!res.ok) break;
+    const html = await res.text();
+    const found = [...html.matchAll(/<h2 class="entry-title[^>]*><a href="([^"]+)"[^>]*>([^<]+)</g)].map(m => [m[2], m[1]] as [string, string]);
+    if (found.length === 0) break;
+    posts.push(...found);
+  }
+  writeFileSync(resolve(SHEETS, 'posts.json'), JSON.stringify(posts, null, 1));
+}
+
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+
+/** The post whose title carries the tournament's last day and its place. */
+function postFor(posts: [string, string][], iso: string, place: string): string | null {
+  const [y, m, d] = iso.split('-').map(Number);
+  const hits = posts.filter(([title]) => {
+    const dates = [...title.matchAll(/(\d{1,2})\.(\d{1,2})\.(\d{4})/g)];
+    const last = dates[dates.length - 1];
+    return last && +last[1] === d && +last[2] === m && +last[3] === y;
+  });
+  const p = fold(place);
+  const byPlace = hits.filter(([title]) => fold(title).includes(p.split(' ')[0]));
+  return (byPlace.length === 1 ? byPlace[0] : hits.length === 1 ? hits[0] : null)?.[1] ?? null;
+}
+
 async function download(seasons: string[]) {
   mkdirSync(SHEETS, { recursive: true });
+  await downloadPosts();
   for (const season of seasons) {
     const html = await (await fetch(`${PORTAL}/wsc/${season}/info.html`)).text();
     const paths = [...new Set(html.match(/tourneys\/\/\d{4}\/[^"]+-(?:Problems|Solutions)\.pdf/g) ?? [])];
@@ -176,6 +207,12 @@ function levelText(ratings: number[]): string | null {
   return `On this site: problems rated about ${(Math.round(mid / 50) * 50).toLocaleString('en-US')}`;
 }
 
+/** The World Solving Cup season a date falls in (it runs from the autumn). */
+function seasonOf(iso: string): string {
+  const y = +iso.slice(0, 4);
+  return +iso.slice(5, 7) >= 9 ? `${y}-${y + 1}` : `${y - 1}-${y}`;
+}
+
 function dateText(iso: string, header: string): string {
   // The header carries the span ("29.03./30.03.2025"); the file name the last day.
   const span = header.match(/(\d{1,2})\.(\d{1,2})\.\/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
@@ -192,6 +229,8 @@ async function main() {
   if (dl >= 0) await download(process.argv.slice(dl + 1).filter(a => !a.startsWith('--')));
 
   const served = servedIds();
+  const postsFile = resolve(SHEETS, 'posts.json');
+  const posts: [string, string][] = existsSync(postsFile) ? JSON.parse(readFileSync(postsFile, 'utf8')) : [];
   const seeds = studySeeds();
   const solutions = readdirSync(SHEETS).filter(f => f.endsWith('-Solutions.pdf')).sort();
   const events: string[] = [];
@@ -254,7 +293,9 @@ async function main() {
     kind: ${JSON.stringify(kind)},
     country: ${JSON.stringify(country)},
     intro: [${JSON.stringify(`The set of the ${title}, a World Solving Cup tournament, round by round.`)}],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: ${JSON.stringify(`${PORTAL}/wsc/`)} },
+    link: ${postFor(posts, iso, place)
+      ? `{ label: 'The tournament on the WFCC site', href: ${JSON.stringify(postFor(posts, iso, place))} }`
+      : `{ label: 'The season on the WFCC solving portal', href: ${JSON.stringify(`${PORTAL}/wsc/${seasonOf(iso)}/info.html`)} }`},
     sections: [{ rounds: [
 ${rounds.join('\n')}
     ] }],

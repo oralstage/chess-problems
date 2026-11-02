@@ -6,6 +6,74 @@ import type { EventDef } from './events';
 
 export const WSC_EVENTS: EventDef[] = [
   {
+    slug: "wsc-2024-sui-bern",
+    title: "39th Open Swiss Solving Championship 2024",
+    subtitle: "Bern, 9 November 2024",
+    date: "2024-11-09",
+    kind: "national",
+    country: "Switzerland",
+    intro: ["The set of the 39th Open Swiss Solving Championship 2024, a World Solving Cup tournament, round by round."],
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-bern-091124/" },
+    sections: [{ rounds: [
+      { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,550", problems: [
+        { no: 1, author: "Rainer Paslack", source: "Troll 2014", stipulation: "#2", yacpdbId: 383126 },
+        { no: 2, author: "Wieland Bruch", source: "Boletim da União Brasileira de Problemistas 1994", stipulation: "#2", yacpdbId: 3303 },
+      ] },
+      { round: 2, title: 'Round 2', minutes: 40, level: "On this site: problems rated about 1,800", problems: [
+        { no: 3, author: "František Matoušek", source: "Ústřední jednota českých šachistů 1914", stipulation: "#3", yacpdbId: 47681 },
+        { no: 4, author: "Werner Schmoll & Camillo Gamnitzer", source: "Schach 1994", stipulation: "#3", yacpdbId: 50696 },
+      ] },
+      { round: 3, title: 'Round 3', minutes: 65, level: "On this site: problems rated about 1,550", problems: [
+        { no: 5, author: "Martin Minski", source: "Open Swiss Solving Championship 2024", stipulation: "+", yacpdbId: 634103 },
+        { no: 6, author: "Volker Hergert", source: "Open Swiss Solving Championship 2024", stipulation: "=", yacpdbId: 634104 },
+      ] },
+      { round: 4, title: 'Round 4', minutes: 30, level: "On this site: problems rated about 1,850", problems: [
+        { no: 7, author: "Miroslav Henrych", source: "Šachové umění 1985", stipulation: "s#2", yacpdbId: 259413 },
+        { no: 8, author: "Frank Richter", source: "idee & form 2025", stipulation: "s#3", yacpdbId: 634121 },
+      ] },
+      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,200", problems: [
+        { no: 9, author: "Евгений Васильевич Фомичёв", source: "Olimpiya dünyası 2011", stipulation: "#4", yacpdbId: 333768 },
+        { no: 10, author: "Géza Erdős", source: "Österreichische Schachbund 1953", stipulation: "#5", yacpdbId: 634110 },
+      ] },
+      { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 1,850", problems: [
+        { no: 11, author: "Charalampos Harry Fougiaxis", source: "Shahmat 1985", stipulation: "h#2", yacpdbId: 45771 },
+        { no: 12, author: "Christopher James Austin Jones", source: "Open Swiss Solving Championship 2024", stipulation: "h#4", yacpdbId: 634118 },
+      ] },
+    ] }],
+    homeName: "39th Open Swiss Solving Championship 2024",
+    homeDoes: "Bern, 9 November 2024",
+  },
+  {
+    slug: "wsc-2024-bel-geel",
+    title: "29th Belgian Championship 2024",
+    subtitle: "Geel, 7 December 2024",
+    date: "2024-12-07",
+    kind: "national",
+    country: "Belgium",
+    intro: ["The set of the 29th Belgian Championship 2024, a World Solving Cup tournament, round by round."],
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-geel-07122024/" },
+    sections: [{ rounds: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
+        { no: 1, author: "Pieter ten Cate", source: "Tijdschrift van den Koninklijken Nederlandschen Schaakbond 1958", stipulation: "#2", yacpdbId: 4061 },
+        { no: 2, author: "Ladislav Cimburek", source: "Český spolek šachovní 1891", stipulation: "#3", yacpdbId: 60264 },
+        { no: 3, author: "Salman Cavadzadə & Vidadi Zamanov & Виктор Фёдорович Волчек", source: "ЮК А.Феоктистов-70 2018", stipulation: "#5", yacpdbId: 457993 },
+        { no: 4, author: "Тигран Борисович Горгиев & Jan van Reek", source: "Schaak Magazine 2012", stipulation: "+", yacpdbId: 636325 },
+        { no: 5, author: "Torsten Linß", source: "Шахматная композиция 2018", stipulation: "h#9", yacpdbId: 458522 },
+        { no: 6, author: "Jozef Taraba", source: "Umenie 64 2000", stipulation: "s#3", yacpdbId: 62002 },
+      ] },
+      { round: 2, title: 'Round 2', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
+        { no: 7, author: "Nenad Petrović", source: "Thèmes-64 1960", stipulation: "#2", yacpdbId: 41434 },
+        { no: 8, author: "Mircea Mihai Manolescu", source: "Buletin Problemistic 1981", stipulation: "#3", yacpdbId: 230398 },
+        { no: 9, author: "Фёдор Васильевич Давиденко", source: "FIDE World Cup 2017", stipulation: "#9", yacpdbId: 565299 },
+        { no: 10, author: "Александр Сергеевич Каковин", source: "Armenian Central Chess Club 1967", stipulation: "=", yacpdbId: 292136 },
+        { no: 11, author: "János Csák", source: "Альбино (Лунінец) 2009", stipulation: "h#3", yacpdbId: 384451 },
+        { no: 12, author: "Леонід Аврамович Любашевський & Leonid Makaronez", source: "Избранные кипергани 2011", stipulation: "s#4", yacpdbId: 358129 },
+      ] },
+    ] }],
+    homeName: "29th Belgian Championship 2024",
+    homeDoes: "Geel, 7 December 2024",
+  },
+  {
     slug: "wsc-2025-pol-wroclaw",
     title: "48th International Polish Championship 2025",
     subtitle: "Wroclaw, 11–12 January 2025",
@@ -13,7 +81,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Poland",
     intro: ["The set of the 48th International Polish Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-wroclaw-11-12012025/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Marcel Tribowski", source: "Schach 1987", stipulation: "#2", yacpdbId: 25833 },
@@ -57,7 +125,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Finland",
     intro: ["The set of the 46th Finnish Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-helsinki-15022025/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 180, level: "On this site: problems rated about 1,800", problems: [
         { no: 1, author: "Barry Peter Barnes", source: "British Chess Magazine 1964", stipulation: "#2", yacpdbId: 197073 },
@@ -85,7 +153,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Great Britain",
     intro: ["The set of the Winton British Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-london-15022025/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Arthur John Fenner", source: "The Problemist 1983", stipulation: "#2", yacpdbId: 642878 },
@@ -124,7 +192,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Netherlands",
     intro: ["The set of the 30th Dutch Open Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-nunspeet-15032025/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
         { no: 1, author: "Hrvoje Bartolović", source: "Sinfonie Scacchistiche 1975", stipulation: "#2", yacpdbId: 1803 },
@@ -154,7 +222,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Greece",
     intro: ["The set of the 23rd Greek Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-athens-30032025/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Narajan Shankar Ram", source: "The Hindu 1982", stipulation: "#2", yacpdbId: 20997 },
@@ -184,7 +252,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Ukraine",
     intro: ["The set of the 39th Ukrainian Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-poltava-29-3003202/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,250", problems: [
         { no: 1, author: "Богдан Валерійович Жежерун", source: "Schweizerische Schachzeitung 2010", stipulation: "#2", yacpdbId: 300334 },
@@ -228,7 +296,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Azerbaijan",
     intro: ["The set of the 44th Azerbaijan Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-sumgait-05-060425/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Nəriman Qulamov", source: "Šachové umění 1978", stipulation: "#2", yacpdbId: 242064 },
@@ -272,7 +340,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Lithuania",
     intro: ["The set of the 46th Lithuanian Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-kaunas-05-060425/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "", source: "", stipulation: "#2", yacpdbId: null },
@@ -316,7 +384,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Germany",
     intro: ["The set of the 47th German Solving Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-dinslaken-12-130425/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Marco Guida", source: "Die Schwalbe 2008", stipulation: "#2", yacpdbId: 226334 },
@@ -360,7 +428,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "european",
     country: "Greece",
     intro: ["The set of the Open Solving Tournament of ECSC 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-athens-250425/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 1,850", problems: [
         { no: 1, author: "Byron Zappas", source: "The Problemist 1978", stipulation: "#2", yacpdbId: 28959 },
@@ -390,7 +458,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Serbia",
     intro: ["The set of the Open Solving Championship of Serbia 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-belgrade-100525/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,700", problems: [
         { no: 1, author: "Вячеслав Карлович Пильченко", source: "Problem-Forum 2010", stipulation: "#2", yacpdbId: 359074 },
@@ -428,7 +496,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Latvia",
     intro: ["The set of the 51st Latvian Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-riga-240525/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,450", problems: [
         { no: 1, author: "Comins Mansfield", source: "Die Schwalbe 1936", stipulation: "#2", yacpdbId: 32372 },
@@ -460,7 +528,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Slovakia",
     intro: ["The set of the 33rd Chess Solving Championship of Slovakia 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-bystricka-24-250525/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Arthur Robert Gooderson", source: "The Field 1963", stipulation: "#2", yacpdbId: 8886 },
@@ -504,7 +572,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "France",
     intro: ["The set of the 46th French Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-paris-070625/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 150, level: "On this site: problems rated about 1,850", problems: [
         { no: 1, author: "Fadil Abdurahmanović & Марјан Ковачевић", source: "Probleemblad 2011", stipulation: "#2", yacpdbId: 350724 },
@@ -532,7 +600,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Czechia",
     intro: ["The set of the 33rd Czech Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-prague-14-150625/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Ladislav sr. Salai", source: "Československý sport 1961", stipulation: "#2", yacpdbId: 250840 },
@@ -576,7 +644,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "world",
     country: "Romania",
     intro: ["The set of the Open Solving Tournament of WCCC 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-alba-iulia-070725/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 2,050", problems: [
         { no: 1, author: "Touw Hian Bwee", source: "British Chess Federation 1966", stipulation: "#2", yacpdbId: 232078 },
@@ -606,7 +674,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Armenia",
     intro: ["The set of the 2nd Hamlet Amiryan Memorial Tournament 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-yerevan-11-121025/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "Alexej Gasparjan", source: "9th WCCT 2013", stipulation: "#2", yacpdbId: 367881 },
@@ -650,7 +718,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Switzerland",
     intro: ["The set of the 40th Open Swiss Solving Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/bern-wsc-251025/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,700", problems: [
         { no: 1, author: "Christopher Bennett Becker", source: "U.S. Problem Bulletin 1988", stipulation: "#2", yacpdbId: 1976 },
@@ -688,7 +756,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Belgium",
     intro: ["The set of the 30th Belgian Championship 2025, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/geel-wsc-081125/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,050", problems: [
         { no: 1, author: "Gerd Rinder", source: "Die Schwalbe 1981", stipulation: "#2", yacpdbId: 21465 },
@@ -718,7 +786,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Romania",
     intro: ["The set of the Cugir City Championship, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/cugir-wsc-22-231125/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Unto Heinonen", source: "World Chess Compositions Tournament 1972", stipulation: "#2", yacpdbId: 10235 },
@@ -762,7 +830,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Poland",
     intro: ["The set of the 49th International Polish Championship 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wroclaw-wsc-10-110126/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "Валерий Юрьевич Шаньшин", source: "SuperProblem 2017", stipulation: "#2", yacpdbId: 438381 },
@@ -806,7 +874,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Finland",
     intro: ["The set of the 47th Finnish Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/helsinki-wsc-140226/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 180, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Rainer Paslack", source: "Troll 1991", stipulation: "#2", yacpdbId: 19619 },
@@ -834,7 +902,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Great Britain",
     intro: ["The set of the Winton British Solving Championship 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/london-wsc-210226/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "Daniel Papack", source: "Troll 1994", stipulation: "#2", yacpdbId: 19455 },
@@ -873,7 +941,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Netherlands",
     intro: ["The set of the 31st Dutch Open Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/nunspeet-wsc-140326/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,100", problems: [
         { no: 1, author: "Gerald Frank Anderson", source: "Good Companions 1917", stipulation: "#2", yacpdbId: 569 },
@@ -903,7 +971,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Azerbaijan",
     intro: ["The set of the 45th Azerbaijan Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/sumgait-wsc-04-050426/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "İlham Əliyev & Kənan Vəlixanov", source: "Olimpiya dünyası 2012", stipulation: "#2", yacpdbId: 351675 },
@@ -947,7 +1015,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Germany",
     intro: ["The set of the 48th German Solving Championship 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wiesloch-wsc-11-120426/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "Ralf Chris Handloser", source: "Schach 2015", stipulation: "#2", yacpdbId: 673904 },
@@ -991,7 +1059,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Greece",
     intro: ["The set of the 24th Greek Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/thessaloniki-wsc-260426/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
         { no: 1, author: "Wieland Bruch", source: "Phénix 2000", stipulation: "#2", yacpdbId: 272848 },
@@ -1021,7 +1089,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Lithuania",
     intro: ["The set of the 47th Lithuanian Championship 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/kedainiai-wsc-25-260426/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "", source: "", stipulation: "#2", yacpdbId: null },
@@ -1065,7 +1133,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Slovakia",
     intro: ["The set of the 34th Chess Solving Championship of Slovakia 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/liptovsky-mikulas-wsc-030526/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "Joseph Henry Coombe Tennant", source: "diagrammes 1975", stipulation: "#2", yacpdbId: 4608 },
@@ -1109,7 +1177,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "european",
     country: "North Macedonia",
     intro: ["The set of the Open Solving Tournament of ECSC 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/skopje-wsc-080526/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 2,150", problems: [
         { no: 1, author: "Andrej Ančin", source: "British Chess Magazine 1969", stipulation: "#2", yacpdbId: 235360 },
@@ -1139,7 +1207,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Serbia",
     intro: ["The set of the Open Solving Championship of Serbia 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/belgrade-wsc-060626/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,700", problems: [
         { no: 1, author: "Jan Hartong & Meindert Niemeijer", source: "Probleemblad 1951", stipulation: "#2", yacpdbId: 39490 },
@@ -1177,7 +1245,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Czechia",
     intro: ["The set of the 34th Czech Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/prague-wsc-140626/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,850", problems: [
         { no: 1, author: "Matti Arvo Myllyniemi", source: "Suomen Shakki 1983", stipulation: "#2", yacpdbId: 401363 },
@@ -1221,7 +1289,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Ukraine",
     intro: ["The set of the 8th Ukrainian Solving Cup 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/poltava-wsc-210626/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,500", problems: [
         { no: 1, author: "Werner Issler", source: "Die Schwalbe 1962", stipulation: "#2", yacpdbId: 169646 },
@@ -1265,7 +1333,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "national",
     country: "Latvia",
     intro: ["The set of the 52nd Latvian Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/riga-wsc-270626/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "", source: "", stipulation: "#2", yacpdbId: null },
@@ -1297,7 +1365,7 @@ export const WSC_EVENTS: EventDef[] = [
     kind: "world",
     country: "Germany",
     intro: ["The set of the Open Solving Tournament of the WCCC 2026, a World Solving Cup tournament, round by round."],
-    link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/magdeburg-wsc-100826/" },
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 1,900", problems: [
         { no: 1, author: "Halvar Hermanson", source: "Die Schwalbe 1976", stipulation: "#2", yacpdbId: 177677 },
