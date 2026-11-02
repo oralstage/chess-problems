@@ -47,12 +47,22 @@ export interface EventSection {
   rounds: EventRound[];
 }
 
+/** What sort of contest, for the filter on the list of events. */
+export type EventKind = 'world' | 'european' | 'isc' | 'national';
+
+export const EVENT_KIND_LABEL: Record<EventKind, string> = {
+  world: 'World', european: 'European', isc: 'ISC', national: 'National',
+};
+
 export interface EventDef {
   slug: string;
   title: string;
   subtitle: string;
   /** ISO date of the event, for ordering the list (newest first). */
   date: string;
+  kind: EventKind;
+  /** Where a national event is held; left out for the world-wide ones. */
+  country?: string;
   /** The paragraphs at the top of the event page. */
   intro: string[];
   /** The official page, linked under the intro. */
@@ -65,8 +75,9 @@ export interface EventDef {
 
 import { WCSC_2026_EVENT } from './wcsc2026';
 import { ISC_2026_EVENT } from './isc2026';
+import { WSC_EVENTS } from './wscEvents';
 
-export const EVENTS: EventDef[] = [WCSC_2026_EVENT, ISC_2026_EVENT]
+export const EVENTS: EventDef[] = [WCSC_2026_EVENT, ISC_2026_EVENT, ...WSC_EVENTS]
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
 /** The one event the home page points at. */

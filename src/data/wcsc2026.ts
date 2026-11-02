@@ -107,6 +107,7 @@ export const WCSC_2026_EVENT: EventDef = {
   title: WCSC_2026_TITLE,
   subtitle: WCSC_2026_SUBTITLE,
   date: '2026-08-11',
+  kind: 'world',
   intro: [
     'The exact problems from the 2026 World Chess Solving Championship, round by round. At the event each round is solved against the clock — try giving yourself the same time.',
     "Problem set: WFCC, wfcc.ch. Two of the 18, composed for 2026 events and not in YACPDB, open on a page of their own.",

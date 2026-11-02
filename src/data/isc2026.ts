@@ -143,6 +143,7 @@ export const ISC_2026_EVENT: EventDef = {
   title: ISC_2026_TITLE,
   subtitle: ISC_2026_SUBTITLE,
   date: '2026-01-25',
+  kind: 'isc',
   intro: [
     'The exact problems from the 2026 International Solving Contest, in its three categories. The next ISC is on Sunday 24 January 2027 — this is the set to practise on. Pick the category you would enter: 1 for experienced solvers, 2 for anyone rated under 2000, 3 for under-14s.',
     'The ISC is held on one day in local venues all over the world, so you take part in your own country: each national federation runs its own session, starting at 11:00 CET. Each round is two hours against the clock.',
