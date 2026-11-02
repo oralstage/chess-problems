@@ -21,9 +21,11 @@ interface EventPageProps {
   event: EventDef;
   onSelectProblem: (id: number) => void;
   onClose: () => void;
+  /** Back to the list of every event. */
+  onShowAll: () => void;
 }
 
-export function EventPage({ event, onSelectProblem, onClose }: EventPageProps) {
+export function EventPage({ event, onSelectProblem, onClose, onShowAll }: EventPageProps) {
   const [, forceUpdate] = useReducer(x => x + 1, 0);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -70,11 +72,14 @@ export function EventPage({ event, onSelectProblem, onClose }: EventPageProps) {
             <h2 className="text-lg font-bold text-gray-900 dark:text-white">{event.title}</h2>
             <div className="text-xs font-semibold text-[var(--muted)]">{event.subtitle}</div>
           </div>
+          <div className="flex items-center gap-2 shrink-0">
+          <button onClick={onShowAll} className="nb-chip px-2.5 py-1 text-sm">◀ ALL EVENTS</button>
           <button onClick={onClose} className="nb-disc" aria-label="Close">
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
+          </div>
         </div>
 
         <div

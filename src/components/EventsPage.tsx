@@ -13,10 +13,33 @@ const saved: { kind: EventKind | 'all' } = { kind: 'all' };
 
 const KINDS: (EventKind | 'all')[] = ['all', 'world', 'european', 'isc', 'national'];
 
-/* Every solving event the site has a set for, newest first, under a heading
-   per year. The home page shows one of them; the rest live here, so the home
-   does not grow a card per contest. With the World Solving Cup tournaments
-   there are dozens a year, so the kinds can be picked out. */
+/* One colour per kind, the same on the filter, the badge and the card's
+   edge, so the kind is read before the title. The world championship is the
+   ink black of the rest of the page, the ISC the board's green. */
+const KIND_COLOR: Record<EventKind, { bg: string; fg: string }> = {
+  world: { bg: '#171d10', fg: '#ffffff' },
+  european: { bg: '#2f5fb3', fg: '#ffffff' },
+  isc: { bg: '#779952', fg: '#ffffff' },
+  national: { bg: '#d8d3bd', fg: '#171d10' },
+};
+
+const solvable = (e: EventDef) =>
+  e.sections.flatMap(s => s.rounds).flatMap(r => r.problems).filter(p => p.yacpdbId !== null || p.solve).length;
+
+function KindBadge({ kind }: { kind: EventKind }) {
+  const c = KIND_COLOR[kind];
+  return (
+    <span className="inline-block px-1.5 py-0.5 text-xs font-bold leading-none" style={{ background: c.bg, color: c.fg }}>
+      {EVENT_KIND_LABEL[kind]}
+    </span>
+  );
+}
+
+/* Every solving event the site has a set for, under a heading per year. The
+   championships everyone knows (world, European, the ISC) come first as full
+   cards with their colour down the edge; the national tournaments of the
+   World Solving Cup, dozens a year, follow as one compact list. The home
+   page shows one event; the rest live here. */
 export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
   const [kind, setKind] = useState<EventKind | 'all'>(saved.kind);
   useEffect(() => { saved.kind = kind; }, [kind]);
@@ -46,39 +69,74 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
             {KINDS.map(k => {
               const n = k === 'all' ? EVENTS.length : EVENTS.filter(e => e.kind === k).length;
               if (n === 0) return null;
+              const c = k === 'all' ? null : KIND_COLOR[k];
               return (
                 <button key={k} type="button" onClick={() => setKind(k)}
-                  className={`nb-chip px-2.5 py-1 text-sm ${kind === k ? 'nb-btn-key' : ''}`}>
+                  className={`nb-chip px-2.5 py-1 text-sm inline-flex items-center gap-1.5 ${kind === k ? 'nb-btn-key' : ''}`}>
+                  {c && <span className="inline-block w-2.5 h-2.5" style={{ background: c.bg, outline: '1px solid #171d10' }} />}
                   {k === 'all' ? 'All' : EVENT_KIND_LABEL[k]} <span className="opacity-70">{n}</span>
                 </button>
               );
             })}
           </div>
-          {years.map(year => (
-            <section key={year}>
-              <h3 className="font-bold text-xl text-[var(--ink)] mt-5 mb-2">{year}</h3>
-              <div className="flex flex-col gap-3">
-                {shown.filter(e => e.date.startsWith(year)).map(e => {
-                  const n = eventProblemCount(e);
-                  const held = e.sections.flatMap(s => s.rounds).flatMap(r => r.problems).filter(p => p.yacpdbId !== null || p.solve).length;
-                  return (
-                    <button key={e.slug} type="button" onClick={() => onOpenEvent(e)}
-                      className="nb-tile nb-shadow-room-sm w-full p-3 flex items-center gap-3 text-left">
-                      <DotIcon name="event" on="currentColor" off="transparent" size={28} />
-                      <span className="flex-1 min-w-0">
-                        <span className="block font-bold text-lg text-[var(--ink)]">{e.title}</span>
-                        <span className="block text-sm text-[var(--muted)]">{e.country ? `${e.country} · ` : ''}{e.subtitle}</span>
-                        <span className="block text-sm text-[var(--ink)] mt-1">
-                          {EVENT_KIND_LABEL[e.kind]} · {e.sections.length > 1 ? `${e.sections.length} categories · ` : ''}{n} problems{held < n ? ` (${held} solvable here)` : ''}
-                        </span>
-                      </span>
-                      <span className="nb-chip px-2 py-1 text-sm shrink-0">OPEN ▶</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-          ))}
+          {years.map(year => {
+            const inYear = shown.filter(e => e.date.startsWith(year));
+            const major = inYear.filter(e => e.kind !== 'national');
+            const national = inYear.filter(e => e.kind === 'national');
+            return (
+              <section key={year}>
+                <h3 className="font-bold text-xl text-[var(--ink)] mt-5 mb-2">{year}</h3>
+                {major.length > 0 && (
+                  <div className="flex flex-col gap-3">
+                    {major.map(e => {
+                      const n = eventProblemCount(e);
+                      const held = solvable(e);
+                      return (
+                        <button key={e.slug} type="button" onClick={() => onOpenEvent(e)}
+                          className="nb-tile nb-shadow-room-sm w-full p-3 flex items-center gap-3 text-left"
+                          style={{ borderLeft: `8px solid ${KIND_COLOR[e.kind].bg}` }}>
+                          <DotIcon name="event" on="currentColor" off="transparent" size={28} />
+                          <span className="flex-1 min-w-0">
+                            <KindBadge kind={e.kind} />
+                            <span className="block font-bold text-lg text-[var(--ink)] mt-1">{e.title}</span>
+                            <span className="block text-sm text-[var(--muted)]">{e.country ? `${e.country} · ` : ''}{e.subtitle}</span>
+                            <span className="block text-sm text-[var(--ink)] mt-1">
+                              {e.sections.length > 1 ? `${e.sections.length} categories · ` : ''}{n} problems{held < n ? ` (${held} solvable here)` : ''}
+                            </span>
+                          </span>
+                          <span className="nb-chip px-2 py-1 text-sm shrink-0">OPEN ▶</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                {national.length > 0 && (
+                  <>
+                    <div className="text-sm font-bold text-[var(--muted)] mt-4 mb-1">
+                      National tournaments of the World Solving Cup
+                    </div>
+                    <div className="border-2 border-[var(--ink)] bg-[var(--surface)]">
+                      {national.map((e, i) => {
+                        const n = eventProblemCount(e);
+                        const held = solvable(e);
+                        return (
+                          <button key={e.slug} type="button" onClick={() => onOpenEvent(e)}
+                            className={`w-full px-3 py-2 flex items-center gap-2 text-left hover:bg-[var(--surface-2)] ${i > 0 ? 'border-t border-dashed border-[var(--ink)]' : ''}`}>
+                            <span className="font-bold text-[var(--ink)] w-28 shrink-0 truncate">{e.country}</span>
+                            <span className="flex-1 min-w-0">
+                              <span className="block text-sm text-[var(--ink)] truncate">{e.title}</span>
+                              <span className="block text-xs text-[var(--muted)]">{e.subtitle}</span>
+                            </span>
+                            <span className={`text-xs shrink-0 ${held < n / 2 ? 'text-[var(--muted)]' : 'text-[var(--ink)]'}`}>{held}/{n}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+              </section>
+            );
+          })}
         </div>
       </div>
     </div>

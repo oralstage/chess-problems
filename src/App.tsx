@@ -4398,12 +4398,26 @@ export default function App() {
           event={openEvent}
           onSelectProblem={id => { const slug = openEvent.slug; setOpenEvent(null); openProblemById(id, { fromEvent: slug }); }}
           onClose={() => closeStaticPage(`#/${openEvent.slug}`, () => setOpenEvent(null))}
+          onShowAll={() => {
+            // The list takes the event's place in the history: closing the
+            // list then goes back to wherever the event was opened from.
+            setOpenEvent(null);
+            history.replaceState(null, '', '#/events');
+            setShowEventsList(true);
+          }}
         />
       )}
 
       {showEventsList && (
         <EventsPage
-          onOpenEvent={ev => { setShowEventsList(false); openStaticPage(`#/${ev.slug}`, () => setOpenEvent(ev)); }}
+          onOpenEvent={ev => {
+            // The event takes the list's place in the history, as the list
+            // takes the event's ("All events"): the close button on either
+            // goes back to where the list was opened from, not between them.
+            setShowEventsList(false);
+            history.replaceState(null, '', `#/${ev.slug}`);
+            setOpenEvent(ev);
+          }}
           onClose={() => closeStaticPage('#/events', () => setShowEventsList(false))}
         />
       )}
