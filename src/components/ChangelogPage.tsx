@@ -9,9 +9,7 @@ const CHANGELOG = [
       {
         title: 'New',
         items: [
-          'Events: the World Solving Cup tournaments from November 2024 to October 2026 — national championships and the European and World opens, 38 sets round by round. Each round says how hard its problems are on this site, and each event links its official problem and solution sheets.',
-          'Problems a set uses that YACPDB does not hold are set up from the official sheet and solved by Popeye, so most rounds can be played in full.',
-          'The events list is grouped by year, with a colour for each kind of event and a filter. The event you opened last is shaded when you come back to the list.',
+          'Events: 38 World Solving Cup tournaments added, from November 2024 to October 2026.',
         ],
       },
     ],
