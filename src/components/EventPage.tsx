@@ -4,6 +4,7 @@ import { ThemedChessboard as Chessboard } from './ThemedChessboard';
 import { fetchProblemBatch } from '../services/api';
 import { solveUrl, type EventDef } from '../data/events';
 import { pieceCountParts } from '../utils/pieceCount';
+import { markEventVisited } from '../utils/visitedEvents';
 
 /* Same shape as the bookmarks list: one batch request fills a module-level
    FEN cache that survives the page being closed and reopened. */
@@ -45,6 +46,7 @@ export function EventPage({ event, onSelectProblem, onClose, onShowAll }: EventP
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = savedScrollTop.get(event.slug) ?? 0;
+    markEventVisited(event.slug);
   }, [event.slug]);
 
   useEffect(() => {

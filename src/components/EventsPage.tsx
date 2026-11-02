@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { EVENTS, EVENT_KIND_LABEL, eventProblemCount, eventRatingRange, formatRatingRange, type EventDef, type EventKind } from '../data/events';
 import { DotIcon } from './DotIcon';
+import { lastEventOpened } from '../utils/visitedEvents';
 
 interface EventsPageProps {
   onOpenEvent: (event: EventDef) => void;
@@ -48,6 +49,9 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
   const [kind, setKind] = useState<EventKind | 'all'>(saved.kind);
   useEffect(() => { saved.kind = kind; }, [kind]);
   const scrollRef = useRef<HTMLDivElement>(null);
+  // Read when the list opens: the event page marks itself, and the list is
+  // built afresh when "All events" brings it back.
+  const [lastOpened] = useState(lastEventOpened);
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = savedScroll.get('list') ?? 0;
   }, []);
@@ -98,6 +102,7 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                 {major.length > 0 && (
                   <div className="flex flex-col gap-3">
                     {major.map(e => {
+                      const seen = e.slug === lastOpened;
                       const n = eventProblemCount(e);
                       const held = solvable(e);
                       const range = eventRatingRange(e);
@@ -108,7 +113,7 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                           <DotIcon name="event" on="currentColor" off="transparent" size={28} />
                           <span className="flex-1 min-w-0">
                             <KindBadge kind={e.kind} />
-                            <span className="block font-bold text-lg text-[var(--ink)] mt-1">{e.title}</span>
+                            <span className={`block font-bold text-lg mt-1 ${seen ? 'text-[var(--muted)] opacity-60' : 'text-[var(--ink)]'}`}>{e.title}</span>
                             <span className="block text-sm text-[var(--muted)]">{e.country ? `${e.country} · ` : ''}{e.subtitle}</span>
                             <span className="block text-sm text-[var(--ink)] mt-1">
                               {e.sections.length > 1 ? `${e.sections.length} categories · ` : ''}{n} problems{held < n ? ` (${held} solvable here)` : ''}
@@ -132,15 +137,16 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                     </div>
                     <div className="border-2 border-[var(--ink)] bg-[var(--surface)]">
                       {national.map((e, i) => {
+                        const seen = e.slug === lastOpened;
                         const n = eventProblemCount(e);
                         const held = solvable(e);
                         const range = eventRatingRange(e);
                         return (
                           <button key={e.slug} type="button" onClick={() => onOpenEvent(e)}
                             className={`w-full px-3 py-2 flex items-center gap-2 text-left hover:bg-[var(--surface-2)] ${i > 0 ? 'border-t border-dashed border-[var(--ink)]' : ''}`}>
-                            <span className="font-bold text-[var(--ink)] w-28 shrink-0 truncate">{e.country}</span>
+                            <span className={`font-bold w-28 shrink-0 truncate ${seen ? 'text-[var(--muted)] opacity-60' : 'text-[var(--ink)]'}`}>{e.country}</span>
                             <span className="flex-1 min-w-0">
-                              <span className="block text-sm text-[var(--ink)] truncate">{e.title}</span>
+                              <span className={`block text-sm truncate ${seen ? 'text-[var(--muted)] opacity-60' : 'text-[var(--ink)]'}`}>{e.title}</span>
                               <span className="block text-xs text-[var(--muted)]">{e.subtitle}</span>
                             </span>
                             <span className="shrink-0 text-right">
