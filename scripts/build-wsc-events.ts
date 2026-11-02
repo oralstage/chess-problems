@@ -81,6 +81,11 @@ async function download(seasons: string[]) {
   for (const season of seasons) {
     const html = await (await fetch(`${PORTAL}/wsc/${season}/info.html`)).text();
     const paths = [...new Set(html.match(/tourneys\/\/\d{4}\/[^"]+-(?:Problems|Solutions)\.pdf/g) ?? [])];
+    // Where each sheet is on the portal, for the links on the event page.
+    const urlsFile = resolve(SHEETS, 'urls.json');
+    const urls: Record<string, string> = existsSync(urlsFile) ? JSON.parse(readFileSync(urlsFile, 'utf8')) : {};
+    for (const p of paths) urls[basename(p)] = `${PORTAL}/${p.replace('//', '/')}`;
+    writeFileSync(urlsFile, JSON.stringify(urls, null, 1));
     for (const p of paths) {
       const file = resolve(SHEETS, basename(p));
       if (existsSync(file)) continue;
@@ -303,6 +308,8 @@ async function main() {
 
   const served = servedIds();
   const reads = readings();
+  const urlsFile = resolve(SHEETS, 'urls.json');
+  const urls: Record<string, string> = existsSync(urlsFile) ? JSON.parse(readFileSync(urlsFile, 'utf8')) : {};
   const postsFile = resolve(SHEETS, 'posts.json');
   const posts: [string, string][] = existsSync(postsFile) ? JSON.parse(readFileSync(postsFile, 'utf8')) : [];
   const seeds = studySeeds();
@@ -351,6 +358,9 @@ async function main() {
       const fen = `${placement} w ${castlingOf(placement)} - 0 1`;
       const sol = popeyeSolution(file, fen, p.stipulation);
       if (!sol) { left.push(`${p.no} Popeye found no solution (${p.stipulation})`); return undefined; }
+      // The solution travels in the /solve address; past about 8,000
+      // characters a server may refuse it (one s# tree came to 28,000).
+      if (new URLSearchParams({ sol }).toString().length + 400 > 8000) { left.push(`${p.no} solution too long for the /solve address`); return undefined; }
       return `{ fen: ${JSON.stringify(fen)}, stip: ${JSON.stringify(p.stipulation)}, sol: ${JSON.stringify(sol)}, author: '', source: ${JSON.stringify(sheet.title.replace(/\s+/g, ' ').trim().replace(/\s+\d{4}$/, ''))}, year: ${iso.slice(0, 4)} }`;
     };
     const problems = sheet.problems.map(p => {
@@ -388,6 +398,8 @@ async function main() {
     link: ${postFor(posts, iso, place)
       ? `{ label: 'The tournament on the WFCC site', href: ${JSON.stringify(postFor(posts, iso, place))} }`
       : `{ label: 'The season on the WFCC solving portal', href: ${JSON.stringify(`${PORTAL}/wsc/${seasonOf(iso)}/info.html`)} }`},
+    links: [${[['Problems (PDF)', `${stem}-Problems.pdf`], ['Solutions (PDF)', sol]]
+      .filter(([, f]) => urls[f]).map(([label, f]) => `{ label: '${label}', href: ${JSON.stringify(urls[f])} }`).join(', ')}],
     sections: [{ rounds: [
 ${rounds.join('\n')}
     ] }],

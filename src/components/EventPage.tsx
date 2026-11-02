@@ -92,10 +92,12 @@ export function EventPage({ event, onSelectProblem, onClose, onShowAll }: EventP
           {event.intro.map((text, i) => (
             <p key={i} className={i === 0 ? 'text-[15px] text-[var(--ink)] mt-3 mb-1 max-w-2xl' : 'text-sm text-[var(--ink)] mb-2 max-w-2xl'}>{text}</p>
           ))}
-          {event.link && (
-            <p className="text-sm mb-2">
-              <a href={event.link.href} target="_blank" rel="noopener noreferrer"
-                className="font-bold underline decoration-[var(--board-d)] decoration-2 underline-offset-2 text-[var(--ink)]">{event.link.label} ↗</a>
+          {(event.link || event.links) && (
+            <p className="text-sm mb-2 flex flex-wrap gap-x-4 gap-y-1">
+              {[...(event.link ? [event.link] : []), ...(event.links ?? [])].map(l => (
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer"
+                  className="font-bold underline decoration-[var(--board-d)] decoration-2 underline-offset-2 text-[var(--ink)]">{l.label} ↗</a>
+              ))}
             </p>
           )}
 

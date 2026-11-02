@@ -67,6 +67,8 @@ export interface EventDef {
   intro: string[];
   /** The official page, linked under the intro. */
   link?: { label: string; href: string };
+  /** Further links beside it: a tournament's problem and solution sheets. */
+  links?: { label: string; href: string }[];
   sections: EventSection[];
   /** The home page card: name and the line under it. */
   homeName: string;

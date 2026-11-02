@@ -14,6 +14,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Switzerland",
     intro: ["The set of the 39th Open Swiss Solving Championship 2024, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-bern-091124/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2024/2024-11-09-4653C5/2024-11-09-SUI-Bern-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2024/2024-11-09-4653C5/2024-11-09-SUI-Bern-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Rainer Paslack", source: "Troll 2014", stipulation: "#2", yacpdbId: 383126 },
@@ -52,6 +53,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Belgium",
     intro: ["The set of the 29th Belgian Championship 2024, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-geel-07122024/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2024/2024-12-07-010F70/2024-12-07-BEL-Geel-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2024/2024-12-07-010F70/2024-12-07-BEL-Geel-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
         { no: 1, author: "Pieter ten Cate", source: "Tijdschrift van den Koninklijken Nederlandschen Schaakbond 1958", stipulation: "#2", yacpdbId: 4061 },
@@ -82,6 +84,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Poland",
     intro: ["The set of the 48th International Polish Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-wroclaw-11-12012025/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-01-12-33A29F/2025-01-12-POL-Wroclaw-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-01-12-33A29F/2025-01-12-POL-Wroclaw-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Marcel Tribowski", source: "Schach 1987", stipulation: "#2", yacpdbId: 25833 },
@@ -129,6 +132,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Finland",
     intro: ["The set of the 46th Finnish Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-helsinki-15022025/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-02-15-150002/2025-02-15-FIN-Helsinki-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-02-15-150002/2025-02-15-FIN-Helsinki-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 180, level: "On this site: problems rated about 1,800", problems: [
         { no: 1, author: "Barry Peter Barnes", source: "British Chess Magazine 1964", stipulation: "#2", yacpdbId: 197073 },
@@ -158,6 +162,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Great Britain",
     intro: ["The set of the Winton British Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-london-15022025/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-02-15-83A56C/2025-02-15-GBR-Harrow-on-the-Hill-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-02-15-83A56C/2025-02-15-GBR-Harrow-on-the-Hill-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Arthur John Fenner", source: "The Problemist 1983", stipulation: "#2", yacpdbId: 642878 },
@@ -197,6 +202,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Netherlands",
     intro: ["The set of the 30th Dutch Open Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-nunspeet-15032025/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-03-15-6DD6D6/2025-03-15-NED-Nunspeet-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-03-15-6DD6D6/2025-03-15-NED-Nunspeet-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
         { no: 1, author: "Hrvoje Bartolović", source: "Sinfonie Scacchistiche 1975", stipulation: "#2", yacpdbId: 1803 },
@@ -227,6 +233,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Greece",
     intro: ["The set of the 23rd Greek Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-athens-30032025/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-03-30-2C8FD3/2025-03-30-GRE-Athens-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-03-30-2C8FD3/2025-03-30-GRE-Athens-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Narajan Shankar Ram", source: "The Hindu 1982", stipulation: "#2", yacpdbId: 20997 },
@@ -260,6 +267,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Ukraine",
     intro: ["The set of the 39th Ukrainian Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-poltava-29-3003202/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-03-30-3E5B6C/2025-03-30-UKR-Poltava-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-03-30-3E5B6C/2025-03-30-UKR-Poltava-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,250", problems: [
         { no: 1, author: "Богдан Валерійович Жежерун", source: "Schweizerische Schachzeitung 2010", stipulation: "#2", yacpdbId: 300334 },
@@ -304,6 +312,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Azerbaijan",
     intro: ["The set of the 44th Azerbaijan Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-sumgait-05-060425/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-04-06-7F1DB4/2025-04-06-AZE-Sumgait-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-04-06-7F1DB4/2025-04-06-AZE-Sumgait-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Nəriman Qulamov", source: "Šachové umění 1978", stipulation: "#2", yacpdbId: 242064 },
@@ -350,6 +359,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Lithuania",
     intro: ["The set of the 46th Lithuanian Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-kaunas-05-060425/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-04-06-394E10/2025-04-06-LTU-Kaunas-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-04-06-394E10/2025-04-06-LTU-Kaunas-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "", source: "", stipulation: "#2", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
@@ -405,6 +415,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Germany",
     intro: ["The set of the 47th German Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-dinslaken-12-130425/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-04-13-952D0F/2025-04-13-GER-Dinslaken-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-04-13-952D0F/2025-04-13-GER-Dinslaken-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Marco Guida", source: "Die Schwalbe 2008", stipulation: "#2", yacpdbId: 226334 },
@@ -452,6 +463,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Greece",
     intro: ["The set of the Open Solving Tournament of ECSC 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-athens-250425/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-04-25-EA3838/2025-04-25-GRE-Athens-ECSC-Open-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-04-25-EA3838/2025-04-25-GRE-Athens-ECSC-Open-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 1,850", problems: [
         { no: 1, author: "Byron Zappas", source: "The Problemist 1978", stipulation: "#2", yacpdbId: 28959 },
@@ -482,6 +494,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Serbia",
     intro: ["The set of the Open Solving Championship of Serbia 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-belgrade-100525/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-05-10-CF97D1/2025-05-10-SRB-Belgrade-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-05-10-CF97D1/2025-05-10-SRB-Belgrade-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,700", problems: [
         { no: 1, author: "Вячеслав Карлович Пильченко", source: "Problem-Forum 2010", stipulation: "#2", yacpdbId: 359074 },
@@ -503,8 +516,7 @@ export const WSC_EVENTS: EventDef[] = [
       ] },
       { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,800", problems: [
         { no: 9, author: "Олександр Борисович Постніков", source: "Probleemblad 1992", stipulation: "#4", yacpdbId: 257487 },
-        { no: 10, author: "", source: "", stipulation: "#7", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
-          solve: { fen: "1n3N2/5P2/3B2Pb/3kPp2/B7/3Pp1p1/bKP1N3/1n4rq w - - 0 1", stip: "#7", sol: "1.Sf8-e6 ! threat:\n          2.Se6-c7#\n      1...Kd5*e6\n          2.f7-f8=S+\n              2...Ke6-d5\n                  3.g6-g7 threat:\n                          4.g7-g8=Q#\n                          4.g7-g8=B#\n                      3...Qh1-h5\n                          4.g7-g8=Q+\n                              4...Qh5-f7\n                                  5.Qg8*f7#\n                          4.g7-g8=B+\n                              4...Qh5-f7\n                                  5.Bg8*f7#\n                      3...Bh6*g7\n                          4.Se2-f4+\n                              4...Kd5-d4\n                                  5.Sf8-e6+\n                                      5...Ba2*e6\n                                          6.Sf4-e2+\n                                              6...Kd4-d5\n                                                  7.c2-c4#\n              2...Bh6*f8\n                  3.Se2-f4#\n      1...Sb8-a6\n          2.f7-f8=Q threat:\n                  3.Ba4-d7 threat:\n                          4.Qf8-a8#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                      3...Bh6*f8\n                          4.Se6-f4#\n                          4.Se2-f4#\n                  3.Bd6-b8 threat:\n                          4.Qf8-d6#\n                      3...Bh6*f8\n                          4.Se2-f4#\n                  3.Bd6-c7 threat:\n                          4.Qf8-d6#\n                      3...Bh6*f8\n                          4.Se2-f4#\n                  3.Se6-d4 threat:\n                          4.Qf8-f7#\n                          4.Qf8-a8#\n                          4.Qf8-g8#\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Sa6-c5\n                          4.Ba4-c6#\n                      3...Sa6-c7\n                          4.Ba4-c6#\n                      3...Sa6-b8\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Bh6*f8\n                          4.Ba4-c6#\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Se6-d8 threat:\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Sa6-c5\n                          4.Ba4-c6#\n                      3...Sa6-c7\n                          4.Ba4-c6#\n                      3...Sa6-b8\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Bh6*f8\n                          4.Ba4-c6#\n                  3.Qf8-f7 threat:\n                          4.Se6-c5#\n                          4.Se6-d4#\n                          4.Se6-f4#\n                          4.Se6-g5#\n                          4.Se6-g7#\n                          4.Se6-f8#\n                          4.Se6-d8#\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6*c5#\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6-f4#\n                          4.Se6*c7#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n                  3.Qf8-c8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-e8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-g8 threat:\n                          4.Se6-c5#\n                          4.Se6-d4#\n                          4.Se6-f4#\n                          4.Se6-g5#\n                          4.Se6-g7#\n                          4.Se6-f8#\n                          4.Se6-d8#\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6*c5#\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6-f4#\n                          4.Se6*c7#\n              2...Sb1-d2\n                  3.Se2-c3+\n                      3...Kd5*e6\n                          4.Qf8-e7#\n                          4.Qf8-f6#\n                          4.Qf8-f7#\n                          4.Qf8-c8#\n                          4.Qf8-e8#\n                          4.Qf8-g8#\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n              2...Sb1-c3\n                  3.Se2*c3+\n                      3...Kd5*e6\n                          4.Qf8-e7#\n                          4.Qf8-f6#\n                          4.Qf8-f7#\n                          4.Qf8-c8#\n                          4.Qf8-e8#\n                          4.Qf8-g8#\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n              2...Sb1-a3\n                  3.Se2-c3+\n                      3...Kd5*e6\n                          4.Qf8-e7#\n                          4.Qf8-f6#\n                          4.Qf8-f7#\n                          4.Qf8-c8#\n                          4.Qf8-e8#\n                          4.Qf8-g8#\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n              2...Rg1-c1\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n              2...Rg1-d1\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-f7 threat:\n                          4.Se6-c5#\n                          4.Se6-d4#\n                          4.Se6-f4#\n                          4.Se6-g5#\n                          4.Se6-g7#\n                          4.Se6-f8#\n                          4.Se6-d8#\n                          4.Se6-c7#\n                      3...Rd1*d3\n                          4.Se6-c5#\n                          4.Se6-g5#\n                      3...Sa6-c5\n                          4.Se6*c5#\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6-f4#\n                          4.Se6*c7#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n                  3.Qf8-g8 threat:\n                          4.Se6-c5#\n                          4.Se6-d4#\n                          4.Se6-f4#\n                          4.Se6-g5#\n                          4.Se6-g7#\n                          4.Se6-f8#\n                          4.Se6-d8#\n                          4.Se6-c7#\n                      3...Rd1*d3\n                          4.Se6-c5#\n                          4.Se6-g5#\n                      3...Sa6-c5\n                          4.Se6*c5#\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6-f4#\n                          4.Se6*c7#\n              2...Rg1-e1\n                  3.Ba4-d7 threat:\n                          4.Qf8-a8#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                      3...Bh6*f8\n                          4.Se6-f4#\n                          4.Se2-f4#\n                  3.Bd6-b8 threat:\n                          4.Qf8-d6#\n                      3...Bh6*f8\n                          4.Se2-f4#\n                  3.Bd6-c7 threat:\n                          4.Qf8-d6#\n                      3...Bh6*f8\n                          4.Se2-f4#\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n                  3.Qf8-c8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-e8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n              2...Rg1-f1\n                  3.Se6-d4 threat:\n                          4.Qf8-f7#\n                          4.Qf8-a8#\n                          4.Qf8-g8#\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Sa6-c5\n                          4.Ba4-c6#\n                      3...Sa6-c7\n                          4.Ba4-c6#\n                      3...Sa6-b8\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Bh6*f8\n                          4.Ba4-c6#\n                  3.Se6-f4+\n                      3...Rf1*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Se6-d8 threat:\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Sa6-c5\n                          4.Ba4-c6#\n                      3...Sa6-c7\n                          4.Ba4-c6#\n                      3...Sa6-b8\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Bh6*f8\n                          4.Ba4-c6#\n                  3.Qf8-f7 threat:\n                          4.Se6-c5#\n                          4.Se6-d4#\n                          4.Se6-f4#\n                          4.Se6-g5#\n                          4.Se6-g7#\n                          4.Se6-f8#\n                          4.Se6-d8#\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6*c5#\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6-f4#\n                          4.Se6*c7#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n                  3.Qf8-c8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-e8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-g8 threat:\n                          4.Se6-c5#\n                          4.Se6-d4#\n                          4.Se6-f4#\n                          4.Se6-g5#\n                          4.Se6-g7#\n                          4.Se6-f8#\n                          4.Se6-d8#\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6*c5#\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6-f4#\n                          4.Se6*c7#\n              2...Rg1-g2\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n              2...Qh1-e4\n                  3.Se6-f4+\n                      3...Qe4*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n              2...Qh1-f3\n                  3.Se6-f4+\n                      3...Qf3*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n                  3.Qf8-c8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-e8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n              2...Qh1-g2\n                  3.Ba4-d7 threat:\n                          4.Qf8-a8#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                      3...Bh6*f8\n                          4.Se6-f4#\n                          4.Se2-f4#\n                  3.Bd6-b8 threat:\n                          4.Qf8-d6#\n                      3...Bh6*f8\n                          4.Se2-f4#\n                  3.Bd6-c7 threat:\n                          4.Qf8-d6#\n                      3...Bh6*f8\n                          4.Se2-f4#\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n                  3.Qf8-c8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-e8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n              2...Qh1-h5\n                  3.Ba4-d7 threat:\n                          4.Qf8-a8#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                      3...Bh6*f8\n                          4.Se6-f4#\n                          4.Se2-f4#\n                  3.Bd6-b8 threat:\n                          4.Qf8-d6#\n                      3...Bh6*f8\n                          4.Se2-f4#\n                  3.Bd6-c7 threat:\n                          4.Qf8-d6#\n                      3...Bh6*f8\n                          4.Se2-f4#\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n                  3.Qf8-c8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-e8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n              2...Qh1-h4\n                  3.Se6-f4+\n                      3...Qh4*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n              2...Qh1-h2\n                  3.Ba4-d7 threat:\n                          4.Qf8-a8#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                      3...Bh6*f8\n                          4.Se6-f4#\n                          4.Se2-f4#\n                  3.Bd6-b8 threat:\n                          4.Qf8-d6#\n                      3...Bh6*f8\n                          4.Se2-f4#\n                  3.Bd6-c7 threat:\n                          4.Qf8-d6#\n                      3...Bh6*f8\n                          4.Se2-f4#\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n                  3.Qf8-c8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-e8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n              2...Ba2-c4\n                  3.Se6-f4+\n                      3...Bh6*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-f7 threat:\n                          4.Se6-c5#\n                          4.Se6-d4#\n                          4.Se6-f4#\n                          4.Se6-g5#\n                          4.Se6-g7#\n                          4.Se6-f8#\n                          4.Se6-d8#\n                          4.Se6-c7#\n                      3...Bc4*d3\n                          4.Se6-c5#\n                          4.Se6-g5#\n                      3...Bc4-b5\n                          4.Se6-d4#\n                          4.Se6-d8#\n                      3...Sa6-c5\n                          4.Se6*c5#\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6-f4#\n                          4.Se6*c7#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n                  3.Qf8-g8 threat:\n                          4.Se6-c5#\n                          4.Se6-d4#\n                          4.Se6-f4#\n                          4.Se6-g5#\n                          4.Se6-g7#\n                          4.Se6-f8#\n                          4.Se6-d8#\n                          4.Se6-c7#\n                      3...Bc4*d3\n                          4.Se6-c5#\n                          4.Se6-g5#\n                      3...Bc4-b5\n                          4.Se6-d4#\n                          4.Se6-d8#\n                      3...Sa6-c5\n                          4.Se6*c5#\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6-f4#\n                          4.Se6*c7#\n              2...Bh6-g5\n                  3.Bd6-b8 threat:\n                          4.Qf8-d6#\n                      3...Bg5-e7\n                          4.Se2-f4#\n                  3.Bd6-c7 threat:\n                          4.Qf8-d6#\n                      3...Bg5-e7\n                          4.Se2-f4#\n                  3.Se6-d4 threat:\n                          4.Qf8-f7#\n                          4.Qf8-a8#\n                          4.Qf8-g8#\n                          4.Ba4-c6#\n                      3...Qh1-h8\n                          4.Qf8-f7#\n                          4.Ba4-c6#\n                      3...Qh1-h7\n                          4.Ba4-c6#\n                      3...Bg5-d8\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Sa6-c5\n                          4.Ba4-c6#\n                      3...Sa6-c7\n                          4.Ba4-c6#\n                      3...Sa6-b8\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Se6-f4+\n                      3...Bg5*f4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Se6-d8 threat:\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                          4.Ba4-c6#\n                      3...Qh1-h8\n                          4.Qf8-f7#\n                          4.Ba4-c6#\n                      3...Qh1-h7\n                          4.Ba4-c6#\n                      3...Bg5*d8\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Sa6-b4\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                      3...Sa6-c5\n                          4.Ba4-c6#\n                      3...Sa6-c7\n                          4.Ba4-c6#\n                      3...Sa6-b8\n                          4.Qf8-f7#\n                          4.Qf8-g8#\n                  3.Qf8-f7 threat:\n                          4.Se6-c5#\n                          4.Se6-d4#\n                          4.Se6-f4#\n                          4.Se6*g5#\n                          4.Se6-g7#\n                          4.Se6-f8#\n                          4.Se6-d8#\n                          4.Se6-c7#\n                      3...Qh1-h7\n                          4.Se6-f4#\n                          4.Se6-g7#\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6*c5#\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6-f4#\n                          4.Se6*c7#\n                  3.Qf8-a8+\n                      3...Kd5*e6\n                          4.Qa8-g8#\n                          4.Se2-d4#\n                  3.Qf8-c8 threat:\n                          4.Ba4-c6#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6*c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-e8 threat:\n                          4.Ba4-c6#\n                      3...Bg5-e7\n                          4.Se6-f4#\n                          4.Se2-f4#\n                      3...Sa6-b4\n                          4.Se6-c7#\n                      3...Sa6-b8\n                          4.Se6-c7#\n                  3.Qf8-g8 threat:\n                          4.Se6-c5#\n                          4.Se6-d4#\n                          4.Se6-f4#\n                          4.Se6*g5#\n                          4.Se6-g7#\n                          4.Se6-f8#\n                          4.Se6-d8#\n                          4.Se6-c7#\n                      3...Qh1-h8\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Qh1-h7\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c5\n                          4.Se6*c5#\n                          4.Se6-f4#\n                          4.Se6-c7#\n                      3...Sa6-c7\n                          4.Se6-f4#\n                          4.Se6*c7#", author: '', source: "Open Solving Championship of Serbia", year: 2025 } },
+        { no: 10, author: "", source: "", stipulation: "#7", yacpdbId: null },
       ] },
       { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 1,850", problems: [
         { no: 11, author: "Fadil Abdurahmanović & Marko Klasinc", source: "Die Schwalbe 2020", stipulation: "h#2", yacpdbId: 576737 },
@@ -523,6 +535,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Latvia",
     intro: ["The set of the 51st Latvian Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-riga-240525/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-05-24-63329C/2025-05-24-LAT-Riga-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-05-24-63329C/2025-05-24-LAT-Riga-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,450", problems: [
         { no: 1, author: "Comins Mansfield", source: "Die Schwalbe 1936", stipulation: "#2", yacpdbId: 32372 },
@@ -559,6 +572,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Slovakia",
     intro: ["The set of the 33rd Chess Solving Championship of Slovakia 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-bystricka-24-250525/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-05-25-963593/2025-05-25-SVK-Bystricka-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-05-25-963593/2025-05-25-SVK-Bystricka-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Arthur Robert Gooderson", source: "The Field 1963", stipulation: "#2", yacpdbId: 8886 },
@@ -607,6 +621,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "France",
     intro: ["The set of the 46th French Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-paris-070625/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-06-07-E0310E/2025-06-07-FRA-Maisons-Laffitte-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-06-07-E0310E/2025-06-07-FRA-Maisons-Laffitte-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 150, level: "On this site: problems rated about 1,850", problems: [
         { no: 1, author: "Fadil Abdurahmanović & Марјан Ковачевић", source: "Probleemblad 2011", stipulation: "#2", yacpdbId: 350724 },
@@ -635,6 +650,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Czechia",
     intro: ["The set of the 33rd Czech Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-prague-14-150625/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-06-15-9FDF1C/2025-06-15-CZE-Prague-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-06-15-9FDF1C/2025-06-15-CZE-Prague-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Ladislav sr. Salai", source: "Československý sport 1961", stipulation: "#2", yacpdbId: 250840 },
@@ -681,6 +697,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Romania",
     intro: ["The set of the Open Solving Tournament of WCCC 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-alba-iulia-070725/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-07-07-D92CA5/2025-07-07-ROU-Alba-Iulia-WCCC-Open-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-07-07-D92CA5/2025-07-07-ROU-Alba-Iulia-WCCC-Open-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 2,050", problems: [
         { no: 1, author: "Touw Hian Bwee", source: "British Chess Federation 1966", stipulation: "#2", yacpdbId: 232078 },
@@ -711,6 +728,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Armenia",
     intro: ["The set of the 2nd Hamlet Amiryan Memorial Tournament 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-yerevan-11-121025/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-10-12-FE4F79/2025-10-12-ARM-Yerevan-Amiryan-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-10-12-FE4F79/2025-10-12-ARM-Yerevan-Amiryan-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "Alexej Gasparjan", source: "9th WCCT 2013", stipulation: "#2", yacpdbId: 367881 },
@@ -763,6 +781,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Switzerland",
     intro: ["The set of the 40th Open Swiss Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/bern-wsc-251025/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-10-25-0B46D8/2025-10-25-SUI-Bern-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-10-25-0B46D8/2025-10-25-SUI-Bern-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,700", problems: [
         { no: 1, author: "Christopher Bennett Becker", source: "U.S. Problem Bulletin 1988", stipulation: "#2", yacpdbId: 1976 },
@@ -801,6 +820,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Belgium",
     intro: ["The set of the 30th Belgian Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/geel-wsc-081125/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-11-08-BBA1DA/2025-11-08-BEL-Geel-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-11-08-BBA1DA/2025-11-08-BEL-Geel-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,050", problems: [
         { no: 1, author: "Gerd Rinder", source: "Die Schwalbe 1981", stipulation: "#2", yacpdbId: 21465 },
@@ -835,6 +855,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Romania",
     intro: ["The set of the Cugir City Championship, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/cugir-wsc-22-231125/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-11-23-64723C/2025-11-23-ROU-Cugir-City-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-11-23-64723C/2025-11-23-ROU-Cugir-City-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Unto Heinonen", source: "World Chess Compositions Tournament 1972", stipulation: "#2", yacpdbId: 10235 },
@@ -880,6 +901,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Poland",
     intro: ["The set of the 49th International Polish Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wroclaw-wsc-10-110126/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-01-11-92745B/2026-01-11-POL-Wroclaw-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-01-11-92745B/2026-01-11-POL-Wroclaw-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "Валерий Юрьевич Шаньшин", source: "SuperProblem 2017", stipulation: "#2", yacpdbId: 438381 },
@@ -928,6 +950,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Finland",
     intro: ["The set of the 47th Finnish Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/helsinki-wsc-140226/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-02-14-0BBD76/2026-02-14-FIN-Helsinki-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-02-14-0BBD76/2026-02-14-FIN-Helsinki-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 180, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Rainer Paslack", source: "Troll 1991", stipulation: "#2", yacpdbId: 19619 },
@@ -959,6 +982,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Great Britain",
     intro: ["The set of the Winton British Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/london-wsc-210226/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-02-21-396666/2026-02-21-GBR-Harrow-on-the-Hill-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-02-21-396666/2026-02-21-GBR-Harrow-on-the-Hill-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "Daniel Papack", source: "Troll 1994", stipulation: "#2", yacpdbId: 19455 },
@@ -998,6 +1022,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Netherlands",
     intro: ["The set of the 31st Dutch Open Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/nunspeet-wsc-140326/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-03-14-7C9E14/2026-03-14-NED-Nunspeet-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-03-14-7C9E14/2026-03-14-NED-Nunspeet-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,100", problems: [
         { no: 1, author: "Gerald Frank Anderson", source: "Good Companions 1917", stipulation: "#2", yacpdbId: 569 },
@@ -1028,6 +1053,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Azerbaijan",
     intro: ["The set of the 45th Azerbaijan Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/sumgait-wsc-04-050426/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-04-05-474286/2026-04-05-AZE-Sumgait-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-04-05-474286/2026-04-05-AZE-Sumgait-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "İlham Əliyev & Kənan Vəlixanov", source: "Olimpiya dünyası 2012", stipulation: "#2", yacpdbId: 351675 },
@@ -1074,6 +1100,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Germany",
     intro: ["The set of the 48th German Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wiesloch-wsc-11-120426/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-04-12-E3823C/2026-04-12-GER-Wiesloch-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-04-12-E3823C/2026-04-12-GER-Wiesloch-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "Ralf Chris Handloser", source: "Schach 2015", stipulation: "#2", yacpdbId: 673904 },
@@ -1118,6 +1145,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Greece",
     intro: ["The set of the 24th Greek Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/thessaloniki-wsc-260426/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-04-26-BDF0CA/2026-04-26-GRE-Thessaloniki-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-04-26-BDF0CA/2026-04-26-GRE-Thessaloniki-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
         { no: 1, author: "Wieland Bruch", source: "Phénix 2000", stipulation: "#2", yacpdbId: 272848 },
@@ -1148,6 +1176,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Lithuania",
     intro: ["The set of the 47th Lithuanian Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/kedainiai-wsc-25-260426/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-04-26-B0A22A/2026-04-26-LTU-Kedainiai-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-04-26-B0A22A/2026-04-26-LTU-Kedainiai-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "", source: "", stipulation: "#2", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
@@ -1204,6 +1233,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Slovakia",
     intro: ["The set of the 34th Chess Solving Championship of Slovakia 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/liptovsky-mikulas-wsc-030526/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-05-03-FA51B7/2026-05-03-SVK-Liptovsky-Mikulas-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-05-03-FA51B7/2026-05-03-SVK-Liptovsky-Mikulas-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "Joseph Henry Coombe Tennant", source: "diagrammes 1975", stipulation: "#2", yacpdbId: 4608 },
@@ -1252,6 +1282,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "North Macedonia",
     intro: ["The set of the Open Solving Tournament of ECSC 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/skopje-wsc-080526/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-05-08-974606/2026-05-08-MKD-Skopje-ECSC-Open-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-05-08-974606/2026-05-08-MKD-Skopje-ECSC-Open-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 2,150", problems: [
         { no: 1, author: "Andrej Ančin", source: "British Chess Magazine 1969", stipulation: "#2", yacpdbId: 235360 },
@@ -1284,6 +1315,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Serbia",
     intro: ["The set of the Open Solving Championship of Serbia 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/belgrade-wsc-060626/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-06-06-DA424B/2026-06-06-SRB-Belgrade-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-06-06-DA424B/2026-06-06-SRB-Belgrade-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,700", problems: [
         { no: 1, author: "Jan Hartong & Meindert Niemeijer", source: "Probleemblad 1951", stipulation: "#2", yacpdbId: 39490 },
@@ -1325,6 +1357,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Czechia",
     intro: ["The set of the 34th Czech Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/prague-wsc-140626/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-06-14-88AD59/2026-06-14-CZE-Prague-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-06-14-88AD59/2026-06-14-CZE-Prague-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,850", problems: [
         { no: 1, author: "Matti Arvo Myllyniemi", source: "Suomen Shakki 1983", stipulation: "#2", yacpdbId: 401363 },
@@ -1372,6 +1405,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Ukraine",
     intro: ["The set of the 8th Ukrainian Solving Cup 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/poltava-wsc-210626/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-06-21-769628/2026-06-21-UKR-Poltava-Cup-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-06-21-769628/2026-06-21-UKR-Poltava-Cup-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,500", problems: [
         { no: 1, author: "Werner Issler", source: "Die Schwalbe 1962", stipulation: "#2", yacpdbId: 169646 },
@@ -1417,6 +1451,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Latvia",
     intro: ["The set of the 52nd Latvian Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/riga-wsc-270626/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-06-27-1186DF/2026-06-27-LAT-Riga-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-06-27-1186DF/2026-06-27-LAT-Riga-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "", source: "", stipulation: "#2", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
@@ -1450,6 +1485,7 @@ export const WSC_EVENTS: EventDef[] = [
     country: "Germany",
     intro: ["The set of the Open Solving Tournament of the WCCC 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/magdeburg-wsc-100826/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-08-10-50AD29/2026-08-10-GER-Magdeburg-WCCC-Open-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-08-10-50AD29/2026-08-10-GER-Magdeburg-WCCC-Open-Solutions.pdf" }],
     sections: [{ rounds: [
       { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 1,900", problems: [
         { no: 1, author: "Halvar Hermanson", source: "Die Schwalbe 1976", stipulation: "#2", yacpdbId: 177677 },
@@ -1471,5 +1507,54 @@ export const WSC_EVENTS: EventDef[] = [
     ] }],
     homeName: "Open Solving Tournament of the WCCC 2026",
     homeDoes: "Magdeburg, 10 August 2026",
+  },
+  {
+    slug: "wsc-2026-arm-yerevan",
+    title: "3rd Hamlet Amiryan Memorial Tournament 2026",
+    subtitle: "Yerevan, 10–11 October 2026",
+    date: "2026-10-11",
+    kind: "national",
+    country: "Armenia",
+    intro: ["The set of the 3rd Hamlet Amiryan Memorial Tournament 2026, a World Solving Cup tournament, round by round."],
+    link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/yerevan-wsc-111026/" },
+    links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-10-11-DD89E8/2026-10-11-ARM-Yerevan-Amiryan-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2026/2026-10-11-DD89E8/2026-10-11-ARM-Yerevan-Amiryan-Solutions.pdf" }],
+    sections: [{ rounds: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,500", problems: [
+        { no: 1, author: "Otto Bernard Wurzburg", source: "The Chess Correspondent 1942", stipulation: "#2", yacpdbId: 83201 },
+        { no: 2, author: "Sally Lewis & Robert Tony Lewis", source: "The Problemist 2004", stipulation: "#2", yacpdbId: 121562 },
+        { no: 3, author: "Alexej Gasparjan", source: "9th WCCT 2013", stipulation: "#2", yacpdbId: 371532 },
+      ] },
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 2,100", problems: [
+        { no: 4, author: "Percy Francis Blake", source: "British Chess Federation 1908", stipulation: "#3", yacpdbId: 49123 },
+        { no: 5, author: "Robin Charles Olivier Matthews", source: "Probleemblad 1953", stipulation: "#3", yacpdbId: 50043 },
+        { no: 6, author: "", source: "", stipulation: "#3", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
+          solve: { fen: "2KN4/5Qn1/Bb1P1pP1/p4k1p/2PppB1R/1np1p3/2P5/q2r2N1 w - - 0 1", stip: "#3", sol: "1.Ba6-b7 ! threat:\n          2.Bb7*e4+\n              2...Kf5*e4\n                  3.Qf7-d5#\n      1...Sb3-d2\n          2.Sd8-c6 threat:\n                  3.Sc6-e7#\n              2...Bb6-d8\n                  3.Sc6*d4#\n      1...Sb3-c5\n          2.Sg1-e2 threat:\n                  3.Se2-g3#\n              2...Rd1-g1\n                  3.Se2*d4#", author: '', source: "3rd Hamlet Amiryan Memorial Tournament", year: 2026 } },
+      ] },
+      { round: 3, title: 'Round 3', minutes: 100, problems: [
+        { no: 7, author: "", source: "", stipulation: "+", yacpdbId: null },
+        { no: 8, author: "", source: "", stipulation: "+", yacpdbId: null },
+        { no: 9, author: "", source: "", stipulation: "+", yacpdbId: null },
+      ] },
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,650", problems: [
+        { no: 10, author: "", source: "", stipulation: "h#2", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
+          solve: { fen: "2r1r1B1/3R4/KP3p2/2RNb3/2pk4/nb1pp3/q7/8 w - - 0 1", stip: "h#2", sol: "1.d3-d2 Rc5*c4+   2.Kd4-d3 Sd5-f4#\n  1.c4-c3 Rc5-b5   2.Kd4-c4 Sd5*e3#\n  1.Be5-f4 Bg8-h7   2.Kd4-e5 Sd5-c7#", author: '', source: "3rd Hamlet Amiryan Memorial Tournament", year: 2026 } },
+        { no: 11, author: "Guy Sobrecases", source: "Problemaz 2007", stipulation: "h#3", yacpdbId: 652281 },
+        { no: 12, author: "", source: "", stipulation: "h#5", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
+          solve: { fen: "4k3/8/2p1p3/2pNP3/3p1p2/1P1ppp2/4P3/5K2 w - - 0 1", stip: "h#5", sol: "1.e6*d5 e5-e6   2.c5-c4 e6-e7   3.Ke8-d7 e7-e8=Q+   4.Kd7-d6 Qe8-b8+   5.Kd6-c5 b3-b4#\n  1.Ke8-f7 Sd5*e3   2.Kf7-g6 Se3-g4   3.Kg6-f5 e2-e3   4.Kf5-e4 e3*f4   5.Ke4-d5 Sg4-f6#\n  1.f3-f2 Kf1-g2   2.f4-f3+ e2*f3   3.Ke8-f7 f3-f4   4.Kf7-g6 Kg2-f3   5.Kg6-f5 Sd5-e7#\n  1.d3-d2 b3-b4   2.d2-d1=B b4-b5   3.Bd1-c2 b5*c6   4.Bc2-g6 c6-c7   5.Bg6-f7 c7-c8=Q#", author: '', source: "3rd Hamlet Amiryan Memorial Tournament", year: 2026 } },
+      ] },
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,600", problems: [
+        { no: 13, author: "Robert Braune", source: "Deutsche Schachzeitung 1910", stipulation: "#4", yacpdbId: 220205 },
+        { no: 14, author: "", source: "", stipulation: "#5", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
+          solve: { fen: "8/1K1p3p/2PPPP2/2P1B2P/P4p2/pP6/prB2p2/kb3R2 w - - 0 1", stip: "#5", sol: "1.f6-f7 ! zugzwang.\n      1...f4-f3\n          2.f7-f8=R zugzwang.\n              2...d7*e6\n                  3.Rf8*f3 zugzwang.\n                      3...h7-h6\n                          4.Rf3-c3 zugzwang.\n                              4...Rb2*b3+\n                                  5.Rc3*b3#\n                              4...Rb2*c2\n                                  5.Rc3*c2#\n              2...d7*c6\n                  3.Rf8*f3 zugzwang.\n                      3...h7-h6\n                          4.Rf3-c3 zugzwang.\n                              4...Rb2*b3+\n                                  5.Rc3*b3#\n                              4...Rb2*c2\n                                  5.Rc3*c2#\n              2...h7-h6\n                  3.Rf8*f3 zugzwang.\n                      3...d7*e6\n                          4.Rf3-c3 zugzwang.\n                              4...Rb2*b3+\n                                  5.Rc3*b3#\n                              4...Rb2*c2\n                                  5.Rc3*c2#\n                      3...d7*c6\n                          4.Rf3-c3 zugzwang.\n                              4...Rb2*b3+\n                                  5.Rc3*b3#\n                              4...Rb2*c2\n                                  5.Rc3*c2#\n      1...d7*e6\n          2.f7-f8=S zugzwang.\n              2...f4-f3\n                  3.Sf8*e6 zugzwang.\n                      3...h7-h6\n                          4.Se6-d4 zugzwang.\n                              4...Rb2*b3+\n                                  5.Sd4*b3#\n                              4...Rb2*c2\n                                  5.Sd4*c2#\n              2...h7-h6\n                  3.Sf8*e6 zugzwang.\n                      3...f4-f3\n                          4.Se6-d4 zugzwang.\n                              4...Rb2*b3+\n                                  5.Sd4*b3#\n                              4...Rb2*c2\n                                  5.Sd4*c2#\n      1...d7*c6\n          2.f7-f8=Q threat:\n                  3.Qf8-f5 threat:\n                          4.Bc2*b1 threat:\n                                  5.Bb1-e4#\n                                  5.Bb1-d3#\n                                  5.Bb1-c2#\n                              4...a2*b1=Q\n                                  5.Qf5*b1#\n                              4...a2*b1=S\n                                  5.Qf5*b1#\n                              4...a2*b1=R\n                                  5.Qf5*b1#\n                              4...a2*b1=B\n                                  5.Qf5*b1#\n      1...h7-h6\n          2.f7-f8=B zugzwang.\n              2...f4-f3\n                  3.Bf8*h6 zugzwang.\n                      3...d7*e6\n                          4.Bh6-c1 zugzwang.\n                              4...Bb1*c2\n                                  5.Bc1*b2#\n                      3...d7*c6\n                          4.Bh6-c1 zugzwang.\n                              4...Bb1*c2\n                                  5.Bc1*b2#\n              2...d7*e6\n                  3.Bf8*h6 zugzwang.\n                      3...f4-f3\n                          4.Bh6-c1 zugzwang.\n                              4...Bb1*c2\n                                  5.Bc1*b2#\n              2...d7*c6\n                  3.Bf8*h6 zugzwang.\n                      3...f4-f3\n                          4.Bh6-c1 zugzwang.\n                              4...Bb1*c2\n                                  5.Bc1*b2#", author: '', source: "3rd Hamlet Amiryan Memorial Tournament", year: 2026 } },
+        { no: 15, author: "Ralf Krätschmer", source: "Schweizerische Schachzeitung 2019", stipulation: "#7", yacpdbId: 519809 },
+      ] },
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 2,250", problems: [
+        { no: 16, author: "Frank Richter", source: "harmonie 2007", stipulation: "s#2", yacpdbId: 504379 },
+        { no: 17, author: "Андрей Владимирович Селиванов", source: "Schach in Schleswig-Holstein 2008", stipulation: "s#3", yacpdbId: 367583 },
+        { no: 18, author: "Валерий Афанасьевич Кириллов & Андрей Владимирович Селиванов", source: "StrateGems 2002", stipulation: "s#6", yacpdbId: 259799 },
+      ] },
+    ] }],
+    homeName: "3rd Hamlet Amiryan Memorial Tournament 2026",
+    homeDoes: "Yerevan, 10–11 October 2026",
   },
 ];
