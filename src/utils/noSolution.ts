@@ -1,5 +1,9 @@
 import { Chess } from 'chess.js';
 import type { ChessProblem } from '../types';
+import { keyPlays, mainLinePlays } from './duplex';
+import { UNPLAYABLE_KEY_IDS } from '../../functions/api/unplayable-keys';
+import { UNPLAYABLE_HELP_IDS } from '../../functions/api/unplayable-help';
+import { UNPLAYABLE_IDS } from '../../functions/api/unplayable-filter';
 
 /**
  * True when the source records no move the solver could ever play, so the
@@ -38,6 +42,35 @@ export function hasNoRecordedSolution(p: ChessProblem): boolean {
   if (p.genre === 'study' && p.fen.split(' ')[1] === 'b') return false;
   // Everything left is White to play.
   return p.solutionTree.every(n => n.color !== 'w');
+}
+
+/* The problems rated play leaves out because their recorded solution cannot
+   be played on the diagram: generated over the whole database by
+   scripts/find-unplayable-keys.ts, find-unplayable-helpmates.ts and the
+   mate-in-one pass of 2026-08-30. */
+const UNPLAYABLE = new Set<number>([...UNPLAYABLE_KEY_IDS, ...UNPLAYABLE_HELP_IDS, ...UNPLAYABLE_IDS]);
+
+/**
+ * True when the source does record a solution, but not one this board can
+ * play: D400774 (#3, bug report 36) records "1. Qxe6" and the cooks "1.Qh7"
+ * and "1.Qb7" with the white queen on e6 itself, so no move the solver tries
+ * can ever be right. Rated play has always skipped these; a problem opened
+ * from the list or a search used to come up as an ordinary board.
+ *
+ * Two conditions, both needed. The problem is on one of the lists -- the
+ * board test hasNoRecordedSolution stays clear of (see there) was run on the
+ * whole database once, and its answers are what the rated pool trusts. And
+ * the test still holds on the tree parsed now: the lists date from older
+ * parsers, and a problem a later fix made playable must not lose its solve.
+ * A helpmate has to play a whole solution through; elsewhere the key alone
+ * decides, since a direct mate's main line runs key-then-threat.
+ */
+export function hasUnplayableSolution(p: ChessProblem): boolean {
+  if (!UNPLAYABLE.has(p.id)) return false;
+  if (p.solutionTree.length === 0) return false; // hasNoRecordedSolution's case
+  return p.genre === 'help'
+    ? !p.solutionTree.some(r => mainLinePlays(p.fen, r))
+    : !p.solutionTree.some(r => keyPlays(p.fen, r));
 }
 
 /**
