@@ -233,15 +233,16 @@ export function HomeArcade({ onSelectMode, dailyProblem, onSolveDaily, dailySolv
           <div className="ha-wrap">
             <div className="ha-head"><h2 id="ha-deps-h">ALL PROBLEMS</h2><span className="ha-hint">Pick a line and board</span></div>
             <div className="ha-panel">
-              {/* One event on the home page — the one worth practising for now —
-                  and the rest behind ALL EVENTS, so a new contest never adds a row. */}
+              {/* The events as a row like the others: its name, what it holds,
+                  and its chips -- the event worth practising for now, and the
+                  list of all of them -- so a new contest never adds a row. */}
               {onShowEvent && (
                 <div className="ha-grp special many">
                   <DotIcon name="event" />
-                  <span className="ha-grp-text"><span className="ha-grp-name">{HOME_EVENT.homeName}</span><span className="ha-grp-does">{HOME_EVENT.homeDoes}</span></span>
+                  <span className="ha-grp-text"><span className="ha-grp-name">EVENTS</span><span className="ha-grp-does">Real solving contests, round by round</span></span>
                   <span className="ha-grp-chips">
-                    <button type="button" className="ha-chip" onClick={onShowEvent}>SOLVE ▶</button>
-                    {onShowEvents && <button type="button" className="ha-chip ha-chip-plain" onClick={onShowEvents}>ALL EVENTS</button>}
+                    <button type="button" className="ha-chip" onClick={onShowEvent}>{HOME_EVENT.homeName}</button>
+                    {onShowEvents && <button type="button" className="ha-chip ha-chip-plain" onClick={onShowEvents}>ALL</button>}
                   </span>
                 </div>
               )}
