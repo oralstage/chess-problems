@@ -28,6 +28,9 @@ const KIND_COLOR: Record<EventKind, { bg: string; fg: string }> = {
   national: { bg: '#d8d3bd', fg: '#171d10' },
 };
 
+/* The event opened last: its row or card on a grey ground, the text as it is. */
+const SEEN_BG = '#dedad0';
+
 const solvable = (e: EventDef) =>
   e.sections.flatMap(s => s.rounds).flatMap(r => r.problems).filter(p => p.yacpdbId !== null || p.solve).length;
 
@@ -109,11 +112,11 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                       return (
                         <button key={e.slug} type="button" onClick={() => onOpenEvent(e)}
                           className="nb-tile nb-shadow-room-sm w-full p-3 flex items-center gap-3 text-left"
-                          style={{ borderLeft: `8px solid ${KIND_COLOR[e.kind].bg}` }}>
+                          style={{ borderLeft: `8px solid ${KIND_COLOR[e.kind].bg}`, ...(seen ? { background: SEEN_BG } : {}) }}>
                           <DotIcon name="event" on="currentColor" off="transparent" size={28} />
                           <span className="flex-1 min-w-0">
                             <KindBadge kind={e.kind} />
-                            <span className={`block font-bold text-lg mt-1 ${seen ? 'text-[var(--muted)] opacity-60' : 'text-[var(--ink)]'}`}>{e.title}</span>
+                            <span className="block font-bold text-lg text-[var(--ink)] mt-1">{e.title}</span>
                             <span className="block text-sm text-[var(--muted)]">{e.country ? `${e.country} · ` : ''}{e.subtitle}</span>
                             <span className="block text-sm text-[var(--ink)] mt-1">
                               {e.sections.length > 1 ? `${e.sections.length} categories · ` : ''}{n} problems{held < n ? ` (${held} solvable here)` : ''}
@@ -143,10 +146,11 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                         const range = eventRatingRange(e);
                         return (
                           <button key={e.slug} type="button" onClick={() => onOpenEvent(e)}
-                            className={`w-full px-3 py-2 flex items-center gap-2 text-left hover:bg-[var(--surface-2)] ${i > 0 ? 'border-t border-dashed border-[var(--ink)]' : ''}`}>
-                            <span className={`font-bold w-28 shrink-0 truncate ${seen ? 'text-[var(--muted)] opacity-60' : 'text-[var(--ink)]'}`}>{e.country}</span>
+                            className={`w-full px-3 py-2 flex items-center gap-2 text-left hover:bg-[var(--surface-2)] ${i > 0 ? 'border-t border-dashed border-[var(--ink)]' : ''}`}
+                            style={seen ? { background: SEEN_BG } : undefined}>
+                            <span className="font-bold text-[var(--ink)] w-28 shrink-0 truncate">{e.country}</span>
                             <span className="flex-1 min-w-0">
-                              <span className={`block text-sm truncate ${seen ? 'text-[var(--muted)] opacity-60' : 'text-[var(--ink)]'}`}>{e.title}</span>
+                              <span className="block text-sm text-[var(--ink)] truncate">{e.title}</span>
                               <span className="block text-xs text-[var(--muted)]">{e.subtitle}</span>
                             </span>
                             <span className="shrink-0 text-right">
