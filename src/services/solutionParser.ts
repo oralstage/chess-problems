@@ -253,6 +253,12 @@ const COOK_NOTE = /\bcooks?\b/i;
 /** A twin label ("b)", "+c)") opens a new diagram, so a cook heading above it
  *  says nothing about what follows. */
 const TWIN_LABEL = /^\+?[a-h]\)/i;
+/** "refutation:" on a line of its own heads the lines that break the
+ *  intended solution: "refutation: / 1. ... Kd5 / 2. Sxf7 Rxb2 and Black
+ *  wins" (D338068), "{refutations:}", "refutation2:". About twenty studies,
+ *  a couple of mates. Those lines are the editor's evidence against the
+ *  problem, not a defence the solver is meant to meet. */
+const REFUTATION_HEADING = /^\{?\s*refutations?\s*\d*\s*:\s*\}?\s*$/i;
 
 interface Segment {
   indent: number;
@@ -269,6 +275,8 @@ interface Segment {
   hasThreatLabel: boolean; // "threat:" label — children are threats, not this segment itself
   /** The line this segment came from is marked as a cook (see COOK_LINE). */
   isCook: boolean;
+  /** The line sits under a "refutation:" heading (see REFUTATION_HEADING). */
+  isRefutation: boolean;
   annotation: string;
   afterBlankLine: boolean; // preceded by a blank line (section break)
   /** The indent as written. `indent` is overwritten with a virtual one when the
@@ -804,6 +812,7 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
   // the cooks (D655577, D537792). A twin label starts a new diagram and clears
   // it again.
   let inCookBlock = false;
+  let inRefutationBlock = false;
   for (const line of lines) {
     const lineIndent = line.length - line.trimStart().length;
     const trimmed = line.trimStart();
@@ -835,7 +844,7 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
     // Whether this line is a recorded cook. The {…} notes are collected above,
     // so both spellings are visible here — the label sits at the head of the
     // line, the note can sit on any move of it.
-    if (TWIN_LABEL.test(trimmed)) inCookBlock = false;
+    if (TWIN_LABEL.test(trimmed)) { inCookBlock = false; inRefutationBlock = false; }
     const lineHasCookNote = COOK_LABEL.test(trimmed) || lineAnnotations.some(a => COOK_NOTE.test(a));
     const lineIsCook = lineHasCookNote || inCookBlock;
     const segmentsBeforeLine = segments.length;
@@ -928,6 +937,7 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
         isThreat,
         hasThreatLabel,
         isCook: lineIsCook,
+        isRefutation: inRefutationBlock,
         annotation,
         afterBlankLine: segIndex === 0 && lastLineWasBlank,
         sourceIndent: lineIndent,
@@ -962,6 +972,7 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
           isThreat: true,
           hasThreatLabel: false,
           isCook: lineIsCook,
+          isRefutation: inRefutationBlock,
           annotation: '',
           afterBlankLine: false,
           sourceIndent: lineIndent,
@@ -973,6 +984,7 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
     // The note carried no moves of its own — it was a heading for the lines
     // that follow, not a mark on this one.
     if (lineHasCookNote && segments.length === segmentsBeforeLine) inCookBlock = true;
+    if (REFUTATION_HEADING.test(trimmed) && segments.length === segmentsBeforeLine) inRefutationBlock = true;
 
     lastLineWasBlank = false;
     lineIndex++;
@@ -1078,7 +1090,7 @@ function opensWithMoveZero(first: { moveNum: number | null; isBlackNum: boolean;
   return first.moveNum === 0 && first.isBlackNum && first.lineHead;
 }
 
-function makeNode(moveText: string, color: 'w' | 'b', isKey: boolean, isTry: boolean, isThreat: boolean, annotation: string, isCook = false): SolutionNode {
+function makeNode(moveText: string, color: 'w' | 'b', isKey: boolean, isTry: boolean, isThreat: boolean, annotation: string, isCook = false, isRefutation = false): SolutionNode {
   const isMate = moveText.includes('#');
   const isCheck = moveText.includes('+') && !isMate;
 
@@ -1097,6 +1109,7 @@ function makeNode(moveText: string, color: 'w' | 'b', isKey: boolean, isTry: boo
   };
   // Set only when true: every other node stays the shape it had before.
   if (isCook) node.isCook = true;
+  if (isRefutation) node.isRefutation = true;
   return node;
 }
 
@@ -2191,6 +2204,7 @@ export function parseSolution(solutionText: string, firstMoveColor: 'w' | 'b' = 
         isNodeThreat,
         i === 0 ? seg.annotation : '',
         seg.isCook,
+        seg.isRefutation,
       );
       if (i === 0) node.moveNum = seg.moveNum;
 

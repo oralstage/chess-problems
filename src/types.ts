@@ -50,6 +50,10 @@ export interface SolutionNode {
    *  is still parsed and shown; it is simply not one of the solutions the
    *  problem asks for. */
   isCook?: boolean;
+  /** This move sits under a "refutation:" heading: a line the editor gives as
+   *  breaking the intended solution. Shown, but never chosen as the board's
+   *  reply while a recorded reply that is not one remains. */
+  isRefutation?: boolean;
 }
 
 export interface ChessProblem {

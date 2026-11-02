@@ -160,6 +160,21 @@ const AUTO_MOVE_PLACEHOLDER: SolutionNode = {
   isThreat: false, isMate: false, isCheck: false, annotation: '', children: [], color: 'b',
 };
 
+/**
+ * The moves of one side the solver may play here. A move the source marks
+ * as failing ("?", "$2") beside one it does not is that line's try -- "2.
+ * e8=N (2. e8=Q $2 Bg3+ ...)" in a study, "2.Qd1#?" in a dual-avoidance
+ * #2 -- written down to show why it fails, not to be accepted: bug reports
+ * 25 and 32 (D279630, D486378) walked such a line to the end and were told
+ * they had solved it. When every move there carries the mark, nothing is
+ * left out, so a sloppily marked line is not taken away.
+ */
+function playableMoves(nodes: SolutionNode[], color: 'w' | 'b'): SolutionNode[] {
+  const own = nodes.filter(n => n.color === color);
+  const unmarked = own.filter(n => !n.isTry);
+  return unmarked.length > 0 ? unmarked : own;
+}
+
 function getMainLine(nodes: SolutionNode[], fillMissingReplies = true): SolutionNode[] {
   const line: SolutionNode[] = [];
   let current = nodes.find(n => n.isKey) || nodes.find(n => n.color === 'w') || nodes[0];
@@ -170,7 +185,7 @@ function getMainLine(nodes: SolutionNode[], fillMissingReplies = true): Solution
     const nonThreat = current.children.filter(n => !n.isThreat);
     // If all children are threats, stop here — user can explore via Key variations
     if (nonThreat.length === 0) break;
-    const next = nonThreat[0];
+    const next = nonThreat.find(n => !n.isTry) ?? nonThreat[0];
     // Two moves by the same side in a row: the reply between them is missing
     // from the source, so the replay has to supply one or the board jumps.
     if (fillMissingReplies && next.color === current.color) line.push(AUTO_MOVE_PLACEHOLDER);
@@ -733,7 +748,36 @@ function matchMoveToTree(
   for (const node of threat) {
     if (matchNode(node)) return node;
   }
+  // A move the source lists beside the one it writes out, as the same
+  // continuation: "2.Rd5-a5{(Rc5,Rb5)} Sh1-f2#" (D534649, bug report 33).
+  for (const node of nonThreat) {
+    for (const alt of noteAlternatives(node)) {
+      const mv = moveSanLenient(new Chess(preFen), alt);
+      if (mv && mv.from === from && mv.to === to && (!movePromotion || mv.promotion === movePromotion)) return node;
+    }
+  }
   return null;
+}
+
+const NOTE_MOVE = /^[KQRBSNDTL]?[a-h]?[1-8]?[x*:]?[a-h][1-8](?:=[QRBSNDTL])?[+#]?$/;
+const GERMAN_PIECE: Record<string, string> = { S: 'N', D: 'Q', T: 'R', L: 'B' };
+
+/**
+ * The other moves a note names as doing the same job as this one: "{(Rc5,
+ * Rb5)}" after 2.Ra5. The same brackets also carry the threat after a key
+ * ("1.Bf1 {(Be2#, Bd3#, Bc4#)}"), so a name only counts when it moves the
+ * same kind of piece and is a mate exactly when this move is one -- a threat
+ * is the side's next move, which mates where the key does not.
+ */
+function noteAlternatives(node: SolutionNode): string[] {
+  const m = node.annotation?.trim().match(/^\(([^()]*)\)$/);
+  if (!m) return [];
+  const names = m[1].split(',').map(s => s.trim());
+  if (!names.every(s => NOTE_MOVE.test(s))) return [];
+  const piece = (san: string) => /^[KQRBNSDTL]/.test(san) ? (GERMAN_PIECE[san[0]] ?? san[0]) : 'P';
+  return names
+    .filter(s => piece(s) === piece(node.moveSan) && s.includes('#') === node.isMate)
+    .map(s => s.replace(/^[SDTL]/, c => GERMAN_PIECE[c]).replace(/[*:]/g, 'x').replace(/=([SDTL])/, (_, c) => '=' + GERMAN_PIECE[c]));
 }
 
 /**
@@ -778,7 +822,7 @@ function findMoveInOtherLines(
       if (depth + 1 >= plies) {
         if (place(chess.fen()) !== target) return;
         found = matchMoveToTree(chess.fen(), from, to, moveSan, movePromotion,
-          node.children.filter(c => c.color === movedColor));
+          playableMoves(node.children, movedColor));
         return;
       }
       for (const child of node.children) walk(child, chess.fen(), depth + 1);
@@ -1388,7 +1432,7 @@ export function useProblem(stockfish?: StockfishApi) {
     // ══════════════════════════════════════════════
     // SOLUTION TREE path (all genres)
     // ══════════════════════════════════════════════
-    const validNodes = currentNodes.filter(n => n.color === movedColor);
+    const validNodes = playableMoves(currentNodes, movedColor);
     let matchingNode = matchMoveToTree(state.fen, from, to, move.san, move.promotion, validNodes);
     // Nothing in the line being walked — but the solver may have stepped into
     // a different recorded line that opens the same way (see
@@ -1432,7 +1476,13 @@ export function useProblem(stockfish?: StockfishApi) {
          move) and the knight on d7 cannot reach d6. Handed to the board, that
          left it on Black's turn with nothing moving and a solver who only
          holds White. */
-      const playableDefenses = realDefenses.filter(n => tryExecuteNode(new Chess(newFen), n) !== null);
+      const executable = realDefenses.filter(n => tryExecuteNode(new Chess(newFen), n) !== null);
+      /* A reply listed under the source's "refutation:" heading breaks the
+         intended solution (D338068, bug report 31: 1...Kd5 2.Sxf7 Rxb2 and
+         Black wins). The board meets the solver with the intended replies
+         and leaves the refutation to the solution display. */
+      const intended = executable.filter(n => !n.isRefutation);
+      const playableDefenses = intended.length > 0 ? intended : executable;
       /* Replies are on record, none can be played, and no reply at all lets
          the solver play on: the text itself is misread past this point (a
          Cyrillic letter inside a move, a fairy board without the flag). The
@@ -1848,12 +1898,12 @@ export function useProblem(stockfish?: StockfishApi) {
     // Solution tree hint (all genres)
     const currentTurn = fen.split(' ')[1] as 'w' | 'b';
     let hintFen = fen;
-    let validNodes = currentNodes.filter(n => n.color === currentTurn);
+    let validNodes = playableMoves(currentNodes, currentTurn);
     // Duplex helpmate: only the White-to-play solution is left, so the hint is
     // a white move on a board whose turn still says Black.
     if (validNodes.length === 0 && problem.genre === 'help' && currentNodes.length > 0) {
       hintFen = fen.replace(/ [wb] /, currentTurn === 'w' ? ' b ' : ' w ');
-      validNodes = currentNodes.filter(n => n.color !== currentTurn);
+      validNodes = playableMoves(currentNodes, currentTurn === 'w' ? 'b' : 'w');
     }
 
     if (validNodes.length > 0) {
