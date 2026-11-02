@@ -138,6 +138,12 @@ const CATEGORY_3: EventSection = {
   ],
 };
 
+/* "Practise for the next one" is true only until that contest starts, and a
+   line nobody remembers to take down goes stale: it drops out on its own
+   once the 2027 ISC has begun (24 January 2027, 11:00 CET). */
+const NEXT_ISC_START = Date.parse('2027-01-24T11:00:00+01:00');
+const BEFORE_NEXT_ISC = Date.now() < NEXT_ISC_START;
+
 export const ISC_2026_EVENT: EventDef = {
   slug: 'isc2026',
   title: ISC_2026_TITLE,
@@ -145,7 +151,9 @@ export const ISC_2026_EVENT: EventDef = {
   date: '2026-01-25',
   kind: 'isc',
   intro: [
-    'The exact problems from the 2026 International Solving Contest, in its three categories. The next ISC is on Sunday 24 January 2027 — this is the set to practise on. Pick the category you would enter: 1 for experienced solvers, 2 for anyone rated under 2000, 3 for under-14s.',
+    'The exact problems from the 2026 International Solving Contest, in its three categories.'
+      + (BEFORE_NEXT_ISC ? ' The next ISC is on Sunday 24 January 2027 — this is the set to practise on.' : '')
+      + ' Pick the category you would enter: 1 for experienced solvers, 2 for anyone rated under 2000, 3 for under-14s.',
     'The ISC is held on one day in local venues all over the world, so you take part in your own country: each national federation runs its own session, starting at 11:00 CET. Each round is two hours against the clock.',
     'Problem set: WFCC. Three of the 30 open on a page of their own, as printed on the sheet: one YACPDB does not hold, and two it holds in a different form (one mirrored, one with an extra pawn).',
   ],
