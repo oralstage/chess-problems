@@ -28,11 +28,14 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildInput, cleanOutput, outputIsComplete } from '../make/popeye';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SHEETS = resolve(ROOT, 'scripts/.update/wsc-sheets');
 const OUT = resolve(ROOT, 'src/data/wscEvents.ts');
 const PORTAL = 'https://solving.wfcc.ch';
+const DIAGRAMS = resolve(ROOT, 'scripts/.update/wsc-diagrams');
+const POPEYE = resolve(ROOT, 'tools/popeye/py');
 
 const COUNTRY: Record<string, string> = {
   ARM: 'Armenia', AZE: 'Azerbaijan', BEL: 'Belgium', CZE: 'Czechia', FIN: 'Finland', FRA: 'France',
@@ -95,6 +98,10 @@ interface SheetProblem {
   minutes: number;
   stipulation: string;
   pieces: [number, number];
+  /** What the sheet prints under the diagram, beyond the stipulation: twin
+   *  parts ("a) Diagram / b) c3⇒f7"), fairy pieces and conditions
+   *  ("=Grasshopper"), the points ("(2.5 / 5)"). */
+  under: string[];
 }
 
 const STIP_AND_PIECES = /(#\d+|[HhSsRr][#=]\d+(?:[.,]5)?|(?<!\S)[=+](?=\s))[^\n]*?(\d{1,2})\s*\+\s*(\d{1,2})/g;
@@ -128,10 +135,21 @@ function readProblems(text: string): { title: string; header: string; problems: 
     let j = i + 1;
     while (j < lines.length && !lines[j].trim()) j++;
     const pairs = [...(lines[j] ?? '').matchAll(STIP_AND_PIECES)];
+    // The lines under the row, up to the next row of numbers or page header,
+    // cut into the same columns as the stipulations above them.
+    const under: string[][] = nos.map(() => []);
+    for (let u = j + 1; u < lines.length && !/^\s*(?:\d+\.\s*)+$/.test(lines[u]) && !/\(\d+'\)\s*$/.test(lines[u]); u++) {
+      if (!lines[u].trim()) continue;
+      for (const w of lines[u].matchAll(/\S+(?:\s\S+)*/g)) {
+        let col = 0;
+        pairs.forEach((m, k) => { if ((m.index ?? 0) <= w.index! + 4) col = k; });
+        under[col]?.push(w[0]);
+      }
+    }
     nos.forEach((no, k) => {
       const m = pairs[k];
       if (!m) { unread.push(no); return; }
-      problems.push({ no, round, minutes, stipulation: normStip(m[1]), pieces: [+m[2], +m[3]] });
+      problems.push({ no, round, minutes, stipulation: normStip(m[1]), pieces: [+m[2], +m[3]], under: under[k] ?? [] });
     });
   }
   return { title, header, problems, unread };
@@ -160,6 +178,61 @@ function cacheEntry(id: number): CacheEntry | null {
     author: authors.map(displayName).join(' & '),
     source: [src.name, src.date?.year].filter(Boolean).join(' '),
   };
+}
+
+/* A problem the site does not hold is set from the sheet itself, as the
+   WCSC page does with its new problems: the diagram (read off the sheet's
+   picture by the site's own diagram reader, analysis/ocr.ts, into
+   wsc-diagrams/fens.json -- see the note at the end of this file) and the
+   solution Popeye finds for it. Only when that can be trusted: the reading
+   has the sheet's piece count, the sheet prints nothing under the diagram
+   that Popeye would not see (a twin, a fairy piece or condition), and Popeye
+   finishes with a solution. A study is left out -- Popeye does not solve
+   them. */
+const FAIRY_UNDER = /^=|circe|madrasi|grasshopper|nightrider|maximummer|isardam|andernach|anti|kamikaze|patrol|cylinder|board/i;
+
+function readings(): Record<string, string | null> {
+  const f = resolve(DIAGRAMS, 'fens.json');
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
+}
+
+/** Castling as the convention has it: allowed wherever king and rook stand
+ *  on their squares, unless the problem says otherwise. */
+function castlingOf(placement: string): string {
+  const rows = placement.split('/');
+  const at = (sq: string) => {
+    let file = 0;
+    for (const ch of rows[8 - +sq[1]]) {
+      if (/\d/.test(ch)) { file += +ch; continue; }
+      if ('abcdefgh'[file] === sq[0]) return ch;
+      file++;
+    }
+    return null;
+  };
+  let c = '';
+  if (at('e1') === 'K') { if (at('h1') === 'R') c += 'K'; if (at('a1') === 'R') c += 'Q'; }
+  if (at('e8') === 'k') { if (at('h8') === 'r') c += 'k'; if (at('a8') === 'r') c += 'q'; }
+  return c || '-';
+}
+
+/** Popeye's solution for a position, kept beside the diagrams so a rerun
+ *  does not solve again. Null when it does not finish or finds nothing. */
+function popeyeSolution(file: string, fen: string, stipulation: string): string | null {
+  const cache = resolve(DIAGRAMS, `${file}.popeye.txt`);
+  let raw: string;
+  if (existsSync(cache)) raw = readFileSync(cache, 'utf8');
+  else {
+    const inp = resolve(DIAGRAMS, `${file}.inp`);
+    writeFileSync(inp, buildInput({ fen, stipulation }));
+    try { raw = execFileSync(POPEYE, ['-maxmem', '512M', '-maxtime', '120', inp], { encoding: 'utf8', timeout: 150_000 }); }
+    catch (e) { raw = String((e as { stdout?: string }).stdout ?? ''); }
+    writeFileSync(cache, raw);
+  }
+  if (!outputIsComplete(raw)) return null;
+  // Popeye prints the stipulation and piece count above the solution; the
+  // solution starts at its first move.
+  const sol = cleanOutput(raw).replace(/^[\s\S]*?(?=^\s*1\.)/m, '').trim();
+  return /^\s*1\./m.test(sol) ? sol : null;
 }
 
 function servedIds(): Set<number> {
@@ -229,6 +302,7 @@ async function main() {
   if (dl >= 0) await download(process.argv.slice(dl + 1).filter(a => !a.startsWith('--')));
 
   const served = servedIds();
+  const reads = readings();
   const postsFile = resolve(SHEETS, 'posts.json');
   const posts: [string, string][] = existsSync(postsFile) ? JSON.parse(readFileSync(postsFile, 'utf8')) : [];
   const seeds = studySeeds();
@@ -266,13 +340,31 @@ async function main() {
       else left.push(`D${id} ${entry.stipulation} ${entry.pieces.join('+')}: no problem on the sheet fits`);
     }
     if (sheet.unread.length) left.push(`unread on the problem sheet: ${sheet.unread.join(', ')}`);
+    const fromSheet = (p: SheetProblem): string | undefined => {
+      const file = `${stem}-${String(p.no).padStart(2, '0')}.png`;
+      const placement = reads[file];
+      if (!placement || !/^[hs]?#\d+(?:\.5)?$/.test(p.stipulation)) return undefined;
+      if (p.under.some(u => /^[a-h]\)/.test(u) || FAIRY_UNDER.test(u))) { left.push(`${p.no} not set from the sheet: ${p.under.join(' ')}`); return undefined; }
+      const white = placement.replace(/[^A-Z]/g, '').length;
+      const black = placement.replace(/[^a-z]/g, '').length;
+      if (white !== p.pieces[0] || black !== p.pieces[1]) { left.push(`${p.no} diagram read as ${white}+${black}, sheet says ${p.pieces.join('+')}`); return undefined; }
+      const fen = `${placement} w ${castlingOf(placement)} - 0 1`;
+      const sol = popeyeSolution(file, fen, p.stipulation);
+      if (!sol) { left.push(`${p.no} Popeye found no solution (${p.stipulation})`); return undefined; }
+      return `{ fen: ${JSON.stringify(fen)}, stip: ${JSON.stringify(p.stipulation)}, sol: ${JSON.stringify(sol)}, author: '', source: ${JSON.stringify(sheet.title.replace(/\s+/g, ' ').trim().replace(/\s+\d{4}$/, ''))}, year: ${iso.slice(0, 4)} }`;
+    };
     const problems = sheet.problems.map(p => {
       const hit = byNo.get(p.no);
-      if (!hit) return { ...p, author: '', source: '', yacpdbId: null as number | null, note: undefined as string | undefined };
+      if (!hit) {
+        const solve = fromSheet(p);
+        return { ...p, author: '', source: '', yacpdbId: null as number | null, solve,
+          note: solve ? 'Not in YACPDB: the sheet\'s diagram, solved by Popeye' : undefined as string | undefined };
+      }
       const ok = served.has(hit.id);
       if (!ok) left.push(`${p.no} D${hit.id} not served`);
-      return { ...p, author: hit.entry.author, source: hit.entry.source, yacpdbId: ok ? hit.id : null,
-        note: ok ? undefined : `In YACPDB (D${hit.id}), not on this site yet` };
+      const solve = ok ? undefined : fromSheet(p);
+      return { ...p, author: hit.entry.author, source: hit.entry.source, yacpdbId: ok ? hit.id : null, solve,
+        note: ok ? undefined : solve ? `YACPDB D${hit.id}, not on this site yet: the sheet's diagram, solved by Popeye` : `In YACPDB (D${hit.id}), not on this site yet` };
     });
 
     const rounds = [...new Set(problems.map(p => p.round))].map(r => {
@@ -281,9 +373,9 @@ async function main() {
       // still counts; its id (when YACPDB has one) only finds a study's seed.
       const level = levelText(ps.map(p => estimate({ ...p, yacpdbId: byNo.get(p.no)?.id ?? null }, seeds)).filter((x): x is number => x !== null));
       return `      { round: ${r}, title: 'Round ${r}', minutes: ${ps[0].minutes}${level ? `, level: ${JSON.stringify(level)}` : ''}, problems: [\n${ps.map(p =>
-        `        { no: ${p.no}, author: ${JSON.stringify(p.author)}, source: ${JSON.stringify(p.source)}, stipulation: ${JSON.stringify(p.stipulation)}, yacpdbId: ${p.yacpdbId}${p.note ? `, note: ${JSON.stringify(p.note)}` : ''} },`).join('\n')}\n      ] },`;
+        `        { no: ${p.no}, author: ${JSON.stringify(p.author)}, source: ${JSON.stringify(p.source)}, stipulation: ${JSON.stringify(p.stipulation)}, yacpdbId: ${p.yacpdbId}${p.note ? `, note: ${JSON.stringify(p.note)}` : ''}${p.solve ? `,\n          solve: ${p.solve}` : ''} },`).join('\n')}\n      ] },`;
     });
-    const held = problems.filter(p => p.yacpdbId !== null).length;
+    const held = problems.filter(p => p.yacpdbId !== null || p.solve).length;
     const title = sheet.title.replace(/\s+/g, ' ').trim() || `${country} ${iso.slice(0, 4)}`;
     events.push(`  {
     slug: ${JSON.stringify(slug)},
@@ -320,3 +412,13 @@ ${events.join('\n')}
 }
 
 main();
+
+/* Reading the diagrams (wsc-diagrams/fens.json). The sheets draw each
+   diagram as one picture; scripts/.update/wsc-diagrams/ holds them, cut out
+   in sheet order (<stem>-<no>.png, with PyMuPDF: every square image wider
+   than 100 pt on the problem sheet, sorted by page, top and left). They are
+   read in the browser by the same reader /scan uses: with `npm run dev`,
+   import('/analysis/ocr.ts'), DiagramReader.create('/ocr'), and for each
+   file fetch('/@fs/<abs path>'), decodeImage, read -- about a second each.
+   The placements go into fens.json as { "<file>": "<placement>" }. Checked
+   against the YACPDB positions of the problems that have one before use. */
