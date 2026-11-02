@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { EVENTS, EVENT_KIND_LABEL, eventProblemCount, eventRatingRange, formatRatingRange, type EventDef, type EventKind } from '../data/events';
 import { DotIcon } from './DotIcon';
 
@@ -10,6 +10,10 @@ interface EventsPageProps {
 /* The filter the reader last chose, kept while the page is closed and
    reopened (a problem opened from an event comes back here through it). */
 const saved: { kind: EventKind | 'all' } = { kind: 'all' };
+/* Where the reader was in the list. Opening an event closes the list, so the
+   position lives outside it and is put back when "All events" brings the
+   list back -- otherwise every return lands at the top. */
+const savedScroll = new Map<'list', number>();
 
 const KINDS: (EventKind | 'all')[] = ['all', 'world', 'european', 'isc', 'national'];
 
@@ -43,6 +47,10 @@ function KindBadge({ kind }: { kind: EventKind }) {
 export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
   const [kind, setKind] = useState<EventKind | 'all'>(saved.kind);
   useEffect(() => { saved.kind = kind; }, [kind]);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = savedScroll.get('list') ?? 0;
+  }, []);
   const shown = EVENTS.filter(e => kind === 'all' || e.kind === kind);
   const years = [...new Set(shown.map(e => e.date.slice(0, 4)))];
 
@@ -61,7 +69,8 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 pb-8">
+        <div ref={scrollRef} onScroll={e => { savedScroll.set('list', e.currentTarget.scrollTop); }}
+          className="flex-1 overflow-y-auto px-4 pb-8">
           <p className="text-[15px] text-[var(--ink)] mt-3 mb-3">
             The exact sets from real solving events, to solve round by round against the clock.
           </p>
