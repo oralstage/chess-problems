@@ -1,6 +1,6 @@
 import type { SolveStatus } from '../hooks/useProblem';
 import { isPixel } from './DotIcon';
-import { type RatedDifficulty, type RatedMoves, RATED_DIFFICULTIES, RATED_DIFFICULTY_LABEL, RATED_DIFFICULTY_OFFSET, RATED_MOVES } from '../utils/ratedDifficulty';
+import { type RatedDifficulty, type RatedMoves, RATED_RELATIVE, RATED_CONTEST, RATED_DIFFICULTY_LABEL, RATED_DIFFICULTY_OFFSET, RATED_MOVES } from '../utils/ratedDifficulty';
 
 interface FeedbackPanelProps {
   status: SolveStatus;
@@ -275,7 +275,7 @@ export function FeedbackPanel({
                 className="nb-input text-xs px-2.5 py-1 focus:outline-none disabled:opacity-50"
                 aria-label="Difficulty"
               >
-                {RATED_DIFFICULTIES.map(d => {
+                {RATED_RELATIVE.map(d => {
                   const o = RATED_DIFFICULTY_OFFSET[d];
                   return (
                     <option key={d} value={d}>
@@ -283,6 +283,9 @@ export function FeedbackPanel({
                     </option>
                   );
                 })}
+                <optgroup label="Contest level">
+                  {RATED_CONTEST.map(d => <option key={d} value={d}>{RATED_DIFFICULTY_LABEL[d]}</option>)}
+                </optgroup>
               </select>
             </span>
           )}

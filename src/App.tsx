@@ -79,6 +79,8 @@ import {
   type RatedMoves,
   RATED_DIFFICULTY_OFFSET,
   RATED_DIFFICULTY_LABEL,
+  RATED_CONTEST_CENTRE,
+  ratedTarget,
   loadRatedDifficulty,
   saveRatedDifficulty as saveRatedDifficultyPref,
   loadRatedMoves,
@@ -1355,7 +1357,7 @@ export default function App() {
     const base = ratingsByGenreRef.current[g].rating;
     const m = ratedMovesRef.current;
     try {
-      const data = await fetchRatedProblem(base + offset, g, g === 'study' || m === 'any' ? null : m);
+      const data = await fetchRatedProblem(ratedTarget(d, base), g, g === 'study' || m === 'any' ? null : m);
       const p = metaToChessProblem(data, data.solutionText);
       announceStipulationRef.current(p);
       loadAndStartProblem(p);
@@ -1371,7 +1373,9 @@ export default function App() {
       // Name the rating as shown and the offset apart: "near 768" under a
       // rating of 968 read as a wrong number (the Easy setting takes 200 off).
       setFetchErrorToast(noneInRange
-        ? `No problems found near rating ${Math.round(base)}${offset ? ` (${RATED_DIFFICULTY_LABEL[d]} ${offset > 0 ? '+' : '−'}${Math.abs(offset)})` : ''}. Try a different difficulty${m !== 'any' ? ' or length' : ''}.`
+        ? RATED_CONTEST_CENTRE[d] != null
+          ? `No problems found near ${RATED_DIFFICULTY_LABEL[d]}. Try a different difficulty${m !== 'any' ? ' or length' : ''}.`
+          : `No problems found near rating ${Math.round(base)}${offset ? ` (${RATED_DIFFICULTY_LABEL[d]} ${offset > 0 ? '+' : '−'}${Math.abs(offset)})` : ''}. Try a different difficulty${m !== 'any' ? ' or length' : ''}.`
         : 'Could not load a problem. Check your connection and try again.');
       setTimeout(() => setFetchErrorToast(null), 4000);
     }

@@ -1,6 +1,17 @@
-export type RatedDifficulty = 'very-easy' | 'easy' | 'normal' | 'hard' | 'very-hard';
+export type RatedDifficulty = 'very-easy' | 'easy' | 'normal' | 'hard' | 'very-hard'
+  | 'contest-1300' | 'contest-1600' | 'contest-2000';
 
-export const RATED_DIFFICULTIES: RatedDifficulty[] = ['very-easy', 'easy', 'normal', 'hard', 'very-hard'];
+/* Two kinds of setting in one list. The first five are relative: the player's
+   own rating moved up or down. The contest levels are absolute: the problems
+   a solving contest sets, whatever the player's rating -- a 2,700 who wants
+   the WCSC's level, an 800 who wants to stretch to the ISC's easiest
+   category. Their centres are this site's ratings of those sets (ISC 2026
+   Cat 3 about 1,300, Cat 2 about 1,550, Cat 1 and most WCSC rounds 1,800-
+   2,050). Listed after the others, under their own heading, so a newcomer who
+   never opens the menu never meets them. */
+export const RATED_RELATIVE: RatedDifficulty[] = ['very-easy', 'easy', 'normal', 'hard', 'very-hard'];
+export const RATED_CONTEST: RatedDifficulty[] = ['contest-1300', 'contest-1600', 'contest-2000'];
+export const RATED_DIFFICULTIES: RatedDifficulty[] = [...RATED_RELATIVE, ...RATED_CONTEST];
 
 export const RATED_DIFFICULTY_OFFSET: Record<RatedDifficulty, number> = {
   'very-easy': -400,
@@ -8,6 +19,15 @@ export const RATED_DIFFICULTY_OFFSET: Record<RatedDifficulty, number> = {
   'normal': 0,
   'hard': 200,
   'very-hard': 400,
+  'contest-1300': 0,
+  'contest-1600': 0,
+  'contest-2000': 0,
+};
+
+export const RATED_CONTEST_CENTRE: Partial<Record<RatedDifficulty, number>> = {
+  'contest-1300': 1300,
+  'contest-1600': 1600,
+  'contest-2000': 2000,
 };
 
 export const RATED_DIFFICULTY_LABEL: Record<RatedDifficulty, string> = {
@@ -16,7 +36,24 @@ export const RATED_DIFFICULTY_LABEL: Record<RatedDifficulty, string> = {
   'normal': 'Normal',
   'hard': 'Hard',
   'very-hard': 'Very Hard',
+  'contest-1300': '1,300 (ISC Cat 3)',
+  'contest-1600': '1,600 (ISC Cat 2)',
+  'contest-2000': '2,000 (WCSC)',
 };
+
+/** How far a contest level strays from its centre, either way. A contest's
+ *  set is not all one height (ISC 2026 Cat 1 ran from 1,548 to 2,800, the
+ *  middle half 1,700-2,300), so each problem is drawn from a spread rather
+ *  than the band right at the centre. */
+export const CONTEST_SPREAD = 300;
+
+/** The rating to ask matchmaking for. Only the number changes: the query the
+ *  server runs is the same for every setting. */
+export function ratedTarget(d: RatedDifficulty, playerRating: number, random: () => number = Math.random): number {
+  const centre = RATED_CONTEST_CENTRE[d];
+  if (centre == null) return playerRating + RATED_DIFFICULTY_OFFSET[d];
+  return centre + Math.round((random() * 2 - 1) * CONTEST_SPREAD);
+}
 
 /** Pre-split key, holding what is now direct's setting. Read, never written. */
 const LEGACY_RATED_DIFFICULTY_KEY = 'cp-rated-difficulty';
