@@ -31,7 +31,17 @@ export interface FairyEntry {
   options?: unknown;
   legend?: unknown;
   keywords?: unknown;
+  solution?: unknown;
 }
+
+/* A piece or a rule defined only in a note at the head of the solution:
+   "{SQc6, moves as S, captures as Q.}" (D647130, bug report 34), "{g3=T-L-
+   Schütze (moves as Rook and operates as Bishop)}", "{Märchenbauer g5; zieht
+   wie ein Läufer, wirkt wie ein Springer}", "{Black must make geometrically
+   the same length of moves as white}". Nine problems in 2026-11; read only
+   from a note that opens the text, so prose about a move later on ("White
+   backs the wrong horse ... moves as ...") is never taken for a rule. */
+const RULE_NOTE = /^\s*\{[^}]*\b(?:moves?|captures?|operates?|acts?|leaps?|zieht|ziehen|wirkt|wirken)\s+(?:as|like|wie)\b/i;
 
 /* Keywords that name a fairy board or a fairy rule outright. YACPDB records
    some conditions only here, with nothing in `options`: 237 problems were
@@ -71,6 +81,7 @@ function hasFairyKeyword(keywords: unknown): boolean {
  *                         piece type (Grasshopper, Nightrider, Royal …)
  *   3. options          — Circe, Maximummer, Madrasi and friends
  *      (3b. or the same named only in the keywords — FAIRY_KEYWORDS, whole words)
+ *      (3c. or defined in the note that opens the solution — RULE_NOTE)
  *   4. unknown piece letters in white/black
  *
  * Deliberately structural: it reads what YACPDB declares rather than
@@ -98,6 +109,9 @@ export function isFairyEntry(entry: FairyEntry): boolean {
 
   // 3b. Fairy boards and rules YACPDB names only in the keywords
   if (hasFairyKeyword(entry.keywords)) return true;
+
+  // 3c. A piece or rule defined in the note that opens the solution
+  if (typeof entry.solution === 'string' && RULE_NOTE.test(entry.solution)) return true;
 
   // 4. Unknown piece letters
   for (const pieces of [alg.white, alg.black]) {
