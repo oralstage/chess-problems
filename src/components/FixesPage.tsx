@@ -21,6 +21,48 @@ interface Fix {
 
 const FIXES: Fix[] = [
   {
+    date: '2026-11-02',
+    problems: [
+      { id: 279630, genre: 'study', stipulation: '=' },
+      { id: 486378, genre: 'study', stipulation: '=' },
+    ],
+    was: 'A move the solution marks as a mistake (2.e8=Q, 2.Kd6) was accepted, and following that losing line to its end counted as solving the study.',
+    now: 'A move the solution marks as failing is refused wherever it gives a better move beside it. Problems marked this way throughout the collection are fixed with it.',
+  },
+  {
+    date: '2026-11-02',
+    problems: [{ id: 338068, genre: 'study', stipulation: '=' }],
+    was: 'Black could answer 1.Nd6+ with 1...Kd5, the line the solution itself gives as breaking the study, and playing it through to Black\'s win counted as solving it.',
+    now: 'Black answers with the intended moves. The lines the solution lists under "refutation" are shown with the solution, never played against you. About twenty problems are written this way.',
+  },
+  {
+    date: '2026-11-02',
+    problems: [{ id: 534649, genre: 'self', stipulation: 's#2' }],
+    was: '2.Rc5 and 2.Rb5 were refused, though the solution names them as working as well as 2.Ra5.',
+    now: 'A move the solution names beside the written one, as doing the same job, is accepted.',
+  },
+  {
+    date: '2026-11-02',
+    problems: [
+      { id: 647130, genre: 'direct', stipulation: '#3' },
+      { id: 645366, genre: 'direct', stipulation: '#3' },
+    ],
+    was: 'Fairy problems were served as ordinary ones: a piece that moves as a knight but captures as a queen, a 6×7 board.',
+    now: 'They are taken out, with 244 other fairy problems that the source marks only in its keywords or in a note at the head of the solution.',
+  },
+  {
+    date: '2026-11-02',
+    problems: [{ id: 400774, genre: 'direct', stipulation: '#3' }],
+    was: 'No move was ever accepted: the solution on record cannot be played on this diagram.',
+    now: 'It opens already decided, with a note saying the recorded solution does not fit the diagram. About 750 problems like it, which rated games already skipped, now open the same way.',
+  },
+  {
+    date: '2026-11-02',
+    problems: [{ id: 146658, genre: 'direct', stipulation: '#3' }],
+    was: 'The source gives no solution for part b) of this twin, and b) turned every move down.',
+    now: 'Choosing b) says the source gives it no solution, instead of leaving a board where nothing can be right.',
+  },
+  {
     date: '2026-10-25',
     problems: [{ id: 371309, genre: 'help', stipulation: 'h#2' }],
     was: 'In part b) of this twin, Black cannot castle, so b) could not be solved.',
