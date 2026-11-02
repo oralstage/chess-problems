@@ -4,10 +4,10 @@ export type RatedDifficulty = 'very-easy' | 'easy' | 'normal' | 'hard' | 'very-h
 /* Two kinds of setting in one list. The first five are relative: the player's
    own rating moved up or down. The contest levels are absolute: the problems
    a solving contest sets, whatever the player's rating -- a 2,700 who wants
-   the WCSC's level, an 800 who wants to stretch to the ISC's easiest
-   category. Their centres are this site's ratings of those sets (ISC 2026
-   Cat 3 about 1,300, Cat 2 about 1,550, Cat 1 and most WCSC rounds 1,800-
-   2,050). Listed after the others, under their own heading, so a newcomer who
+   ISC Cat 1's level, an 800 who wants to stretch to the ISC's easiest
+   category. Their centres are this site's ratings of the ISC's three
+   categories (ISC 2026: Cat 3 about 1,300, Cat 2 about 1,550, Cat 1 about
+   2,050) -- one contest's ladder, and the one anyone can enter. Listed after the others, under their own heading, so a newcomer who
    never opens the menu never meets them. */
 export const RATED_RELATIVE: RatedDifficulty[] = ['very-easy', 'easy', 'normal', 'hard', 'very-hard'];
 export const RATED_CONTEST: RatedDifficulty[] = ['contest-1300', 'contest-1600', 'contest-2000'];
@@ -38,7 +38,7 @@ export const RATED_DIFFICULTY_LABEL: Record<RatedDifficulty, string> = {
   'very-hard': 'Very Hard',
   'contest-1300': '1,300 (ISC Cat 3)',
   'contest-1600': '1,600 (ISC Cat 2)',
-  'contest-2000': '2,000 (WCSC)',
+  'contest-2000': '2,000 (ISC Cat 1)',
 };
 
 /** How far a contest level strays from its centre, either way. A contest's
