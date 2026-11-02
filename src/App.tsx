@@ -2862,14 +2862,18 @@ export default function App() {
     // ordinary pieces moving to the first/eighth rank are normal moves.
     const promoPiece = getPromotionForMove(problem.fen, source, target, piece);
     // Rated play, with the setting on: the first move is held back and asked
-    // about, while the rating is still at stake (no mistake, no hint). After
-    // a slip there is nothing left to guard, so no question -- the checkbox
-    // says "while it counts". Not in the other modes: a wrong move costs
-    // nothing there, only Give Up does (the user's call). Only a legal move
-    // is worth asking about; anything else goes through and is refused as
-    // usual.
+    // about, while the rating is still at stake (no mistake, no hint, and no
+    // result sent for this problem yet). Once the rating has moved -- a slip,
+    // a solve, a Give Up -- there is nothing left to guard, and Try again
+    // goes on without the question, so the other defences can be looked at
+    // in peace (the user's call). Not in the other modes: a wrong move costs
+    // nothing there, only Give Up does. Only a legal move is worth asking
+    // about, and only once the solution has arrived: before that the board
+    // refuses every move, and a Yes would have done nothing at all.
     if (isRatedMode && askBefore && problem.status === 'solving' && !problem.waitingForAutoPlay
-      && userMoveCount === 0 && problem.wrongMoveCount === 0 && !hintUsedRef.current) {
+      && userMoveCount === 0 && problem.wrongMoveCount === 0 && !hintUsedRef.current
+      && problem.problem && !isRated(problem.problem.id)
+      && (problem.problem.solutionTree?.length ?? 0) > 0) {
       const played = (() => {
         try {
           const c = new Chess(problem.fen);
@@ -2885,7 +2889,7 @@ export default function App() {
       }
     }
     return problem.tryMove(source, target, promoPiece);
-  }, [problem, isRatedMode, askBefore, userMoveCount]);
+  }, [problem, isRatedMode, askBefore, userMoveCount, isRated]);
 
   const handleSelectProblem = useCallback((selected: ChessProblem) => {
     if (!currentGenre) return;
@@ -3917,7 +3921,13 @@ export default function App() {
                 hideTryAgain={!!problem.problem?._noSolution
                   || (!!activeTwinId && problem.problem?.twins?.find(t => t.id === activeTwinId)?.solutionTree.length === 0)}
                 onReset={() => { problem.resetProblem(); setLastRatingDelta(null); analysisActiveRef.current = false; setAnalysisActive(false); setAnalysisResult(null); setAnalysisArrow(null); setAnalyzing(false); }}
-                onShowSolution={askBefore ? () => setPendingGiveUp(true) : handleGiveUp}
+                onShowSolution={() => {
+                  // In rated play the question is only worth asking while the
+                  // rating can still move; after that a Give Up costs nothing.
+                  const atStake = !isRatedMode || (!!problem.problem && !isRated(problem.problem.id));
+                  if (askBefore && atStake) setPendingGiveUp(true);
+                  else handleGiveUp();
+                }}
                 onNextProblem={doneNext}
                 onBackToRated={doneBackToRated}
                 onRandomProblem={doneRandom}
