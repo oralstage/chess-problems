@@ -85,5 +85,16 @@ export const HOME_EVENT: EventDef = ISC_2026_EVENT;
 
 export const eventBySlug = (slug: string): EventDef | undefined => EVENTS.find(e => e.slug === slug);
 
+/** The easiest and the hardest round (or category) as this site rates them,
+    read from their "rated about N" lines; null when none carries one. */
+export function eventRatingRange(e: EventDef): [number, number] | null {
+  const levels = e.sections.flatMap(s => [s.level, ...s.rounds.map(r => r.level)])
+    .map(l => l?.match(/about ([\d,]+)/)?.[1]).filter((x): x is string => !!x).map(x => +x.replace(/,/g, ''));
+  return levels.length ? [Math.min(...levels), Math.max(...levels)] : null;
+}
+
+export const formatRatingRange = ([lo, hi]: [number, number]): string =>
+  lo === hi ? lo.toLocaleString('en-US') : `${lo.toLocaleString('en-US')}–${hi.toLocaleString('en-US')}`;
+
 export const eventProblemCount = (e: EventDef): number =>
   e.sections.reduce((n, s) => n + s.rounds.reduce((m, r) => m + r.problems.length, 0), 0);

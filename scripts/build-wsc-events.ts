@@ -140,6 +140,42 @@ function servedIds(): Set<number> {
   return ids;
 }
 
+/** The studies' seeded ratings (scripts/.update/seed-study/, the same SQL that
+ *  went into D1): a study's rating comes from its main line, which only the
+ *  solution gives, so it is read rather than worked out. */
+function studySeeds(): Map<number, number> {
+  const seeds = new Map<number, number>();
+  const dir = resolve(ROOT, 'scripts/.update/seed-study');
+  if (!existsSync(dir)) return seeds;
+  for (const f of readdirSync(dir).filter(f => f.startsWith('study-dev0'))) {
+    for (const m of readFileSync(resolve(dir, f), 'utf8').matchAll(/\((\d+),0,(\d+),/g)) seeds.set(+m[1], +m[2]);
+  }
+  return seeds;
+}
+
+/**
+ * About what this site rates a problem, without reading D1: the starting
+ * rating every mate genre is seeded with (glicko2.ts difficultyToRating, 600
+ * + 300 a move past two + 50 a piece + a 0-50 tie-break, taken as 25). Few
+ * problems have been played often enough to move far from it. A study takes
+ * its seeded rating; one YACPDB does not hold has none and is left out.
+ */
+function estimate(p: { stipulation: string; pieces: [number, number]; yacpdbId: number | null }, seeds: Map<number, number>): number | null {
+  const m = p.stipulation.match(/^[hs]?#(\d+(?:\.5)?)$/);
+  if (m) return Math.min(3200, 600 + (+m[1] - 2) * 300 + 50 * (p.pieces[0] + p.pieces[1]) + 25);
+  if ((p.stipulation === '+' || p.stipulation === '=') && p.yacpdbId !== null) return seeds.get(p.yacpdbId) ?? null;
+  return null;
+}
+
+/** "On this site: problems rated about 1,850" -- the median, to 50, as the
+ *  WCSC and ISC pages give it. */
+function levelText(ratings: number[]): string | null {
+  if (ratings.length === 0) return null;
+  const s = [...ratings].sort((a, b) => a - b);
+  const mid = s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+  return `On this site: problems rated about ${(Math.round(mid / 50) * 50).toLocaleString('en-US')}`;
+}
+
 function dateText(iso: string, header: string): string {
   // The header carries the span ("29.03./30.03.2025"); the file name the last day.
   const span = header.match(/(\d{1,2})\.(\d{1,2})\.\/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
@@ -156,6 +192,7 @@ async function main() {
   if (dl >= 0) await download(process.argv.slice(dl + 1).filter(a => !a.startsWith('--')));
 
   const served = servedIds();
+  const seeds = studySeeds();
   const solutions = readdirSync(SHEETS).filter(f => f.endsWith('-Solutions.pdf')).sort();
   const events: string[] = [];
   const report: string[] = [];
@@ -201,7 +238,10 @@ async function main() {
 
     const rounds = [...new Set(problems.map(p => p.round))].map(r => {
       const ps = problems.filter(p => p.round === r);
-      return `      { round: ${r}, title: 'Round ${r}', minutes: ${ps[0].minutes}, problems: [\n${ps.map(p =>
+      // Rated from what the sheet prints, so a problem the site does not hold
+      // still counts; its id (when YACPDB has one) only finds a study's seed.
+      const level = levelText(ps.map(p => estimate({ ...p, yacpdbId: byNo.get(p.no)?.id ?? null }, seeds)).filter((x): x is number => x !== null));
+      return `      { round: ${r}, title: 'Round ${r}', minutes: ${ps[0].minutes}${level ? `, level: ${JSON.stringify(level)}` : ''}, problems: [\n${ps.map(p =>
         `        { no: ${p.no}, author: ${JSON.stringify(p.author)}, source: ${JSON.stringify(p.source)}, stipulation: ${JSON.stringify(p.stipulation)}, yacpdbId: ${p.yacpdbId}${p.note ? `, note: ${JSON.stringify(p.note)}` : ''} },`).join('\n')}\n      ] },`;
     });
     const held = problems.filter(p => p.yacpdbId !== null).length;

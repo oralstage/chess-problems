@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { EVENTS, EVENT_KIND_LABEL, eventProblemCount, type EventDef, type EventKind } from '../data/events';
+import { EVENTS, EVENT_KIND_LABEL, eventProblemCount, eventRatingRange, formatRatingRange, type EventDef, type EventKind } from '../data/events';
 import { DotIcon } from './DotIcon';
 
 interface EventsPageProps {
@@ -91,6 +91,7 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                     {major.map(e => {
                       const n = eventProblemCount(e);
                       const held = solvable(e);
+                      const range = eventRatingRange(e);
                       return (
                         <button key={e.slug} type="button" onClick={() => onOpenEvent(e)}
                           className="nb-tile nb-shadow-room-sm w-full p-3 flex items-center gap-3 text-left"
@@ -103,6 +104,11 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                             <span className="block text-sm text-[var(--ink)] mt-1">
                               {e.sections.length > 1 ? `${e.sections.length} categories · ` : ''}{n} problems{held < n ? ` (${held} solvable here)` : ''}
                             </span>
+                            {range && (
+                              <span className="block text-sm font-bold text-[var(--ink)]">
+                                Rated about {formatRatingRange(range)}{range[0] !== range[1] ? (e.sections.length > 1 ? ' by category' : ' by round') : ''}
+                              </span>
+                            )}
                           </span>
                           <span className="nb-chip px-2 py-1 text-sm shrink-0">OPEN ▶</span>
                         </button>
@@ -119,6 +125,7 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                       {national.map((e, i) => {
                         const n = eventProblemCount(e);
                         const held = solvable(e);
+                        const range = eventRatingRange(e);
                         return (
                           <button key={e.slug} type="button" onClick={() => onOpenEvent(e)}
                             className={`w-full px-3 py-2 flex items-center gap-2 text-left hover:bg-[var(--surface-2)] ${i > 0 ? 'border-t border-dashed border-[var(--ink)]' : ''}`}>
@@ -127,7 +134,10 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                               <span className="block text-sm text-[var(--ink)] truncate">{e.title}</span>
                               <span className="block text-xs text-[var(--muted)]">{e.subtitle}</span>
                             </span>
-                            <span className={`text-xs shrink-0 ${held < n / 2 ? 'text-[var(--muted)]' : 'text-[var(--ink)]'}`}>{held}/{n}</span>
+                            <span className="shrink-0 text-right">
+                              {range && <span className="block text-xs font-bold text-[var(--ink)]">{formatRatingRange(range)}</span>}
+                              <span className={`block text-xs ${held < n / 2 ? 'text-[var(--muted)]' : 'text-[var(--ink)]'}`}>{held}/{n} here</span>
+                            </span>
                           </button>
                         );
                       })}

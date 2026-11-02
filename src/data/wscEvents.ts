@@ -15,32 +15,32 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 48th International Polish Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Marcel Tribowski", source: "Schach 1987", stipulation: "#2", yacpdbId: 25833 },
         { no: 2, author: "Mukkur Parthasarathy", source: "The Problemist 1963", stipulation: "#2", yacpdbId: 19597 },
         { no: 3, author: "Живко Јаневски", source: "Šachmatija 2013", stipulation: "#2", yacpdbId: 355313 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 2,000", problems: [
         { no: 4, author: "Siegfried Brehmer & Dieter Müller", source: "Sächsische Zeitung 1987", stipulation: "#3", yacpdbId: 233518 },
         { no: 5, author: "Александр Фёдорович Феоктистов", source: "Шахматная композиция 1992", stipulation: "#3", yacpdbId: 88249 },
         { no: 6, author: "Camillo Gamnitzer", source: "Schach-Aktiv 1987", stipulation: "#3", yacpdbId: 50688 },
       ] },
-      { round: 3, title: 'Round 3', minutes: 100, problems: [
+      { round: 3, title: 'Round 3', minutes: 100, level: "On this site: problems rated about 2,050", problems: [
         { no: 7, author: "", source: "", stipulation: "+", yacpdbId: null },
         { no: 8, author: "Paul Cumbers & John Denis Martin Nunn", source: "The Problemist 2006", stipulation: "+", yacpdbId: 416891 },
         { no: 9, author: "Dennis Eschbach", source: "Schach 2014", stipulation: "=", yacpdbId: 379335 },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,950", problems: [
         { no: 10, author: "János Kiss", source: "Magyar Sakkszövetség 1970", stipulation: "h#2", yacpdbId: 44784 },
         { no: 11, author: "", source: "", stipulation: "h#3", yacpdbId: null },
         { no: 12, author: "Michael Schnabel", source: "harmonie 2005", stipulation: "h#6", yacpdbId: 372906 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,600", problems: [
         { no: 13, author: "Талип Хасанович Амиров & Johann Christoffel van Gool", source: "Probleemblad 1979", stipulation: "#4", yacpdbId: 64439 },
         { no: 14, author: "", source: "", stipulation: "#5", yacpdbId: null },
         { no: 15, author: "", source: "", stipulation: "#6", yacpdbId: null },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 2,100", problems: [
         { no: 16, author: "Gunter Jordan", source: "Schach-Aktiv 2010", stipulation: "s#2", yacpdbId: 510440 },
         { no: 17, author: "Александр Николаевич Панкратьев", source: "SuperProblem 2016", stipulation: "s#3", yacpdbId: 412837 },
         { no: 18, author: "László Talabér", source: "feenschach 1977", stipulation: "s#6", yacpdbId: 67966 },
@@ -59,7 +59,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 46th Finnish Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 180, problems: [
+      { round: 1, title: 'Round 1', minutes: 180, level: "On this site: problems rated about 1,800", problems: [
         { no: 1, author: "Barry Peter Barnes", source: "British Chess Magazine 1964", stipulation: "#2", yacpdbId: 197073 },
         { no: 2, author: "Narajan Shankar Ram", source: "Die Schwalbe 1983", stipulation: "#2", yacpdbId: 177604 },
         { no: 3, author: "William Alfred Whyatt", source: "British Chess Magazine 1962", stipulation: "#3", yacpdbId: 101236 },
@@ -87,28 +87,28 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the Winton British Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Arthur John Fenner", source: "The Problemist 1983", stipulation: "#2", yacpdbId: 642878 },
         { no: 2, author: "Karl Adolf Koefoed Larsen", source: "The Chess Amateur 1928", stipulation: "#2", yacpdbId: 169655 },
         { no: 3, author: "Володимир Иосифович Пипа", source: "British Chess Magazine 1975", stipulation: "#2", yacpdbId: 97172 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 40, problems: [
+      { round: 2, title: 'Round 2', minutes: 40, level: "On this site: problems rated about 1,650", problems: [
         { no: 4, author: "Godfrey F. Heathcote", source: "British Chess Magazine 1904", stipulation: "#3", yacpdbId: 52164 },
         { no: 5, author: "Александр Фёдорович Феоктистов", source: "Šahs/Шахматы (Rīga) 1969", stipulation: "#3", yacpdbId: 326457 },
       ] },
-      { round: 3, title: 'Round 3', minutes: 60, problems: [
+      { round: 3, title: 'Round 3', minutes: 60, level: "On this site: problems rated about 2,250", problems: [
         { no: 6, author: "Andrzej Jasik", source: "Solidarity Ty 1998", stipulation: "+", yacpdbId: 642927 },
         { no: 7, author: "Pauli Kalervo Perkonoja", source: "Dunder JT 1965", stipulation: "+", yacpdbId: 276977 },
       ] },
-      { round: 4, title: 'Round 4', minutes: 30, problems: [
+      { round: 4, title: 'Round 4', minutes: 30, level: "On this site: problems rated about 2,000", problems: [
         { no: 8, author: "Unto Heinonen", source: "Tehtäväniekka 2018", stipulation: "h#3", yacpdbId: 510958 },
         { no: 9, author: "Henry Hannes Tanner", source: "Die Schwalbe 1999", stipulation: "h#7", yacpdbId: 642998 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 50, problems: [
+      { round: 5, title: 'Round 5', minutes: 50, level: "On this site: problems rated about 2,750", problems: [
         { no: 10, author: "Evgeni Bourd & Arieh Grinblat", source: "Pat a Mat 2008", stipulation: "#4", yacpdbId: 357997 },
         { no: 11, author: "Ralf Krätschmer", source: "Sächsische Zeitung 1992", stipulation: "#8", yacpdbId: 67331 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 30, problems: [
+      { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 1,950", problems: [
         { no: 12, author: "Геннадій Володимирович Козюра & Валерій Володимирович Копил", source: "SuperProblem 2018", stipulation: "s#3", yacpdbId: 531367 },
         { no: 13, author: "Геннадій Володимирович Козюра & Валерій Володимирович Копил", source: "Средба на Солидарноста 2012", stipulation: "s#5", yacpdbId: null, note: "In YACPDB (D485631), not on this site yet" },
       ] },
@@ -126,7 +126,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 30th Dutch Open Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 120, problems: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
         { no: 1, author: "Hrvoje Bartolović", source: "Sinfonie Scacchistiche 1975", stipulation: "#2", yacpdbId: 1803 },
         { no: 2, author: "Henk L. Schuld", source: "La Ilustración Artística 1905", stipulation: "#3", yacpdbId: 269710 },
         { no: 3, author: "Валерий Михайлович Шавырин", source: "Troll 2019", stipulation: "#4", yacpdbId: 482188 },
@@ -134,7 +134,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "Michael Lütt", source: "ru_chess_art 2015", stipulation: "h#8", yacpdbId: 595732 },
         { no: 6, author: "Микола Олексійович Чіканов", source: "Шахматная композиция 2005", stipulation: "s#3", yacpdbId: 458596 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 120, problems: [
+      { round: 2, title: 'Round 2', minutes: 120, level: "On this site: problems rated about 2,050", problems: [
         { no: 7, author: "Eeltje Visserman", source: "Magyar Sakkszövetség 1973", stipulation: "#2", yacpdbId: 27249 },
         { no: 8, author: "Vincenc Schiffer", source: "Nordiska Schackförbundet 1905", stipulation: "#3", yacpdbId: 117896 },
         { no: 9, author: "Štefan Sovík", source: "Pravda (Bratislava) 2019", stipulation: "#5", yacpdbId: 541571 },
@@ -156,7 +156,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 23rd Greek Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 120, problems: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Narajan Shankar Ram", source: "The Hindu 1982", stipulation: "#2", yacpdbId: 20997 },
         { no: 2, author: "Václav Císař", source: "Slovenský denník 1925", stipulation: "#3", yacpdbId: 47625 },
         { no: 3, author: "Петко Андонов Петков", source: "", stipulation: "#4", yacpdbId: 310510 },
@@ -164,7 +164,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "Валерий Валерьевич Гуров", source: "Проблеміст України 2015", stipulation: "h#2", yacpdbId: 395277 },
         { no: 6, author: "Геннадій Володимирович Козюра & Евгений Васильевич Фомичёв", source: "Šachová skladba 2001", stipulation: "s#3", yacpdbId: 394809 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 120, problems: [
+      { round: 2, title: 'Round 2', minutes: 120, level: "On this site: problems rated about 1,850", problems: [
         { no: 7, author: "Herbert Siegfried Oskar Ahues", source: "The Problemist 1975", stipulation: "#2", yacpdbId: 31798 },
         { no: 8, author: "Gérard Doukhan", source: "Problemas 1980", stipulation: "#3", yacpdbId: 87405 },
         { no: 9, author: "", source: "", stipulation: "#5", yacpdbId: null },
@@ -186,32 +186,32 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 39th Ukrainian Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,250", problems: [
         { no: 1, author: "Богдан Валерійович Жежерун", source: "Schweizerische Schachzeitung 2010", stipulation: "#2", yacpdbId: 300334 },
         { no: 2, author: "Silviu Balcu", source: "Revista Română de Şah 1958", stipulation: "#2", yacpdbId: 1397 },
         { no: 3, author: "Fabio Magini", source: "Best Problems 2017", stipulation: "#2", yacpdbId: 420185 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 1,700", problems: [
         { no: 4, author: "Микола Карцев", source: "Шахматы 1928", stipulation: "#3", yacpdbId: 47621 },
         { no: 5, author: "Yoav Ben Zvi", source: "The Problemist 1989", stipulation: "#3", yacpdbId: 230733 },
         { no: 6, author: "Lars Aksglæde Larsen", source: "The Problemist 2002", stipulation: "#3", yacpdbId: 214138 },
       ] },
-      { round: 3, title: 'Round 3', minutes: 100, problems: [
+      { round: 3, title: 'Round 3', minutes: 100, level: "On this site: problems rated about 1,450", problems: [
         { no: 7, author: "David Gurgenidze & Martin Minski", source: "Bicentennial of Independence 2016", stipulation: "+", yacpdbId: 414688 },
         { no: 8, author: "Umut Sayman", source: "Azerbaijan chess composition commission — 45 2015", stipulation: "+", yacpdbId: 385899 },
         { no: 9, author: "Yochanan Afek & Amatzia Avni", source: "Magyar Sakkvilág 2017", stipulation: "=", yacpdbId: 540030 },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,550", problems: [
         { no: 10, author: "Menachem Witztum", source: "SuperProblem 2015", stipulation: "h#2", yacpdbId: 380186 },
         { no: 11, author: "Alexander Fica", source: "Die Schwalbe 2015", stipulation: "h#3", yacpdbId: 385336 },
         { no: 12, author: "Віктор Олександрович Пасько", source: "Проблеміст України 2016", stipulation: "h#4", yacpdbId: 400638 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 1,750", problems: [
         { no: 13, author: "Петрашин Петрашиновић", source: "Шахматная композиция 2015", stipulation: "#4", yacpdbId: 390157 },
         { no: 14, author: "Петрашин Петрашиновић", source: "Šachmatija 2016", stipulation: "#4", yacpdbId: 463682 },
         { no: 15, author: "Dieter Werner", source: "Pat a Mat 2019", stipulation: "#7", yacpdbId: 532599 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 2,150", problems: [
         { no: 16, author: "Eugeniusz Iwanow", source: "Wola Gułowska 2004", stipulation: "s#2", yacpdbId: 259557 },
         { no: 17, author: "Michael Keller", source: "Deutsche Schachblätter 1985", stipulation: "s#3", yacpdbId: 91973 },
         { no: 18, author: "Udo Degener", source: "Schach-Aktiv 1989", stipulation: "s#4", yacpdbId: 303048 },
@@ -230,12 +230,12 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 44th Azerbaijan Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Nəriman Qulamov", source: "Šachové umění 1978", stipulation: "#2", yacpdbId: 242064 },
         { no: 2, author: "Salman Cavadzadə", source: "Olimpiya dünyası 2013", stipulation: "#2", yacpdbId: 373183 },
         { no: 3, author: "Elmar Abdullayev & Александр Николаевич Мельничук", source: "Azerbaijan chess composition commission — 45 2015", stipulation: "#2", yacpdbId: 385930 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 2,150", problems: [
         { no: 4, author: "Salman Cavadzadə", source: "Olimpiya dünyası 2013", stipulation: "#3", yacpdbId: 385932 },
         { no: 5, author: "Salman Cavadzadə", source: "StrateGems 2012", stipulation: "#3", yacpdbId: 385934 },
         { no: 6, author: "", source: "", stipulation: "#3", yacpdbId: null },
@@ -245,17 +245,17 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "", source: "", stipulation: "+", yacpdbId: null },
         { no: 9, author: "", source: "", stipulation: "=", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,650", problems: [
         { no: 10, author: "Salman Cavadzadə & Bernt Christer Jonsson", source: "Чорно-білі стежини 2018", stipulation: "h#2", yacpdbId: 640333 },
         { no: 11, author: "Abdelaziz Onkoud", source: "Phénix 1998", stipulation: "h#3", yacpdbId: 398137 },
         { no: 12, author: "Bernt Christer Jonsson", source: "Tehtäväniekka 2006", stipulation: "h#5", yacpdbId: 396746 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,400", problems: [
         { no: 13, author: "", source: "", stipulation: "#4", yacpdbId: null },
         { no: 14, author: "Виктор Фёдорович Волчек & Vidadi Zamanov & Salman Cavadzadə", source: "ЮК Уральский проблемист-25 2018", stipulation: "#4", yacpdbId: 463620 },
         { no: 15, author: "Григорий Леонтьевич Попов", source: "Шахматная поэзия 2009", stipulation: "#6", yacpdbId: 540575 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 2,200", problems: [
         { no: 16, author: "Məcnun Abdulvahid Vahidov", source: "Magyar Sakkélet 1977", stipulation: "s#2", yacpdbId: 47052 },
         { no: 17, author: "Məcnun Abdulvahid Vahidov & Rauf Gadschiaga Aliovsadzade", source: "Revista Română de Şah 1976", stipulation: "s#3", yacpdbId: 507818 },
         { no: 18, author: "Zoltán Labai & Vidadi Zamanov & Salman Cavadzadə", source: "Polski Związek Szachowy 2018", stipulation: "s#5", yacpdbId: 462007 },
@@ -274,32 +274,32 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 46th Lithuanian Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "", source: "", stipulation: "#2", yacpdbId: null },
         { no: 2, author: "", source: "", stipulation: "#2", yacpdbId: null },
         { no: 3, author: "Zoltán Labai & Miroslav Svítek", source: "Šachmatija 2025", stipulation: "#2", yacpdbId: 648254 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 2,050", problems: [
         { no: 4, author: "", source: "", stipulation: "#3", yacpdbId: null },
         { no: 5, author: "Леонід Аврамович Любашевський & Leonid Makaronez", source: "Šachmatija 2025", stipulation: "#3", yacpdbId: 647377 },
         { no: 6, author: "", source: "", stipulation: "#3", yacpdbId: null },
       ] },
-      { round: 3, title: 'Round 3', minutes: 100, problems: [
+      { round: 3, title: 'Round 3', minutes: 100, level: "On this site: problems rated about 1,700", problems: [
         { no: 7, author: "Даниил Якимович", source: "Šachmatija 2025", stipulation: "+", yacpdbId: 652744 },
         { no: 8, author: "", source: "", stipulation: "+", yacpdbId: null },
         { no: 9, author: "", source: "", stipulation: "+", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,600", problems: [
         { no: 10, author: "", source: "", stipulation: "h#2", yacpdbId: null },
         { no: 11, author: "", source: "", stipulation: "h#3", yacpdbId: null },
         { no: 12, author: "", source: "", stipulation: "h#4", yacpdbId: null },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,200", problems: [
         { no: 13, author: "", source: "", stipulation: "#4", yacpdbId: null },
         { no: 14, author: "", source: "", stipulation: "#5", yacpdbId: null },
         { no: 15, author: "Mečislovas Rimkus", source: "Матч Латвия-Ленинград-Литва 1977", stipulation: "#5", yacpdbId: 300578 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 2,000", problems: [
         { no: 16, author: "", source: "", stipulation: "s#2", yacpdbId: null },
         { no: 17, author: "Rudolf Svoboda", source: "Skakbladet 1937", stipulation: "s#3", yacpdbId: 657207 },
         { no: 18, author: "", source: "", stipulation: "s#6", yacpdbId: null },
@@ -318,32 +318,32 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 47th German Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Marco Guida", source: "Die Schwalbe 2008", stipulation: "#2", yacpdbId: 226334 },
         { no: 2, author: "Hugo Knuppert", source: "The Problemist 1978", stipulation: "#2", yacpdbId: 12855 },
         { no: 3, author: "Barry Jack da Costa Andrade & Charles Gold Watney", source: "British Chess Magazine 1923", stipulation: "#2", yacpdbId: 620 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 1,850", problems: [
         { no: 4, author: "Robin Charles Olivier Matthews", source: "Problemisten 1958", stipulation: "#3", yacpdbId: 50057 },
         { no: 5, author: "Touw Hian Bwee", source: "Het Parool 1975", stipulation: "#3", yacpdbId: 48468 },
         { no: 6, author: "", source: "", stipulation: "#3", yacpdbId: null },
       ] },
-      { round: 3, title: 'Round 3', minutes: 100, problems: [
+      { round: 3, title: 'Round 3', minutes: 100, level: "On this site: problems rated about 2,050", problems: [
         { no: 7, author: "", source: "", stipulation: "+", yacpdbId: null },
         { no: 8, author: "David Gurgenidze", source: "Mat-Pat 1987", stipulation: "+", yacpdbId: 291086 },
         { no: 9, author: "", source: "", stipulation: "=", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 2,100", problems: [
         { no: 10, author: "György Bakcsi", source: "Magyar Sakkszövetség 1970", stipulation: "s#2", yacpdbId: 258322 },
         { no: 11, author: "Camillo Gamnitzer", source: "9th WCCT 2013", stipulation: "s#3", yacpdbId: 369935 },
         { no: 12, author: "Zoltán Labai & Alexander Fica", source: "Šachové umění 1975", stipulation: "s#5", yacpdbId: 65936 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,600", problems: [
         { no: 13, author: "", source: "", stipulation: "#4", yacpdbId: null },
         { no: 14, author: "Hans Lepuschütz", source: "Šahovski vjesnik 1951", stipulation: "#5", yacpdbId: 65966 },
         { no: 15, author: "", source: "", stipulation: "#7", yacpdbId: null },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 1,600", problems: [
         { no: 16, author: "", source: "", stipulation: "h#2", yacpdbId: null },
         { no: 17, author: "Pavlos N. Moutecidis", source: "Thèmes-64 1976", stipulation: "h#3", yacpdbId: 365046 },
         { no: 18, author: "Zdravko Maslar & Fadil Abdurahmanović", source: "StrateGems 2004", stipulation: "h#6", yacpdbId: 388797 },
@@ -362,7 +362,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the Open Solving Tournament of ECSC 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 90, problems: [
+      { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 1,850", problems: [
         { no: 1, author: "Byron Zappas", source: "The Problemist 1978", stipulation: "#2", yacpdbId: 28959 },
         { no: 2, author: "Dimitris N. Kapralos & Stavros Iatridis", source: "problem (Zagreb) 1956", stipulation: "#3", yacpdbId: 648851 },
         { no: 3, author: "Андрей Яковлевич Лобусов", source: "ЮК В.Руденко-50 1988", stipulation: "#4", yacpdbId: 233471 },
@@ -370,7 +370,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "Kostas Prentos", source: "ECSC Open Solving 2025", stipulation: "h#4", yacpdbId: 648854 },
         { no: 6, author: "Michel Caillaud", source: "Best Problems 2002", stipulation: "s#3", yacpdbId: 195495 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 90, problems: [
+      { round: 2, title: 'Round 2', minutes: 90, level: "On this site: problems rated about 1,700", problems: [
         { no: 7, author: "Dimitris N. Kapralos", source: "Probleemblad 1950", stipulation: "#2", yacpdbId: 169200 },
         { no: 8, author: "Václav Císař", source: "Týden Rozhlasu 1942", stipulation: "#3", yacpdbId: 57427 },
         { no: 9, author: "Camillo Gamnitzer", source: "Schach 1996", stipulation: "#5", yacpdbId: 481276 },
@@ -392,11 +392,11 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the Open Solving Championship of Serbia 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 15, problems: [
+      { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,700", problems: [
         { no: 1, author: "Вячеслав Карлович Пильченко", source: "Problem-Forum 2010", stipulation: "#2", yacpdbId: 359074 },
         { no: 2, author: "Brian Harley", source: "The Chess Amateur 1916", stipulation: "#2", yacpdbId: 40826 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 40, problems: [
+      { round: 2, title: 'Round 2', minutes: 40, level: "On this site: problems rated about 1,950", problems: [
         { no: 3, author: "", source: "", stipulation: "#3", yacpdbId: null },
         { no: 4, author: "Eeltje Visserman", source: "British Chess Federation 1946", stipulation: "#3", yacpdbId: 59099 },
       ] },
@@ -404,15 +404,15 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "", source: "", stipulation: "=", yacpdbId: null },
         { no: 6, author: "", source: "", stipulation: "+", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 30, problems: [
+      { round: 4, title: 'Round 4', minutes: 30, level: "On this site: problems rated about 1,950", problems: [
         { no: 7, author: "Brian Harley", source: "British Chess Federation 1951", stipulation: "s#2", yacpdbId: 259342 },
         { no: 8, author: "", source: "", stipulation: "s#4", yacpdbId: null },
       ] },
-      { round: 5, title: 'Round 5', minutes: 55, problems: [
+      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,800", problems: [
         { no: 9, author: "Олександр Борисович Постніков", source: "Probleemblad 1992", stipulation: "#4", yacpdbId: 257487 },
         { no: 10, author: "", source: "", stipulation: "#7", yacpdbId: null },
       ] },
-      { round: 6, title: 'Round 6', minutes: 30, problems: [
+      { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 1,850", problems: [
         { no: 11, author: "Fadil Abdurahmanović & Marko Klasinc", source: "Die Schwalbe 2020", stipulation: "h#2", yacpdbId: 576737 },
         { no: 12, author: "Юрій Володимирович Білокінь", source: "ru_chess_art 2015", stipulation: "h#5", yacpdbId: 595715 },
       ] },
@@ -430,7 +430,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 51st Latvian Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 120, problems: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,450", problems: [
         { no: 1, author: "Comins Mansfield", source: "Die Schwalbe 1936", stipulation: "#2", yacpdbId: 32372 },
         { no: 2, author: "Darso James Densmore", source: "Brownson's Chess Journal 1890", stipulation: "#3", yacpdbId: 105973 },
         { no: 3, author: "Wilhelm Berges", source: "Die Schwalbe 1936", stipulation: "#5", yacpdbId: 104834 },
@@ -439,7 +439,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 6, author: "Живко Јаневски", source: "Orbit 2001", stipulation: "s#3", yacpdbId: 233864 },
         { no: 7, author: "", source: "", stipulation: "s#3", yacpdbId: null },
       ] },
-      { round: 2, title: 'Round 2', minutes: 120, problems: [
+      { round: 2, title: 'Round 2', minutes: 120, level: "On this site: problems rated about 1,700", problems: [
         { no: 8, author: "", source: "", stipulation: "#2", yacpdbId: null },
         { no: 9, author: "", source: "", stipulation: "#3", yacpdbId: null },
         { no: 10, author: "Almiro Elias Zarur", source: "World Chess Compositions Tournament 1983", stipulation: "#7", yacpdbId: 67079 },
@@ -462,32 +462,32 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 33rd Chess Solving Championship of Slovakia 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Arthur Robert Gooderson", source: "The Field 1963", stipulation: "#2", yacpdbId: 8886 },
         { no: 2, author: "Siegfried Brehmer", source: "Schach-Express 1949", stipulation: "#2", yacpdbId: 3165 },
         { no: 3, author: "Hrvoje Bartolović", source: "Die Schwalbe 1955", stipulation: "#2", yacpdbId: 31370 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 1,700", problems: [
         { no: 4, author: "Josef Moravec", source: "Československý šach 1933", stipulation: "#3", yacpdbId: 54918 },
         { no: 5, author: "Александр Георгиевич Орешин", source: "Schach 1963", stipulation: "#3", yacpdbId: 95849 },
         { no: 6, author: "", source: "", stipulation: "#3", yacpdbId: null },
       ] },
-      { round: 3, title: 'Round 3', minutes: 100, problems: [
+      { round: 3, title: 'Round 3', minutes: 100, level: "On this site: problems rated about 2,300", problems: [
         { no: 7, author: "", source: "", stipulation: "=", yacpdbId: null },
         { no: 8, author: "Николай Геннадьевич Рябинин", source: "Benko-75 2005", stipulation: "+", yacpdbId: 274745 },
         { no: 9, author: "", source: "", stipulation: "=", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,750", problems: [
         { no: 10, author: "Юрий Григорьевич Горбатенко", source: "Победа 2005", stipulation: "h#2", yacpdbId: 324024 },
         { no: 11, author: "", source: "", stipulation: "h#3", yacpdbId: null },
         { no: 12, author: "", source: "", stipulation: "h#4", yacpdbId: null },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,350", problems: [
         { no: 13, author: "Béla Babocsay", source: "Magyar Sakkvilág 1913", stipulation: "#4", yacpdbId: 105006 },
         { no: 14, author: "Іван Іванович Сорока", source: "Фестиваль «Одесса-90» 1990", stipulation: "#4", yacpdbId: 257734 },
         { no: 15, author: "", source: "", stipulation: "#5", yacpdbId: null },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 1,950", problems: [
         { no: 16, author: "Eeltje Visserman", source: "Problemnoter 1961", stipulation: "s#2", yacpdbId: 100749 },
         { no: 17, author: "Ladislav jr. Salai", source: "Pravda (Bratislava) 1992", stipulation: "s#3", yacpdbId: 261592 },
         { no: 18, author: "František Josef Prokop", source: "Tidskrift för Schack 1952", stipulation: "s#5", yacpdbId: 261251 },
@@ -506,7 +506,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 46th French Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 150, problems: [
+      { round: 1, title: 'Round 1', minutes: 150, level: "On this site: problems rated about 1,850", problems: [
         { no: 1, author: "Fadil Abdurahmanović & Марјан Ковачевић", source: "Probleemblad 2011", stipulation: "#2", yacpdbId: 350724 },
         { no: 2, author: "Сергій Олександрович Шедей & Микола Васильович Чернявський", source: "Комсомольський прапор 1982", stipulation: "#2", yacpdbId: 81106 },
         { no: 3, author: "Алексей Григорьевич Копнин", source: "Шахматы в СССР 1980", stipulation: "#3", yacpdbId: 323925 },
@@ -534,12 +534,12 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 33rd Czech Chess Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Ladislav sr. Salai", source: "Československý sport 1961", stipulation: "#2", yacpdbId: 250840 },
         { no: 2, author: "", source: "", stipulation: "#2", yacpdbId: null },
         { no: 3, author: "Павел Александрович Мурашев", source: "SuperProblem 2013", stipulation: "#2", yacpdbId: 410811 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 1,900", problems: [
         { no: 4, author: "František Matoušek", source: "Československý šach 1936", stipulation: "#3", yacpdbId: 60563 },
         { no: 5, author: "Miroslav Havel", source: "Československý šach 1954", stipulation: "#3", yacpdbId: 52000 },
         { no: 6, author: "Владимир Акимович Брон & Александр Иванович Козлов", source: "Шахматы в СССР 1950", stipulation: "#3", yacpdbId: 323920 },
@@ -549,17 +549,17 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "", source: "", stipulation: "=", yacpdbId: null },
         { no: 9, author: "", source: "", stipulation: "=", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,950", problems: [
         { no: 10, author: "Gábor Cseh", source: "Schach 1993", stipulation: "h#2", yacpdbId: 304634 },
         { no: 11, author: "Abdelaziz Onkoud", source: "40 JT Marche Verte 2016", stipulation: "h#3", yacpdbId: 409325 },
         { no: 12, author: "", source: "", stipulation: "h#5", yacpdbId: null },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,650", problems: [
         { no: 13, author: "Erich Anselm Brunner", source: "Deutsches Wochenschach 1911", stipulation: "#4", yacpdbId: 86264 },
         { no: 14, author: "Sven Trommler & Dieter Müller & Michael Barth", source: "Saxony-Czechia 1999-2001", stipulation: "#5", yacpdbId: 311431 },
         { no: 15, author: "Torsten Linß", source: "Schach 1988", stipulation: "#6", yacpdbId: 66812 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 2,300", problems: [
         { no: 16, author: "Waldemar Tura", source: "Wola Gułowska 2011", stipulation: "s#2", yacpdbId: 378276 },
         { no: 17, author: "", source: "", stipulation: "s#3", yacpdbId: null },
         { no: 18, author: "Štefan Sovík", source: "Olympic Tourney Istanbul 2012", stipulation: "s#5", yacpdbId: 344450 },
@@ -578,7 +578,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the Open Solving Tournament of WCCC 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 90, problems: [
+      { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 2,050", problems: [
         { no: 1, author: "Touw Hian Bwee", source: "British Chess Federation 1966", stipulation: "#2", yacpdbId: 232078 },
         { no: 2, author: "Andrej Ančin", source: "British Chess Magazine 1970", stipulation: "#3", yacpdbId: 52301 },
         { no: 3, author: "Валерий Михайлович Шавырин", source: "Die Schwalbe 2001", stipulation: "#4", yacpdbId: 227044 },
@@ -586,7 +586,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "Marko Ylijoki", source: "StrateGems 2005", stipulation: "h#7", yacpdbId: 386842 },
         { no: 6, author: "Вукота Николетић", source: "The Problemist 1988", stipulation: "s#3", yacpdbId: 213378 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 90, problems: [
+      { round: 2, title: 'Round 2', minutes: 90, level: "On this site: problems rated about 1,950", problems: [
         { no: 7, author: "Иван Афанасьевич Суворов", source: "Задачи и этюды 2012", stipulation: "#2", yacpdbId: 352819 },
         { no: 8, author: "Віктор Львович Капуста", source: "Картатий материк 2003", stipulation: "#3", yacpdbId: 323698 },
         { no: 9, author: "Marcel Tribowski", source: "Probleemblad 2007", stipulation: "#5", yacpdbId: 222094 },
@@ -608,12 +608,12 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 2nd Hamlet Amiryan Memorial Tournament 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "Alexej Gasparjan", source: "9th WCCT 2013", stipulation: "#2", yacpdbId: 367881 },
         { no: 2, author: "", source: "", stipulation: "#2", yacpdbId: null },
         { no: 3, author: "Sándor Hertmann", source: "Allgemeine Zeitung (Chemnitz) 1926", stipulation: "#2", yacpdbId: 40867 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 1,950", problems: [
         { no: 4, author: "", source: "", stipulation: "#3", yacpdbId: null },
         { no: 5, author: "Евгений Васильевич Фомичёв", source: "ЮК Н.Глинских 2001", stipulation: "#3", yacpdbId: 52648 },
         { no: 6, author: "Александр Сергеевич Кузовков & Валентин Федорович Руденко", source: "Die Schwalbe 1985", stipulation: "#3", yacpdbId: 585466 },
@@ -623,17 +623,17 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "", source: "", stipulation: "=", yacpdbId: null },
         { no: 9, author: "", source: "", stipulation: "+", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,700", problems: [
         { no: 10, author: "", source: "", stipulation: "h#2", yacpdbId: null },
         { no: 11, author: "", source: "", stipulation: "h#3", yacpdbId: null },
         { no: 12, author: "", source: "", stipulation: "h#6", yacpdbId: null },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,700", problems: [
         { no: 13, author: "Alexej Gasparjan", source: "9th WCCT 2013", stipulation: "#4", yacpdbId: 370380 },
         { no: 14, author: "Ігор Петрович Ярмонов", source: "Mikhail Marandyuk-70 JT 2019", stipulation: "#5", yacpdbId: null, note: "In YACPDB (D555856), not on this site yet" },
         { no: 15, author: "", source: "", stipulation: "#7", yacpdbId: null },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 2,300", problems: [
         { no: 16, author: "Michel Caillaud", source: "Mat Plus 2009", stipulation: "s#2", yacpdbId: 332192 },
         { no: 17, author: "", source: "", stipulation: "s#3", yacpdbId: null },
         { no: 18, author: "", source: "", stipulation: "s#6", yacpdbId: null },
@@ -652,27 +652,27 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 40th Open Swiss Solving Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 15, problems: [
+      { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,700", problems: [
         { no: 1, author: "Christopher Bennett Becker", source: "U.S. Problem Bulletin 1988", stipulation: "#2", yacpdbId: 1976 },
         { no: 2, author: "Johann Bernhard Michael Schneider", source: "Österreich-Bayern 1972", stipulation: "#2", yacpdbId: 170274 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 40, problems: [
+      { round: 2, title: 'Round 2', minutes: 40, level: "On this site: problems rated about 2,100", problems: [
         { no: 3, author: "Илија Серафимовић", source: "", stipulation: "#3", yacpdbId: 660968 },
         { no: 4, author: "Александр Фёдорович Феоктистов", source: "L'Italia Scacchistica 1969", stipulation: "#3", yacpdbId: 88243 },
       ] },
-      { round: 3, title: 'Round 3', minutes: 65, problems: [
+      { round: 3, title: 'Round 3', minutes: 65, level: "On this site: problems rated about 1,650", problems: [
         { no: 5, author: "Martin Minski", source: "Polski Związek Szachowy 2025", stipulation: "+", yacpdbId: 660970 },
         { no: 6, author: "Volker Hergert", source: "", stipulation: "=", yacpdbId: 660971 },
       ] },
-      { round: 4, title: 'Round 4', minutes: 30, problems: [
+      { round: 4, title: 'Round 4', minutes: 30, level: "On this site: problems rated about 1,800", problems: [
         { no: 7, author: "Eugene Albert Dugas", source: "The Problemist 1985", stipulation: "s#2", yacpdbId: 538444 },
         { no: 8, author: "Frank Richter", source: "Schach 2026", stipulation: "s#3", yacpdbId: 660972 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 55, problems: [
+      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,700", problems: [
         { no: 9, author: "Александр Павлович Гуляев & Boris Tummes", source: "L'Italia Scacchistica 1932", stipulation: "#4", yacpdbId: 660975 },
         { no: 10, author: "Ralf Krätschmer", source: "", stipulation: "#8", yacpdbId: 660977 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 30, problems: [
+      { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 1,600", problems: [
         { no: 11, author: "Георги М. Францов & Vito Rallo", source: "Torre & Cavallo - Scacco! 2000", stipulation: "h#2", yacpdbId: 46173 },
         { no: 12, author: "László Barna", source: "Probleemblad 1972", stipulation: "h#5", yacpdbId: 338043 },
       ] },
@@ -690,7 +690,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 30th Belgian Championship 2025, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 120, problems: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,050", problems: [
         { no: 1, author: "Gerd Rinder", source: "Die Schwalbe 1981", stipulation: "#2", yacpdbId: 21465 },
         { no: 2, author: "Arnoldo Ellerman", source: "The Westminster Gazette 1918", stipulation: "#3", yacpdbId: 50464 },
         { no: 3, author: "Alexander Zidek", source: "Schach-Aktiv 1999", stipulation: "#7", yacpdbId: 312055 },
@@ -698,7 +698,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "", source: "", stipulation: "h#5", yacpdbId: null },
         { no: 6, author: "Cecil Alfred Lucas Bull & Donald Glenoe McIntyre", source: "The Problemist 1959", stipulation: "s#3", yacpdbId: 506653 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 120, problems: [
+      { round: 2, title: 'Round 2', minutes: 120, level: "On this site: problems rated about 2,100", problems: [
         { no: 7, author: "Alex Casa", source: "Probleemblad 1955", stipulation: "#2", yacpdbId: 3971 },
         { no: 8, author: "", source: "", stipulation: "#3", yacpdbId: null },
         { no: 9, author: "", source: "", stipulation: "#4", yacpdbId: null },
@@ -720,32 +720,32 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the Cugir City Championship, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "Unto Heinonen", source: "World Chess Compositions Tournament 1972", stipulation: "#2", yacpdbId: 10235 },
         { no: 2, author: "Marcel Aschenazi", source: "Revista de Şah 1955", stipulation: "#2", yacpdbId: 40810 },
         { no: 3, author: "Franz Pachl", source: "The Problemist 1980", stipulation: "#2", yacpdbId: 19264 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 2,150", problems: [
         { no: 4, author: "Leo Erland Valve", source: "Szachy 1949", stipulation: "#3", yacpdbId: 58354 },
         { no: 5, author: "Сергей Гарибович Хачатуров", source: "Neue Zürcher Zeitung 2014", stipulation: "#3", yacpdbId: 475863 },
         { no: 6, author: "Jean-Pierre Boyer", source: "1st WCCT 1972", stipulation: "#3", yacpdbId: 48562 },
       ] },
-      { round: 3, title: 'Round 3', minutes: 100, problems: [
+      { round: 3, title: 'Round 3', minutes: 100, level: "On this site: problems rated about 1,750", problems: [
         { no: 7, author: "", source: "", stipulation: "+", yacpdbId: null },
         { no: 8, author: "Yochanan Afek", source: "Shahmat 1991", stipulation: "=", yacpdbId: 276873 },
         { no: 9, author: "", source: "", stipulation: "+", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,800", problems: [
         { no: 10, author: "", source: "", stipulation: "h#2", yacpdbId: null },
         { no: 11, author: "", source: "", stipulation: "h#3", yacpdbId: null },
         { no: 12, author: "Виктор Сергеевич Жеглов", source: "Сочи-2014 (h#2.5-n) 2014", stipulation: "h#5", yacpdbId: 370233 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,450", problems: [
         { no: 13, author: "Emil Klemanič & Ladislav jr. Salai", source: "Probleemblad 2011", stipulation: "#4", yacpdbId: 365964 },
         { no: 14, author: "Martin Wolfgang Hoffmann", source: "9th WCCT 2013", stipulation: "#4", yacpdbId: 370355 },
         { no: 15, author: "", source: "", stipulation: "#5", yacpdbId: null },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 1,850", problems: [
         { no: 16, author: "Frank Richter", source: "Schach 2002", stipulation: "s#2", yacpdbId: 555106 },
         { no: 17, author: "Петко Андонов Петков", source: "61st WCCC (Ohrid) 2018", stipulation: "s#3", yacpdbId: 568959 },
         { no: 18, author: "Александр Александрович Ажусин", source: "Umenie 64 1999", stipulation: "s#4", yacpdbId: 258266 },
@@ -764,12 +764,12 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 49th International Polish Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "Валерий Юрьевич Шаньшин", source: "SuperProblem 2017", stipulation: "#2", yacpdbId: 438381 },
         { no: 2, author: "Omer Friedland", source: "2nd Israel Open Ty. 2015", stipulation: "#2", yacpdbId: 389767 },
         { no: 3, author: "Ladislav Salai", source: "Mat-64 2001", stipulation: "#2", yacpdbId: 32551 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 1,950", problems: [
         { no: 4, author: "Michael Keller", source: "Deutsche Schachzeitung 1984", stipulation: "#3", yacpdbId: 52994 },
         { no: 5, author: "Михайло Назарович Марандюк", source: "Mat Plus 2008", stipulation: "#3", yacpdbId: 226264 },
         { no: 6, author: "Валерий Афанасьевич Кириллов & Сергей Гарибович Хачатуров", source: "SuperProblem 2014", stipulation: "#3", yacpdbId: 429162 },
@@ -779,17 +779,17 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "", source: "", stipulation: "=", yacpdbId: null },
         { no: 9, author: "", source: "", stipulation: "=", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,950", problems: [
         { no: 10, author: "Hubert Gockel", source: "Deutsche Schachblätter 1985", stipulation: "s#2", yacpdbId: 508587 },
         { no: 11, author: "Живко Јаневски", source: "Tehtäväniekka 2011", stipulation: "s#3", yacpdbId: 362835 },
         { no: 12, author: "", source: "", stipulation: "s#5", yacpdbId: null },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,200", problems: [
         { no: 13, author: "", source: "", stipulation: "#4", yacpdbId: null },
         { no: 14, author: "Валерий Иванович Резинкин & Виктор Фёдорович Волчек", source: "Pat a Mat 2012", stipulation: "#5", yacpdbId: 354730 },
         { no: 15, author: "", source: "", stipulation: "#6", yacpdbId: null },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 1,450", problems: [
         { no: 16, author: "Василь Вікторович Крижанівський", source: "ЮК  Алексей Ивунин-70 (h#2) 2017", stipulation: "h#2", yacpdbId: 447960 },
         { no: 17, author: "Zdravko Maslar", source: "Schach-Echo 1980", stipulation: "h#3", yacpdbId: 305445 },
         { no: 18, author: "", source: "", stipulation: "h#5", yacpdbId: null },
@@ -808,7 +808,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 47th Finnish Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 180, problems: [
+      { round: 1, title: 'Round 1', minutes: 180, level: "On this site: problems rated about 1,750", problems: [
         { no: 1, author: "Rainer Paslack", source: "Troll 1991", stipulation: "#2", yacpdbId: 19619 },
         { no: 2, author: "John Michael Rice", source: "Die Schwalbe 2014", stipulation: "#2", yacpdbId: 400039 },
         { no: 3, author: "František Hladík", source: "British Chess Magazine 1951", stipulation: "#3", yacpdbId: 113412 },
@@ -836,28 +836,28 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the Winton British Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "Daniel Papack", source: "Troll 1994", stipulation: "#2", yacpdbId: 19455 },
         { no: 2, author: "Rainer Paslack", source: "The Problemist 2000", stipulation: "#2", yacpdbId: 19661 },
         { no: 3, author: "Виктор Иванович Чепижный", source: "Уральский проблемист 2003", stipulation: "#2", yacpdbId: 4306 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 40, problems: [
+      { round: 2, title: 'Round 2', minutes: 40, level: "On this site: problems rated about 1,950", problems: [
         { no: 4, author: "Valentí Marín i Llovet", source: "Arbeiter-Schachzeitung 1914", stipulation: "#3", yacpdbId: 183432 },
         { no: 5, author: "Godfrey F. Heathcote", source: "British Chess Magazine 1914", stipulation: "#3", yacpdbId: 47951 },
       ] },
-      { round: 3, title: 'Round 3', minutes: 60, problems: [
+      { round: 3, title: 'Round 3', minutes: 60, level: "On this site: problems rated about 2,300", problems: [
         { no: 6, author: "Николай Иванович Кралин", source: "The Problemist 2005", stipulation: "=", yacpdbId: 284727 },
         { no: 7, author: "Сергій Ігорович Дідух", source: "EG (magazine) 2005", stipulation: "=", yacpdbId: 289806 },
       ] },
-      { round: 4, title: 'Round 4', minutes: 30, problems: [
+      { round: 4, title: 'Round 4', minutes: 30, level: "On this site: problems rated about 2,050", problems: [
         { no: 8, author: "Борис Борисович Шорохов", source: "diagrammes 2006", stipulation: "h#3", yacpdbId: 651082 },
         { no: 9, author: "Kari Karhunen", source: "Suomen Tehtäväniekat 2005", stipulation: "h#6", yacpdbId: 669436 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 50, problems: [
+      { round: 5, title: 'Round 5', minutes: 50, level: "On this site: problems rated about 2,350", problems: [
         { no: 10, author: "Валерій Володимирович Копил", source: "17 командний чемпіонат України 2014", stipulation: "#4", yacpdbId: 669438 },
         { no: 11, author: "Михайло Назарович Марандюк", source: "Шахматная композиция 2011", stipulation: "#5", yacpdbId: 466784 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 30, problems: [
+      { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 2,050", problems: [
         { no: 12, author: "Peter Sickinger", source: "Schach-Aktiv 2010", stipulation: "s#3", yacpdbId: 512913 },
         { no: 13, author: "Геннадій Володимирович Козюра & Валерій Володимирович Копил", source: "Springaren 2021", stipulation: "s#5", yacpdbId: 669439 },
       ] },
@@ -875,7 +875,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 31st Dutch Open Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 120, problems: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,100", problems: [
         { no: 1, author: "Gerald Frank Anderson", source: "Good Companions 1917", stipulation: "#2", yacpdbId: 569 },
         { no: 2, author: "Vincent Lanius Eaton", source: "Olympic Tourney 1956", stipulation: "#3", yacpdbId: 87712 },
         { no: 3, author: "Olivier Schmitt", source: "diagrammes 2010", stipulation: "#9", yacpdbId: 671245 },
@@ -883,7 +883,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "Nikolaj Zujev", source: "Šachmatija 2013", stipulation: "h#5", yacpdbId: 377773 },
         { no: 6, author: "Kari Valtonen", source: "Tehtäväniekka 2020", stipulation: "s#3", yacpdbId: 508501 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 120, problems: [
+      { round: 2, title: 'Round 2', minutes: 120, level: "On this site: problems rated about 2,150", problems: [
         { no: 7, author: "Herbert W. Grant", source: "The Problemist 1966", stipulation: "#2", yacpdbId: 82675 },
         { no: 8, author: "Геннадий Петрович Игнатенко & Александр Ильич Сыгуров", source: "Шахматная композиция 2019", stipulation: "#3", yacpdbId: 476834 },
         { no: 9, author: "Сергей Гарибович Хачатуров", source: "Уральский проблемист 2019", stipulation: "#4", yacpdbId: 606778 },
@@ -905,12 +905,12 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 45th Azerbaijan Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,550", problems: [
         { no: 1, author: "İlham Əliyev & Kənan Vəlixanov", source: "Olimpiya dünyası 2012", stipulation: "#2", yacpdbId: 351675 },
         { no: 2, author: "Kənan Vəlixanov & İlham Əliyev & Tacı Isbəndiyarov", source: "Islam Kazimov-60 JT 2012", stipulation: "#2", yacpdbId: 370176 },
         { no: 3, author: "Rauf Gadschiaga Aliovsadzade", source: "Buletin Problemistic 2000", stipulation: "#2", yacpdbId: 84349 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 2,000", problems: [
         { no: 4, author: "A. Narimanow", source: "Шахматы в СССР 1952", stipulation: "#3", yacpdbId: 342089 },
         { no: 5, author: "Rauf Gadschiaga Aliovsadzade & Kənan Vəlixanov", source: "Elmar Abdullayev-30 JТ 2016", stipulation: "#3", yacpdbId: 478958 },
         { no: 6, author: "İslam Kazımov & Vidadi Zamanov", source: "KoBulChess 2013", stipulation: "#3", yacpdbId: 363866 },
@@ -920,17 +920,17 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "", source: "", stipulation: "+", yacpdbId: null },
         { no: 9, author: "", source: "", stipulation: "+", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,950", problems: [
         { no: 10, author: "Kənan Vəlixanov", source: "feenschach 2004", stipulation: "h#2", yacpdbId: 370121 },
         { no: 11, author: "", source: "", stipulation: "h#3", yacpdbId: null },
         { no: 12, author: "Fadil Abdurahmanović & Marko Klasinc", source: "StrateGems 2018", stipulation: "h#4", yacpdbId: 458686 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,500", problems: [
         { no: 13, author: "Rauf Gadschiaga Aliovsadzade", source: "StrateGems 2019", stipulation: "#4", yacpdbId: 621775 },
         { no: 14, author: "Евгений Васильевич Фомичёв & Александр Ильич Сыгуров", source: "StrateGems 2011", stipulation: "#4", yacpdbId: 326526 },
         { no: 15, author: "Zoltán Labai & Vidadi Zamanov & Salman Cavadzadə", source: "Mikhail Marandyuk-70 JT 2019", stipulation: "#6", yacpdbId: 480338 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 1,850", problems: [
         { no: 16, author: "Валерій Володимирович Копил", source: "European Festival of Chess Composition (Antalya) 2008", stipulation: "s#2", yacpdbId: 321535 },
         { no: 17, author: "Валерій Володимирович Копил", source: "Šachmatija 2011", stipulation: "s#3", yacpdbId: 331127 },
         { no: 18, author: "", source: "", stipulation: "s#5", yacpdbId: null },
@@ -949,32 +949,32 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 48th German Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "Ralf Chris Handloser", source: "Schach 2015", stipulation: "#2", yacpdbId: 673904 },
         { no: 2, author: "Ralf Chris Handloser", source: "Rochade Europa 2013", stipulation: "#2", yacpdbId: 500620 },
         { no: 3, author: "Karol Mlynka", source: "Die Schwalbe 2001", stipulation: "#2", yacpdbId: 17453 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 2,050", problems: [
         { no: 4, author: "Gerardus Hendrik Goethart", source: "Olympic composing tourney (Ty. No.3) 1950", stipulation: "#3", yacpdbId: 89172 },
         { no: 5, author: "Štefan Sovík", source: "Pravda (Bratislava) 2000", stipulation: "#3", yacpdbId: 54748 },
         { no: 6, author: "Josef Kupper", source: "Schach 2015", stipulation: "#3", yacpdbId: 528328 },
       ] },
-      { round: 3, title: 'Round 3', minutes: 100, problems: [
+      { round: 3, title: 'Round 3', minutes: 100, level: "On this site: problems rated about 1,450", problems: [
         { no: 7, author: "Martin Minski", source: "", stipulation: "=", yacpdbId: 673963 },
         { no: 8, author: "Микола Васильович Резвов & Сергій Миколайович Ткаченко", source: "4-й матч городов-героев 1999-2000", stipulation: "+", yacpdbId: 673907 },
         { no: 9, author: "Олег Викторович Перваков", source: "Шахматная композиция 1997", stipulation: "+", yacpdbId: 673909 },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 2,000", problems: [
         { no: 10, author: "Федір Михайлович Капустін & Леонід Аврамович Любашевський & Геннадій Вікторович Шинкаренко", source: "X командное первенство Украины 1999", stipulation: "s#2", yacpdbId: 324231 },
         { no: 11, author: "Stanislav Vokál", source: "Уральский проблемист 2001", stipulation: "s#3", yacpdbId: 561407 },
         { no: 12, author: "Ladislav Knotek", source: "Československý šach 1936", stipulation: "s#5", yacpdbId: 259840 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,500", problems: [
         { no: 13, author: "Günther Jahn", source: "Deutsche Schachblätter 1965", stipulation: "#4", yacpdbId: 673911 },
         { no: 14, author: "Милан Радоје Вукчевић", source: "StrateGems 1999", stipulation: "#5", yacpdbId: 204028 },
         { no: 15, author: "Josef Kupper", source: "Problem-Forum 2015", stipulation: "#6", yacpdbId: 517085 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 1,450", problems: [
         { no: 16, author: "Валерий Юрьевич Семененко", source: "Springaren 2008", stipulation: "h#2", yacpdbId: 673912 },
         { no: 17, author: "Hans Moser", source: "Problem-Forum 2015", stipulation: "h#3", yacpdbId: 673913 },
         { no: 18, author: "Reinhard Groth", source: "Schach 2015", stipulation: "h#4", yacpdbId: 673914 },
@@ -993,7 +993,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 24th Greek Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 120, problems: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
         { no: 1, author: "Wieland Bruch", source: "Phénix 2000", stipulation: "#2", yacpdbId: 272848 },
         { no: 2, author: "Leo Erland Valve", source: "Schackvärlden 1943", stipulation: "#3", yacpdbId: 58342 },
         { no: 3, author: "Михайло Назарович Марандюк", source: "Шахматная поэзия 2009", stipulation: "#6", yacpdbId: 675150 },
@@ -1001,7 +1001,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "Fadil Abdurahmanović", source: "Mat (Beograd) 1979", stipulation: "h#3", yacpdbId: 60928 },
         { no: 6, author: "Camillo Gamnitzer", source: "Schach-Aktiv 1997", stipulation: "s#5", yacpdbId: 65670 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 120, problems: [
+      { round: 2, title: 'Round 2', minutes: 120, level: "On this site: problems rated about 2,050", problems: [
         { no: 7, author: "Анатолий Васильевич Слесаренко", source: "Schach-Aktiv 2000", stipulation: "#2", yacpdbId: 195289 },
         { no: 8, author: "Veikko Kalervo Tamminen", source: "Schackvärlden 1944", stipulation: "#3", yacpdbId: 493909 },
         { no: 9, author: "Dieter Müller & Siegfried Brehmer", source: "Schach 1987", stipulation: "#4", yacpdbId: 228364 },
@@ -1023,12 +1023,12 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 47th Lithuanian Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "", source: "", stipulation: "#2", yacpdbId: null },
         { no: 2, author: "", source: "", stipulation: "#2", yacpdbId: null },
         { no: 3, author: "", source: "", stipulation: "#2", yacpdbId: null },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 1,900", problems: [
         { no: 4, author: "", source: "", stipulation: "#3", yacpdbId: null },
         { no: 5, author: "", source: "", stipulation: "#3", yacpdbId: null },
         { no: 6, author: "", source: "", stipulation: "#3", yacpdbId: null },
@@ -1038,17 +1038,17 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "Jan Hendrik Timman", source: "New in Chess 1992", stipulation: "+", yacpdbId: 288070 },
         { no: 9, author: "", source: "", stipulation: "+", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,700", problems: [
         { no: 10, author: "", source: "", stipulation: "h#2", yacpdbId: null },
         { no: 11, author: "", source: "", stipulation: "h#3", yacpdbId: null },
         { no: 12, author: "", source: "", stipulation: "h#6", yacpdbId: null },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,200", problems: [
         { no: 13, author: "", source: "", stipulation: "#4", yacpdbId: null },
         { no: 14, author: "", source: "", stipulation: "#4", yacpdbId: null },
         { no: 15, author: "Ljubomir Ugren", source: "Bilten 1962", stipulation: "#6", yacpdbId: 75964 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 2,100", problems: [
         { no: 16, author: "", source: "", stipulation: "s#2", yacpdbId: null },
         { no: 17, author: "Klaus Wenda", source: "Deutsche Schachblätter 1986", stipulation: "s#3", yacpdbId: 223029 },
         { no: 18, author: "", source: "", stipulation: "s#6", yacpdbId: null },
@@ -1067,32 +1067,32 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 34th Chess Solving Championship of Slovakia 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,650", problems: [
         { no: 1, author: "Joseph Henry Coombe Tennant", source: "diagrammes 1975", stipulation: "#2", yacpdbId: 4608 },
         { no: 2, author: "Adolph Jay Fink", source: "Good Companion 1921", stipulation: "#2", yacpdbId: 7557 },
         { no: 3, author: "Рашид Рифович Усманов", source: "Уральский проблемист 1997", stipulation: "#2", yacpdbId: 26228 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 1,850", problems: [
         { no: 4, author: "Lajos Steiner", source: "Magyar Sakkvilág 1935", stipulation: "#3", yacpdbId: 186001 },
         { no: 5, author: "", source: "", stipulation: "#3", yacpdbId: null },
         { no: 6, author: "Александр Викторович Бахарев", source: "Troll", stipulation: "#3", yacpdbId: 229195 },
       ] },
-      { round: 3, title: 'Round 3', minutes: 100, problems: [
+      { round: 3, title: 'Round 3', minutes: 100, level: "On this site: problems rated about 1,450", problems: [
         { no: 7, author: "Владимир Акимович Брон", source: "Шахматы в СССР 1948", stipulation: "+", yacpdbId: 274930 },
         { no: 8, author: "", source: "", stipulation: "+", yacpdbId: null },
         { no: 9, author: "", source: "", stipulation: "=", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,750", problems: [
         { no: 10, author: "Attila Benedek", source: "Christmas Greeting 1965", stipulation: "h#2", yacpdbId: 44493 },
         { no: 11, author: "Віктор Миколайович Сізоненко", source: "Mat (Beograd) 1983", stipulation: "h#3", yacpdbId: 99350 },
         { no: 12, author: "", source: "", stipulation: "h#4", yacpdbId: null },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,200", problems: [
         { no: 13, author: "Theodor Siers", source: "Die Schwalbe 1954", stipulation: "#4", yacpdbId: 76308 },
         { no: 14, author: "Валентин Федорович Руденко", source: "Преследование темы 1983", stipulation: "#4", yacpdbId: 98078 },
         { no: 15, author: "", source: "", stipulation: "#6", yacpdbId: null },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 2,100", problems: [
         { no: 16, author: "Miroslav Havel", source: "Národní Osvobození 1933", stipulation: "s#2", yacpdbId: 46891 },
         { no: 17, author: "Ladislav jr. Salai & Michal Dragoun", source: "Die Schwalbe 2009", stipulation: "s#3", yacpdbId: 384944 },
         { no: 18, author: "", source: "", stipulation: "s#5", yacpdbId: null },
@@ -1111,7 +1111,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the Open Solving Tournament of ECSC 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 90, problems: [
+      { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 2,150", problems: [
         { no: 1, author: "Andrej Ančin", source: "British Chess Magazine 1969", stipulation: "#2", yacpdbId: 235360 },
         { no: 2, author: "", source: "", stipulation: "#3", yacpdbId: null },
         { no: 3, author: "Микола Іванович Нагнибіда", source: "StrateGems 2000", stipulation: "#5", yacpdbId: 204038 },
@@ -1119,7 +1119,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "Валерий Николаевич Барсуков", source: "Задачи и этюды 2013", stipulation: "h#4.5", yacpdbId: 470834 },
         { no: 6, author: "Вукота Николетић", source: "Orbit 2002", stipulation: "s#4", yacpdbId: 438047 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 90, problems: [
+      { round: 2, title: 'Round 2', minutes: 90, level: "On this site: problems rated about 1,950", problems: [
         { no: 7, author: "Herbert Siegfried Oskar Ahues", source: "Problem-Forum 2001", stipulation: "#2", yacpdbId: 83858 },
         { no: 8, author: "Alberto Armeni", source: "Thema Danicum 2006", stipulation: "#3", yacpdbId: 522640 },
         { no: 9, author: "", source: "", stipulation: "#4", yacpdbId: null },
@@ -1141,27 +1141,27 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the Open Solving Championship of Serbia 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 15, problems: [
+      { round: 1, title: 'Round 1', minutes: 15, level: "On this site: problems rated about 1,700", problems: [
         { no: 1, author: "Jan Hartong & Meindert Niemeijer", source: "Probleemblad 1951", stipulation: "#2", yacpdbId: 39490 },
         { no: 2, author: "Анатолій Григорович Василенко & Абрам Львович Дзекцер", source: "Hlas ľudu 1982", stipulation: "#2", yacpdbId: 35224 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 40, problems: [
+      { round: 2, title: 'Round 2', minutes: 40, level: "On this site: problems rated about 1,900", problems: [
         { no: 3, author: "Hans Franz Lange", source: "Deutsche Schachzeitung 1943", stipulation: "#3", yacpdbId: 187054 },
         { no: 4, author: "Robert Braune", source: "Detroit Free Press 1879", stipulation: "#3", yacpdbId: 677949 },
       ] },
-      { round: 3, title: 'Round 3', minutes: 65, problems: [
+      { round: 3, title: 'Round 3', minutes: 65, level: "On this site: problems rated about 1,800", problems: [
         { no: 5, author: "Леопольд Адамович Митрофанов", source: "Червоний гірник 1970", stipulation: "+", yacpdbId: 285046 },
         { no: 6, author: "Виталий Семёнович Коваленко", source: "The Problemist 2004", stipulation: "=", yacpdbId: 292436 },
       ] },
-      { round: 4, title: 'Round 4', minutes: 30, problems: [
+      { round: 4, title: 'Round 4', minutes: 30, level: "On this site: problems rated about 2,200", problems: [
         { no: 7, author: "", source: "", stipulation: "s#2", yacpdbId: null },
         { no: 8, author: "Венелин Алайков", source: "Уральский проблемист 2000", stipulation: "s#5", yacpdbId: null, note: "In YACPDB (D677947), not on this site yet" },
       ] },
-      { round: 5, title: 'Round 5', minutes: 55, problems: [
+      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,350", problems: [
         { no: 9, author: "Григорий Степанович Гамза", source: "Probleemblad 1988", stipulation: "#4", yacpdbId: 222975 },
         { no: 10, author: "Camillo Gamnitzer", source: "Probleemblad 1987", stipulation: "#5", yacpdbId: 677946 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 30, problems: [
+      { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 1,800", problems: [
         { no: 11, author: "Fadil Abdurahmanović & Marko Klasinc", source: "Serbian Solving Championship 2026", stipulation: "h#2", yacpdbId: 678126 },
         { no: 12, author: "Abdelaziz Onkoud", source: "Problem Paradise 2020", stipulation: "h#4", yacpdbId: null, note: "In YACPDB (D677945), not on this site yet" },
       ] },
@@ -1179,12 +1179,12 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 34th Czech Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,850", problems: [
         { no: 1, author: "Matti Arvo Myllyniemi", source: "Suomen Shakki 1983", stipulation: "#2", yacpdbId: 401363 },
         { no: 2, author: "Венелин Алайков", source: "Problemas 1985", stipulation: "#2", yacpdbId: 30724 },
         { no: 3, author: "Waldemar Mażul", source: "Probleemblad 1998", stipulation: "#2", yacpdbId: 224028 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 2,050", problems: [
         { no: 4, author: "Michael Keller", source: "Variantim 2005", stipulation: "#3", yacpdbId: 219968 },
         { no: 5, author: "Володимир Иосифович Пипа", source: "problem (Zagreb) 1968", stipulation: "#3", yacpdbId: 97150 },
         { no: 6, author: "Валерий Николаевич Карпов & Василий Алексеевич Миронов", source: "Mat 1975", stipulation: "#3", yacpdbId: 352030 },
@@ -1194,17 +1194,17 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "", source: "", stipulation: "+", yacpdbId: null },
         { no: 9, author: "", source: "", stipulation: "=", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,800", problems: [
         { no: 10, author: "", source: "", stipulation: "h#2", yacpdbId: null },
         { no: 11, author: "", source: "", stipulation: "h#3", yacpdbId: null },
         { no: 12, author: "Bernt Christer Jonsson", source: "Die Schwalbe 2009", stipulation: "h#5", yacpdbId: 404878 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,550", problems: [
         { no: 13, author: "Александр Ильич Сыгуров", source: "ChessStar 2018", stipulation: "#4", yacpdbId: 463210 },
         { no: 14, author: "", source: "", stipulation: "#5", yacpdbId: null },
         { no: 15, author: "Sven Trommler", source: "British Chess Problem Society 2012", stipulation: "#6", yacpdbId: 412237 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 2,100", problems: [
         { no: 16, author: "Waldemar Tura", source: "1st WCCT 1972", stipulation: "s#2", yacpdbId: 262148 },
         { no: 17, author: "Вукота Николетић", source: "Suomen Shakki 1995", stipulation: "s#3", yacpdbId: 213384 },
         { no: 18, author: "Петко Андонов Петков", source: "StrateGems 2003", stipulation: "s#6", yacpdbId: 526922 },
@@ -1223,32 +1223,32 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 8th Ukrainian Solving Cup 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 20, problems: [
+      { round: 1, title: 'Round 1', minutes: 20, level: "On this site: problems rated about 1,500", problems: [
         { no: 1, author: "Werner Issler", source: "Die Schwalbe 1962", stipulation: "#2", yacpdbId: 169646 },
         { no: 2, author: "Hrvoje Bartolović", source: "Die Schwalbe 1961", stipulation: "#2", yacpdbId: 169919 },
         { no: 3, author: "Hrvoje Bartolović", source: "Suomen Tehtäväniekat 1966", stipulation: "#2", yacpdbId: 1792 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 60, problems: [
+      { round: 2, title: 'Round 2', minutes: 60, level: "On this site: problems rated about 1,650", problems: [
         { no: 4, author: "Vratislav Miltner", source: "Svobodné slovo 1967", stipulation: "#3", yacpdbId: 54541 },
         { no: 5, author: "Fritz Emil Giegold", source: "Telestar 1972", stipulation: "#3", yacpdbId: 50777 },
         { no: 6, author: "Зоран С. Гавриловски", source: "FIDE Olympic Tourney, Batumi 2018", stipulation: "#3", yacpdbId: 500149 },
       ] },
-      { round: 3, title: 'Round 3', minutes: 100, problems: [
+      { round: 3, title: 'Round 3', minutes: 100, level: "On this site: problems rated about 2,300", problems: [
         { no: 7, author: "Amatzia Avni", source: "Гравюра 2020", stipulation: "+", yacpdbId: 570246 },
         { no: 8, author: "David Gurgenidze & Martin Minski", source: "Maroc Echecs 2020", stipulation: "=", yacpdbId: 565183 },
         { no: 9, author: "", source: "", stipulation: "+", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 2,050", problems: [
         { no: 10, author: "Uri Avner & Emanuel Navon", source: "Variantim 2006", stipulation: "s#2", yacpdbId: 258248 },
         { no: 11, author: "Зоран С. Гавриловски", source: "StrateGems 2006", stipulation: "s#3", yacpdbId: 196605 },
         { no: 12, author: "Вукота Николетић", source: "Orbit 2002", stipulation: "s#4", yacpdbId: 556215 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,450", problems: [
         { no: 13, author: "Miroslav Havel", source: "British Chess Federation 1948", stipulation: "#4", yacpdbId: 63447 },
         { no: 14, author: "Анатолій Григорович Василенко & Сергей Федяков", source: "64 — Шахматное обозрение 1990", stipulation: "#4", yacpdbId: 195072 },
         { no: 15, author: "Camillo Gamnitzer & Gerald Sladek", source: "Schach-Aktiv 2001", stipulation: "#5", yacpdbId: 196263 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 50, problems: [
+      { round: 6, title: 'Round 6', minutes: 50, level: "On this site: problems rated about 1,800", problems: [
         { no: 16, author: "Michel Caillaud", source: "Mat Plus 1994", stipulation: "h#2", yacpdbId: 304616 },
         { no: 17, author: "Michel Caillaud", source: "StrateGems 1999", stipulation: "h#3", yacpdbId: 86586 },
         { no: 18, author: "Michel Caillaud", source: "feenschach 2000", stipulation: "h#5.5", yacpdbId: null, note: "In YACPDB (D369023), not on this site yet" },
@@ -1267,7 +1267,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the 52nd Latvian Chess Solving Championship 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 120, problems: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,600", problems: [
         { no: 1, author: "", source: "", stipulation: "#2", yacpdbId: null },
         { no: 2, author: "Валентин Федорович Руденко", source: "Československý šach 1961", stipulation: "#3", yacpdbId: 60642 },
         { no: 3, author: "Лев Ильич Лошинский & Владимир Иосифович Шиф", source: "Schach 1959", stipulation: "#5", yacpdbId: 65986 },
@@ -1276,7 +1276,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 6, author: "Camillo Gamnitzer", source: "4th WCCT F 1989", stipulation: "s#3", yacpdbId: 232635 },
         { no: 7, author: "", source: "", stipulation: "s#2", yacpdbId: null },
       ] },
-      { round: 2, title: 'Round 2', minutes: 120, problems: [
+      { round: 2, title: 'Round 2', minutes: 120, level: "On this site: problems rated about 1,650", problems: [
         { no: 8, author: "Comins Mansfield & Gerald Frank Anderson", source: "The South- African Chessplayer 1962", stipulation: "#2", yacpdbId: 194922 },
         { no: 9, author: "Jan Hartong", source: "Probleemblad 1949", stipulation: "#3", yacpdbId: 47533 },
         { no: 10, author: "Sigmund Herland & Wolfgang Pauly", source: "Deutsches Wochenschach 1905", stipulation: "#4", yacpdbId: 79484 },
@@ -1299,7 +1299,7 @@ export const WSC_EVENTS: EventDef[] = [
     intro: ["The set of the Open Solving Tournament of the WCCC 2026, a World Solving Cup tournament, round by round."],
     link: { label: 'Problems and solutions on the WFCC solving portal', href: "https://solving.wfcc.ch/wsc/" },
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 90, problems: [
+      { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 1,900", problems: [
         { no: 1, author: "Halvar Hermanson", source: "Die Schwalbe 1976", stipulation: "#2", yacpdbId: 177677 },
         { no: 2, author: "Robin Charles Olivier Matthews", source: "The Observer 1956", stipulation: "#3", yacpdbId: 183785 },
         { no: 3, author: "Étienne Grosdemange", source: "La Régence 1860", stipulation: "#4", yacpdbId: 682758 },
@@ -1307,7 +1307,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "Юрій Володимирович Білокінь", source: "The Problemist 1990", stipulation: "h#4", yacpdbId: 613008 },
         { no: 6, author: "Миодраг Младеновић", source: "WCCC Open Solving 2026", stipulation: "s#3", yacpdbId: null, note: "In YACPDB (D682759), not on this site yet" },
       ] },
-      { round: 2, title: 'Round 2', minutes: 90, problems: [
+      { round: 2, title: 'Round 2', minutes: 90, level: "On this site: problems rated about 2,050", problems: [
         { no: 7, author: "Tivadar Kardos", source: "Parallèle 50 1947", stipulation: "#2", yacpdbId: 355134 },
         { no: 8, author: "Arieh Grinblat", source: "Springaren 1995", stipulation: "#3", yacpdbId: 682760 },
         { no: 9, author: "Peter Hoffmann", source: "Die Schwalbe 1977", stipulation: "#6", yacpdbId: 682761 },
