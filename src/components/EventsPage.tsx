@@ -31,8 +31,6 @@ const KIND_COLOR: Record<EventKind, { bg: string; fg: string }> = {
 /* The event opened last: its row or card on a grey ground, the text as it is. */
 const SEEN_BG = '#dedad0';
 
-const solvable = (e: EventDef) =>
-  e.sections.flatMap(s => s.rounds).flatMap(r => r.problems).filter(p => p.yacpdbId !== null || p.solve).length;
 
 function KindBadge({ kind }: { kind: EventKind }) {
   const c = KIND_COLOR[kind];
@@ -107,7 +105,6 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                     {major.map(e => {
                       const seen = e.slug === lastOpened;
                       const n = eventProblemCount(e);
-                      const held = solvable(e);
                       const range = eventRatingRange(e);
                       return (
                         <button key={e.slug} type="button" onClick={() => onOpenEvent(e)}
@@ -119,7 +116,7 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                             <span className="block font-bold text-lg text-[var(--ink)] mt-1">{e.title}</span>
                             <span className="block text-sm text-[var(--muted)]">{e.country ? `${e.country} · ` : ''}{e.subtitle}</span>
                             <span className="block text-sm text-[var(--ink)] mt-1">
-                              {e.sections.length > 1 ? `${e.sections.length} categories · ` : ''}{n} problems{held < n ? ` (${held} solvable here)` : ''}
+                              {e.sections.length > 1 ? `${e.sections.length} categories · ` : ''}{n} problems
                             </span>
                             {range && (
                               <span className="block text-sm font-bold text-[var(--ink)]">
@@ -142,8 +139,7 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                       {national.map((e, i) => {
                         const seen = e.slug === lastOpened;
                         const n = eventProblemCount(e);
-                        const held = solvable(e);
-                        const range = eventRatingRange(e);
+                          const range = eventRatingRange(e);
                         return (
                           <button key={e.slug} type="button" onClick={() => onOpenEvent(e)}
                             className={`w-full px-3 py-2 flex items-center gap-2 text-left hover:bg-[var(--surface-2)] ${i > 0 ? 'border-t border-dashed border-[var(--ink)]' : ''}`}
@@ -155,7 +151,7 @@ export function EventsPage({ onOpenEvent, onClose }: EventsPageProps) {
                             </span>
                             <span className="shrink-0 text-right">
                               {range && <span className="block text-xs font-bold text-[var(--ink)]">{formatRatingRange(range)}</span>}
-                              <span className={`block text-xs ${held < n / 2 ? 'text-[var(--muted)]' : 'text-[var(--ink)]'}`}>{held}/{n} here</span>
+                              <span className="block text-xs text-[var(--ink)]">{n} problems</span>
                             </span>
                           </button>
                         );
