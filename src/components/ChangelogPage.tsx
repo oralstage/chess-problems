@@ -10,6 +10,7 @@ const CHANGELOG = [
         title: 'New',
         items: [
           'Events: 38 World Solving Cup tournaments added, from November 2024 to October 2026.',
+          'Rated play: contest levels in the difficulty menu — 1,300 (ISC Cat 3), 1,600 (ISC Cat 2), 2,000 (ISC Cat 1) — for problems around a contest\'s level, whatever your rating.',
         ],
       },
     ],
