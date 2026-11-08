@@ -4,6 +4,7 @@ import { keyPlays, mainLinePlays } from './duplex';
 import { UNPLAYABLE_KEY_IDS } from '../../functions/api/unplayable-keys';
 import { UNPLAYABLE_HELP_IDS } from '../../functions/api/unplayable-help';
 import { UNPLAYABLE_IDS } from '../../functions/api/unplayable-filter';
+import { CHECKED_UNSOUND } from '../../functions/api/checked-unsound';
 
 /**
  * True when the source records no move the solver could ever play, so the
@@ -88,6 +89,16 @@ export function hasUnplayableSolution(p: ChessProblem): boolean {
  * (functions/api/unsolvable-noted.ts), since the problems table holds no
  * solution text to match in SQL.
  */
+/**
+ * What Popeye found on a problem a bug report showed unsound, where YACPDB
+ * has no Unsound tag to say so (functions/api/checked-unsound.ts). D632018
+ * (#2, report 40) was accepted as solved when the board's random defence
+ * missed the one refutation of the intended key.
+ */
+export function checkedUnsoundNote(p: Pick<ChessProblem, 'id'>): string | null {
+  return CHECKED_UNSOUND[p.id] ?? null;
+}
+
 export const UNSOLVABLE_NOTE = /aber\s+unl(?:ö|oe)sbar/i;
 
 export function hasUnsolvableNote(p: Pick<ChessProblem, 'solutionText'>): boolean {
