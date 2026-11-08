@@ -1,0 +1,66 @@
+   1.Sf1*e3 + !
+      1...Ke1-d2
+          2.Sd4*f5 threat:
+                  3.Qg1-d1 +
+                      3...Kd2*c3
+                          4.Qd1-d4 #
+              2...Kd2*c3
+                  3.Qg1-c1 threat:
+                          4.Se3-d1 #
+                          4.Se3-d5 #
+   1.h2-h4 ! threat:
+          2.Sf1-h2 +
+              2...Ke1-d2
+                  3.Sh2*f3 +
+                      3...Kd2*c3
+                          4.Qg1-a1 #
+      1...f3-f2
+          2.Qg1-h1 threat:
+                  3.Qh1-a8 threat:
+                          4.Qa8-a1 #
+                      3...Ke1*f1
+                          4.Qa8-h1 #
+                  3.Qh1-f3 threat:
+                          4.Qf3-e2 #
+                      3...Ke1*f1
+                          4.Qf3-h1 #
+              2...Ke1-d1
+                  3.Qh1-a8 threat:
+                          4.Qa8-a1 #
+              2...e3-e2
+                  3.Sd4-f3 +
+                      3...Ke1-d1
+                          4.Sf1-e3 #
+              2...d7-d5
+                  3.Qh1-f3 threat:
+                          4.Qf3-e2 #
+                      3...Ke1*f1
+                          4.Qf3-h1 #
+   1.h2-h3 ! threat:
+          2.Sf1-h2 +
+              2...Ke1-d2
+                  3.Sh2*f3 +
+                      3...Kd2*c3
+                          4.Qg1-a1 #
+      1...f3-f2
+          2.Qg1-h1 threat:
+                  3.Qh1-a8 threat:
+                          4.Qa8-a1 #
+                      3...Ke1*f1
+                          4.Qa8-h1 #
+                  3.Qh1-f3 threat:
+                          4.Qf3-e2 #
+                      3...Ke1*f1
+                          4.Qf3-h1 #
+              2...Ke1-d1
+                  3.Qh1-a8 threat:
+                          4.Qa8-a1 #
+              2...e3-e2
+                  3.Sd4-f3 +
+                      3...Ke1-d1
+                          4.Sf1-e3 #
+              2...d7-d5
+                  3.Qh1-f3 threat:
+                          4.Qf3-e2 #
+                      3...Ke1*f1
+                          4.Qf3-h1 #

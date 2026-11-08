@@ -1,0 +1,7 @@
+   1.Sa1-c2 ! threat:
+          2.Rb3-b4 #
+      1...Rh5-h4
+          2.Kb7*a6 threat:
+                  3.Rb3-a3 #
+              2...Rh4-h3
+                  3.Rb3-b4 #

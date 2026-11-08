@@ -1,0 +1,78 @@
+   1.Qa6*b5 ! threat:
+          2.Qb5-e8 #
+      1...Kf7-g8
+          2.Qb5-e5 threat:
+                  3.Qe5*g7 #
+      1...Kf7-f8
+          2.Qb5-b8 +
+              2...Bg6-e8
+                  3.Qb8*e8 #
+              2...Kf8-f7
+                  3.Qb8-e8 #
+          2.Qb5-e5 threat:
+                  3.Qe5*g7 #
+   1.Qa6-c8 ! threat:
+          2.Qc8-e8 #
+      1...Sb5*c3
+          2.Qc8-d7 +
+              2...Kf7-g8
+                  3.Qd7*g7 #
+              2...Kf7-f6
+                  3.Qd7-e6 #
+              2...Kf7-f8
+                  3.Qd7*g7 #
+          2.Qc8-e8 +
+              2...Kf7-f6
+                  3.Qe8-e6 #
+      1...Sb5-d4
+          2.Bc3*d4 threat:
+                  3.Qc8-e8 #
+          2.Qc8-d7 +
+              2...Kf7-g8
+                  3.Qd7*g7 #
+              2...Kf7-f6
+                  3.Qd7-e6 #
+                  3.Sc7-d5 #
+                  3.Bc3*d4 #
+              2...Kf7-f8
+                  3.Qd7*g7 #
+          2.Qc8-e8 +
+              2...Kf7-f6
+                  3.Qe8-e6 #
+      1...Sb5*d6
+          2.Qc8-e6 +
+              2...Kf7-f8
+                  3.h6*g7 #
+                  3.Bc3*g7 #
+          2.Qc8-d7 +
+              2...Kf7-g8
+                  3.Qd7*g7 #
+              2...Kf7-f8
+                  3.Qd7*g7 #
+      1...Sb5*c7
+          2.h6*g7 threat:
+                  3.g7*h8=S #
+                  3.g7-g8=Q #
+                  3.g7-g8=B #
+              2...Bg6-b1
+                  3.g7*h8=S #
+                  3.g7-g8=Q #
+              2...Bg6-c2
+                  3.g7*h8=S #
+                  3.g7-g8=Q #
+              2...Bg6-d3
+                  3.g7*h8=S #
+                  3.g7-g8=Q #
+              2...Bg6-e4
+                  3.g7*h8=S #
+                  3.g7-g8=Q #
+              2...Bg6-f5
+                  3.g7*h8=S #
+                  3.g7-g8=Q #
+              2...Bg6-h5
+                  3.g7*h8=S #
+                  3.g7-g8=Q #
+              2...Bg6-h7
+                  3.g7*h8=S #
+              2...Sc7-e8
+                  3.Qc8-c4 #

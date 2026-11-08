@@ -1,0 +1,29 @@
+   1.Bg3-e1 + !
+      1...Ka5-a4
+          2.c4-c5 threat:
+                  3.Rc6*a6 #
+                  3.Sd1-b2 #
+              2...Sb5-c3
+                  3.Rc6*a6 #
+              2...Sb5-c7
+                  3.Sd1-b2 #
+              2...a6-a5
+                  3.Sd1-b2 #
+          2.c4*b5 threat:
+                  3.Rc6*a6 #
+                  3.Sd1-b2 #
+              2...a6-a5
+                  3.Sd1-b2 #
+      1...Sb5-c3
+          2.Rb3-b1 zugzwang.
+              2...Ka5-a4
+                  3.Rc6*a6 #
+          2.Rb3-b2 zugzwang.
+              2...Ka5-a4
+                  3.Rc6*a6 #
+          2.Rb3-b8 zugzwang.
+              2...Ka5-a4
+                  3.Rc6*a6 #
+          2.Rb3-b7 zugzwang.
+              2...Ka5-a4
+                  3.Rc6*a6 #

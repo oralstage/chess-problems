@@ -1,0 +1,24 @@
+   1.Kg6-f7 ! threat:
+          2.Kf7-g6 zugzwang.
+              2...Sg3-e2
+                  3.Qg2-g4 #
+              2...Sg3-f1
+                  3.Qg2-g4 #
+              2...Sg3-h1
+                  3.Qg2-g4 #
+              2...Sg3-h5
+                  3.Qg2-g4 #
+              2...Sg3-f5
+                  3.Qg2-g4 #
+              2...Sg3-e4
+                  3.Qg2-g4 #
+      1...Kh4-g5
+          2.Qg2-f3 threat:
+                  3.Qf3-g4 +
+                      3...Kg5-h6
+                          4.Qg4-g6 #
+      1...Kh4-h5
+          2.Qg2*g3 zugzwang.
+              2...Kh5-h6
+                  3.Qg3-h4 #
+                  3.Qg3-g6 #

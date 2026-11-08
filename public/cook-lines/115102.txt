@@ -1,0 +1,12 @@
+   1.Qe1-f2 ! threat:
+          2.Qf2-f4 #
+      1...Sb4-d3
+          2.Sf6-e4 +
+              2...Kg5-g4
+                  3.Sh5-f6 #
+      1...Sb4-d5
+          2.Sf6*d5 threat:
+                  3.Qf2-f4 #
+          2.Rh8-g8 +
+              2...Kg5-h6
+                  3.Rg8-g6 #

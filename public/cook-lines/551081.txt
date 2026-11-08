@@ -1,0 +1,64 @@
+   1.Sg7-f5 ! threat:
+          2.Rg1-h1 zugzwang.
+              2...g6*f5
+                  3.Kg5-f4 zugzwang.
+                      3...f5*g4
+                          4.Kf4*g3 zugzwang.
+                              4...g4*h3
+                                  5.Rh1-h2 zugzwang.
+                                      5...h3*g2
+                                          6.Rh2-h8 #
+          2.Bc7*d6 threat:
+                  3.Bd6*g3 threat:
+                          4.d5-d6 threat:
+                                  5.d6-d7 threat:
+                                          6.d7-d8=Q #
+                                          6.d7-d8=R #
+                  3.Bd6-f4 threat:
+                          4.d5-d6 threat:
+                                  5.d6-d7 threat:
+                                          6.d7-d8=Q #
+                                          6.d7-d8=R #
+                  3.Bd6-e5 threat:
+                          4.d5-d6 threat:
+                                  5.d6-d7 threat:
+                                          6.d7-d8=Q #
+                                          6.d7-d8=R #
+                  3.Bd6-c7 threat:
+                          4.d5-d6 threat:
+                                  5.d6-d7 threat:
+                                          6.d7-d8=Q #
+                                          6.d7-d8=R #
+      1...g6*f5
+          2.Bc7*d6 threat:
+                  3.Bd6*g3 threat:
+                          4.d5-d6 threat:
+                                  5.d6-d7 threat:
+                                          6.d7-d8=Q #
+                                          6.d7-d8=R #
+                  3.Bd6-f4 threat:
+                          4.d5-d6 threat:
+                                  5.d6-d7 threat:
+                                          6.d7-d8=Q #
+                                          6.d7-d8=R #
+                  3.Bd6-e5 threat:
+                          4.d5-d6 threat:
+                                  5.d6-d7 threat:
+                                          6.d7-d8=Q #
+                                          6.d7-d8=R #
+                  3.Bd6-c7 threat:
+                          4.d5-d6 threat:
+                                  5.d6-d7 threat:
+                                          6.d7-d8=Q #
+                                          6.d7-d8=R #
+              2...f5-f4
+                  3.Bd6-e5 threat:
+                          4.d5-d6 threat:
+                                  5.d6-d7 threat:
+                                          6.d7-d8=Q #
+                                          6.d7-d8=R #
+                  3.Bd6-c7 threat:
+                          4.d5-d6 threat:
+                                  5.d6-d7 threat:
+                                          6.d7-d8=Q #
+                                          6.d7-d8=R #

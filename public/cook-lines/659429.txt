@@ -1,0 +1,20 @@
+   1.Re1-d1 ! zugzwang.
+      1...Bd5*b3
+          2.Rd1-d8 #
+      1...Bd5-c4
+          2.Rd1-d8 #
+      1...Bd5*f3
+          2.Rd1-d8 #
+      1...Bd5-e4 +
+          2.f3*e4 threat:
+                  3.Rd1-d8 #
+      1...Bd5*e6
+          2.Rd1-d8 +
+              2...Be6-g8
+                  3.Rd8*g8 #
+                  3.h7*g8=Q #
+                  3.h7*g8=R #
+      1...Bd5*c6
+          2.Rd1-d8 +
+              2...Bc6-e8 +
+                  3.Rd8*e8 #

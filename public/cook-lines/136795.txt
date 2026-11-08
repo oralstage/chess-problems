@@ -1,0 +1,62 @@
+   1.Qc1-c5 ! threat:
+          2.Qc5*e7 #
+      1...Be5-f6
+          2.g4-g5 threat:
+                  3.g5*f6 threat:
+                          4.Qc5*e7 #
+                      3...Ke8-d8
+                          4.Qc5*c6 threat:
+                                  5.f6*e7 #
+                                  5.Qc6-d7 #
+                              4...e7*f6
+                                  5.Qc6-d7 #
+                      3...Ke8-f8
+                          4.Qc5*e7 +
+                              4...Kf8-g8
+                                  5.Qe7-g7 #
+      1...Be5-d6
+          2.Qc5-c3 threat:
+                  3.Qc3-h8 #
+              2...Bd6-e5
+                  3.Qc3*e5 threat:
+                          4.Qe5-h8 #
+                          4.Qe5-b8 #
+                      3...Ke8-d8
+                          4.Qe5-b8 #
+                      3...Ke8-f8
+                          4.Qe5-h8 #
+              2...Ke8-d8
+                  3.Qc3*c6 threat:
+                          4.Qc6-d7 #
+      1...Ke8-d8
+          2.Qc5*c6 threat:
+                  3.Qc6-d7 #
+      1...Ke8-f8
+          2.Qc5*e7 +
+              2...Kf8-g8
+                  3.Ke6*e5 threat:
+                          4.Ke5-f6 threat:
+                                  5.Qe7-g7 #
+          2.Qc5*e5 threat:
+                  3.Qe5-h8 #
+              2...Kf8-g8
+                  3.Qe5-g5 +
+                      3...Kg8-h7
+                          4.Ke6-f7 threat:
+                                  5.Qg5-h4 #
+                                  5.Qg5-g7 #
+                                  5.Qg5-h5 #
+                      3...Kg8-f8
+                          4.Qg5-g6 threat:
+                                  5.Qg6-f7 #
+                      3...Kg8-h8
+                          4.Ke6-f7 threat:
+                                  5.Qg5-h4 #
+                                  5.Qg5-h6 #
+                                  5.Qg5-g8 #
+                                  5.Qg5-g7 #
+                                  5.Qg5-h5 #
+                              4...Kh8-h7
+                                  5.Qg5-h4 #
+                                  5.Qg5-g7 #
+                                  5.Qg5-h5 #

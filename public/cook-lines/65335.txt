@@ -1,0 +1,61 @@
+   1.d2-d3 + !
+      1...Kc4-d5
+          2.Bf2-d4 zugzwang.
+              2...Kd5-c6
+                  3.a5-a6 zugzwang.
+                      3...Kc6-d5
+                          4.a6-a7 threat:
+                                  5.a7-a8=Q #
+                                  5.a7-a8=B #
+   1.Bf2-a7 ! threat:
+          2.Sf5-e3 #
+      1...Kc4-d5
+          2.d2-d4 zugzwang.
+              2...Kd5-c4
+                  3.Sf5-e3 #
+              2...Kd5-c6
+                  3.a5-a6 zugzwang.
+                      3...Kc6-d5
+                          4.Ba7-c5 zugzwang.
+                              4...Kd5-c4
+                                  5.Sf5-e3 #
+                              4...Kd5-c6
+                                  5.Sf5-e7 #
+   1.Bf2-d4 ! threat:
+          2.a5-a6 threat:
+                  3.d2-d3 +
+                      3...Kc4-d5
+                          4.a6-a7 threat:
+                                  5.a7-a8=Q #
+                                  5.a7-a8=B #
+                  3.a6-a7 threat:
+                          4.d2-d3 +
+                              4...Kc4-d5
+                                  5.a7-a8=Q #
+                                  5.a7-a8=B #
+              2...Kc4-d5
+                  3.a6-a7 threat:
+                          4.Kc2-d3 threat:
+                                  5.a7-a8=Q #
+                                  5.a7-a8=B #
+                          4.Kc2-b3 threat:
+                                  5.a7-a8=Q #
+                                  5.a7-a8=B #
+                          4.Kc2-c3 threat:
+                                  5.a7-a8=Q #
+                                  5.a7-a8=B #
+                          4.d2-d3 threat:
+                                  5.a7-a8=Q #
+                                  5.a7-a8=B #
+                          4.a7-a8=Q +
+                              4...Kd5-c4
+                                  5.Qa8-g8 #
+                                  5.d2-d3 #
+                          4.a7-a8=B +
+                              4...Kd5-c4
+                                  5.d2-d3 #
+                      3...Kd5-c4
+                          4.d2-d3 +
+                              4...Kc4-d5
+                                  5.a7-a8=Q #
+                                  5.a7-a8=B #

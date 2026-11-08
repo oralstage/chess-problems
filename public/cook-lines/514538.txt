@@ -1,0 +1,31 @@
+   1.Qg1*d1 ! threat:
+          2.Rd4-c4 +
+              2...Rc3*c4
+                  3.Qd1-d7 #
+              2...b5*c4
+                  3.Qd1-d7 #
+          2.Rd4-d6 +
+              2...Se8*d6 +
+                  3.Qd1*d6 #
+      1...Rc2-d2
+          2.Sf3*d2 threat:
+                  3.Qd1-f3 #
+              2...Se8-c7
+                  3.Rd4-d6 #
+              2...Se8-d6 +
+                  3.Rd4*d6 #
+              2...Se8-f6
+                  3.Rd4-d6 #
+      1...Rc3-c5
+          2.Rd4-d6 +
+              2...Se8*d6 +
+                  3.Qd1*d6 #
+      1...Rc3-d3
+          2.Qd1*d3 threat:
+                  3.Qd3-e4 #
+              2...Se8-c7
+                  3.Rd4-d6 #
+              2...Se8-d6 +
+                  3.Rd4*d6 #
+              2...Se8-f6
+                  3.Rd4-d6 #

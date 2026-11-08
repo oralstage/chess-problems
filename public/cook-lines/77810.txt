@@ -1,0 +1,72 @@
+   1.Be7-d8 ! threat:
+          2.e6-e7 threat:
+                  3.e7-e8=Q +
+                      3...Ke4-f5
+                          4.Ke1-f2 threat:
+                                  5.Be2-f3 threat:
+                                          6.Qe8-e4 #
+                          4.Be2-f3 threat:
+                                  5.Qe8-e4 #
+                              4...Kf5-f4
+                                  5.Ke1-f2 threat:
+                                          6.Qe8-e4 #
+                      3...Ke4-d5
+                          4.Bd8-b6 zugzwang.
+                              4...Kd5-d6
+                                  5.Be2-g4 threat:
+                                          6.Qe8-e6 #
+                          4.Bd8-c7 threat:
+                                  5.Qe8-d7 +
+                                      5...Kd5-e4
+                                          6.Qd7-d3 #
+                                      5...Kd5-c5
+                                          6.Qd7-d6 #
+                              4...Kd5-c5
+                                  5.Qe8-a4 threat:
+                                          6.Qa4-c4 #
+                                  5.Qe8-b5 +
+                                      5...Kc5-d4
+                                          6.Qb5-e5 #
+                          4.Qe8-b5 +
+                              4...Kd5-e4
+                                  5.Bd8-c7 threat:
+                                          6.Qb5-d3 #
+                                          6.Qb5-e5 #
+                                      5...Ke4-d4
+                                          6.Qb5-e5 #
+                                  5.Bd8-f6 threat:
+                                          6.Qb5-e5 #
+                              4...Kd5-e6
+                                  5.Be2-c4 +
+                                      5...Ke6-d6
+                                          6.Qb5-d5 #
+                              4...Kd5-d4
+                                  5.Bd8-f6 +
+                                      5...Kd4-e3
+                                          6.Qb5-e5 #
+                                      5...Kd4-e4
+                                          6.Qb5-e5 #
+                              4...Kd5-d6
+                                  5.Be2-f3 threat:
+                                          6.Qb5-d5 #
+                      3...Ke4-d4
+                          4.Qe8-b5 threat:
+                                  5.Bd8-f6 +
+                                      5...Kd4-e3
+                                          6.Qb5-e5 #
+                                      5...Kd4-e4
+                                          6.Qb5-e5 #
+                      3...Ke4-f4
+                          4.Ke1-f2 threat:
+                                  5.Be2-f3 threat:
+                                          6.Qe8-e4 #
+                          4.Bd8-h4 zugzwang.
+                              4...Kf4-f5
+                                  5.Be2-f3 threat:
+                                          6.Qe8-e4 #
+                          4.Qe8-h5 threat:
+                                  5.Bd8-c7 +
+                                      5...Kf4-e3
+                                          6.Qh5-e5 #
+                                      5...Kf4-e4
+                                          6.Qh5-e5 #

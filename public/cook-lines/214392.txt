@@ -1,0 +1,30 @@
+   1.Bd1-c2 ! zugzwang.
+      1...Ba1-c3
+          2.Ba5-b6 +
+              2...Kd4-c4
+                  3.Se8-d6 #
+      1...Ba1-b2
+          2.Sd3-b4 threat:
+                  3.Sb4-c6 #
+              2...Kd4-c3
+                  3.Qf1-d3 #
+              2...Kd4*e5
+                  3.Qf1-f6 #
+      1...Bb1*c2
+          2.Qf1*a1 +
+              2...Kd4*d3
+                  3.Qa1-c3 #
+              2...Kd4-c4
+                  3.Qa1-c3 #
+      1...Sg2-e1
+          2.Qf1-f4 #
+      1...Sg2-h4
+          2.Qf1-f4 #
+      1...Sg2-f4
+          2.Qf1*f4 #
+      1...Sg2-e3
+          2.Qf1-f4 #
+      1...Kd4-c4
+          2.Sd3-e1 +
+              2...Kc4-d4
+                  3.Se1-f3 #

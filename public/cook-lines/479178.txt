@@ -1,0 +1,38 @@
+   1.Qa8*g2 ! threat:
+          2.Qg2-g7 #
+          2.Qg2-g5 #
+      1...h3*g2
+          2.Rb2-b7 threat:
+                  3.Rb7*f7 #
+   1.Qa8-b7 ! threat:
+          2.Qb7*f7 #
+          2.Qb7-e7 #
+      1...Qg2*b7
+          2.Rb2*b7 threat:
+                  3.Rb7*f7 #
+      1...Qg2-d5 +
+          2.Qb7*d5 threat:
+                  3.Sd6-e4 #
+                  3.Sd6-e8 #
+                  3.Qd5*f7 #
+              2...Bc3-e5
+                  3.Qd5*f7 #
+                  3.Qd5*e5 #
+                  3.Bh2*e5 #
+              2...Sa4-c5
+                  3.Sd6-e8 #
+                  3.Qd5*f7 #
+      1...Qg2-e4
+          2.Qb7*f7 #
+      1...Qg2-e2
+          2.Qb7*f7 #
+      1...Qg2-g8
+          2.Qb7-e7 #
+      1...Qg2-g7
+          2.Qb7-e7 #
+      1...Qg2-g6
+          2.Qb7-e7 #
+      1...Qg2-g3
+          2.Qb7-e7 #
+      1...Qg2*h2
+          2.Qb7-e7 #

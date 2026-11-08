@@ -1,0 +1,9 @@
+   1.Sh6*f7 ! threat:
+          2.Sf7-d6 #
+      1...Sa1-c2 +
+          2.Ka3-a4 threat:
+                  3.Sf7-d6 #
+              2...Sc2*e3
+                  3.Sf7-d6 +
+                      3...Kc4-d4
+                          4.b2*c3 #

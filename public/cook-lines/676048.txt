@@ -1,0 +1,24 @@
+   1.c3-c4 ! zugzwang.
+      1...Kd3*c4
+          2.Rd6-b6 zugzwang.
+              2...Kc4-d3
+                  3.Bb2-e5 zugzwang.
+                      3...Kd3-c4
+                          4.Bd1-e2 +
+                              4...Kc4*d5
+                                  5.Rb6-d6 #
+                      3...c5-c4
+                          4.Rb6-b4 zugzwang.
+                              4...c4-c3
+                                  5.Rb4-d4 #
+                          4.Rb6-c6 zugzwang.
+                              4...c4-c3
+                                  5.Rc6*c3 #
+              2...Kc4*d5
+                  3.Kf4-e3 zugzwang.
+                      3...c5-c4
+                          4.Bb2-d4 zugzwang.
+                              4...c4-c3
+                                  5.Bd1-b3 #
+                      3...Kd5-c4
+                          4.Bd1-b3 #

@@ -1,0 +1,367 @@
+   1.Sd3-b4 ! threat:
+          2.Bh5-f7 threat:
+                  3.Bf7-c4 +
+                      3...Kb5*b4
+                          4.Ra6*b6 +
+                              4...Kb4-a3
+                                  5.Kd4-c3 threat:
+                                          6.Rb6-a6 #
+                                  5.Kd4-c5 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Kb4-a5
+                                  5.Kd4-c5 threat:
+                                          6.Rb6-a6 #
+                              4...Kb4-a4
+                                  5.Kd4-c3 threat:
+                                          6.Rb6-a6 #
+              2...Kb5*b4
+                  3.Ra6*b6 +
+                      3...Kb4-a3
+                          4.Kd4-c5 zugzwang.
+                              4...Ka3-a4
+                                  5.Rb6-a6 #
+                      3...Kb4-a5
+                          4.Kd4-c5 zugzwang.
+                              4...Ka5-a4
+                                  5.Rb6-a6 #
+                      3...Kb4-a4
+                          4.Kd4-c5 threat:
+                                  5.Rb6-a6 #
+                              4...Ka4-a3
+                                  5.Rb6-b1 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb1-a1 #
+                                  5.Rb6-b8 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb8-a8 #
+                                  5.Rb6-b7 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb7-a7 #
+                                  5.Bf7-c4 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-d5 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-e6 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-g8 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Rb6-h6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rh6-a6 #
+                                  5.Rb6-g6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rg6-a6 #
+                                  5.Rb6-f6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rf6-a6 #
+                                  5.Rb6-e6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Re6-a6 #
+                                  5.Rb6-d6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rd6-a6 #
+                                  5.Rb6-c6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rc6-a6 #
+                                  5.Bf7-a2 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-c4 threat:
+                                          6.Rb6-a6 #
+                                  5.Bf7-d5 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-e6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-g8 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                          4.Kd4-c4 threat:
+                                  5.Rb6-a6 #
+                              4...Ka4-a3
+                                  5.Kc4-c5 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Kc4-c5 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                                  5.Rb6-h6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rh6-a6 #
+                                  5.Rb6-g6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rg6-a6 #
+                                  5.Rb6-f6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rf6-a6 #
+                                  5.Rb6-e6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Re6-a6 #
+                                  5.Rb6-d6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rd6-a6 #
+                                  5.Rb6-c6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rc6-a6 #
+                          4.Kd4-d5 zugzwang.
+                              4...Ka4-a3
+                                  5.Kd5-c5 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Kd5-c5 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                          4.Bf7-c4 threat:
+                                  5.Kd4-c3 threat:
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Kd4-c5 threat:
+                                          6.Rb6-a6 #
+                          4.Bf7-d5 zugzwang.
+                              4...Ka4-a3
+                                  5.Kd4-c5 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Kd4-c5 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                          4.Bf7-e6 zugzwang.
+                              4...Ka4-a3
+                                  5.Kd4-c5 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Kd4-c5 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                          4.Bf7-g8 zugzwang.
+                              4...Ka4-a3
+                                  5.Kd4-c5 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Kd4-c5 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+      1...Kb5*b4
+          2.Ra6*b6 +
+              2...Kb4-a3
+                  3.Kd4-c3 threat:
+                          4.Rb6-a6 #
+                      3...Ka3-a2
+                          4.Bh5-g6 threat:
+                                  5.Rb6-a6 #
+                      3...Ka3-a4
+                          4.Bh5-e2 threat:
+                                  5.Rb6-a6 #
+              2...Kb4-a5
+                  3.Kd4-c5 threat:
+                          4.Bh5-f7 zugzwang.
+                              4...Ka5-a4
+                                  5.Rb6-a6 #
+                      3...Ka5-a4
+                          4.Bh5-e2 zugzwang.
+                              4...Ka4-a3
+                                  5.Be2-c4 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Rb6-a6 #
+                          4.Bh5-f3 zugzwang.
+                              4...Ka4-a3
+                                  5.Bf3-d5 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Bf3-d5 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                                  5.Rb6-b4 zugzwang.
+                                      5...Ka5-a6
+                                          6.Rb4-a4 #
+                          4.Bh5-g4 zugzwang.
+                              4...Ka4-a3
+                                  5.Bg4-e6 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Bg4-e6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                          4.Bh5-e8 +
+                              4...Ka4-a3
+                                  5.Be8-f7 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Be8-f7 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                          4.Bh5-f7 threat:
+                                  5.Rb6-a6 #
+                              4...Ka4-a3
+                                  5.Rb6-b1 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb1-a1 #
+                                  5.Rb6-b8 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb8-a8 #
+                                  5.Rb6-b7 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb7-a7 #
+                                  5.Bf7-c4 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-d5 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-e6 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-g8 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Rb6-h6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rh6-a6 #
+                                  5.Rb6-g6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rg6-a6 #
+                                  5.Rb6-f6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rf6-a6 #
+                                  5.Rb6-e6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Re6-a6 #
+                                  5.Rb6-d6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rd6-a6 #
+                                  5.Rb6-c6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rc6-a6 #
+                                  5.Bf7-a2 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-c4 threat:
+                                          6.Rb6-a6 #
+                                  5.Bf7-d5 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-e6 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                                  5.Bf7-g8 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                          4.Bh5-g6 zugzwang.
+                              4...Ka4-a3
+                                  5.Bg6-f7 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb6-a6 #
+                              4...Ka4-a5
+                                  5.Bg6-f7 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb6-a6 #
+                          4.Rb6-b1 zugzwang.
+                              4...Ka4-a3
+                                  5.Bh5-f7 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb1-a1 #
+                              4...Ka4-a5
+                                  5.Rb1-a1 #
+                          4.Rb6-b8 zugzwang.
+                              4...Ka4-a3
+                                  5.Bh5-f7 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb8-a8 #
+                              4...Ka4-a5
+                                  5.Rb8-a8 #
+                          4.Rb6-b7 zugzwang.
+                              4...Ka4-a3
+                                  5.Bh5-f7 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb7-a7 #
+                              4...Ka4-a5
+                                  5.Rb7-a7 #
+                  3.Rb6-b1 zugzwang.
+                      3...Ka5-a4
+                          4.Kd4-c3 zugzwang.
+                              4...Ka4-a3
+                                  5.Rb1-a1 #
+                              4...Ka4-a5
+                                  5.Bh5-e2 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb1-a1 #
+                          4.Kd4-c5 zugzwang.
+                              4...Ka4-a3
+                                  5.Bh5-f7 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb1-a1 #
+                              4...Ka4-a5
+                                  5.Rb1-a1 #
+                      3...Ka5-a6
+                          4.Kd4-c5 zugzwang.
+                              4...Ka6-a5
+                                  5.Rb1-a1 #
+                              4...Ka6-a7
+                                  5.Bh5-f3 zugzwang.
+                                      5...Ka7-a6
+                                          6.Rb1-a1 #
+                  3.Rb6-b2 zugzwang.
+                      3...Ka5-a4
+                          4.Kd4-c3 zugzwang.
+                              4...Ka4-a3
+                                  5.Bh5-e2 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb2-a2 #
+                              4...Ka4-a5
+                                  5.Bh5-e2 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb2-a2 #
+                          4.Bh5-e2 zugzwang.
+                              4...Ka4-a3
+                                  5.Kd4-c3 zugzwang.
+                                      5...Ka3-a4
+                                          6.Rb2-a2 #
+                              4...Ka4-a5
+                                  5.Kd4-c3 zugzwang.
+                                      5...Ka5-a4
+                                          6.Rb2-a2 #
+                      3...Ka5-a6
+                          4.Kd4-c5 zugzwang.
+                              4...Ka6-a5
+                                  5.Rb2-a2 #
+                              4...Ka6-a7
+                                  5.Bh5-f3 zugzwang.
+                                      5...Ka7-a6
+                                          6.Rb2-a2 #
+              2...Kb4-a4
+                  3.Kd4-c5 zugzwang.
+                      3...Ka4-a3
+                          4.Bh5-f7 zugzwang.
+                              4...Ka3-a4
+                                  5.Rb6-a6 #
+                      3...Ka4-a5
+                          4.Bh5-f7 zugzwang.
+                              4...Ka5-a4
+                                  5.Rb6-a6 #
+                  3.Bh5-f7 zugzwang.
+                      3...Ka4-a3
+                          4.Kd4-c5 zugzwang.
+                              4...Ka3-a4
+                                  5.Rb6-a6 #
+                      3...Ka4-a5
+                          4.Kd4-c5 zugzwang.
+                              4...Ka5-a4
+                                  5.Rb6-a6 #

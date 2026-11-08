@@ -1,0 +1,42 @@
+   1.Qf3-h3 + !
+      1...Kh1-g1
+          2.Kc3-d2 threat:
+                  3.Qh3-h4 zugzwang.
+                      3...Kg1-f1
+                          4.Qh4-e1 #
+              2...Kg1-f2
+                  3.Qh3-e3 +
+                      3...Kf2-f1
+                          4.Qe3-e1 #
+              2...Kg1-f1
+                  3.Kd2-e3 zugzwang.
+                      3...Kf1-e1
+                          4.Qh3*g2 threat:
+                                  5.Qg2-h1 #
+                                  5.Qg2-g1 #
+                                  5.Qg2-e2 #
+                              4...Ke1-d1
+                                  5.Qg2-d2 #
+                          4.Qh3-g4 threat:
+                                  5.Qg4-e2 #
+                              4...Ke1-f1
+                                  5.Qg4-d1 #
+                              4...g2-g1=Q +
+                                  5.Qg4*g1 #
+                              4...g2-g1=S
+                                  5.Qg4*g1 #
+                              4...g2-g1=B +
+                                  5.Qg4*g1 #
+                      3...Kf1-g1
+                          4.Qh3-h8 zugzwang.
+                              4...Kg1-f1
+                                  5.Qh8-a1 #
+                          4.Qh3-h7 zugzwang.
+                              4...Kg1-f1
+                                  5.Qh7-b1 #
+                          4.Qh3-h5 zugzwang.
+                              4...Kg1-f1
+                                  5.Qh5-d1 #
+                          4.Qh3-h4 zugzwang.
+                              4...Kg1-f1
+                                  5.Qh4-f2 #

@@ -1,0 +1,21 @@
+   1.c5-c6 ! zugzwang.
+      1...Kf4*e5
+          2.Sg7-e8 +
+              2...Ke5-f4
+                  3.Rh7*f7 #
+      1...Bf7-h5
+          2.Sg7*e6 #
+          2.Sg7*h5 #
+      1...Bf7-g6
+          2.Sg7*e6 #
+      1...Bf7-g8
+          2.Sg7-h5 #
+      1...Bf7-e8
+          2.Sg7*e6 #
+   1.Sg7-h5 + !
+      1...Bf7*h5
+          2.Bf3*h5 zugzwang.
+              2...Kf4-e4
+                  3.Rh7-d7 zugzwang.
+                      3...Ke4-f4
+                          4.Rd7-d4 #

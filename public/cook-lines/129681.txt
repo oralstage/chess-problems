@@ -1,0 +1,153 @@
+   1.Bb1-h7 + !
+      1...Ka1-b2
+          2.Qd1-d2 +
+              2...Kb2-a1
+                  3.Qd2-c3 #
+                  3.Qd2-d4 #
+              2...Kb2-a3
+                  3.Qd2-b4 #
+              2...Kb2-b3
+                  3.Qd2-b4 #
+          2.Kc5-b4 zugzwang.
+              2...Ba2-b1
+                  3.Qd1*b1 #
+              2...Ba2-g8
+                  3.Qd1-b1 #
+              2...Ba2-f7
+                  3.Qd1-b1 #
+              2...Ba2-e6
+                  3.Qd1-b1 #
+              2...Ba2-d5
+                  3.Qd1-b1 #
+              2...Ba2-c4
+                  3.Qd1-b1 #
+              2...Ba2-b3
+                  3.Qd1-b1 #
+      1...Ba2-b1
+          2.Qd1*b1 #
+   1.Bb1-g6 + !
+      1...Ka1-b2
+          2.Qd1-d2 +
+              2...Kb2-a1
+                  3.Qd2-c3 #
+                  3.Qd2-d4 #
+              2...Kb2-a3
+                  3.Qd2-b4 #
+              2...Kb2-b3
+                  3.Qd2-b4 #
+          2.Kc5-b4 zugzwang.
+              2...Ba2-b1
+                  3.Qd1*b1 #
+              2...Ba2-g8
+                  3.Qd1-b1 #
+              2...Ba2-f7
+                  3.Qd1-b1 #
+              2...Ba2-e6
+                  3.Qd1-b1 #
+              2...Ba2-d5
+                  3.Qd1-b1 #
+              2...Ba2-c4
+                  3.Qd1-b1 #
+              2...Ba2-b3
+                  3.Qd1-b1 #
+      1...Ba2-b1
+          2.Qd1*b1 #
+   1.Bb1-f5 + !
+      1...Ka1-b2
+          2.Qd1-d2 +
+              2...Kb2-a1
+                  3.Qd2-c3 #
+                  3.Qd2-d4 #
+              2...Kb2-a3
+                  3.Qd2-b4 #
+              2...Kb2-b3
+                  3.Qd2-b4 #
+          2.Kc5-b4 zugzwang.
+              2...Ba2-b1
+                  3.Qd1*b1 #
+              2...Ba2-g8
+                  3.Qd1-b1 #
+              2...Ba2-f7
+                  3.Qd1-b1 #
+              2...Ba2-e6
+                  3.Qd1-b1 #
+              2...Ba2-d5
+                  3.Qd1-b1 #
+              2...Ba2-c4
+                  3.Qd1-b1 #
+              2...Ba2-b3
+                  3.Qd1-b1 #
+      1...Ba2-b1
+          2.Qd1*b1 #
+   1.Bb1-e4 + !
+      1...Ka1-b2
+          2.Qd1-d2 +
+              2...Kb2-a1
+                  3.Qd2-c3 #
+                  3.Qd2-d4 #
+              2...Kb2-a3
+                  3.Qd2-b4 #
+              2...Kb2-b3
+                  3.Qd2-b4 #
+          2.Kc5-b4 zugzwang.
+              2...Ba2-b1
+                  3.Qd1*b1 #
+              2...Ba2-g8
+                  3.Qd1-b1 #
+              2...Ba2-f7
+                  3.Qd1-b1 #
+              2...Ba2-e6
+                  3.Qd1-b1 #
+              2...Ba2-d5
+                  3.Qd1-b1 #
+              2...Ba2-c4
+                  3.Qd1-b1 #
+              2...Ba2-b3
+                  3.Qd1-b1 #
+      1...Ba2-b1
+          2.Qd1*b1 #
+   1.Bb1-d3 + !
+      1...Ka1-b2
+          2.Qd1-d2 +
+              2...Kb2-a1
+                  3.Qd2-c3 #
+              2...Kb2-a3
+                  3.Qd2-b4 #
+              2...Kb2-b3
+                  3.Qd2-b4 #
+          2.Kc5-b4 zugzwang.
+              2...Ba2-b1
+                  3.Qd1*b1 #
+              2...Ba2-g8
+                  3.Qd1-b1 #
+              2...Ba2-f7
+                  3.Qd1-b1 #
+              2...Ba2-e6
+                  3.Qd1-b1 #
+              2...Ba2-d5
+                  3.Qd1-b1 #
+              2...Ba2-c4
+                  3.Qd1-b1 #
+              2...Ba2-b3
+                  3.Qd1-b1 #
+      1...Ba2-b1
+          2.Qd1*b1 #
+   1.Bb1-c2 + !
+      1...Ka1-b2
+          2.Kc5-b4 zugzwang.
+              2...Ba2-b1
+                  3.Qd1*b1 #
+              2...Ba2-g8
+                  3.Qd1-b1 #
+              2...Ba2-f7
+                  3.Qd1-b1 #
+              2...Ba2-e6
+                  3.Qd1-b1 #
+              2...Ba2-d5
+                  3.Qd1-b1 #
+              2...Ba2-c4
+                  3.Qd1-b1 #
+              2...Ba2-b3
+                  3.Qd1-b1 #
+      1...Ba2-b1
+          2.Qd1*b1 #

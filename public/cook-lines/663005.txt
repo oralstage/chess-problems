@@ -1,0 +1,122 @@
+   1.Re5-e4 ! threat:
+          2.Rf3-c3 threat:
+                  3.Sd7-e5 threat:
+                          4.Se5-f3 #
+          2.Rf3-d3 threat:
+                  3.Sd7-e5 threat:
+                          4.Se5-f3 #
+          2.Rf3-e3 threat:
+                  3.Sd7-e5 threat:
+                          4.Se5-f3 #
+          2.Sd7-e5 threat:
+                  3.Rf3-c3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-d3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-e3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f8 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f7 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f6 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f5 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f4 threat:
+                          4.Se5-f3 #
+                  3.Rf3-g3 threat:
+                          4.Se5-f3 #
+              2...Ra2-a3
+                  3.Rf3-c3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-d3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-e3 threat:
+                          4.Se5-f3 #
+      1...Ra2-a3
+          2.Sd7-e5 threat:
+                  3.Rf3-c3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-d3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-e3 threat:
+                          4.Se5-f3 #
+              2...Ra3*b3
+                  3.Rf3*b3 threat:
+                          4.Se5-f3 #
+      1...a5-a4
+          2.Sd7-e5 threat:
+                  3.Rf3-c3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-d3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-e3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f8 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f7 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f6 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f5 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f4 threat:
+                          4.Se5-f3 #
+                  3.Rf3-g3 threat:
+                          4.Se5-f3 #
+              2...Ra2-a3
+                  3.Rf3-c3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-d3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-e3 threat:
+                          4.Se5-f3 #
+              2...a4-a3
+                  3.Rf3-f6 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f4 threat:
+                          4.Se5-f3 #
+      1...a5*b4
+          2.Sd7-e5 threat:
+                  3.Rf3-c3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-d3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-e3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f8 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f7 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f6 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f5 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f4 threat:
+                          4.Se5-f3 #
+                  3.Rf3-g3 threat:
+                          4.Se5-f3 #
+              2...Ra2-a8
+                  3.Rf3-f7 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f6 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f5 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f4 threat:
+                          4.Se5-f3 #
+              2...Ra2-a7
+                  3.Rf3-f6 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f5 threat:
+                          4.Se5-f3 #
+                  3.Rf3-f4 threat:
+                          4.Se5-f3 #
+              2...Ra2-a3
+                  3.Rf3-c3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-d3 threat:
+                          4.Se5-f3 #
+                  3.Rf3-e3 threat:
+                          4.Se5-f3 #

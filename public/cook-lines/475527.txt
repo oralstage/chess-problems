@@ -1,0 +1,59 @@
+   1.Bf5-c8 ! zugzwang.
+      1...d6-d5
+          2.Se7-f5 zugzwang.
+              2...Sg4-e3
+                  3.Sf5*e3 #
+              2...Sg4-f2
+                  3.Sf5-g7 +
+                      3...Sf2-g4
+                          4.Sg7-e6 zugzwang.
+                              4...Sg4-e3
+                                  5.Se6-g5 #
+                              4...Sg4-f2
+                                  5.Se6-g5 #
+                              4...Sg4-h2
+                                  5.Se6-g5 #
+                              4...Sg4-f6
+                                  5.Se6-g5 #
+                              4...Sg4-e5
+                                  5.Se6-g5 #
+              2...Sg4-h2
+                  3.Sf5-g7 +
+                      3...Sh2-g4
+                          4.Sg7-e6 zugzwang.
+                              4...Sg4-e3
+                                  5.Se6-g5 #
+                              4...Sg4-f2
+                                  5.Se6-g5 #
+                              4...Sg4-h2
+                                  5.Se6-g5 #
+                              4...Sg4-f6
+                                  5.Se6-g5 #
+                              4...Sg4-e5
+                                  5.Se6-g5 #
+              2...Sg4-f6
+                  3.Sf5-g7 +
+                      3...Sf6-g4
+                          4.Sg7-e6 zugzwang.
+                              4...Sg4-e3
+                                  5.Se6-g5 #
+                              4...Sg4-f2
+                                  5.Se6-g5 #
+                              4...Sg4-h2
+                                  5.Se6-g5 #
+                              4...Sg4-f6
+                                  5.Se6-g5 #
+                              4...Sg4-e5
+                                  5.Se6-g5 #
+                      3...Sf6-d7
+                          4.Bc8*d7 #
+              2...Sg4-e5
+                  3.d4*e5 threat:
+                          4.Sf5-d4 #
+                          4.Sf5-e3 #
+                          4.Sf5*h6 #
+                          4.Sf5-g7 #
+                          4.Sf5-e7 #
+                          4.Sf5-d6 #
+                      3...Kh3-g4
+                          4.Sf5-d4 #

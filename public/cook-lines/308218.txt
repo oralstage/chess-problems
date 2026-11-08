@@ -1,0 +1,27 @@
+   1.Sf1-e3 ! threat:
+          2.Se3-d5 #
+      1...d4*e3
+          2.Sh2-g4 +
+              2...Sf2*g4
+                  3.h3*g4 threat:
+                          4.g4-g5 #
+   1.Sf1-d2 ! threat:
+          2.Sd2-e4 +
+              2...Sf2*e4
+                  3.Sh2-g4 #
+          2.Sh2-g4 +
+              2...Sf2*g4
+                  3.Sd2-e4 #
+      1...Sh1-g3
+          2.Sd2-e4 +
+              2...Sf2*e4
+                  3.Sh2-g4 #
+              2...Sg3*e4
+                  3.d3*e4 threat:
+                          4.e4-e5 #
+                      3...Sf2-g4
+                          4.Sh2*g4 #
+                      3...Sf2*e4
+                          4.Sh2-g4 #
+                      3...Sf2-d3
+                          4.Sh2-g4 #

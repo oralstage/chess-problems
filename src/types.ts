@@ -79,6 +79,8 @@ export interface ChessProblem {
    *  nothing the solver can play (see utils/noSolution). Undefined means the
    *  question has not been asked yet, which is not the same as "no". */
   _noSolution?: boolean;
+  /** First moves of the cook lines added from Popeye (src/utils/cookLines.ts), as SAN. */
+  _popeyeCooks?: string[];
   twins?: import('./services/solutionParser').TwinData[];
 }
 

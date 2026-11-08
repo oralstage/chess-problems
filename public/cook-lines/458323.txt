@@ -1,0 +1,24 @@
+   1.Kh1-h2 ! threat:
+          2.Kh2-g3 threat:
+                  3.Re4*e5 +
+                      3...Qf6*e5 +
+                          4.Re3*e5 #
+              2...Bf8-g7
+                  3.Re4-a4 threat:
+                          4.Re3-f3 #
+                      3...e5-e4
+                          4.Re3-f3 +
+                              4...e4*f3
+                                  5.e2-e4 #
+                  3.Re4-b4 threat:
+                          4.Re3-f3 #
+                      3...e5-e4
+                          4.Re3-f3 +
+                              4...e4*f3
+                                  5.e2-e4 #
+                  3.Re4-c4 threat:
+                          4.Re3-f3 #
+                      3...e5-e4
+                          4.Re3-f3 +
+                              4...e4*f3
+                                  5.e2-e4 #

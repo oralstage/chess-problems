@@ -1,0 +1,50 @@
+   1.Se2-c3 ! threat:
+          2.Qa8*a2 #
+      1...b2-b1=Q
+          2.Sc3*b1 threat:
+                  3.Qa8-h8 #
+              2...Ka1-b2
+                  3.Qa8-a3 +
+                      3...Kb2-a1
+                          4.Qa3-c3 #
+      1...b2-b1=B
+          2.Qa8-a3 zugzwang.
+              2...Bb1*e4
+                  3.Qa3*a2 #
+              2...Bb1-d3
+                  3.Qa3*a2 #
+              2...Bb1-c2
+                  3.Qa3*a2 #
+   1.Be4-b1 ! threat:
+          2.Qa8*a2 #
+      1...Ka1*b1
+          2.Qa8-e4 +
+              2...Kb1-a1
+                  3.Qe4-d4 zugzwang.
+                      3...Ka1-b1
+                          4.Qd4-d1 #
+          2.Qa8-a4 threat:
+                  3.Qa4-d1 #
+              2...Kb1-a1
+                  3.Qa4-d4 zugzwang.
+                      3...Ka1-b1
+                          4.Qd4-d1 #
+              2...a2-a1=Q
+                  3.Se2-c3 +
+                      3...Kb1-c1
+                          4.Qa4-d1 #
+              2...a2-a1=S
+                  3.Se2-c3 +
+                      3...Kb1-c1
+                          4.Qa4-d1 #
+              2...a2-a1=R
+                  3.Se2-c3 +
+                      3...Kb1-c1
+                          4.Qa4-d1 #
+              2...a2-a1=B
+                  3.Se2-d4 zugzwang.
+                      3...Kb1-c1
+                          4.Qa4-c2 #
+                  3.Se2-c3 +
+                      3...Kb1-c1
+                          4.Qa4-d1 #

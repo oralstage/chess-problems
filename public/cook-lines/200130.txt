@@ -1,0 +1,29 @@
+   1.Ba7-g1 ! threat:
+          2.Rh7-a7 #
+      1...Rh4-d4
+          2.Bg1*d4 threat:
+                  3.Rh7-a7 #
+              2...c6-c5
+                  3.Rh7*h6 #
+      1...c6-c5
+          2.Rh7*h6 #
+   1.Ba7-f2 ! threat:
+          2.Rh7-a7 #
+      1...Rh4-d4
+          2.Bf2*d4 threat:
+                  3.Rh7-a7 #
+              2...c6-c5
+                  3.Rh7*h6 #
+      1...c6-c5
+          2.Rh7*h6 #
+   1.Ba7-e3 ! threat:
+          2.Rh7-a7 #
+      1...Rh4-d4
+          2.Be3*d4 threat:
+                  3.Rh7-a7 #
+              2...c6-c5
+                  3.Rh7*h6 #
+      1...c6-c5
+          2.Rh7*h6 #
+   1.Ba7-c5 ! threat:
+          2.Rh7-a7 #

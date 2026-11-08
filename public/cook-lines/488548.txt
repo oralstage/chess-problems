@@ -1,0 +1,23 @@
+   1.Re6*e7 ! threat:
+          2.Re7-d7 #
+          2.Re7-e8 #
+      1...Sc8-b6
+          2.Re7-e8 #
+      1...Sc8-d6 +
+          2.Kb7-b8 threat:
+                  3.Re7-d7 #
+      1...Sc8*e7
+          2.Sf5-d4 threat:
+                  3.Sd4-e6 #
+              2...Se7-c6
+                  3.Sd4*c6 #
+              2...Se7-d5
+                  3.Sd4-c6 #
+              2...Se7-f5
+                  3.Sd4-c6 #
+              2...Se7-g6
+                  3.Sd4-c6 #
+              2...Se7-g8
+                  3.Sd4-c6 #
+              2...Se7-c8
+                  3.Sd4-c6 #

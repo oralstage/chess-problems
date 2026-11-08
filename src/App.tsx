@@ -69,6 +69,7 @@ import { flipDuplexRoots, mainLinePlays, keyPlays } from './utils/duplex';
 import { DUPLEX_IDS } from './data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from './data/cyrillicAsWritten';
 import { TWIN_BOARDS } from './data/twinBoards';
+import { addPopeyeCooks, acceptsTwoKeys, solvedByPopeyeCook } from './utils/cookLines';
 import { matchesAwardFilter, type AwardFilter } from './utils/award';
 import { moveFreely, pieceAt } from './utils/freeBoard';
 import { MarkPen } from './components/MarkPen';
@@ -1160,6 +1161,8 @@ export default function App() {
     // Fix castling rights if solution contains O-O but FEN has none
     p.fen = fixCastlingRights(p.fen, p.solutionText);
     fixEnPassantFen(p);
+    // Popeye's other key in a cooked direct mate whose YACPDB solution gives one.
+    await addPopeyeCooks(p);
     // Helpmates count their solutions and ask for every one, so only lines
     // the solver can actually play through on this board are counted (user
     // decision, 2026-09-02: err on the safe side). Lines that cannot be
@@ -4057,6 +4060,15 @@ export default function App() {
                 );
               })()}
 
+              {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (() => {
+                const cook = solvedByPopeyeCook(problem.problem, problem.moveHistory[0]);
+                return cook && (
+                  <p className="text-xs font-semibold text-[var(--ink)] dark:text-[var(--ink)]">
+                    Your key, 1.{cook.played}, is a cook: Popeye shows it mates too, but YACPDB records the composer's key, 1.{cook.intended}, shown below.
+                  </p>
+                );
+              })()}
+
               {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && longerSolutionMoves(problem.problem) !== null && (
                 <p className="text-xs font-semibold text-[var(--ink)] dark:text-[var(--ink)]">
                   The stipulation says mate in {problem.problem.moveCount}, but YACPDB's solution runs to move {longerSolutionMoves(problem.problem)}: checked with Popeye, there is no mate in {problem.problem.moveCount} here.
@@ -4113,7 +4125,8 @@ export default function App() {
                   defence that must refute one of them (the user's call,
                   2026-11-08). */}
               {ARCADE_HOME && !enginePlay && problem.status === 'solving' && !problem.problem._noSolution
-                && isCookedProblem(problem.problem.keywords, problem.problem.solutionText) && !checkedUnsoundNote(problem.problem) && (
+                && isCookedProblem(problem.problem.keywords, problem.problem.solutionText) && !checkedUnsoundNote(problem.problem)
+                && acceptsTwoKeys(problem.problem) && (
                 <div className="ps-answer">
                   <div className="flex items-center gap-2"><CookedBadge /></div>
                 </div>

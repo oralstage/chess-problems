@@ -1,0 +1,140 @@
+   1.Bf4-c1 ! threat:
+          2.Qg8*e6 #
+      1...e6-e5
+          2.Qg8-e6 threat:
+                  3.Bg6*f5 #
+                  3.Qe6*f5 #
+              2...d5-d4
+                  3.Bg6*f5 #
+          2.Qg8-f7 threat:
+                  3.Qf7*f5 #
+                  3.Bg6*f5 #
+              2...d5-d4
+                  3.Bg6*f5 #
+      1...Rd8-e8
+          2.Bg6*f5 +
+              2...Ke4*f5
+                  3.Qg8-f7 +
+                      3...Kf5-e4
+                          4.Qf7-g6 #
+                          4.Qf7-f4 #
+                          4.Qf7-h7 #
+                      3...Kf5-g4
+                          4.Qf7-g6 #
+              2...e6*f5
+                  3.Qg8-g1 threat:
+                          4.Qg1-d4 #
+                          4.Qg1-e3 #
+                      3...d5-d4
+                          4.Qg1*d4 #
+                      3...f5-f4
+                          4.Qg1-g6 #
+                      3...Bf8-g7
+                          4.Qg1-e3 #
+          2.Bg6-h7 threat:
+                  3.Qg8-g4 #
+              2...d5-d4
+                  3.Qg8-g4 +
+                      3...Ke4-d5
+                          4.Qg4*d4 #
+              2...h6-h5
+                  3.Qg8-g1 threat:
+                          4.Qg1-d4 #
+                          4.Qg1-e3 #
+                      3...d5-d4
+                          4.Qg1*d4 #
+                      3...e6-e5
+                          4.Sf3-g5 #
+                          4.Qg1-e3 #
+                      3...Bf8-h6
+                          4.Qg1-d4 #
+                      3...Bf8-g7
+                          4.Qg1-e3 #
+              2...Bf8-g7
+                  3.Qg8*g7 threat:
+                          4.Qg7-d4 #
+                          4.Qg7-g4 #
+                      3...d5-d4
+                          4.Qg7*d4 #
+                      3...e6-e5
+                          4.Qg7-g4 #
+                      3...h6-h5
+                          4.Qg7-d4 #
+                          4.Sf3-g5 #
+                      3...Re8-g8
+                          4.Qg7-d4 #
+      1...Bf8-g7
+          2.Qg8*e6 +
+              2...Bg7-e5
+                  3.Bg6*f5 #
+                  3.Qe6*f5 #
+   1.Bf4-d2 ! threat:
+          2.Qg8*e6 #
+      1...e6-e5
+          2.Qg8-e6 threat:
+                  3.Bg6*f5 #
+                  3.Qe6*f5 #
+              2...d5-d4
+                  3.Bg6*f5 #
+          2.Qg8-f7 threat:
+                  3.Qf7*f5 #
+                  3.Bg6*f5 #
+              2...d5-d4
+                  3.Bg6*f5 #
+      1...Rd8-e8
+          2.Bg6*f5 +
+              2...Ke4*f5
+                  3.Qg8-f7 +
+                      3...Kf5-e4
+                          4.Qf7-g6 #
+                          4.Qf7-f4 #
+                          4.Qf7-h7 #
+                      3...Kf5-g4
+                          4.Qf7-g6 #
+              2...e6*f5
+                  3.Qg8-g1 threat:
+                          4.Qg1-d4 #
+                          4.Qg1-e3 #
+                      3...d5-d4
+                          4.Qg1*d4 #
+                      3...f5-f4
+                          4.Qg1-g6 #
+                      3...Bf8-g7
+                          4.Qg1-e3 #
+          2.Bg6-h7 threat:
+                  3.Qg8-g4 #
+              2...d5-d4
+                  3.Qg8-g4 +
+                      3...Ke4-d5
+                          4.Qg4*d4 #
+              2...h6-h5
+                  3.Qg8-g1 threat:
+                          4.Qg1-d4 #
+                          4.Qg1-e3 #
+                      3...d5-d4
+                          4.Qg1*d4 #
+                      3...e6-e5
+                          4.Sf3-g5 #
+                          4.Qg1-e3 #
+                      3...Bf8-h6
+                          4.Qg1-d4 #
+                      3...Bf8-g7
+                          4.Qg1-e3 #
+              2...Bf8-g7
+                  3.Qg8*g7 threat:
+                          4.Qg7-d4 #
+                          4.Qg7-g4 #
+                      3...d5-d4
+                          4.Qg7*d4 #
+                      3...e6-e5
+                          4.Qg7-g4 #
+                      3...h6-h5
+                          4.Qg7-d4 #
+                          4.Sf3-g5 #
+                      3...Re8-g8
+                          4.Qg7-d4 #
+      1...Bf8-g7
+          2.Qg8*e6 +
+              2...Bg7-e5
+                  3.Bg6*f5 #
+                  3.Qe6*f5 #

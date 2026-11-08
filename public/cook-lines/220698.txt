@@ -1,0 +1,15 @@
+   1.Qa4-a6 ! threat:
+          2.Sc7-e8 +
+              2...Kf6-e6
+                  3.Qa6-c8 #
+      1...Sa3-c2 +
+          2.Kd4-e4 threat:
+                  3.Se3-g4 #
+              2...Ba2-e6
+                  3.Sc7-e8 #
+              2...Ba2-d5 +
+                  3.Se3*d5 #
+              2...Sc2*e3
+                  3.Be1-c3 #
+              2...g5-g4
+                  3.Be1-h4 #

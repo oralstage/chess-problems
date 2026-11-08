@@ -1,0 +1,29 @@
+   1.Rh5-e5 ! threat:
+          2.Re5*e6 threat:
+                  3.Re6-g6 threat:
+                          4.Rb6-f6 #
+              2...Kf4-g5
+                  3.Kf2-g3 threat:
+                          4.Re6-e5 #
+                          4.Rb6-b5 #
+                      3...Kg5-f5
+                          4.Re6-e5 #
+                  3.Rb6-b5 +
+                      3...Kg5-f4
+                          4.Re6-e4 #
+                          4.Re6-f6 #
+                      3...Kg5-h4
+                          4.Re6-h6 #
+                  3.Re6-e5 +
+                      3...Kg5-f4
+                          4.Rb6-f6 #
+                      3...Kg5-h4
+                          4.Rb6-h6 #
+      1...Be6-f5
+          2.Rb6-f6 threat:
+                  3.Rf6*f5 #
+                  3.Re5*f5 #
+              2...Kf4-g5
+                  3.Re5*f5 +
+                      3...Kg5-h4
+                          4.Rf6-h6 #

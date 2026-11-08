@@ -1,0 +1,52 @@
+   1.Sg3-h5 ! threat:
+          2.Sg5-e6 zugzwang.
+              2...Kh8-g8
+                  3.Sh5-f6 +
+                      3...Kg8-h8
+                          4.g6-g7 #
+      1...Kh8-g8
+          2.Sg5-e6 threat:
+                  3.Sh5-f6 +
+                      3...Kg8-h8
+                          4.g6-g7 #
+              2...Kg8-h8
+                  3.Kg2-f1 zugzwang.
+                      3...Kh8-g8
+                          4.Sh5-f6 +
+                              4...Kg8-h8
+                                  5.g6-g7 #
+                  3.Kg2-h1 zugzwang.
+                      3...Kh8-g8
+                          4.Sh5-f6 +
+                              4...Kg8-h8
+                                  5.g6-g7 #
+                  3.Kg2-h3 zugzwang.
+                      3...Kh8-g8
+                          4.Sh5-f6 +
+                              4...Kg8-h8
+                                  5.g6-g7 #
+                  3.Kg2-f3 zugzwang.
+                      3...Kh8-g8
+                          4.Sh5-f6 +
+                              4...Kg8-h8
+                                  5.g6-g7 #
+                  3.Kg2-g1 zugzwang.
+                      3...Kh8-g8
+                          4.Sh5-f6 +
+                              4...Kg8-h8
+                                  5.g6-g7 #
+                  3.Kg2-f2 zugzwang.
+                      3...Kh8-g8
+                          4.Sh5-f6 +
+                              4...Kg8-h8
+                                  5.g6-g7 #
+                  3.Kg2-g3 zugzwang.
+                      3...Kh8-g8
+                          4.Sh5-f6 +
+                              4...Kg8-h8
+                                  5.g6-g7 #
+                  3.Kg2-h2 zugzwang.
+                      3...Kh8-g8
+                          4.Sh5-f6 +
+                              4...Kg8-h8
+                                  5.g6-g7 #

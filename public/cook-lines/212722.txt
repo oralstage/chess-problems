@@ -1,0 +1,74 @@
+   1.Qb1-c1 + !
+      1...Ke3-f2
+          2.Sc3*e4 +
+              2...Kf2-g2
+                  3.Qc1-f1 +
+                      3...Kg2-h2
+                          4.Qf1-f2 #
+      1...Ke3-d4
+          2.Sc3-b5 +
+              2...Kd4-e5
+                  3.Rf4*e4 +
+                      3...Ke5-d5
+                          4.Qc1-c4 #
+              2...Kd4-d3
+                  3.Qc1-c3 #
+              2...Kd4-d5
+                  3.Rf4*e4 threat:
+                          4.Qc1-c4 #
+      1...Ke3-d3
+          2.Sc3*e4 threat:
+                  3.Se4-f2 #
+                  3.Se4-c5 #
+                  3.Qc1-c3 #
+              2...Sg1-e2
+                  3.Se4-f2 #
+                  3.Se4-c5 #
+              2...Kd3-d4
+                  3.Qc1-c5 +
+                      3...Kd4-d3
+                          4.Qc5-c3 #
+              2...Bb8-a7
+                  3.Qc1-c3 #
+              2...Bb8*f4
+                  3.Qc1-c3 #
+              2...Bb8-e5
+                  3.Se4-f2 #
+                  3.Se4-c5 #
+              2...Bb8-d6
+                  3.Se4-f2 #
+                  3.Qc1-c3 #
+   1.Sc3-d5 + !
+      1...Ke3-d2
+          2.Rf4*e4 threat:
+                  3.Re4-d4 #
+                  3.Sg3-f1 #
+              2...Sg1-e2
+                  3.Sg3-f1 #
+              2...Bb8-a7
+                  3.Sg3-f1 #
+              2...Bb8*g3
+                  3.Qb1-b2 +
+                      3...Kd2-d1
+                          4.Sd5-c3 #
+                      3...Kd2-d3
+                          4.Re4-d4 #
+              2...Bb8-e5
+                  3.Sg3-f1 #
+      1...Ke3-f2
+          2.Qb1-f1 +
+              2...Kf2*g3
+                  3.Qf1*g1 +
+                      3...Kg3-h4
+                          4.Qg1-f2 #
+      1...Ke3-d4
+          2.Qb1-b5 threat:
+                  3.Rf4*e4 #
+              2...Kd4-e5
+                  3.Rf4*e4 +
+                      3...Ke5-d6
+                          4.Sg3-f5 #
+              2...Bb8*f4
+                  3.Sg3-f5 +
+                      3...Kd4-e5
+                          4.Sd5-c7 #

@@ -1,0 +1,45 @@
+   1.Qd5-f3 ! threat:
+          2.Qf3-h3 #
+      1...Rg1*g2
+          2.Bf2-g3 zugzwang.
+              2...Kh1-g1
+                  3.Qf3-d1 #
+          2.Qf3-d1 +
+              2...Kh1-h2
+                  3.Qd1-h5 #
+              2...Rg2-g1
+                  3.Qd1*g1 #
+          2.Qf3-a8 zugzwang.
+              2...Kh1-h2
+                  3.Qa8-h8 #
+          2.Qf3-b7 zugzwang.
+              2...Kh1-h2
+                  3.Qb7-h7 #
+          2.Qf3-c6 zugzwang.
+              2...Kh1-h2
+                  3.Qc6-h6 #
+          2.Qf3-e4 zugzwang.
+              2...Kh1-h2
+                  3.Qe4-h4 #
+          2.Qf3-h3 +
+              2...Rg2-h2
+                  3.Qh3-f1 #
+          2.Kf5-e4 zugzwang.
+              2...Kh1-h2
+                  3.Qf3-h5 #
+          2.Kf5-e6 zugzwang.
+              2...Kh1-h2
+                  3.Qf3-h5 #
+          2.Kf5-f4 zugzwang.
+              2...Kh1-h2
+                  3.Qf3-h5 #
+          2.Kf5-e5 zugzwang.
+              2...Kh1-h2
+                  3.Qf3-h5 #
+          2.Kf5-f6 zugzwang.
+              2...Kh1-h2
+                  3.Qf3-h5 #
+      1...Kh1-h2
+          2.Qf3-g3 +
+              2...Kh2-h1
+                  3.Qg3-h3 #

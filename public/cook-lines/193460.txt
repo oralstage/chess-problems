@@ -1,0 +1,21 @@
+   1.Rc8-c4 + !
+      1...Ke4-d3
+          2.Rc4-a4 threat:
+                  3.Rb6*b3 #
+          2.Rc4-h4 threat:
+                  3.Rb6*b3 #
+      1...Ke4-f5
+          2.Bg5-e3 threat:
+                  3.Bd1-f3 threat:
+                          4.Rc4-c5 #
+      1...Ke4-d5
+          2.Bd1*b3 threat:
+                  3.Bg5-f4 threat:
+                          4.Rb6-d6 #
+              2...Kd5-e5
+                  3.Rc4-f4 threat:
+                          4.Rb6-e6 #
+      1...Ke4-e5
+          2.Bd1-f3 threat:
+                  3.Bg5-e3 threat:
+                          4.Rc4-c5 #

@@ -5,6 +5,7 @@ import { flipDuplexRoots, mainLinePlays, keyPlays } from '../src/utils/duplex';
 import { DUPLEX_IDS } from '../src/data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from '../src/data/cyrillicAsWritten';
 import { TWIN_BOARDS } from '../src/data/twinBoards';
+import { addPopeyeCooks } from '../src/utils/cookLines';
 import type { ChessProblem, SolutionNode } from '../src/types';
 import { opensOffNumber } from './problemParams';
 
@@ -200,6 +201,8 @@ export async function ensureSolution(p: ChessProblem): Promise<ChessProblem> {
   // Fix castling rights if solution contains O-O but FEN has none
   p.fen = fixCastlingRights(p.fen, p.solutionText);
   fixEnPassantFen(p);
+  // Popeye's other key in a cooked direct mate whose YACPDB solution gives one.
+  await addPopeyeCooks(p);
   // Helpmates count their solutions and ask for every one, so only lines
   // the solver can actually play through on this board are counted (user
   // decision, 2026-09-02: err on the safe side). Lines that cannot be

@@ -1,0 +1,96 @@
+   1.Rf1-d1 ! threat:
+          2.Rd1-d5 +
+              2...Bf6-e5
+                  3.Rd5*e5 #
+      1...Bf6-d4
+          2.Sf3*d4 +
+              2...Kf5-e5
+                  3.Sd4-f3 +
+                      3...Ke5-f5
+                          4.Rd1-d5 #
+                  3.Sd4-c6 +
+                      3...Ke5-f5
+                          4.Rd1-d5 #
+              2...Kf5-g5
+                  3.Sd4-f3 +
+                      3...Kg5-h6
+                          4.Rd1-h1 #
+                      3...Kg5-f5
+                          4.Rd1-d5 #
+                      3...Kg5-h5
+                          4.Rd1-h1 #
+      1...Bf6-e5
+          2.Rd1-h1 threat:
+                  3.Rh1-h5 #
+              2...Be5-f6
+                  3.Rh1-h5 +
+                      3...Bf6-g5
+                          4.Rh5*g5 #
+   1.Rf1-e1 ! zugzwang.
+      1...Bf6-a1
+          2.Re1-h1 threat:
+                  3.Rh1-h5 #
+              2...Ba1-f6
+                  3.Rh1-h5 +
+                      3...Bf6-g5
+                          4.Rh5*g5 #
+      1...Bf6-b2
+          2.Re1-h1 threat:
+                  3.Rh1-h5 #
+              2...Bb2-f6
+                  3.Rh1-h5 +
+                      3...Bf6-g5
+                          4.Rh5*g5 #
+      1...Bf6-c3
+          2.Re1-h1 threat:
+                  3.Rh1-h5 #
+              2...Bc3-f6
+                  3.Rh1-h5 +
+                      3...Bf6-g5
+                          4.Rh5*g5 #
+      1...Bf6-d4
+          2.Sf3*d4 +
+              2...Kf5-g5
+                  3.Sd4-f3 +
+                      3...Kg5-h6
+                          4.Re1-h1 #
+                      3...Kg5-f5
+                          4.Re1-e5 #
+                      3...Kg5-h5
+                          4.Re1-h1 #
+      1...Bf6-e5
+          2.Re1*e5 #
+      1...Bf6-h4
+          2.Re1-e5 #
+      1...Bf6-g5
+          2.Sf3-d4 #
+          2.Re1-e5 #
+      1...Bf6-h8
+          2.Re1-h1 threat:
+                  3.Rh1-h5 #
+              2...Bh8-f6
+                  3.Rh1-h5 +
+                      3...Bf6-g5
+                          4.Rh5*g5 #
+      1...Bf6-g7
+          2.Re1-h1 threat:
+                  3.Rh1-h5 #
+              2...Bg7-f6
+                  3.Rh1-h5 +
+                      3...Bf6-g5
+                          4.Rh5*g5 #
+              2...Bg7-h6
+                  3.Rh1-g1 zugzwang.
+                      3...Bh6-g5
+                          4.Rg1*g5 #
+                      3...Bh6-f8
+                          4.Rg1-g5 #
+                      3...Bh6-g7
+                          4.Rg1-g5 #
+                  3.Rh1-h5 +
+                      3...Bh6-g5
+                          4.Rh5*g5 #
+      1...Bf6-d8
+          2.Re1-e5 #
+      1...Bf6-e7
+          2.Re1-e5 #

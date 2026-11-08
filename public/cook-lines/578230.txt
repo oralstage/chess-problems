@@ -1,0 +1,109 @@
+   1.Ke1-e2 ! threat:
+          2.Sf2-d1 threat:
+                  3.Sd1-e3 #
+      1...d6-d5
+          2.Rg4-g5 threat:
+                  3.Sf2-g4 threat:
+                          4.Sg4-e3 #
+                          4.Sg4-e5 #
+                      3...d5-d4
+                          4.Sg4-e5 #
+                      3...d5*e4
+                          4.Sg4-e3 #
+                  3.Sf2-d3 threat:
+                          4.Sd3-e5 #
+                      3...d5*e4
+                          4.Rg5*c5 #
+              2...d5-d4
+                  3.Sf2-d3 threat:
+                          4.Rg5*c5 #
+                          4.Sd3-e5 #
+                          4.Sc2-a3 #
+                      3...e6-e5
+                          4.Sd3*e5 #
+                          4.Sc2-a3 #
+              2...d5*e4
+                  3.Sf2-d1 threat:
+                          4.Sd1-e3 #
+                  3.Sf2-g4 threat:
+                          4.Sg4-e3 #
+              2...e6-e5
+                  3.Sf2-g4 threat:
+                          4.Sg4-e3 #
+                          4.Sg4*e5 #
+                      3...d5-d4
+                          4.Sg4*e5 #
+                      3...d5*e4
+                          4.Sg4-e3 #
+   1.Rg4-g3 ! threat:
+          2.Sf2-d1 threat:
+                  3.Rg3*c3 #
+      1...d6-d5
+          2.Sf2-g4 threat:
+                  3.Sg4-e5 #
+              2...d5*e4
+                  3.Rg3-d3 threat:
+                          4.Sg4-e5 #
+                      3...e4*d3
+                          4.Sg4-e3 #
+   1.Rg4-g8 ! threat:
+          2.Rg8-b8 threat:
+                  3.Ba4-b3 #
+   1.Rg4-g5 ! threat:
+          2.Ke1-e2 threat:
+                  3.Sf2-d1 threat:
+                          4.Sd1-e3 #
+                  3.Sf2-g4 threat:
+                          4.Sg4-e3 #
+              2...d6-d5
+                  3.Sf2-g4 threat:
+                          4.Sg4-e3 #
+                          4.Sg4-e5 #
+                      3...d5-d4
+                          4.Sg4-e5 #
+                      3...d5*e4
+                          4.Sg4-e3 #
+                  3.Sf2-d3 threat:
+                          4.Sd3-e5 #
+                      3...d5*e4
+                          4.Rg5*c5 #
+          2.Rg5-g8 threat:
+                  3.Rg8-b8 threat:
+                          4.Ba4-b3 #
+          2.Rg5-g7 threat:
+                  3.Rg7-b7 threat:
+                          4.Ba4-b3 #
+      1...d6-d5
+          2.Ke1-e2 threat:
+                  3.Sf2-g4 threat:
+                          4.Sg4-e3 #
+                          4.Sg4-e5 #
+                      3...d5-d4
+                          4.Sg4-e5 #
+                      3...d5*e4
+                          4.Sg4-e3 #
+                  3.Sf2-d3 threat:
+                          4.Sd3-e5 #
+                      3...d5*e4
+                          4.Rg5*c5 #
+              2...d5-d4
+                  3.Sf2-d3 threat:
+                          4.Rg5*c5 #
+                          4.Sd3-e5 #
+                          4.Sc2-a3 #
+                      3...e6-e5
+                          4.Sd3*e5 #
+                          4.Sc2-a3 #
+              2...d5*e4
+                  3.Sf2-d1 threat:
+                          4.Sd1-e3 #
+                  3.Sf2-g4 threat:
+                          4.Sg4-e3 #
+              2...e6-e5
+                  3.Sf2-g4 threat:
+                          4.Sg4-e3 #
+                          4.Sg4*e5 #
+                      3...d5-d4
+                          4.Sg4*e5 #
+                      3...d5*e4
+                          4.Sg4-e3 #

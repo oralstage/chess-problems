@@ -1,0 +1,20 @@
+   1.Ba7-b6 ! threat:
+          2.Bb6-d8 zugzwang.
+              2...Ke6-f5
+                  3.Qg7-g4 #
+      1...Ke6-f5
+          2.Qg7-g8 zugzwang.
+              2...Kf5-e4
+                  3.Qg8-c8 zugzwang.
+                      3...Ke4-d3
+                          4.Qc8-c2 #
+                      3...Ke4-f3
+                          4.Qc8-g4 #
+                      3...Ke4-f4
+                          4.Qc8-g4 #
+              2...Kf5-f4
+                  3.Qg8-g4 #
+              2...Kf5-f6
+                  3.Bb6-d8 +
+                      3...Kf6-f5
+                          4.Qg8-g4 #

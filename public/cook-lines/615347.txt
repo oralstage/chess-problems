@@ -1,0 +1,24 @@
+   1.Rc1-d1 ! threat:
+          2.Rd1-d5 threat:
+                  3.Be7-g5 #
+              2...e6*d5
+                  3.Be7-d6 #
+          2.Be7-g5 +
+              2...Kf4-e5
+                  3.f2-f4 #
+          2.Be7-f6 zugzwang.
+              2...e6-e5
+                  3.Bf6-g5 #
+      1...Kf4-e5
+          2.Be7-h4 zugzwang.
+              2...Ke5-f4
+                  3.Bh4-g3 #
+   1.Be7-h4 ! threat:
+          2.Bh4-g3 #
+      1...Kf4-e5
+          2.Rc1-d1 zugzwang.
+              2...Ke5-f4
+                  3.Bh4-g3 #
+   1.Be7-f6 ! zugzwang.
+      1...e6-e5
+          2.Bf6-g5 #

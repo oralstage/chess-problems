@@ -1,0 +1,11 @@
+   1.Bg8*e6 ! zugzwang.
+      1...Ke7*e6
+          2.Rc8-e8 +
+              2...Ke6-d5
+                  3.Ke3-f4 zugzwang.
+                      3...Kd5-d4
+                          4.Re8-d8 #
+              2...Ke6-f5
+                  3.Ke3-d4 zugzwang.
+                      3...Kf5-f4
+                          4.Re8-f8 #

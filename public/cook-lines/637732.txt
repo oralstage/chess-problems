@@ -1,0 +1,14 @@
+   1.Sh1-g3 ! zugzwang.
+      1...Ke5-d5
+          2.Sg3-e2 zugzwang.
+              2...Kd5-e5
+                  3.Rf1-e1 zugzwang.
+                      3...Ke5-d5
+                          4.Se2-c3 #
+          2.Sg3-h5 zugzwang.
+              2...Kd5-e5
+                  3.Rf1-e1 +
+                      3...Ke5-d5
+                          4.Sh5*f6 #
+                  3.Kd3-c4 threat:
+                          4.Rf1-e1 #

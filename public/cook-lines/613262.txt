@@ -1,0 +1,64 @@
+   1.Rd7-d5 + !
+      1...Kb5-c4
+          2.Rd5-d3 threat:
+                  3.Ka1-b2 zugzwang.
+                      3...Kc4-b4
+                          4.Rd3-d4 #
+              2...Kc4-b4
+                  3.Bh2-d6 +
+                      3...Kb4-c4
+                          4.Sb7-a5 #
+      1...Kb5-a6
+          2.Bh2-c7 zugzwang.
+              2...Ka6*b7
+                  3.Be8-b5 zugzwang.
+                      3...Kb7-c8
+                          4.Bb5-a6 #
+                      3...Kb7-a8
+                          4.Bb5-c6 #
+                  3.Be8-d7 zugzwang.
+                      3...Kb7-a6
+                          4.Bd7-c8 #
+                      3...Kb7-a8
+                          4.Bd7-c6 #
+      1...Kb5-b4
+          2.Ka1-b2 threat:
+                  3.Rd5-d4 #
+              2...Kb4-c4
+                  3.e2-e4 zugzwang.
+                      3...Kc4-b4
+                          4.Rd5-d4 #
+                  3.Rd5-d1 zugzwang.
+                      3...Kc4-b4
+                          4.Rd1-d4 #
+                  3.Rd5-d2 zugzwang.
+                      3...Kc4-b4
+                          4.Rd2-d4 #
+                  3.Rd5-d3 zugzwang.
+                      3...Kc4-b4
+                          4.Rd3-d4 #
+                  3.Rd5-d8 zugzwang.
+                      3...Kc4-b4
+                          4.Rd8-d4 #
+                  3.Rd5-d6 zugzwang.
+                      3...Kc4-b4
+                          4.Rd6-d4 #
+                  3.Be8-c6 zugzwang.
+                      3...Kc4-b4
+                          4.Rd5-d4 #
+          2.Rd5-d3 threat:
+                  3.Bh2-d6 +
+                      3...Kb4-c4
+                          4.Sb7-a5 #
+              2...Kb4-c4
+                  3.Ka1-b2 zugzwang.
+                      3...Kc4-b4
+                          4.Rd3-d4 #
+      1...Kb5*b6
+          2.Sb7-d8 zugzwang.
+              2...Kb6-a7
+                  3.Bh2-c7 threat:
+                          4.Rd5-a5 #
+              2...Kb6-a6
+                  3.Bh2-c7 threat:
+                          4.Rd5-a5 #

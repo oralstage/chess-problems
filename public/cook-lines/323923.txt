@@ -1,0 +1,33 @@
+   1.Ra2-a5 ! threat:
+          2.Qa1-a4 +
+              2...Kd4-d3
+                  3.Ra5-d5 #
+                  3.Rb1-d1 #
+          2.Rb1-d1 +
+              2...Kd4-c4
+                  3.Qa1-a4 #
+          2.Ra5-d5 +
+              2...Kd4-c4
+                  3.Qa1-a4 #
+      1...Kd4-d3
+          2.Qa1-a4 threat:
+                  3.Ra5-d5 #
+                  3.Rb1-d1 #
+          2.Ra5-d5 +
+              2...Kd3-c2
+                  3.Qa1-a4 #
+              2...Kd3-c4
+                  3.Qa1-a4 #
+      1...Kd4-c4
+          2.Qa1-a4 +
+              2...Kc4-d3
+                  3.Ra5-d5 #
+                  3.Rb1-d1 #
+          2.Ra5-d5 threat:
+                  3.Qa1-a4 #
+   1.Ke6-d6 ! threat:
+          2.b2-b3 threat:
+                  3.Ra2-d2 #
+                  3.Rb1-d1 #
+              2...Kd4-d3
+                  3.Rb1-d1 #

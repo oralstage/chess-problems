@@ -1,0 +1,306 @@
+   1.Qa1-a4 ! zugzwang.
+      1...Ke5*f5
+          2.Bh6-g7 zugzwang.
+              2...Sc6-a5
+                  3.Sd5-e7 #
+              2...Sc6-d4
+                  3.Sd5-e7 #
+              2...Sc6-e5
+                  3.Sd5-e7 #
+              2...Sc6-e7
+                  3.Sd5*e7 #
+              2...Sc6-d8
+                  3.Sd5-e7 #
+              2...Sc6-b8
+                  3.Sd5-e7 #
+              2...Sc6-a7
+                  3.Sd5-e7 #
+              2...Se6-c5
+                  3.Rg2-g5 #
+              2...Se6-d4
+                  3.Rg2-g5 #
+              2...Se6-g5
+                  3.Rg2*g5 #
+              2...Se6*g7
+                  3.Rg2-g5 #
+              2...Se6-f8
+                  3.Rg2-g5 #
+              2...Se6-d8
+                  3.Rg2-g5 #
+              2...Se6-c7
+                  3.Rg2-g5 #
+              2...h7-h5
+                  3.Bf7-g6 #
+              2...h7-h6
+                  3.Bf7-g6 #
+      1...Sc6-a5
+          2.Qa4*d7 threat:
+                  3.Qd7*e6 #
+              2...Se6-c5
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-d4
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-g5
+                  3.Bh6-g7 #
+              2...Se6-g7
+                  3.Bh6*f4 #
+                  3.Bh6*g7 #
+                  3.Rg2-e2 #
+              2...Se6-f8
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-e2 #
+              2...Se6-d8
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-e2 #
+              2...Se6-c7
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-e2 #
+      1...Sc6-d4
+          2.Qa4*d7 zugzwang.
+              2...Sd4-c2
+                  3.Qd7*e6 #
+              2...Sd4-e2
+                  3.Qd7*e6 #
+              2...Sd4*f3
+                  3.Qd7*e6 #
+              2...Sd4*f5
+                  3.Qd7*e6 #
+              2...Sd4-c6
+                  3.Qd7*e6 #
+              2...Sd4-b5
+                  3.Qd7*e6 #
+              2...Ke5*d5
+                  3.Qd7-b5 #
+              2...Ke5*f5
+                  3.Rg2-g5 #
+              2...Se6-c5
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-g5
+                  3.Bh6-g7 #
+              2...Se6-g7
+                  3.Bh6*f4 #
+                  3.Bh6*g7 #
+              2...Se6-f8
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-d8
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-c7
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+      1...Sc6-e7
+          2.Qa4*d7 threat:
+                  3.Qd7*e6 #
+              2...Se6-c5
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-d4
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-g5
+                  3.Bh6-g7 #
+              2...Se6-g7
+                  3.Bh6*f4 #
+                  3.Bh6*g7 #
+                  3.Rg2-e2 #
+              2...Se6-f8
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-e2 #
+              2...Se6-d8
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-e2 #
+              2...Se6-c7
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-e2 #
+          2.Sf5*e7 threat:
+                  3.Rg2-e2 #
+              2...Se6-c5
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-g5 #
+              2...Se6-d4
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-g5
+                  3.Bh6-g7 #
+                  3.Rg2*g5 #
+      1...Sc6-d8
+          2.Sf5-e7 threat:
+                  3.Rg2-e2 #
+              2...Se6-c5
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-g5 #
+              2...Se6-d4
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-g5
+                  3.Bh6-g7 #
+                  3.Rg2*g5 #
+      1...Sc6-b8
+          2.Sf5-e7 threat:
+                  3.Rg2-e2 #
+              2...Se6-c5
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-g5 #
+              2...Se6-d4
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-g5
+                  3.Bh6-g7 #
+                  3.Rg2*g5 #
+      1...Sc6-a7
+          2.Qa4*d7 threat:
+                  3.Qd7*e6 #
+              2...Se6-c5
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-d4
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-g5
+                  3.Bh6-g7 #
+              2...Se6-g7
+                  3.Bh6*f4 #
+                  3.Bh6*g7 #
+                  3.Rg2-e2 #
+              2...Se6-f8
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-e2 #
+              2...Se6-d8
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-e2 #
+              2...Se6-c7
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-e2 #
+          2.Sf5-e7 threat:
+                  3.Rg2-e2 #
+              2...Se6-c5
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+                  3.Rg2-g5 #
+              2...Se6-d4
+                  3.Bh6*f4 #
+                  3.Bh6-g7 #
+              2...Se6-g5
+                  3.Bh6-g7 #
+                  3.Rg2*g5 #
+      1...Se6-c5
+          2.Bh6*f4 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+          2.Bh6-g7 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+      1...Se6-d4
+          2.Sf5-g7 threat:
+                  3.Bh6*f4 #
+              2...Sd4-e2
+                  3.Rg2*e2 #
+                  3.Rg2-g5 #
+              2...Sd4*f3
+                  3.Rg2-e2 #
+              2...Sd4-e6
+                  3.Rg2-e2 #
+          2.Bh6*f4 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+          2.Bh6-g7 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+      1...Se6-g5
+          2.Rg2*g5 threat:
+                  3.Bh6-g7 #
+                  3.Sf5-d4 #
+                  3.Sf5-e3 #
+                  3.Sf5-g3 #
+                  3.Sf5-g7 #
+                  3.Sf5-e7 #
+              2...Sc6-d4
+                  3.Bh6-g7 #
+                  3.Sf5*d4 #
+              2...Sc6-e7
+                  3.Bh6-g7 #
+                  3.Sf5*e7 #
+          2.Bh6-g7 +
+              2...Ke5*f5
+                  3.Rg2*g5 #
+      1...Se6-g7
+          2.Sf5*g7 threat:
+                  3.Bh6*f4 #
+                  3.Rg2-e2 #
+                  3.Rg2-g5 #
+              2...Sc6-d4
+                  3.Bh6*f4 #
+              2...Sc6-e7
+                  3.Bh6*f4 #
+                  3.Rg2-e2 #
+          2.Bh6*f4 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+          2.Bh6*g7 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+      1...Se6-f8
+          2.Sf5-g7 threat:
+                  3.Bh6*f4 #
+                  3.Rg2-e2 #
+                  3.Rg2-g5 #
+              2...Sc6-d4
+                  3.Bh6*f4 #
+              2...Sc6-e7
+                  3.Bh6*f4 #
+                  3.Rg2-e2 #
+              2...Sf8-e6
+                  3.Rg2-e2 #
+              2...Sf8-g6
+                  3.Rg2-e2 #
+                  3.Rg2-g5 #
+          2.Bh6*f4 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+          2.Bh6-g7 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+      1...Se6-d8
+          2.Sf5-g7 threat:
+                  3.Bh6*f4 #
+                  3.Rg2-e2 #
+                  3.Rg2-g5 #
+              2...Sc6-d4
+                  3.Bh6*f4 #
+              2...Sc6-e7
+                  3.Bh6*f4 #
+                  3.Rg2-e2 #
+              2...Sd8-e6
+                  3.Rg2-e2 #
+              2...Sd8*f7
+                  3.Bh6*f4 #
+                  3.Rg2-e2 #
+          2.Bh6*f4 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+          2.Bh6-g7 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+      1...Se6-c7
+          2.Bh6*f4 +
+              2...Ke5*f5
+                  3.Rg2-g5 #
+          2.Bh6-g7 +
+              2...Ke5*f5
+                  3.Rg2-g5 #

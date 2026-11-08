@@ -1,0 +1,201 @@
+   1.Bh2-f4 + !
+      1...Bh6*f4
+          2.Rf2-f3 #
+   1.Qh8-f6 ! threat:
+          2.Qf6-f3 #
+          2.Qf6*h6 #
+          2.Rf2-f3 #
+      1...Re1*d1
+          2.Qf6-f3 #
+          2.Qf6*h6 #
+      1...Re1-g1
+          2.Qf6-f3 #
+          2.Rf2-e2 #
+          2.Rf2-f3 #
+      1...Re1-f1
+          2.Qf6-f3 #
+          2.Qf6*h6 #
+          2.Rf2-e2 #
+      1...Ra4-a6
+          2.Qf6-f3 #
+          2.Se4*c3 #
+          2.Se4-d2 #
+          2.Se4-g3 #
+          2.Se4-g5 #
+          2.Se4-d6 #
+          2.Se4-c5 #
+          2.Rf2-f3 #
+      1...Ra4*e4
+          2.Qf6-f3 #
+      1...Bh6-f4
+          2.Qf6*f4 #
+          2.Bh2*f4 #
+          2.Rf2-f3 #
+      1...Bh6-g5
+          2.Qf6*g5 #
+          2.Qf6-f3 #
+          2.Rf2-f3 #
+      1...Bh6-f8
+          2.Qf6-g5 #
+          2.Qf6-f3 #
+          2.Qf6-f4 #
+          2.Bh2-f4 #
+          2.Rf2-f3 #
+      1...Bh6-g7
+          2.Qf6-g5 #
+          2.Qf6-f3 #
+          2.Qf6-f4 #
+          2.Bh2-f4 #
+          2.Rf2-f3 #
+   1.Qh8-g7 ! threat:
+          2.Qg7*h6 #
+          2.Qg7-g3 #
+          2.Rf2-f3 #
+      1...Re1*d1
+          2.Qg7*h6 #
+          2.Qg7-g3 #
+      1...Re1-e2
+          2.Qg7*h6 #
+          2.Qg7-g3 #
+      1...Re1-g1
+          2.Rf2-f3 #
+      1...Re1-f1
+          2.Qg7*h6 #
+          2.Qg7-g3 #
+      1...Ra4-a6
+          2.Qg7-g3 #
+          2.Rf2-f3 #
+      1...Ra4*e4
+          2.Qg7-g3 #
+          2.Qg7*a7 #
+      1...Bh6-f4
+          2.Bh2*f4 #
+          2.Rf2-f3 #
+      1...Bh6-g5
+          2.Qg7*g5 #
+          2.Rf2-f3 #
+      1...Bh6*g7
+          2.Bh2-f4 #
+          2.Rf2-f3 #
+   1.Qh8*h7 ! threat:
+          2.Qh7*h6 #
+          2.Rf2-f3 #
+      1...Re1*d1
+          2.Qh7*h6 #
+      1...Re1-e2
+          2.Qh7*h6 #
+      1...Re1-g1
+          2.Rf2-f3 #
+      1...Re1-f1
+          2.Qh7*h6 #
+      1...Ra4-a6
+          2.Rf2-f3 #
+      1...Ra4*e4
+          2.Qh7*a7 #
+      1...Bh6-f4
+          2.Bh2*f4 #
+          2.Rf2-f3 #
+      1...Bh6-g5
+          2.Rf2-f3 #
+      1...Bh6-f8
+          2.Bh2-f4 #
+          2.Rf2-f3 #
+      1...Bh6-g7
+          2.Bh2-f4 #
+          2.Rf2-f3 #
+   1.Qh8-c8 ! threat:
+          2.Qc8-h3 #
+          2.Qc8*c3 #
+          2.Rf2-f3 #
+      1...Re1*d1
+          2.Qc8-h3 #
+      1...Re1-e2
+          2.Qc8-h3 #
+          2.Qc8*c3 #
+      1...Re1-g1
+          2.Qc8*c3 #
+          2.Rf2-f3 #
+      1...Re1-f1
+          2.Qc8-h3 #
+          2.Qc8*c3 #
+      1...Ra4-a3
+          2.Qc8-h3 #
+          2.Qc8-c5 #
+          2.Rf2-f3 #
+      1...Ra4*e4
+          2.Qc8-c5 #
+      1...Ra4-d4
+          2.Qc8-h3 #
+          2.Rf2-f3 #
+      1...Ra4-c4
+          2.Qc8-h3 #
+          2.Rf2-f3 #
+      1...Bh6-f4
+          2.Qc8*c3 #
+          2.Bh2*f4 #
+          2.Rf2-f3 #
+   1.Qh8-f8 ! threat:
+          2.Qf8*h6 #
+          2.Qf8-f3 #
+          2.Rf2-f3 #
+      1...Re1*d1
+          2.Qf8*h6 #
+          2.Qf8-f3 #
+      1...Re1-g1
+          2.Qf8-f3 #
+          2.Rf2-e2 #
+          2.Rf2-f3 #
+      1...Re1-f1
+          2.Qf8*h6 #
+          2.Qf8-f3 #
+          2.Rf2-e2 #
+      1...Ra4-a6
+          2.Qf8-c5 #
+          2.Qf8-f3 #
+          2.Se4*c3 #
+          2.Se4-d2 #
+          2.Se4-g3 #
+          2.Se4-g5 #
+          2.Se4-d6 #
+          2.Se4-c5 #
+          2.Rf2-f3 #
+      1...Ra4*e4
+          2.Qf8-c5 #
+          2.Qf8-f3 #
+      1...Bh6-f4
+          2.Qf8*f4 #
+          2.Bh2*f4 #
+          2.Rf2-f3 #
+      1...Bh6-g5
+          2.Qf8-f3 #
+          2.Rf2-f3 #
+      1...Bh6*f8
+          2.Bh2-f4 #
+          2.Rf2-f3 #
+      1...Bh6-g7
+          2.Qf8-f3 #
+          2.Qf8-f4 #
+          2.Bh2-f4 #
+          2.Rf2-f3 #
+   1.Qh8-g8 ! threat:
+          2.Qg8-g3 #
+          2.Rf2-f3 #
+      1...Re1*d1
+          2.Qg8-g3 #
+      1...Re1-e2
+          2.Qg8-g3 #
+      1...Re1-g1
+          2.Rf2-f3 #
+      1...Re1-f1
+          2.Qg8-g3 #
+      1...Ra4*e4
+          2.Qg8-g3 #
+      1...Bh6-f4
+          2.Bh2*f4 #
+          2.Rf2-f3 #
+      1...Bh6-g5
+          2.Qg8*g5 #
+          2.Rf2-f3 #
+      1...Bh6-g7
+          2.Bh2-f4 #
+          2.Rf2-f3 #

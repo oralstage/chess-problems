@@ -1,0 +1,35 @@
+   1.Sb8-a6 ! threat:
+          2.Rc4*b4 threat:
+                  3.Rb4-b6 #
+          2.Sa6-c7 threat:
+                  3.Sc7-b5 #
+      1...Re7-e8
+          2.Sa6-c7 threat:
+                  3.Sc7-b5 #
+                  3.Sc7*e8 #
+              2...Re8-e6
+                  3.Sc7-b5 #
+              2...Re8-e7
+                  3.Sc7-b5 #
+              2...Re8-a8
+                  3.Sc7-b5 #
+              2...Re8-b8
+                  3.f6-f7 threat:
+                          4.Sc7-e8 +
+                              4...Rb8*e8
+                                  5.f7*e8=S #
+              2...Re8-c8
+                  3.Sc7-b5 #
+              2...Re8-d8
+                  3.Sc7-b5 #
+          2.Sg6-h4 threat:
+                  3.Sh4-f5 #
+              2...g7-g6
+                  3.Sh4*g6 threat:
+                          4.Sg6-h4 threat:
+                                  5.Sh4-f5 #
+                      3...Re8-e6
+                          4.Rc4*b4 threat:
+                                  5.Rb4-b6 #
+                          4.Sa6-c7 threat:
+                                  5.Sc7-b5 #

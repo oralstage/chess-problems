@@ -1,0 +1,201 @@
+   1.Rb7-b6 ! threat:
+          2.Be7-d6 #
+      1...Ke5-f4
+          2.Rb6*f6 +
+              2...Kf4-g5
+                  3.Bg2-f3 threat:
+                          4.Rf6-f5 #
+                          4.Rf6-f8 #
+                          4.Rf6-f7 #
+                      3...Kg5-h4
+                          4.Kf1-g2 threat:
+                                  5.Rf6-f4 #
+                                  5.Rf6-f5 #
+                                  5.Rf6-a6 #
+                                  5.Rf6-b6 #
+                                  5.Rf6-c6 #
+                                  5.Rf6-d6 #
+                                  5.Rf6-e6 #
+                                  5.Rf6-f8 #
+                                  5.Rf6-f7 #
+                                  5.Rf6*h6 #
+                                  5.Rf6-g6 #
+                              4...Kh4-g5
+                                  5.Rf6-f5 #
+                                  5.Rf6-f8 #
+                                  5.Rf6-f7 #
+                          4.Rf6-f4 +
+                              4...Kh4-h3
+                                  5.Rf4-h4 #
+              2...Kf4-e5
+                  3.Rf6-f5 #
+                  3.f2-f4 #
+              2...Kf4-g4
+                  3.Bg2-f3 +
+                      3...Kg4-h3
+                          4.Rf6-f4 threat:
+                                  5.Rf4-h4 #
+                      3...Kg4-g5
+                          4.Rf6-f5 #
+                          4.Rf6-f8 #
+                          4.Rf6-f7 #
+                      3...Kg4-h4
+                          4.Kf1-g2 threat:
+                                  5.Rf6-f4 #
+                                  5.Rf6-f5 #
+                                  5.Rf6-a6 #
+                                  5.Rf6-b6 #
+                                  5.Rf6-c6 #
+                                  5.Rf6-d6 #
+                                  5.Rf6-e6 #
+                                  5.Rf6-f8 #
+                                  5.Rf6-f7 #
+                                  5.Rf6*h6 #
+                                  5.Rf6-g6 #
+                              4...Kh4-g5
+                                  5.Rf6-f5 #
+                                  5.Rf6-f8 #
+                                  5.Rf6-f7 #
+                          4.Rf6-f4 +
+                              4...Kh4-h3
+                                  5.Rf4-h4 #
+                  3.Rf6-a6 zugzwang.
+                      3...Kg4*h5
+                          4.Bg2-f3 #
+                      3...Kg4-f4
+                          4.Ra6-g6 threat:
+                                  5.Be7-d6 #
+                  3.Rf6-b6 zugzwang.
+                      3...Kg4*h5
+                          4.Bg2-f3 #
+                      3...Kg4-f4
+                          4.Rb6-g6 threat:
+                                  5.Be7-d6 #
+                  3.Rf6-c6 zugzwang.
+                      3...Kg4*h5
+                          4.Bg2-f3 #
+                      3...Kg4-f4
+                          4.Rc6-g6 threat:
+                                  5.Be7-d6 #
+                  3.Rf6-d6 zugzwang.
+                      3...Kg4*h5
+                          4.Bg2-f3 #
+                      3...Kg4-f4
+                          4.Rd6-g6 threat:
+                                  5.Be7-d6 #
+                  3.Rf6-e6 zugzwang.
+                      3...Kg4*h5
+                          4.Bg2-f3 #
+                      3...Kg4-f4
+                          4.Re6-g6 threat:
+                                  5.Be7-d6 #
+                  3.Rf6*h6 zugzwang.
+                      3...Kg4-f4
+                          4.Rh6-g6 threat:
+                                  5.Be7-d6 #
+          2.Be7*f6 zugzwang.
+              2...Kf4-g4
+                  3.Bf6-d8 zugzwang.
+                      3...Kg4*h5
+                          4.Bg2-f3 #
+                      3...Kg4-f4
+                          4.Rb6-g6 threat:
+                                  5.Bd8-c7 #
+                  3.Bf6-e7 zugzwang.
+                      3...Kg4*h5
+                          4.Bg2-f3 #
+                      3...Kg4-f4
+                          4.Rb6-g6 threat:
+                                  5.Be7-d6 #
+      1...f6-f5
+          2.Rb6-e6 +
+              2...Ke5-f4
+                  3.Re6-g6 threat:
+                          4.Be7-d6 #
+                      3...f5*e4
+                          4.Be7-d6 +
+                              4...Kf4-f5
+                                  5.Bg2-h3 #
+   1.Rb7-d7 ! threat:
+          2.Be7-d6 #
+      1...Ke5-f4
+          2.Be7-d6 +
+              2...Kf4-g5
+                  3.Rd7-g7 +
+                      3...Kg5-h4
+                          4.Bd6-g3 +
+                              4...Kh4*h5
+                                  5.Bg2-f3 #
+                      3...Kg5*h5
+                          4.Bd6-g3 threat:
+                                  5.Bg2-f3 #
+              2...Kf4-g4
+                  3.Bd6-g3 threat:
+                          4.Rd7-g7 +
+                              4...Kg4*h5
+                                  5.Bg2-f3 #
+                  3.Rd7-g7 +
+                      3...Kg4*h5
+                          4.Bd6-g3 threat:
+                                  5.Bg2-f3 #
+                      3...Kg4-h4
+                          4.Bd6-g3 +
+                              4...Kh4*h5
+                                  5.Bg2-f3 #
+      1...f6-f5
+          2.Be7-d6 +
+              2...Ke5-f6
+                  3.f2-f4 threat:
+                          4.Bd6-e5 #
+                          4.e4-e5 #
+                      3...f5*e4
+                          4.Bg2-h3 threat:
+                                  5.Bd6-e5 #
+                          4.Bd6-e5 +
+                              4...Kf6-f5
+                                  5.Bg2-h3 #
+   1.Be7-d8 ! threat:
+          2.Bd8-c7 #
+      1...Ke5-f4
+          2.Rb7-g7 threat:
+                  3.Bd8-c7 #
+      1...Ke5-d6
+          2.f2-f4 threat:
+                  3.Bd8-e7 #
+          2.Bd8*f6 zugzwang.
+              2...Kd6-c5
+                  3.Bf6-e7 #
+      1...f6-f5
+          2.Rb7-e7 +
+              2...Ke5-f4
+                  3.Re7-f7 zugzwang.
+                      3...Kf4-e5
+                          4.Bd8-c7 #
+                      3...Kf4-g4
+                          4.Rf7-g7 +
+                              4...Kg4*h5
+                                  5.Bg2-f3 #
+                              4...Kg4-f4
+                                  5.Bd8-c7 #
+              2...Ke5-f6
+                  3.f2-f4 threat:
+                          4.Re7-a7 #
+                          4.Re7-b7 #
+                          4.Re7-c7 #
+                          4.Re7-d7 #
+                          4.Re7-h7 #
+                          4.e4-e5 #
+                      3...f5*e4
+                          4.Bg2-h3 threat:
+                                  5.Re7-a7 #
+                                  5.Re7-b7 #
+                                  5.Re7-c7 #
+                                  5.Re7-d7 #
+                                  5.Re7-h7 #
+              2...Ke5-d6
+                  3.e4-e5 +
+                      3...Kd6-c5
+                          4.Re7-a7 threat:
+                                  5.Ra7-a5 #
+                          4.Re7-b7 threat:
+                                  5.Bd8-e7 #

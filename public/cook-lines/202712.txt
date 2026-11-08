@@ -1,0 +1,29 @@
+   1.Rg2-d2 ! threat:
+          2.Sa7-b5 threat:
+                  3.Sb5-c3 #
+              2...c4-c3
+                  3.Qb2-a2 #
+                  3.Qb2-b3 #
+              2...d4-d3
+                  3.Qb2-e5 #
+      1...e4-e3
+          2.Rd2*d4 +
+              2...Bb6*d4
+                  3.Qb2-g2 #
+      1...Bb6*a7
+          2.Qb2-a1 zugzwang.
+              2...c4-c3
+                  3.Qa1-a2 #
+              2...d4-d3
+                  3.Qa1-e5 #
+              2...e4-e3
+                  3.Qa1-h1 #
+              2...Ba7-c5
+                  3.Qa1-a8 #
+              2...Ba7-b6
+                  3.Qa1-a8 #
+              2...Ba7-b8
+                  3.Rd2*d4 #
+                  3.Qa1*d4 #
+                  3.Qa1-a8 #
+                  3.Qa1-a5 #

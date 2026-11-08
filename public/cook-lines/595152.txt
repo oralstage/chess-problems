@@ -1,0 +1,144 @@
+   1.Be4-d5 ! zugzwang.
+      1...Sa4-b2
+          2.Sb3-c5 threat:
+                  3.Sc5*a6 threat:
+                          4.Se8-c7 #
+                          4.Sa6-c7 #
+                      3...Ra7*a6
+                          4.Se8-c7 #
+                          4.Bd5*b7 #
+              2...Sb2*c4
+                  3.Bd5*c4 zugzwang.
+                      3...Sa6-b4
+                          4.Se8-c7 #
+                      3...Sa6*c5
+                          4.Se8-c7 #
+                      3...Sa6-c7
+                          4.Se8*c7 #
+                      3...Sa6-b8
+                          4.Se8-c7 #
+              2...Sb2-a4
+                  3.Sc5*a4 zugzwang.
+                      3...Sa6-b4
+                          4.Se8-c7 #
+                      3...Sa6-c5
+                          4.Se8-c7 #
+                      3...Sa6-c7
+                          4.Se8*c7 #
+                      3...Sa6-b8
+                          4.Se8-c7 #
+      1...Sa4-c3
+          2.Sb3-c5 zugzwang.
+              2...Sc3-a2
+                  3.Sc5*a6 threat:
+                          4.Se8-c7 #
+                          4.Sa6-c7 #
+                      3...Ra7*a6
+                          4.Se8-c7 #
+                          4.Bd5*b7 #
+              2...Sc3-b1
+                  3.Sc5*a6 threat:
+                          4.Se8-c7 #
+                          4.Sa6-c7 #
+                      3...Ra7*a6
+                          4.Se8-c7 #
+                          4.Bd5*b7 #
+              2...Sc3-d1
+                  3.Sc5*a6 threat:
+                          4.Se8-c7 #
+                          4.Sa6-c7 #
+                      3...Ra7*a6
+                          4.Se8-c7 #
+                          4.Bd5*b7 #
+              2...Sc3-e2
+                  3.Sc5*a6 threat:
+                          4.Se8-c7 #
+                          4.Sa6-c7 #
+                      3...Ra7*a6
+                          4.Se8-c7 #
+                          4.Bd5*b7 #
+              2...Sc3-e4
+                  3.Sc5*e4 zugzwang.
+                      3...Sa6-b4
+                          4.Se8-c7 #
+                      3...Sa6-c5
+                          4.Se8-c7 #
+                      3...Sa6-c7
+                          4.Se8*c7 #
+                      3...Sa6-b8
+                          4.Se8-c7 #
+                  3.Bd5*e4 zugzwang.
+                      3...Sa6-b4
+                          4.Se8-c7 #
+                      3...Sa6*c5
+                          4.Se8-c7 #
+                      3...Sa6-c7
+                          4.Se8*c7 #
+                      3...Sa6-b8
+                          4.Se8-c7 #
+              2...Sc3*d5
+                  3.c4*d5 zugzwang.
+                      3...Sa6-b4
+                          4.Se8-c7 #
+                      3...Sa6*c5
+                          4.Se8-c7 #
+                      3...Sa6-c7
+                          4.Se8*c7 #
+                      3...Sa6-b8
+                          4.Se8-c7 #
+              2...Sc3-b5
+                  3.c4*b5 zugzwang.
+                      3...Sa6-b4
+                          4.Se8-c7 #
+                      3...Sa6*c5
+                          4.Se8-c7 #
+                      3...Sa6-c7
+                          4.Se8*c7 #
+                      3...Sa6-b8
+                          4.Se8-c7 #
+              2...Sc3-a4
+                  3.Sc5*a4 zugzwang.
+                      3...Sa6-b4
+                          4.Se8-c7 #
+                      3...Sa6-c5
+                          4.Se8-c7 #
+                      3...Sa6-c7
+                          4.Se8*c7 #
+                      3...Sa6-b8
+                          4.Se8-c7 #
+              2...Sa6-b4
+                  3.Se8-c7 #
+              2...Sa6*c5
+                  3.Se8-c7 #
+              2...Sa6-c7
+                  3.Se8*c7 #
+              2...Sa6-b8
+                  3.Se8-c7 #
+      1...Sa4-c5
+          2.Sb3*c5 zugzwang.
+              2...Sa6-b4
+                  3.Se8-c7 #
+              2...Sa6*c5
+                  3.Se8-c7 #
+              2...Sa6-c7
+                  3.Se8*c7 #
+              2...Sa6-b8
+                  3.Se8-c7 #
+      1...Sa4*b6 +
+          2.a5*b6 zugzwang.
+              2...Sa6-b4
+                  3.Se8-c7 #
+              2...Sa6-c5
+                  3.Se8-c7 #
+              2...Sa6-c7
+                  3.Se8*c7 #
+              2...Sa6-b8
+                  3.Se8-c7 #
+      1...Sa6-b4
+          2.Se8-c7 #
+      1...Sa6-c5
+          2.Se8-c7 #
+      1...Sa6-c7
+          2.Se8*c7 #
+      1...Sa6-b8
+          2.Se8-c7 #

@@ -1,0 +1,15 @@
+   1.Se6-g5 ! threat:
+          2.Sg5-f7 #
+      1...d4*e3
+          2.Re8-d8 threat:
+                  3.Rd8-d5 #
+                  3.Sg5-f7 #
+              2...h6*g5
+                  3.Rd8-d5 #
+      1...f4*e3
+          2.Re8-f8 threat:
+                  3.Rf8-f5 #
+      1...h6*g5
+          2.Be7-f8 +
+              2...Ke5-f6
+                  3.Re8-e6 #

@@ -1,0 +1,11 @@
+   1.Rd8*d7 + !
+      1...Kd6*d7
+          2.Kg7-f7 zugzwang.
+              2...Kd7-d6
+                  3.Kf7-e8 threat:
+                          4.Rc8-c6 #
+      1...Kd6-e6
+          2.Rd7-a7 threat:
+                  3.Rc8-c6 #
+          2.Rd7-b7 threat:
+                  3.Rc8-c6 #

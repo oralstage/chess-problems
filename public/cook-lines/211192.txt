@@ -1,0 +1,67 @@
+   1.g5*f6 ! threat:
+          2.Bf7-g6 #
+      1...Ke4-f5
+          2.Se6-g7 +
+              2...Kf5-e4
+                  3.Bf7-g6 +
+                      3...Ke4-f4
+                          4.Rd8-d4 #
+                          4.Sg7-e6 #
+                          4.Sg7-h5 #
+              2...Kf5-f4
+                  3.Rd8-d4 #
+              2...Kf5*f6
+                  3.Bf7-e6 threat:
+                          4.Rd8-f8 #
+      1...e7*f6
+          2.Se6-g5 +
+              2...Ke4-f5
+                  3.Bf7-e6 +
+                      3...Kf5-f4
+                          4.Rd8-d4 #
+                          4.Sg1-e2 #
+                  3.Bf7-g6 +
+                      3...Kf5-f4
+                          4.Rd8-d4 #
+                          4.Sg5-e6 #
+                          4.Sg1-e2 #
+              2...Ke4-f4
+                  3.Sg1-e2 +
+                      3...Kf4-f5
+                          4.Bf7-e6 #
+                          4.Bf7-g6 #
+                  3.Bf7-g6 threat:
+                          4.Rd8-d4 #
+                          4.Sg5-e6 #
+                          4.Sg1-e2 #
+                      3...Sa4-c3
+                          4.Sg5-e6 #
+                      3...Sa4-c5
+                          4.Sg1-e2 #
+                      3...g4-g3
+                          4.Rd8-d4 #
+                      3...f6-f5
+                          4.Rd8-d4 #
+                          4.Sg1-e2 #
+                      3...f6*g5
+                          4.Rd8-d4 #
+                          4.Rd8-f8 #
+                  3.Rd8-d4 +
+                      3...Kf4-f5
+                          4.Bf7-e6 #
+                          4.Bf7-g6 #
+              2...f6*g5
+                  3.Kh6*g5 threat:
+                          4.Bf7-g6 #
+                  3.Bf7-g6 +
+                      3...Ke4-f4
+                          4.Rd8-d4 #
+                          4.Rd8-f8 #
+          2.Bf7-g6 +
+              2...f6-f5
+                  3.Se6-g5 +
+                      3...Ke4-f4
+                          4.Rd8-d4 #
+                          4.Sg1-e2 #
+                  3.Kh6-g5 threat:
+                          4.Bg6*f5 #

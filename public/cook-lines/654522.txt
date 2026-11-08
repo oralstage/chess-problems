@@ -1,0 +1,39 @@
+   1.Kh8-h7 ! zugzwang.
+      1...e5-e4
+          2.d3*e4 threat:
+                  3.e4-e5 threat:
+                          4.e5-e6 +
+                              4...Kf7-f8
+                                  5.Be3-c5 #
+                      3...Kf7-f8
+                          4.Be3-c5 +
+                              4...Kf8-f7
+                                  5.Sg8*h6 #
+                                  5.e5-e6 #
+      1...Kf7-f8
+          2.Kh7-g6 threat:
+                  3.Rf1-a1 threat:
+                          4.Ra1-a8 #
+              2...Kf8*g8
+                  3.Rf1-a1 threat:
+                          4.Ra1-a8 #
+                      3...Kg8-f8
+                          4.Sg7-f5 threat:
+                                  5.Ra1-a8 #
+                  3.Sg7-e6 threat:
+                          4.Rf1-a1 threat:
+                                  5.Ra1-a8 #
+                  3.Sg7-f5 threat:
+                          4.Rf1-a1 threat:
+                                  5.Ra1-a8 #
+                      3...Bf2-e1
+                          4.Sf5*h6 +
+                              4...Kg8-h8
+                                  5.Rf1-f8 #
+                          4.Sf5-e7 +
+                              4...Kg8-h8
+                                  5.Rf1-f8 #
+                      3...Bf2*e3
+                          4.Sf5-e7 +
+                              4...Kg8-h8
+                                  5.Rf1-f8 #

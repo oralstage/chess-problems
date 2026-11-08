@@ -1,0 +1,9 @@
+   1.Rc2-c5 ! threat:
+          2.Rc5*e5 #
+      1...e5*d4
+          2.Qd8-f8 threat:
+                  3.Qf8-f4 #
+                  3.Rc5-e5 #
+              2...e6-e5
+                  3.Qf8-f5 #
+                  3.Rc5*e5 #

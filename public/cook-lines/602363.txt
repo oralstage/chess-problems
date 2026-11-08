@@ -1,0 +1,77 @@
+   1.Se3-c4 + !
+      1...Kd4-c3
+          2.b3-b4 threat:
+                  3.Ra7-a3 +
+                      3...Kc3*b4
+                          4.Ra3-b3 #
+              2...Kc3*b4
+                  3.Ra7-b7 +
+                      3...Kb4-c3
+                          4.Rb7-b3 #
+          2.Ra7-a3 threat:
+                  3.b3-b4 +
+                      3...Kc3*b4
+                          4.Ra3-b3 #
+              2...Kc3-b4
+                  3.Sc5-a6 +
+                      3...Kb4-c3
+                          4.b3-b4 #
+                      3...Kb4-b5
+                          4.Sc4-e5 #
+                          4.Sc4-a5 #
+      1...Kd4-d5
+          2.Ra7-d7 +
+              2...Kd5-c6
+                  3.Sc4-e5 +
+                      3...Kc6-b6
+                          4.Sc5-b7 #
+                  3.Sc4-a5 +
+                      3...Kc6-b6
+                          4.Sc5-b7 #
+                  3.Rd7-d6 +
+                      3...Kc6-b5
+                          4.Rd6-b6 #
+   1.Ra7-a4 + !
+      1...Kd4-c3
+          2.Ra4-c4 +
+              2...Kc3-b2
+                  3.Se3-d1 +
+                      3...Kb2-a1
+                          4.Rc4-a4 #
+                      3...Kb2-a3
+                          4.Rc4-a4 #
+                      3...Kb2-a2
+                          4.Rc4-a4 #
+              2...Kc3-d2
+                  3.Bg1-f2 threat:
+                          4.Rc4-c2 #
+                  3.Rc4-c2 +
+                      3...Kd2-e1
+                          4.Rc2-e2 #
+                          4.Bg1-f2 #
+      1...Kd4-e5
+          2.Sc5-d7 +
+              2...Ke5-d6
+                  3.Ra4-a6 #
+              2...Ke5-e6
+                  3.Bd3-c4 +
+                      3...Ke6-d6
+                          4.Ra4-a6 #
+      1...Kd4*c5
+          2.Se3-g4 +
+              2...Kc5-d6
+                  3.Ra4-a6 +
+                      3...Kd6-d5
+                          4.Bd3-c4 #
+              2...Kc5-c6
+                  3.Bd3-c4 threat:
+                          4.Ra4-a6 #
+                  3.Ra4-a6 +
+                      3...Kc6-d5
+                          4.Bd3-c4 #
+              2...Kc5-d5
+                  3.Bd3-c4 +
+                      3...Kd5-c6
+                          4.Ra4-a6 #
+                      3...Kd5-d6
+                          4.Ra4-a6 #

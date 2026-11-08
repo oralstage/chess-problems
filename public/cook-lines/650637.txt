@@ -1,0 +1,80 @@
+   1.Be6-f7 ! zugzwang.
+      1...Bc3-a1
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...Bc3-b2
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...Bc3-e1
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...Bc3-d2
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...Bc3-h8
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...Bc3-g7
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...Bc3-f6
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...Bc3-e5
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...Bc3-d4
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...Bc3-a5
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...Bc3-b4
+          2.c2-c4 threat:
+                  3.Bf7-e8 threat:
+                          4.Be8*c6 #
+      1...a4-a3
+          2.Bf7-a2 zugzwang.
+              2...Bc3-a1
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #
+              2...Bc3-b2
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #
+              2...Bc3-e1
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #
+              2...Bc3-d2
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #
+              2...Bc3-h8
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #
+              2...Bc3-g7
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #
+              2...Bc3-f6
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #
+              2...Bc3-e5
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #
+              2...Bc3-d4
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #
+              2...Bc3-a5
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #
+              2...Bc3-b4
+                  3.c2-c4 threat:
+                          4.Ba2-b1 #

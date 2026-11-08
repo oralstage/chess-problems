@@ -1,0 +1,17 @@
+   1.Sf7*e5 ! threat:
+          2.Qb5-d3 #
+      1...Ke4*f5
+          2.Qb5-f1 +
+              2...Kf5-e4
+                  3.Qf1-d3 #
+      1...Ke4*e3
+          2.Qb5-f1 threat:
+                  3.Qf1-e1 #
+              2...Ke3-d2
+                  3.Se5-c4 +
+                      3...Kd2-c2
+                          4.Sc6-b4 #
+                          4.Sc6-d4 #
+                          4.Qf1-b1 #
+              2...Ke3-e4
+                  3.Qf1-d3 #

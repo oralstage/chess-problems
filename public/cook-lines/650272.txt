@@ -1,0 +1,214 @@
+   1.Bf4-e3 ! zugzwang.
+      1...Kc4*d5
+          2.Qg7-d7 +
+              2...Kd5-c4
+                  3.Qd7-d3 #
+              2...Kd5-e4
+                  3.Qd7-e6 #
+              2...Kd5-e5
+                  3.Qd7-e6 #
+          2.Qg7-e7 threat:
+                  3.Qe7-e6 #
+              2...Kd5-c4
+                  3.Qe7*c5 #
+          2.Qg7-f7 +
+              2...Kd5-e4
+                  3.Qf7-e6 #
+              2...Kd5-d6
+                  3.Be3-f4 #
+              2...Kd5-e5
+                  3.Qf7-e6 #
+      1...c6*d5
+          2.Be3-d2 threat:
+                  3.Qg7-c3 #
+              2...d5-d4
+                  3.Qg7-f7 #
+                  3.Qg7-g8 #
+          2.Be3-d4 zugzwang.
+              2...c5*d4
+                  3.Qg7-c7 #
+          2.Qg7-b2 threat:
+                  3.Qb2-c1 #
+                  3.Qb2-b3 #
+                  3.Qb2-c2 #
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Qg7-b7 threat:
+                  3.Qb7-b3 #
+   1.Bf4-h2 ! threat:
+          2.Qg7-g3 threat:
+                  3.Qg3-d3 #
+   1.Bf4-g3 ! zugzwang.
+      1...Kc4*d5
+          2.Qg7-c3 threat:
+                  3.Qc3-d3 #
+              2...c5-c4
+                  3.Qc3-e5 #
+          2.Qg7-d7 +
+              2...Kd5-c4
+                  3.Qd7-d3 #
+              2...Kd5-e4
+                  3.Qd7-d3 #
+      1...c6*d5
+          2.Bg3-e1 threat:
+                  3.Qg7-c3 #
+              2...d5-d4
+                  3.Qg7-f7 #
+                  3.Qg7-g8 #
+          2.Qg7-b2 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+   1.Bf4-b8 ! threat:
+          2.Qg7-g3 threat:
+                  3.Qg3-d3 #
+   1.Bf4-c7 ! threat:
+          2.Qg7-g3 threat:
+                  3.Qg3-d3 #
+   1.Bf4-d6 ! threat:
+          2.Qg7-g3 threat:
+                  3.Qg3-d3 #
+   1.d5-d6 ! threat:
+          2.Qg7-g3 threat:
+                  3.Qg3-d3 #
+      1...Kc4-d5
+          2.Qg7-c3 threat:
+                  3.Qc3-d3 #
+              2...c5-c4
+                  3.Qc3-e5 #
+              2...Kd5-e4
+                  3.Qc3-e5 #
+   1.d5*c6 ! zugzwang.
+      1...Kc4-d5
+          2.Ka4-b5 threat:
+                  3.Qg7-e5 #
+   1.Qg7-a1 ! threat:
+          2.Qa1-a3 threat:
+                  3.Qa3-d3 #
+      1...Kc4*d5
+          2.Qa1-c3 threat:
+                  3.Qc3-d3 #
+              2...c5-c4
+                  3.Qc3-e5 #
+              2...Kd5-e4
+                  3.Qc3-e5 #
+   1.Qg7-b2 ! threat:
+          2.Qb2-a3 threat:
+                  3.Qa3-d3 #
+          2.Qb2-b3 +
+              2...Kc4-d4
+                  3.Qb3-d3 #
+          2.Qb2-d2 threat:
+                  3.Qd2-d3 #
+          2.Qb2-c2 +
+              2...Kc4*d5
+                  3.Qc2-d3 #
+              2...Kc4-d4
+                  3.Qc2-d3 #
+      1...Kc4*d5
+          2.Qb2-c3 threat:
+                  3.Qc3-d3 #
+              2...c5-c4
+                  3.Qc3-e5 #
+              2...Kd5-e4
+                  3.Qc3-e5 #
+      1...c6*d5
+          2.Qb2-a3 threat:
+                  3.Qa3-d3 #
+              2...d5-d4
+                  3.Qa3-b3 #
+          2.Qb2-b3 +
+              2...Kc4-d4
+                  3.Qb3-d3 #
+          2.Qb2-c2 +
+              2...Kc4-d4
+                  3.e2-e3 #
+                  3.Qc2-d3 #
+          2.Ka4-a3 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Bf4-c1 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Bf4-d2 threat:
+                  3.Qb2-c3 #
+              2...d5-d4
+                  3.Qb2-a2 #
+                  3.Qb2-b3 #
+          2.Bf4-e3 threat:
+                  3.Qb2-c1 #
+                  3.Qb2-b3 #
+                  3.Qb2-c2 #
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Bf4-h2 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Bf4-g3 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Bf4-h6 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Bf4-g5 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Bf4-b8 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Bf4-c7 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Bf4-d6 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.Bf4-e5 threat:
+                  3.Qb2-c1 #
+                  3.Qb2-c3 #
+                  3.Qb2-a2 #
+                  3.Qb2-b5 #
+                  3.Qb2-b3 #
+                  3.Qb2-c2 #
+              2...d5-d4
+                  3.Qb2-b3 #
+          2.f5-f6 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+   1.Qg7-e5 ! threat:
+          2.Bf4-d2 threat:
+                  3.Qe5-e4 #
+              2...c6*d5
+                  3.Qe5-c3 #
+          2.Qe5-e3 threat:
+                  3.Qe3-d3 #
+   1.Qg7-f6 ! zugzwang.
+      1...Kc4*d5
+          2.Qf6-c3 threat:
+                  3.Qc3-d3 #
+              2...c5-c4
+                  3.Qc3-e5 #
+              2...Kd5-e4
+                  3.Qc3-e5 #
+          2.Qf6-d6 +
+              2...Kd5-c4
+                  3.Qd6-d3 #
+              2...Kd5-e4
+                  3.Qd6-e5 #
+      1...c6*d5
+          2.Bf4-d2 threat:
+                  3.Qf6-c3 #
+              2...d5-d4
+                  3.Qf6-e6 #
+                  3.Qf6-f7 #
+          2.Qf6-b2 zugzwang.
+              2...d5-d4
+                  3.Qb2-b3 #
+   1.Qg7-h8 ! threat:
+          2.Qh8-h3 threat:
+                  3.Qh3-d3 #
+      1...Kc4*d5
+          2.Qh8-c3 threat:
+                  3.Qc3-d3 #
+              2...c5-c4
+                  3.Qc3-e5 #
+              2...Kd5-e4
+                  3.Qc3-e5 #

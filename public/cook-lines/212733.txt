@@ -1,0 +1,56 @@
+   1.g7*f8=S ! threat:
+          2.g2-g4 zugzwang.
+              2...Ke5-d6
+                  3.Sf6-d7 zugzwang.
+                      3...Kd6-c6
+                          4.Sd5-e7 #
+      1...f3*g2
+          2.f2-f4 +
+              2...Ke5-d6
+                  3.Kc8-b7 threat:
+                          4.Sf6-e4 #
+              2...Ke5-f5
+                  3.Rd1-e1 threat:
+                          4.Re1-e5 #
+      1...Ke5-d6
+          2.Sd5-f4 +
+              2...Kd6-c5
+                  3.Sf6-e4 +
+                      3...Kc5-b6
+                          4.Rd1-d6 #
+                      3...Kc5-c6
+                          4.Rd1-d6 #
+                  3.Kc8-b7 threat:
+                          4.Sf8-d7 #
+                          4.Sf8-e6 #
+                          4.Sf6-e4 #
+                          4.Sf6-d7 #
+                          4.Sf4-e6 #
+                          4.Rd1-d5 #
+                  3.Kc8-c7 threat:
+                          4.Sf8-d7 #
+                          4.Sf8-e6 #
+                          4.Sf6-e4 #
+                          4.Sf6-d7 #
+                          4.Sf4-e6 #
+                          4.Rd1-d5 #
+              2...Kd6-e5
+                  3.Sf4-h5 threat:
+                          4.Rd1-d5 #
+              2...Kd6-e7
+                  3.Sf8-h7 threat:
+                          4.f7-f8=Q #
+                          4.Rd1-d7 #
+                      3...Ke7*f7
+                          4.Rd1-d7 #
+              2...Kd6-c6
+                  3.Sf6-e4 threat:
+                          4.Rd1-d6 #
+      1...Ke5-f5
+          2.Rd1-e1 zugzwang.
+              2...f3*g2
+                  3.f2-f4 threat:
+                          4.Re1-e5 #
+              2...Kf5-g5
+                  3.Re1-h1 threat:
+                          4.Rh1-h5 #

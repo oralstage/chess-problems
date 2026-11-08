@@ -1,0 +1,62 @@
+   1.Qg2-g4 + !
+      1...Kf4-e5
+          2.c7-c8=Q threat:
+                  3.d2-d4 +
+                      3...Ke5-f6
+                          4.Qc8-f8 #
+                      3...Ke5-d6
+                          4.Qc8-c5 #
+                  3.e7-e8=S threat:
+                          4.Qc8-c5 #
+                          4.Qc8-c7 #
+                          4.Qc8-b8 #
+                          4.d2-d4 #
+                      3...Bd7-c6
+                          4.Qc8*e6 #
+                          4.Qc8-c7 #
+                          4.Qc8-b8 #
+                          4.d2-d4 #
+                      3...Bd7*e8
+                          4.Qc8*e6 #
+                      3...Bd7*c8
+                          4.d2-d4 #
+                  3.Qc8*d7 threat:
+                          4.Qd7*e6 #
+                          4.Qd7-d4 #
+                      3...Ke5-f6
+                          4.Qd7*e6 #
+              2...Ke5-f6
+                  3.Qg4-g5 +
+                      3...Kf6-f7
+                          4.Qc8-g8 #
+                          4.Qc8-f8 #
+                  3.e7-e8=S +
+                      3...Kf6-e5
+                          4.Qc8-c5 #
+                          4.Qc8-c7 #
+                          4.Qc8-b8 #
+                          4.d2-d4 #
+                      3...Kf6-e7
+                          4.Qg4-g7 #
+                      3...Kf6-f7
+                          4.Qg4-g7 #
+                      3...Bd7*e8
+                          4.Qc8*e6 #
+                  3.Qc8-f8 +
+                      3...Kf6-e5
+                          4.Qf8-f4 #
+                          4.Qg4-f4 #
+              2...Ke5-d6
+                  3.e7-e8=S +
+                      3...Kd6-e5
+                          4.Qc8-c5 #
+                          4.Qc8-c7 #
+                          4.Qc8-b8 #
+                          4.d2-d4 #
+                      3...Kd6-e7
+                          4.Qg4-g7 #
+                      3...Bd7*e8
+                          4.Qg4*e6 #
+              2...Bd7*c8
+                  3.e7-e8=S threat:
+                          4.d2-d4 #

@@ -1,0 +1,120 @@
+   1.Qc7-c5 ! zugzwang.
+      1...Ra5-a8
+          2.Qc5-b6 zugzwang.
+              2...Ra8-a5
+                  3.Qb6-b7 zugzwang.
+                      3...Ra5-a8
+                          4.Qb7*a8 #
+                      3...Ra5-a7
+                          4.Qb7*a7 #
+                      3...Ra5-a6
+                          4.Qb7*a6 #
+              2...Ra8-a6
+                  3.Qb6*a6 #
+              2...Ra8-a7
+                  3.Qb6*a7 #
+              2...Ra8-h8
+                  3.Qb6-a7 #
+                  3.Qb6-a6 #
+              2...Ra8-g8
+                  3.Qb6-a7 #
+                  3.Qb6-a6 #
+              2...Ra8-f8
+                  3.Qb6-a7 #
+                  3.Qb6-a6 #
+              2...Ra8-e8
+                  3.Qb6-a7 #
+                  3.Qb6-a6 #
+              2...Ra8-d8
+                  3.Qb6-a7 #
+                  3.Qb6-a6 #
+              2...Ra8-c8
+                  3.Qb6-a7 #
+                  3.Qb6-a6 #
+              2...Ra8-b8
+                  3.Qb6-a7 #
+                  3.Qb6-a6 #
+      1...Ra5-a7
+          2.Qc5*a7 #
+      1...Ra5-a6
+          2.Qc5-c7 zugzwang.
+              2...Ra6-a5
+                  3.Qc7-b7 zugzwang.
+                      3...Ra5-a8
+                          4.Qb7*a8 #
+                      3...Ra5-a7
+                          4.Qb7*a7 #
+                      3...Ra5-a6
+                          4.Qb7*a6 #
+              2...Ra6-a8
+                  3.Qc7-b6 zugzwang.
+                      3...Ra8-a5
+                          4.Qb6-b7 zugzwang.
+                              4...Ra5-a8
+                                  5.Qb7*a8 #
+                              4...Ra5-a7
+                                  5.Qb7*a7 #
+                              4...Ra5-a6
+                                  5.Qb7*a6 #
+                      3...Ra8-a6
+                          4.Qb6*a6 #
+                      3...Ra8-a7
+                          4.Qb6*a7 #
+                      3...Ra8-h8
+                          4.Qb6-a7 #
+                          4.Qb6-a6 #
+                      3...Ra8-g8
+                          4.Qb6-a7 #
+                          4.Qb6-a6 #
+                      3...Ra8-f8
+                          4.Qb6-a7 #
+                          4.Qb6-a6 #
+                      3...Ra8-e8
+                          4.Qb6-a7 #
+                          4.Qb6-a6 #
+                      3...Ra8-d8
+                          4.Qb6-a7 #
+                          4.Qb6-a6 #
+                      3...Ra8-c8
+                          4.Qb6-a7 #
+                          4.Qb6-a6 #
+                      3...Ra8-b8
+                          4.Qb6-a7 #
+                          4.Qb6-a6 #
+              2...Ra6-a7
+                  3.Qc7*a7 #
+              2...Ra6-h6
+                  3.Qc7-a7 +
+                      3...Rh6-a6
+                          4.Qa7*a6 #
+              2...Ra6-g6
+                  3.Qc7-a7 +
+                      3...Rg6-a6
+                          4.Qa7*a6 #
+              2...Ra6-f6
+                  3.Qc7-a7 +
+                      3...Rf6-a6
+                          4.Qa7*a6 #
+              2...Ra6-e6
+                  3.Qc7-a7 +
+                      3...Re6-a6
+                          4.Qa7*a6 #
+              2...Ra6-d6
+                  3.Qc7-a7 +
+                      3...Rd6-a6
+                          4.Qa7*a6 #
+              2...Ra6-c6
+                  3.Qc7-a7 +
+                      3...Rc6-a6
+                          4.Qa7*a6 #
+              2...Ra6-b6
+                  3.Qc7-a7 +
+                      3...Rb6-a6
+                          4.Qa7*a6 #
+   1.Qc7-b7 ! zugzwang.
+      1...Ra5-a8
+          2.Qb7*a8 #
+      1...Ra5-a7
+          2.Qb7*a7 #
+      1...Ra5-a6
+          2.Qb7*a6 #

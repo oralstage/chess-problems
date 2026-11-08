@@ -1,0 +1,15 @@
+   1.Bc7-d8 ! threat:
+          2.Bd8-f6 #
+      1...Kd4-e5
+          2.Bd8-h4 zugzwang.
+              2...Ke5-d4
+                  3.Bh4-f6 #
+              2...Ke5-f5
+                  3.Ke2-d3 threat:
+                          4.Kd3-d4 threat:
+                                  5.Rc6-f6 #
+                      3...Kf5-e5
+                          4.Bf3-e4 threat:
+                                  5.Bh4-f6 #
+                              4...f4-f3
+                                  5.Bh4-g3 #

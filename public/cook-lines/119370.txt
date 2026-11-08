@@ -1,0 +1,7 @@
+   1.Sd8-e6 + !
+      1...Kd4-e4
+          2.Se6-c7 threat:
+                  3.Qa2-e6 threat:
+                          4.Qe6-g4 #
+                      3...Ke4-d4
+                          4.Qe6-d5 #
