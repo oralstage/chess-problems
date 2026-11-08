@@ -22,7 +22,7 @@ import { tablebaseApplies, tablebaseVerdict, localVerdict, type TablebaseVerdict
 import { studyEndingNote, studyEndingTheory } from './utils/studyEnding';
 import { ThemeTags } from './components/ThemeTags';
 import { FeedbackPanel } from './components/FeedbackPanel';
-import { SolutionTree } from './components/SolutionTree';
+import { SolutionTree, CookedBadge } from './components/SolutionTree';
 import { ThemeInsightCards } from './components/ThemeInsightCard';
 import { getThemeInsights } from './utils/themeInsight';
 import { composerLine } from './utils/composerName';
@@ -4107,6 +4107,17 @@ export default function App() {
 
               {/* pixel-redesign: everything shown after the solve, one black band. */}
               <div className="ps-results space-y-4">
+              {/* The cook mark, before the solve too, where it sits once the
+                  solution is shown: told it has more than one key, a solver
+                  who finds two moves that both work does not hunt for the
+                  defence that must refute one of them (the user's call,
+                  2026-11-08). */}
+              {ARCADE_HOME && !enginePlay && problem.status === 'solving' && !problem.problem._noSolution
+                && isCookedProblem(problem.problem.keywords, problem.problem.solutionText) && !checkedUnsoundNote(problem.problem) && (
+                <div className="ps-answer">
+                  <div className="flex items-center gap-2"><CookedBadge /></div>
+                </div>
+              )}
               {/* pixel-redesign: the problem's theme tags, without a heading, just
                   above the solution. Under the problem's own line they pushed
                   the board down on a phone at the moment the solve ended. */}

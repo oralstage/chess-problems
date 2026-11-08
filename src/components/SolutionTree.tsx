@@ -507,6 +507,20 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, activeK
   );
 }
 
+/** The cook mark. Shown at the top of the solution once it is decided, and in
+ *  the same spot while solving (App), so that a solver who finds two first
+ *  moves that both seem to work stops looking for the one that must fail. */
+export function CookedBadge() {
+  return (
+    <span
+      className="nb-chip px-2.5 py-0.5 text-xs bg-[var(--bad-bg)] text-[var(--bad)]"
+      title="This problem has more than one move that mates (unintended cook). See the Key variations below."
+    >
+      ⚠ Cooked — another key also mates
+    </span>
+  );
+}
+
 export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict, theory, onRestoreLine }: SolutionTreeProps) {
   // Keyboard navigation
   useEffect(() => {
@@ -619,14 +633,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2">
           <h3 className="ps-h-top nb-panel-label text-[0.7rem]">Solution</h3>
-          {isCooked && (
-            <span
-              className="nb-chip px-2.5 py-0.5 text-xs bg-[var(--bad-bg)] text-[var(--bad)]"
-              title="This problem has more than one move that mates (unintended cook). See the Key variations below."
-            >
-              ⚠ Cooked — another key also mates
-            </span>
-          )}
+          {isCooked && <CookedBadge />}
         </div>
         {exploring && (
           <span className="nb-chip nb-chip-on px-2.5 py-0.5 text-xs">
