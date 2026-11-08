@@ -5,6 +5,7 @@ import { UNPLAYABLE_KEY_IDS } from '../../functions/api/unplayable-keys';
 import { UNPLAYABLE_HELP_IDS } from '../../functions/api/unplayable-help';
 import { UNPLAYABLE_IDS } from '../../functions/api/unplayable-filter';
 import { CHECKED_UNSOUND, type CheckedUnsound } from '../../functions/api/checked-unsound';
+import { NO_SOLUTION_IDS, LONGER_SOLUTION } from '../../functions/api/popeye-checked';
 
 /**
  * True when the source records no move the solver could ever play, so the
@@ -102,6 +103,25 @@ export function hasUnplayableSolution(p: ChessProblem): boolean {
  */
 export function checkedUnsoundNote(p: Pick<ChessProblem, 'id'>): CheckedUnsound | null {
   return CHECKED_UNSOUND[p.id] ?? null;
+}
+
+/* The direct mates a Popeye check found with no solution as the site serves
+   them (functions/api/popeye-checked.ts): YACPDB's key fails and no other
+   first move mates in the stated number. Opened like a problem with no
+   solution. Not called unsound: whether the work is broken or YACPDB's
+   diagram was entered wrongly, the data cannot say. */
+const POPEYE_NO_SOLUTION = new Set<number>(NO_SOLUTION_IDS);
+
+export function popeyeFindsNoSolution(p: Pick<ChessProblem, 'id'>): boolean {
+  return POPEYE_NO_SOLUTION.has(p.id);
+}
+
+/** The last move number of YACPDB's solution, for a direct mate where Popeye
+ *  finds no mate in the stated number and the recorded solution runs longer
+ *  (a #2 whose lines go to move 3). Solvable as recorded; said after the
+ *  solve. Null for every other problem. */
+export function longerSolutionMoves(p: Pick<ChessProblem, 'id'>): number | null {
+  return LONGER_SOLUTION[p.id] ?? null;
 }
 
 export const UNSOLVABLE_NOTE = /aber\s+unl(?:ö|oe)sbar/i;

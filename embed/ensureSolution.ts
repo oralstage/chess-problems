@@ -100,12 +100,16 @@ export async function ensureSolution(p: ChessProblem): Promise<ChessProblem> {
   // Apply twin FEN modifications regardless of cache state
   if (p.solutionText && !p._twinApplied) {
     const twinMods = extractTwinFenMods(p.solutionText, { cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id) });
+    const before = p.fen;
     if (twinMods) {
       p.fen = applyTwinMods(p.fen, twinMods);
       p._twinApplied = true;
-    } else if (TWIN_BOARDS[p.id]?.a) {
-      // a) changed by YACPDB's twins field where the text gives no change we read (twinBoards.ts).
-      p.fen = `${TWIN_BOARDS[p.id].a[0]} ${p.fen.split(' ').slice(1).join(' ')}`;
+    }
+    // a) changed by YACPDB's twins field where the text gives no change we read
+    // (none written, or "Move wRa8 ==> a5", which leaves the board as it was): twinBoards.ts.
+    const givenA = TWIN_BOARDS[p.id]?.a;
+    if (givenA && p.fen.split(' ')[0] === before.split(' ')[0]) {
+      p.fen = `${givenA[0]} ${p.fen.split(' ').slice(1).join(' ')}`;
       p._twinApplied = true;
     }
   }
@@ -144,12 +148,16 @@ export async function ensureSolution(p: ChessProblem): Promise<ChessProblem> {
   // Apply twin FEN modifications if not already done
   if (!p._twinApplied) {
     const twinMods = extractTwinFenMods(p.solutionText, { cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id) });
+    const before = p.fen;
     if (twinMods) {
       p.fen = applyTwinMods(p.fen, twinMods);
       p._twinApplied = true;
-    } else if (TWIN_BOARDS[p.id]?.a) {
-      // a) changed by YACPDB's twins field where the text gives no change we read (twinBoards.ts).
-      p.fen = `${TWIN_BOARDS[p.id].a[0]} ${p.fen.split(' ').slice(1).join(' ')}`;
+    }
+    // a) changed by YACPDB's twins field where the text gives no change we read
+    // (none written, or "Move wRa8 ==> a5", which leaves the board as it was): twinBoards.ts.
+    const givenA = TWIN_BOARDS[p.id]?.a;
+    if (givenA && p.fen.split(' ')[0] === before.split(' ')[0]) {
+      p.fen = `${givenA[0]} ${p.fen.split(' ').slice(1).join(' ')}`;
       p._twinApplied = true;
     }
   }

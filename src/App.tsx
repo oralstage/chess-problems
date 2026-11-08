@@ -64,7 +64,7 @@ import { buildHandoffUrl, buildRequestUrl, consumeHandoff, hasLocalAccountData, 
 import { useReviewQueue } from './hooks/useReviewQueue';
 import { getStipulationToastClasses, stipulationPhrase } from './utils/stipulationColor';
 import { SHORTMATE_IDS } from './data/shortmateIds';
-import { hasNoRecordedSolution, hasUnplayableSolution, hasUnsolvableNote, sideWronglyInCheck, yacpdbFlag, isFlagKeyword, FLAG_TEXT, checkedUnsoundNote } from './utils/noSolution';
+import { hasNoRecordedSolution, hasUnplayableSolution, hasUnsolvableNote, sideWronglyInCheck, yacpdbFlag, isFlagKeyword, FLAG_TEXT, checkedUnsoundNote, popeyeFindsNoSolution, longerSolutionMoves } from './utils/noSolution';
 import { flipDuplexRoots, mainLinePlays, keyPlays } from './utils/duplex';
 import { DUPLEX_IDS } from './data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from './data/cyrillicAsWritten';
@@ -865,8 +865,10 @@ export default function App() {
     const repliesNote = left > 0
       ? `Black has ${left} more ${left === 1 ? 'defence' : 'defences'} — try again to see ${left === 1 ? 'it' : 'them'}.`
       : undefined;
+    const longer = longerSolutionMoves(p);
     const sub = total > 1 ? `All ${total} solutions found!`
       : shortmate ? 'A flawed problem: it mates in fewer moves'
+      : longer !== null ? `YACPDB's solution takes ${longer} moves, not ${p.moveCount}`
         : repliesNote ?? spotlightNote;
     setStipulationToast({
       label,
@@ -874,7 +876,7 @@ export default function App() {
       subSmall: total <= 1 && !!sub,
       stipulation: p.stipulation, genre: p.genre, tone: 'good',
     });
-    setTimeout(() => setStipulationToast(null), total > 1 || shortmate || repliesNote ? 3500 : 2500);
+    setTimeout(() => setStipulationToast(null), total > 1 || shortmate || longer !== null || repliesNote ? 3500 : 2500);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [problem.status]);
 
@@ -1064,17 +1066,21 @@ export default function App() {
     // Apply twin FEN modifications regardless of cache state
     if (p.solutionText && !p._twinApplied) {
       const twinMods = extractTwinFenMods(p.solutionText, { cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id) });
+      const before = p.fen;
       if (twinMods) {
         p.fen = applyTwinMods(p.fen, twinMods);
         p._twinApplied = true;
-      } else if (TWIN_BOARDS[p.id]?.a) {
-        // a) changed by YACPDB's twins field where the text gives no change we read (twinBoards.ts).
-        p.fen = `${TWIN_BOARDS[p.id].a[0]} ${p.fen.split(' ').slice(1).join(' ')}`;
+      }
+      // a) changed by YACPDB's twins field where the text gives no change we read
+      // (none written, or "Move wRa8 ==> a5", which leaves the board as it was): twinBoards.ts.
+      const givenA = TWIN_BOARDS[p.id]?.a;
+      if (givenA && p.fen.split(' ')[0] === before.split(' ')[0]) {
+        p.fen = `${givenA[0]} ${p.fen.split(' ').slice(1).join(' ')}`;
         p._twinApplied = true;
       }
     }
     if (p.solutionTree.length > 0) {
-      p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null || hasUnsolvableNote(p) || sideWronglyInCheck(p) !== null || hasUnplayableSolution(p) || checkedUnsoundNote(p) !== null;
+      p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null || hasUnsolvableNote(p) || sideWronglyInCheck(p) !== null || hasUnplayableSolution(p) || checkedUnsoundNote(p) !== null || popeyeFindsNoSolution(p);
       return p; // already has solution
     }
     if (!p.solutionText) {
@@ -1101,12 +1107,16 @@ export default function App() {
     // Apply twin FEN modifications if not already done
     if (!p._twinApplied) {
       const twinMods = extractTwinFenMods(p.solutionText, { cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id) });
+      const before = p.fen;
       if (twinMods) {
         p.fen = applyTwinMods(p.fen, twinMods);
         p._twinApplied = true;
-      } else if (TWIN_BOARDS[p.id]?.a) {
-        // a) changed by YACPDB's twins field where the text gives no change we read (twinBoards.ts).
-        p.fen = `${TWIN_BOARDS[p.id].a[0]} ${p.fen.split(' ').slice(1).join(' ')}`;
+      }
+      // a) changed by YACPDB's twins field where the text gives no change we read
+      // (none written, or "Move wRa8 ==> a5", which leaves the board as it was): twinBoards.ts.
+      const givenA = TWIN_BOARDS[p.id]?.a;
+      if (givenA && p.fen.split(' ')[0] === before.split(' ')[0]) {
+        p.fen = `${givenA[0]} ${p.fen.split(' ').slice(1).join(' ')}`;
         p._twinApplied = true;
       }
     }
@@ -1212,7 +1222,7 @@ export default function App() {
     // Last, so it reads the board the solver will actually get: the study
     // flip just above is what tells a black-to-move study from a problem with
     // nothing for White to play.
-    p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null || hasUnsolvableNote(p) || sideWronglyInCheck(p) !== null || hasUnplayableSolution(p) || checkedUnsoundNote(p) !== null;
+    p._noSolution = hasNoRecordedSolution(p) || yacpdbFlag(p) !== null || hasUnsolvableNote(p) || sideWronglyInCheck(p) !== null || hasUnplayableSolution(p) || checkedUnsoundNote(p) !== null || popeyeFindsNoSolution(p);
     return p;
   }, []);
 
@@ -1250,9 +1260,10 @@ export default function App() {
       const illegal = !flag && sideWronglyInCheck(ready);
       const unplayable = !flag && !illegal && hasUnplayableSolution(ready);
       const checked = !flag && !illegal && !unplayable && checkedUnsoundNote(ready) !== null;
+      const popeye = !flag && !illegal && !unplayable && !checked && popeyeFindsNoSolution(ready);
       setStipulationToast({
         label: flag ? FLAG_TEXT[flag].label : illegal ? 'Illegal position' : unplayable ? 'Cannot be played' : checked ? 'Unsound' : 'No solution',
-        sub: flag ? FLAG_TEXT[flag].sub : illegal ? 'No game can reach this diagram — see below.' : unplayable ? 'The recorded solution does not fit this diagram — see below.' : checked ? `Checked with ${checkedUnsoundNote(ready)!.by}: the stipulation does not hold — see below.` : 'This one cannot be solved — see below.',
+        sub: flag ? FLAG_TEXT[flag].sub : illegal ? 'No game can reach this diagram — see below.' : unplayable ? 'The recorded solution does not fit this diagram — see below.' : checked ? `Checked with ${checkedUnsoundNote(ready)!.by}: the stipulation does not hold — see below.` : popeye ? `Checked with Popeye: no mate in ${ready.moveCount} here — see below.` : 'This one cannot be solved — see below.',
         subSmall: true,
         stipulation: ready.stipulation, genre: ready.genre, tone: 'bad',
       });
@@ -4021,6 +4032,8 @@ export default function App() {
                       ? <>The solution YACPDB records{problem.problem.solutionTree[0] ? <> (1.{problem.problem.solutionTree[0].moveSan})</> : ''} cannot be played on this diagram — the position or the solution was entered wrongly. There is nothing here to solve. What the source does have is below.</>
                       : checkedUnsoundNote(problem.problem)
                       ? <>This problem is unsound: checked with {checkedUnsoundNote(problem.problem)!.by}, {checkedUnsoundNote(problem.problem)!.note}. There is nothing here to solve. What the source does have is below.</>
+                      : popeyeFindsNoSolution(problem.problem)
+                      ? <>Checked with Popeye, there is no mate in {problem.problem.moveCount} from this position{problem.problem.solutionTree[0] ? <> — not with the key YACPDB records (1.{problem.problem.solutionTree[0].moveSan}), nor with any other first move</> : ''}. There is nothing here to solve. What the source does have is below.</>
                       : hasUnsolvableNote(problem.problem)
                       ? <>YACPDB records the intended key{problem.problem.solutionTree[0] ? <>, 1.{problem.problem.solutionTree[0].moveSan},</> : ''} and notes that it does not work (&ldquo;aber unlösbar&rdquo;) — there is nothing here to solve.</>
                       : <>YACPDB records no solution for this problem{(problem.problem.keywords ?? []).some(k => k === 'Unsound' || k === 'No solution') ? ', and marks it unsound' : ''} — there is nothing here to solve. What the source does have is below.</>}
@@ -4043,6 +4056,12 @@ export default function App() {
                   </p>
                 );
               })()}
+
+              {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && longerSolutionMoves(problem.problem) !== null && (
+                <p className="text-xs font-semibold text-[var(--ink)] dark:text-[var(--ink)]">
+                  The stipulation says mate in {problem.problem.moveCount}, but YACPDB's solution runs to move {longerSolutionMoves(problem.problem)}: checked with Popeye, there is no mate in {problem.problem.moveCount} here.
+                </p>
+              )}
 
               {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (problem.problem.keywords?.includes('Shortmate') || SHORTMATE_IDS.has(problem.problem.id)) && (
                 <p className="text-xs font-semibold text-[var(--ink)] dark:text-[var(--ink)]">
