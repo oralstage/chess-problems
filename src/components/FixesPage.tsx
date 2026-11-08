@@ -40,7 +40,7 @@ const FIXES: Fix[] = [
       { id: 661706, genre: 'direct', stipulation: '#2' },
     ],
     was: 'These have no solution in the stated number of moves, yet they came up in rated games, and a lucky defence by the board could count as a solve.',
-    now: 'Checked with the solving program Popeye and taken out of rated games. Each opens marked unsound, with what Popeye found.',
+    now: 'Checked with the solving program Popeye and taken out of rated games. Each opens marked unsound, with what Popeye found. The same check, run over every #2 and #3, found 659 more problems that do not work as stated. They are out of rated games and the daily too. 476 have no solution at all and now say so when opened; 174 have a recorded solution longer than stated, which is now pointed out after you solve them; the rest are fairy problems or selfmates filed as ordinary mates.',
   },
   {
     date: '2026-11-08',
