@@ -69,7 +69,7 @@ import { flipDuplexRoots, mainLinePlays, keyPlays } from './utils/duplex';
 import { DUPLEX_IDS } from './data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from './data/cyrillicAsWritten';
 import { TWIN_BOARDS } from './data/twinBoards';
-import { addPopeyeCooks, acceptsTwoKeys, solvedByPopeyeCook } from './utils/cookLines';
+import { addPopeyeCooks, acceptsTwoKeys, solvedByPopeyeCook, markWrittenKeys } from './utils/cookLines';
 import { matchesAwardFilter, type AwardFilter } from './utils/award';
 import { moveFreely, pieceAt } from './utils/freeBoard';
 import { MarkPen } from './components/MarkPen';
@@ -1145,6 +1145,8 @@ export default function App() {
     const duplexTagged = p.genre === 'help' && (DUPLEX_IDS.has(p.id) || (p.keywords ?? []).includes('Duplex'));
     flipDuplexRoots(allNodes, fixCastlingRights(p.fen, p.solutionText), duplexTagged ? ['Duplex'] : [], p.genre);
     p.fullSolutionTree = allNodes;
+    // Keys YACPDB writes without "!" that Popeye confirms (cookLines.markWrittenKeys).
+    markWrittenKeys(p, allNodes);
     p.solutionTree = filterKeyMoves(allNodes, firstColor);
     // Helpmate set play ("1...Sd5-b6 ...": what would happen if White were
     // to move) is now coloured White by the parser. It is shown after the

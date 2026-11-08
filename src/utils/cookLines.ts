@@ -1,6 +1,7 @@
 import { Chess } from 'chess.js';
 import type { ChessProblem, SolutionNode } from '../types';
 import { COOK_LINE_IDS } from '../data/cookLineIds';
+import { WRITTEN_KEYS } from '../data/writtenKeys';
 import { parseSolution } from '../services/solutionParser';
 import { keyPlays } from './duplex';
 import { fixCastlingRights } from './castlingRights';
@@ -66,4 +67,27 @@ export function solvedByPopeyeCook(p: ChessProblem, firstMove: string | undefine
   // YACPDB's own first move, even where YACPDB marks it a cook itself (D452724).
   const intended = p.solutionTree.find(n => n.color === 'w' && !cookRoots.includes(n));
   return intended ? { played: firstMove, intended: intended.moveSan } : null;
+}
+
+/**
+ * First moves YACPDB writes without "!" (or with "?") that Popeye shows are
+ * keys (src/data/writtenKeys.ts, made by build-cook-lines.ts): marked keys
+ * here, before the key filter, so the board accepts them and the solution
+ * panel shows YACPDB's own line for them. D452724 writes the composer's
+ * castling key "1.0-0-0" bare beside "1.Sc5*d7 !{(Cook)}", and only the cook
+ * was offered. Which of them is the composer's the site does not say.
+ */
+export function markWrittenKeys(p: ChessProblem, nodes: SolutionNode[]): void {
+  const wanted = WRITTEN_KEYS[p.id];
+  if (!wanted) return;
+  const fen = fixCastlingRights(p.fen, p.solutionText);
+  for (const n of nodes) {
+    if (n.color !== 'w') continue;
+    const m = n.moveUci.match(/^([a-h][1-8])([a-h][1-8])([qrbn]?)/);
+    let sq: string | null = m ? m[1] + m[2] + m[3] : null;
+    if (!sq) {
+      try { const x = new Chess(fen).move(n.moveSan.replace(/[!?]/g, '').replace(/0/g, 'O')); sq = x ? x.from + x.to + (x.promotion ?? '') : null; } catch { sq = null; }
+    }
+    if (sq && wanted.includes(sq)) { n.isKey = true; n.isTry = false; }
+  }
 }
