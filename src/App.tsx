@@ -1067,6 +1067,10 @@ export default function App() {
       if (twinMods) {
         p.fen = applyTwinMods(p.fen, twinMods);
         p._twinApplied = true;
+      } else if (TWIN_BOARDS[p.id]?.a) {
+        // a) changed by YACPDB's twins field where the text gives no change we read (twinBoards.ts).
+        p.fen = `${TWIN_BOARDS[p.id].a[0]} ${p.fen.split(' ').slice(1).join(' ')}`;
+        p._twinApplied = true;
       }
     }
     if (p.solutionTree.length > 0) {
@@ -1099,6 +1103,10 @@ export default function App() {
       const twinMods = extractTwinFenMods(p.solutionText, { cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id) });
       if (twinMods) {
         p.fen = applyTwinMods(p.fen, twinMods);
+        p._twinApplied = true;
+      } else if (TWIN_BOARDS[p.id]?.a) {
+        // a) changed by YACPDB's twins field where the text gives no change we read (twinBoards.ts).
+        p.fen = `${TWIN_BOARDS[p.id].a[0]} ${p.fen.split(' ').slice(1).join(' ')}`;
         p._twinApplied = true;
       }
     }

@@ -81,6 +81,19 @@ while ((ent = dir.readSync())) {
     roots.some(r => (help ? mainLinePlays(fen.replace(' w ', ' b '), r) : keyPlays(fen, r)));
   const fixed: Record<string, [string, string]> = {};
   let still: string | null = null;
+  /* a) too. YACPDB often gives a) a change of its own ({"a": "Move a8 a5"}):
+     the diagram is a zero position. When the text applies no change to a) --
+     it writes none ("a) 1. Qa1?"), or one we cannot read ("Move wRa8 ==> a5",
+     D154075) -- the board stayed the diagram, where a direct mate's key is
+     often legal too but the problem does not hold. Take the field's board
+     when a)'s solution plays there. */
+  const ta = tw[0];
+  const fa = field['a'];
+  if (ta && ta.id === 'a' && fa && ta.solutionTree.length
+      && placement(ta.fen) === placement(base) && placement(fa) !== placement(base)
+      && plays(fa.replace(' w ', ` ${ta.fen.split(' ')[1]} `), ta.solutionTree)) {
+    fixed['a'] = [placement(fa), String(e.twins['a'])];
+  }
   for (const t of tw.slice(1)) {
     const fb = field[t.id];
     if (!t.solutionTree.length) {
