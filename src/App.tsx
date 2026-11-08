@@ -95,6 +95,7 @@ import { loadBoardTheme, saveBoardTheme, loadPieceSet, savePieceSet, loadBoardSi
 import type { PageTheme } from './utils/boardTheme';
 import { BoardResizeHandle } from './components/BoardResizeHandle';
 import { CATEGORY_DEFS } from './types';
+import { engineScoreForWhite } from './utils/engineScore';
 
 // Deepest line in a solution tree, in plies. A threat node counts double: it is
 // the attacker's follow-up, so an opponent ply sits implicitly in front of it
@@ -1691,9 +1692,7 @@ export default function App() {
         const result = await stockfishRef.current.analyze(problem.fen, 18);
         if (cancelled || !analysisActiveRef.current) return;
         if (result) {
-          const evalStr = result.mateIn !== null
-            ? (result.mateIn > 0 ? `M${result.mateIn}` : `M${result.mateIn}`)
-            : `${result.eval > 0 ? '+' : ''}${result.eval.toFixed(1)}`;
+          const evalStr = engineScoreForWhite(problem.fen, result.eval, result.mateIn);
           setAnalysisResult(`Best: ${result.bestMoveSan} (${evalStr})`);
           // Show arrow
           const from = result.bestMove.slice(0, 2);

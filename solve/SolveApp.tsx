@@ -20,6 +20,7 @@ import { moveFreely, pieceAt } from '../src/utils/freeBoard';
 import { MarkPen } from '../src/components/MarkPen';
 import { useTouchOnly } from '../src/hooks/useTouchOnly';
 import { MadeWith } from './MadeWith';
+import { engineScoreForWhite } from '../src/utils/engineScore';
 
 /* One problem, full size, on a page of its own.
 
@@ -228,8 +229,7 @@ function SolveProblem() {
         const res = await stockfishRef.current.analyze(fen, 18);
         if (cancelled || !analysisActiveRef.current) return;
         if (res) {
-          const score = res.mateIn !== null ? `M${res.mateIn}`
-            : `${res.eval > 0 ? '+' : ''}${res.eval.toFixed(1)}`;
+          const score = engineScoreForWhite(fen, res.eval, res.mateIn);
           setAnalysisResult(`Best: ${res.bestMoveSan} (${score})`);
           setAnalysisArrow([res.bestMove.slice(0, 2), res.bestMove.slice(2, 4)]);
         } else {
