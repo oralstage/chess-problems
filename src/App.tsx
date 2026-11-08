@@ -3926,10 +3926,12 @@ export default function App() {
                   || (!!activeTwinId && problem.problem?.twins?.find(t => t.id === activeTwinId)?.solutionTree.length === 0)}
                 onReset={() => { problem.resetProblem(); setLastRatingDelta(null); analysisActiveRef.current = false; setAnalysisActive(false); setAnalysisResult(null); setAnalysisArrow(null); setAnalyzing(false); }}
                 onShowSolution={() => {
-                  // In rated play the question is only worth asking while the
-                  // rating can still move; after that a Give Up costs nothing.
-                  const atStake = !isRatedMode || (!!problem.problem && !isRated(problem.problem.id));
-                  if (askBefore && atStake) setPendingGiveUp(true);
+                  // Asked every time, also after a wrong move has settled the
+                  // rating: the rating is no longer at stake, but the solution
+                  // is, and a stray tap would show it (the user's call,
+                  // 2026-11-08). Only the first-move question stops once the
+                  // rating is settled.
+                  if (askBefore) setPendingGiveUp(true);
                   else handleGiveUp();
                 }}
                 onNextProblem={doneNext}
