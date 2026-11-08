@@ -403,7 +403,7 @@ function SharedMateRow({ heads, lastPath, onNodeClick, activeNode, activeKey }: 
 
 // ── Variation display: straight runs on one row, forks on indented rows ──
 
-function BranchView({ node, path, marker, omit, onNodeClick, activeNode, activeKey, indent = false }: {
+function BranchView({ node, path, marker, omit, onNodeClick, activeNode, activeKey, indent = false, threatsEverywhere = false }: {
   node: SolutionNode;
   path: SolutionNode[];
   /** "!" on a key, "?" on a try — drawn right after the opening move. */
@@ -414,6 +414,9 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, activeK
   /** pathKey of the move the board is showing, lit like a clicked one. */
   activeKey?: string;
   indent?: boolean;
+  /** The threat after every move that has one, not only the row's first: a
+   *  cook line's "2.Qa1 (3.Qa6#)" ended at 2.Qa1 otherwise (D452724). */
+  threatsEverywhere?: boolean;
 }) {
   const { run, forks, lastPath } = collectRun(node, path, omit);
 
@@ -450,7 +453,7 @@ function BranchView({ node, path, marker, omit, onNodeClick, activeNode, activeK
                   try: "1.Kf2! (2.Qh6#)". Without it a threat-only solution
                   showed nothing but the key. Clickable like any move; the
                   board supplies a reply of its own on the way. */}
-              {i === 0 && m.node.children.some(c => c.isThreat) && (
+              {(i === 0 || threatsEverywhere) && m.node.children.some(c => c.isThreat) && (
                 <span className="ps-threat ml-1.5">
                   <span className="text-gray-400 text-xs">(</span>
                   {m.node.children.filter(c => c.isThreat).map((t, ti) => {
@@ -725,6 +728,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
               node={root}
               path={[root]}
               marker="!"
+              threatsEverywhere
               onNodeClick={handleNodeClick}
               activeNode={activeNode}
               activeKey={activeKey}
