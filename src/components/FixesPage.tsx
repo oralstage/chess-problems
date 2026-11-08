@@ -43,6 +43,15 @@ const FIXES: Fix[] = [
     now: 'Checked with the solving program Popeye and taken out of rated games. Each opens marked unsound, with what Popeye found.',
   },
   {
+    date: '2026-11-08',
+    problems: [
+      { id: 279814, genre: 'study', stipulation: '+' },
+      { id: 275119, genre: 'study', stipulation: '+' },
+    ],
+    was: 'White cannot win these studies, yet they came up in rated games as wins to find.',
+    now: 'Checked with the endgame tablebase and taken out of rated games. Each opens marked unsound, with what the tablebase shows.',
+  },
+  {
     date: '2026-11-02',
     problems: [
       { id: 279630, genre: 'study', stipulation: '=' },
