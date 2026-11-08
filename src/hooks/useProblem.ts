@@ -96,7 +96,10 @@ interface ProblemState {
 /** How many separate solutions a tree carries. Only helpmates run the
  *  find-them-all flow: their multiple roots are genuine alternative solutions
  *  (published as "2 solutions"), where extra roots elsewhere are cooks or
- *  parser noise. Capped so a mangled tree can't demand twenty. */
+ *  parser noise. No upper cap: there used to be one at eight, against a
+ *  mangled tree demanding twenty, but by now App keeps only the roots whose
+ *  line plays out on the board, and the cap made a real ten-solution h#2
+ *  (D475977, report 39) say it had one. */
 function countSolutions(genre: string, roots: SolutionNode[]): number {
   if (genre !== 'help') return 1;
   // A line YACPDB records as a cook is not one of the solutions the problem
@@ -107,7 +110,7 @@ function countSolutions(genre: string, roots: SolutionNode[]): number {
   // count falls back to all of them rather than to nothing to find.
   const asked = roots.filter(r => !isCookedLine(r));
   const n = asked.length > 0 ? asked.length : roots.length;
-  return n >= 2 && n <= 8 ? n : 1;
+  return n >= 2 ? n : 1;
 }
 
 // Timing constants
