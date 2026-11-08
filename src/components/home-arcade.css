@@ -130,7 +130,6 @@
 .ha-grp-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .ha-chip { font: 800 16px var(--ha-dot) !important; color: var(--ha-led) !important; border: 1px solid rgba(166, 227, 107, 0.55) !important; background: transparent !important; padding: 7px 10px; min-width: 58px; text-align: center; white-space: nowrap; cursor: pointer; }
 button.ha-chip:hover, :is(button, a).ha-grp:hover .ha-chip { background: var(--ha-led) !important; color: var(--ha-ink) !important; }
-.ha-grp.special .ha-grp-name { color: var(--ha-floor); }
 .ha-grp.special .ha-chip { background: var(--ha-led) !important; color: var(--ha-ink) !important; border-color: var(--ha-led) !important; }
 .ha-grp.special .ha-chip.ha-chip-plain { background: transparent !important; color: var(--ha-led) !important; border-color: rgba(166, 227, 107, 0.55) !important; }
 .ha-grp.special .ha-chip.ha-chip-plain:hover { background: var(--ha-led) !important; color: var(--ha-ink) !important; }
