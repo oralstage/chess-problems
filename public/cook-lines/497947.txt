@@ -1,4 +1,4 @@
    1.Sg8-f6 !
       1...Rd6*f6
           2.Rc6*f6 threat:
-                  3.Rf6-f5 #
+                  3.Rf6-f5#

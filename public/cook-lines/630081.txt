@@ -1,55 +1,55 @@
    1.Kf1-g2 !
       1...Kd3-e2
-          2.Qc7*c2 +
+          2.Qc7*c2+
               2...Ke2-e1
-                  3.Qc2-d2 #
+                  3.Qc2-d2#
    1.Kf1-e1 !
       1...Kd3-e4
           2.Ke1-e2
               2...Ke4*f5
-                  3.Qc7*c2 #
+                  3.Qc7*c2#
    1.Kf1-f2 !
       1...Kd3-e4
           2.Kf2-e2
               2...Ke4*f5
-                  3.Qc7*c2 #
+                  3.Qc7*c2#
    1.Kf1-g1 !
       1...Kd3-e2
-          2.Qc7*c2 +
+          2.Qc7*c2+
               2...Ke2-f3
-                  3.Rg6-g3 #
+                  3.Rg6-g3#
    1.a2-a3 !
       1...Kd3-e4
           2.Kf1-e2
               2...Ke4*f5
-                  3.Qc7*c2 #
+                  3.Qc7*c2#
    1.Sf5*e7 !
       1...Kd3*d4
-          2.Qc7*d6 +
+          2.Qc7*d6+
               2...Kd4-c3
-                  3.Rg6-g3 #
+                  3.Rg6-g3#
    1.Sf5*d6 !
       1...Kd3*d4
-          2.Qc7-c5 +
+          2.Qc7-c5+
               2...Kd4-d3
-                  3.Rg6-g3 #
+                  3.Rg6-g3#
    1.Rg6-h6 !
       1...Kd3-e4
-          2.Qc7*c2 +
+          2.Qc7*c2+
               2...Ke4-f3
-                  3.Qc2-g2 #
+                  3.Qc2-g2#
    1.Qc7-c6 !
       1...d6-d5
           2.Kf1-f2
               2...Kd3-e4
-                  3.Qc6*c2 #
+                  3.Qc6*c2#
    1.Qc7-c8 !
       1...Kd3-e4
           2.Kf1-e2
               2...Ke4*f5
-                  3.Qc8*c2 #
+                  3.Qc8*c2#
    1.Qc7*e7 !
       1...Kd3-e4
-          2.Qe7-h4 +
+          2.Qe7-h4+
               2...Ke4-d3
-                  3.Rg6-g3 #
+                  3.Rg6-g3#

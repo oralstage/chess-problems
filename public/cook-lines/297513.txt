@@ -4,38 +4,38 @@
               2...Bc4-g8
                   3.Qh8*g8
                       3...Sf3-e5
-                          4.Qg8-d5 #
+                          4.Qg8-d5#
    1.Qd1-c1 !
       1...Se1-c2
           2.Qc1*c2
               2...Sg1-f3
-                  3.Qc2-e4 +
+                  3.Qc2-e4+
                       3...Bc4-d5
-                          4.Qe4*d5 #
+                          4.Qe4*d5#
    1.Qd1-d4 ! threat:
-          2.Qd4-b6 #
+          2.Qd4-b6#
    1.Qd1*e1 !
       1...Sg1-h3
           2.Qe1-c3
               2...Sh3*f2
-                  3.Qc3*c4 +
+                  3.Qc3*c4+
                       3...b5*c4
-                          4.b4-b5 #
+                          4.b4-b5#
    1.e2-e3 !
       1...Se1-f3
           2.e3-e4
               2...Sf3-d2
                   3.Qd1-h5
                       3...Bc4-f7
-                          4.Qh5*b5 #
+                          4.Qh5*b5#
    1.Sc7*b5 !
       1...Se1-d3
-          2.Sb5-d4 +
+          2.Sb5-d4+
               2...Kc6-d5
-                  3.e2-e4 +
+                  3.e2-e4+
                       3...Kd5*d4
-                          4.Ba3-b2 #
+                          4.Ba3-b2#
    1.Sc7-e8 !
       1...Se1-d3
           2.e2-e4 threat:
-                  3.Re7-c7 #
+                  3.Re7-c7#

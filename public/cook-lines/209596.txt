@@ -1,5 +1,5 @@
    1.Bf7-g6 !
       1...Bb1-a2
           2.Sd6-e8 threat:
-                  3.Be7-d6 #
-                  3.Be7-f6 #
+                  3.Be7-d6#
+                  3.Be7-f6#

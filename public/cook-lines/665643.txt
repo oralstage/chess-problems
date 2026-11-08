@@ -1,5 +1,5 @@
    1.Rd3-f3 !
       1...d4-d3
           2.Be1-c3 threat:
-                  3.Sd7-c5 #
-                  3.Sd7-f6 #
+                  3.Sd7-c5#
+                  3.Sd7-f6#

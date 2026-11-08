@@ -1,64 +1,64 @@
    1.Ba1-c3 ! threat:
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf2-f4 #
+                  3.Rf2-f4#
    1.Ba1-b2 ! threat:
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf2-f4 #
+                  3.Rf2-f4#
    1.Sc1-d3 !
       1...Ke4*d3
           2.Rf2-f3
               2...d6-d5
                   3.Be6*d5
                       3...Sh6*f5
-                          4.Re2-d2 #
+                          4.Re2-d2#
    1.Sc1-a2 !
       1...d6-d5
           2.Sa2-b4
               2...d5-d4
-                  3.Be6-d5 +
+                  3.Be6-d5+
                       3...Ke4-e5
-                          4.Re2*e3 #
+                          4.Re2*e3#
    1.Ke1-d1 ! threat:
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf2-f4 #
+                  3.Rf2-f4#
    1.Ke1-f1 ! threat:
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf2-f4 #
-   1.Re2*e3 + !
+                  3.Rf2-f4#
+   1.Re2*e3+ !
       1...Ke4*e3
           2.Be6-d5
               2...g5-g4
-                  3.Rf2-e2 #
+                  3.Rf2-e2#
    1.Rf2-f1 ! threat:
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf1-f4 #
+                  3.Rf1-f4#
    1.c5-c6 ! threat:
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf2-f4 #
+                  3.Rf2-f4#
    1.c5*d6 ! threat:
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf2-f4 #
+                  3.Rf2-f4#
    1.Be6-a2 ! threat:
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf2-f4 #
+                  3.Rf2-f4#
    1.Be6-b3 ! threat:
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf2-f4 #
+                  3.Rf2-f4#
    1.f6-f7 ! threat:
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf2-f4 #
+                  3.Rf2-f4#
    1.f6*g7 !
       1...Sh6-g4
-          2.Sh7*g5 +
+          2.Sh7*g5+
               2...Rh5*g5
-                  3.Rf2-f4 #
+                  3.Rf2-f4#

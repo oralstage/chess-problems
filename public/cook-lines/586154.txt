@@ -1,35 +1,35 @@
    1.a4-a5 ! threat:
           2.Sf3-d2
               2...Kf2-g1
-                  3.Se3-f5 +
+                  3.Se3-f5+
                       3...Kg1-h2
-                          4.Sd2-f3 +
+                          4.Sd2-f3+
                               4...Kh2-h1
-                                  5.Sf5*g3 #
+                                  5.Sf5*g3#
    1.Bb6-d4 !
       1...h6-h5
           2.Sf3-d2
               2...Kf2-g1
-                  3.Se3-f5 +
+                  3.Se3-f5+
                       3...Kg1-h2
-                          4.Sd2-f3 +
+                          4.Sd2-f3+
                               4...Kh2-h1
-                                  5.Sf5*g3 #
+                                  5.Sf5*g3#
    1.Ka8*b7 !
       1...h6-h5
           2.Sf3-d2
               2...Kf2-g1
-                  3.Se3-f5 +
+                  3.Se3-f5+
                       3...Kg1-h2
-                          4.Sd2-f3 +
+                          4.Sd2-f3+
                               4...Kh2-h1
-                                  5.Sf5*g3 #
+                                  5.Sf5*g3#
    1.Ka8-b8 !
       1...h6-h5
           2.Sf3-d2
               2...Kf2-g1
-                  3.Se3-f5 +
+                  3.Se3-f5+
                       3...Kg1-h2
-                          4.Sd2-f3 +
+                          4.Sd2-f3+
                               4...Kh2-h1
-                                  5.Sf5*g3 #
+                                  5.Sf5*g3#

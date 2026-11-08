@@ -4159,6 +4159,7 @@ export default function App() {
                   onExplore={problem.playbackExplore}
                   onShowLine={problem.playbackShowLine}
                   isCooked={isCookedProblem(problem.problem.keywords, problem.problem.solutionText) && !checkedUnsoundNote(problem.problem)}
+                  cookLines={activeTwinId ? undefined : problem.problem.solutionTree.filter(n => n.isCook && (problem.problem!._popeyeCooks ?? []).includes(n.moveSan))}
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
@@ -4193,6 +4194,7 @@ export default function App() {
                   onExplore={problem.playbackExplore}
                   onShowLine={problem.playbackShowLine}
                   isCooked={isCookedProblem(problem.problem.keywords, problem.problem.solutionText) && !checkedUnsoundNote(problem.problem)}
+                  cookLines={activeTwinId ? undefined : problem.problem.solutionTree.filter(n => n.isCook && (problem.problem!._popeyeCooks ?? []).includes(n.moveSan))}
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}

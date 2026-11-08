@@ -1,178 +1,178 @@
    1.Re2-h2 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Rh2-f2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Re2-f2 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Rf2-h2
                       3...Kc1-d1
-                          4.Rb3-b1 #
-   1.Ra3-a1 + !
+                          4.Rb3-b1#
+   1.Ra3-a1+ !
       1...Kc1-b2
           2.Re2-e1
               2...Kb2*c2
-                  3.Re1-e2 #
+                  3.Re1-e2#
    1.Ra3-a2 !
       1...Kc1-b1
-          2.Re2-e1 +
+          2.Re2-e1+
               2...Kb1*a2
                   3.Sc5-d3
                       3...Ka2-a3
-                          4.Re1-a1 #
+                          4.Re1-a1#
    1.Ra3-a8 !
       1...Kc1-b1
-          2.Re2-e1 +
+          2.Re2-e1+
               2...Kb1-b2
                   3.Re1-h1
                       3...Kb2*c2
-                          4.Ra8-a2 #
+                          4.Ra8-a2#
    1.Ra3-a7 !
       1...Kc1-b1
-          2.Re2-e1 +
+          2.Re2-e1+
               2...Kb1-b2
                   3.Re1-h1
                       3...Kb2*c2
-                          4.Ra7-a2 #
+                          4.Ra7-a2#
    1.Ra3-a6 !
       1...Kc1-b1
-          2.Re2-e1 +
+          2.Re2-e1+
               2...Kb1-b2
                   3.Re1-h1
                       3...Kb2*c2
-                          4.Ra6-a2 #
+                          4.Ra6-a2#
    1.Ra3-a5 !
       1...Kc1-b1
-          2.Re2-e1 +
+          2.Re2-e1+
               2...Kb1-b2
                   3.Re1-h1
                       3...Kb2*c2
-                          4.Ra5-a2 #
+                          4.Ra5-a2#
    1.Ra3-a4 !
       1...Kc1-b1
-          2.Re2-e1 +
+          2.Re2-e1+
               2...Kb1-b2
                   3.Re1-h1
                       3...Kb2*c2
-                          4.Ra4-a2 #
+                          4.Ra4-a2#
    1.Ra3*c3 !
       1...Kc1-b2
-          2.Rc3-b3 +
+          2.Rc3-b3+
               2...Kb2-c1
                   3.Re2-h2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Ra3-b3 !
       1...Kc1-d1
           2.Re2-h2
               2...Kd1-c1
                   3.Rh2-f2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Kg3-f2 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Kf2-e3
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Kg3-h2 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Re2-g2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Kg3-h4 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Re2-h2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Kg3-f4 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Re2-h2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Kg3-g2 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Re2-f2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Kg3-f3 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Re2-h2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Kg3-g4 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Re2-h2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Kg3-h3 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Re2-h2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Sc5-a4 !
       1...Kc1-b1
           2.Re2-h2
               2...Kb1-c1
-                  3.Ra3-a1 #
-   1.Sc5-d3 + !
+                  3.Ra3-a1#
+   1.Sc5-d3+ !
       1...Kc1-b1
           2.Ra3-a2
               2...Kb1*a2
                   3.Re2-e1
                       3...Ka2-a3
-                          4.Re1-a1 #
+                          4.Re1-a1#
    1.Sc5-e4 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-a1
-                  3.Re2-e1 +
+                  3.Re2-e1+
                       3...Ka1-a2
-                          4.Se4*c3 #
+                          4.Se4*c3#
    1.Sc5-e6 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Re2-h2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Sc5-d7 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Re2-h2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Sc5-b7 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-c1
                   3.Re2-h2
                       3...Kc1-d1
-                          4.Rb3-b1 #
+                          4.Rb3-b1#
    1.Sc5-a6 !
       1...Kc1-b2
-          2.Ra3-b3 +
+          2.Ra3-b3+
               2...Kb2-a1
-                  3.Re2-e1 +
+                  3.Re2-e1+
                       3...Ka1-a2
-                          4.Sa6-b4 #
+                          4.Sa6-b4#

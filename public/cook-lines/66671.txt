@@ -4,11 +4,11 @@
               2...Kf6-g6
                   3.b4-b5
                       3...Kg6-f6
-                          4.Ba3-e7 +
+                          4.Ba3-e7+
                               4...Kf6-g6
-                                  5.Sc6-e5 +
+                                  5.Sc6-e5+
                                       5...Kg6-h6
-                                          6.Be7-g5 #
+                                          6.Be7-g5#
    1.Bc1-b2 !
       1...d5-d4
           2.Bb2*d4
@@ -16,34 +16,34 @@
                   3.Kf8-g8
                       3...Kg6-f5
                           4.Sb5-c7 threat:
-                                  5.Sc6-e7 #
+                                  5.Sc6-e7#
    1.Sb5-d4 !
       1...Kg6-h6
           2.Bc1-a3
               2...Kh6-g6
                   3.b4-b5
                       3...Kg6-f6
-                          4.Ba3-e7 +
+                          4.Ba3-e7+
                               4...Kf6-g6
-                                  5.Sc6-e5 +
+                                  5.Sc6-e5+
                                       5...Kg6-h6
-                                          6.Be7-g5 #
+                                          6.Be7-g5#
    1.Sb5-c7 !
       1...Kg6-f6
-          2.Bc1-b2 +
+          2.Bc1-b2+
               2...d5-d4
-                  3.Bb2*d4 +
+                  3.Bb2*d4+
                       3...Kf6-g6
-                          4.Sc6-e7 +
+                          4.Sc6-e7+
                               4...Kg6-h6
-                                  5.Bd4-g7 #
+                                  5.Bd4-g7#
    1.Kf8-g8 !
       1...d5-d4
           2.Bc1-b2
               2...Kg6-f6
                   3.Sb5-c7 threat:
-                          4.Bb2*d4 +
+                          4.Bb2*d4+
                               4...Kf6-g6
-                                  5.Sc6-e7 +
+                                  5.Sc6-e7+
                                       5...Kg6-h6
-                                          6.Bd4-g7 #
+                                          6.Bd4-g7#

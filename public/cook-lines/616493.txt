@@ -2,62 +2,62 @@
       1...Sb8-d7
           2.Qf7*d7
               2...Kc3-b3
-                  3.Qd7-d1 +
+                  3.Qd7-d1+
                       3...Kb3-a2
-                          4.Sb2-c4 #
+                          4.Sb2-c4#
    1.b4*a5 !
       1...Sb8-a6
           2.Qf7-a7
               2...Sa6-b4
                   3.Qa7-b6
                       3...Sb4-a2
-                          4.Qb6-b3 #
+                          4.Qb6-b3#
    1.Se6-d4 !
       1...Kc3*d4
           2.Qf7-e6
               2...Sa5-c4
-                  3.Qe6*c4 +
+                  3.Qe6*c4+
                       3...Kd4-e5
-                          4.Sb2-d3 #
+                          4.Sb2-d3#
    1.Se6-f4 !
       1...f6-f5
           2.e4-e5
               2...Sb8-d7
                   3.Qf7*d7
                       3...Sa5-b3
-                          4.Qd7-d3 #
+                          4.Qd7-d3#
    1.Se6-g5 !
       1...Sb8-a6
           2.Ka4*a5
               2...Kc3-d4
-                  3.Qf7-c4 +
+                  3.Qf7-c4+
                       3...Kd4-e5
-                          4.Sb2-d3 #
+                          4.Sb2-d3#
    1.Se6-g7 !
       1...Bh8*g7
           2.Ka4*a5
               2...Kc3-d4
-                  3.Qf7-c4 +
+                  3.Qf7-c4+
                       3...Kd4-e5
-                          4.Sb2-d3 #
+                          4.Sb2-d3#
    1.Se6-f8 !
       1...Kc3-d4
           2.Ka4*a5
               2...Kd4-e5
-                  3.Sf8-g6 +
+                  3.Sf8-g6+
                       3...Ke5-d4
-                          4.Qf7-c4 #
+                          4.Qf7-c4#
    1.Se6-d8 !
       1...Kc3-d4
           2.Ka4*a5
               2...Sb8-d7
-                  3.Qf7-c4 +
+                  3.Qf7-c4+
                       3...Kd4-e5
-                          4.Sb2-d3 #
+                          4.Sb2-d3#
    1.Se6-c7 !
       1...Kc3-d4
           2.Ka4*a5
               2...Sb8-d7
-                  3.Qf7-c4 +
+                  3.Qf7-c4+
                       3...Kd4-e5
-                          4.Sb2-d3 #
+                          4.Sb2-d3#

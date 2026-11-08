@@ -40,6 +40,10 @@ interface SolutionTreeProps {
       arrows then walk that line. Falls back to onExplore when absent. */
   onShowLine?: (path: SolutionNode[]) => void;
   isCooked?: boolean;
+  /** Cook lines added from Popeye (utils/cookLines), shown under the
+   *  composer's solution in a box of their own; clicking a move takes the
+   *  board there and the arrows walk that line, as for any other. */
+  cookLines?: SolutionNode[];
   /** Surface the source's set play under its own heading. Off by default:
    *  a problem with a key shows the key, and its prepared play belongs with
    *  the rest of the virtual play, not beside the answer. On where there is
@@ -521,7 +525,7 @@ export function CookedBadge() {
   );
 }
 
-export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict, theory, onRestoreLine }: SolutionTreeProps) {
+export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, cookLines, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict, theory, onRestoreLine }: SolutionTreeProps) {
   // Keyboard navigation
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -704,6 +708,23 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
               key={`p${vi}`}
               node={v.rootNode}
               path={[v.rootNode]}
+              onNodeClick={handleNodeClick}
+              activeNode={activeNode}
+              activeKey={activeKey}
+            />
+          ))}
+        </div>
+      )}
+
+      {cookLines && cookLines.length > 0 && (
+        <div className="ps-answer-box text-sm p-3 space-y-1">
+          <div className="ps-h-inner text-sm font-bold text-[var(--ink)] mb-1">Cook (found by Popeye)</div>
+          {cookLines.map((root, ci) => (
+            <BranchView
+              key={`c${ci}`}
+              node={root}
+              path={[root]}
+              marker="!"
               onNodeClick={handleNodeClick}
               activeNode={activeNode}
               activeKey={activeKey}

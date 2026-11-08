@@ -1,43 +1,43 @@
    1.Bf1-g2 !
       1...h3*g2
           2.Sc3-e4 threat:
-                  3.Se4-d6 #
+                  3.Se4-d6#
    1.Re2-e1 !
       1...h3-h2
-          2.Bf1*d3 +
+          2.Bf1*d3+
               2...c4*d3
                   3.Re1-h1
                       3...c5-c4
                           4.Bb6-g1
                               4...h2*g1=Q
-                                  5.Rh1-h5 #
+                                  5.Rh1-h5#
    1.Re2-g2 !
       1...h3*g2
           2.Sc3-b5
               2...Kf5-e4
-                  3.Bf1*g2 +
+                  3.Bf1*g2+
                       3...Ke4-f5
-                          4.Sb5-d6 #
+                          4.Sb5-d6#
    1.Re2-f2 !
       1...h3-h2
-          2.Bf1*d3 +
+          2.Bf1*d3+
               2...c4*d3
                   3.Rf2*h2 threat:
-                          4.Rh2-h5 #
+                          4.Rh2-h5#
    1.Sc3-e4 ! threat:
-          2.Se4-d6 #
+          2.Se4-d6#
    1.Kh6-g7 !
       1...d3*e2
           2.Bf1*e2
               2...h3-h2
                   3.Be2-d1
                       3...h2-h1=Q
-                          4.Bd1-c2 +
+                          4.Bd1-c2+
                               4...Qh1-e4
-                                  5.Bc2*e4 #
+                                  5.Bc2*e4#
    1.Kh6-h5 !
       1...h3-h2
           2.Bf1-g2
-              2...h2-h1=Q +
+              2...h2-h1=Q+
                   3.Bg2*h1 threat:
-                          4.Bh1-e4 #
+                          4.Bh1-e4#

@@ -1,9 +1,9 @@
    1.Be7-d8 ! threat:
           2.e6-e7 threat:
-                  3.e7-e8=Q +
+                  3.e7-e8=Q+
                       3...Ke4-d5
                           4.Bd8-c7
                               4...Kd5-c5
-                                  5.Qe8-b5 +
+                                  5.Qe8-b5+
                                       5...Kc5-d4
-                                          6.Qb5-e5 #
+                                          6.Qb5-e5#

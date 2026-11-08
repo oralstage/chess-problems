@@ -3,4 +3,4 @@
           2.Bf7-a2
               2...Bc3-a1
                   3.c2-c4 threat:
-                          4.Ba2-b1 #
+                          4.Ba2-b1#

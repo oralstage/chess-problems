@@ -3,4 +3,4 @@
           2.Rb2-c2 threat:
                   3.Rc2-c6
                       3...b7*c6
-                          4.Qc1*c6 #
+                          4.Qc1*c6#

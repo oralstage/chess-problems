@@ -1,12 +1,12 @@
    1.Ke4-e3 !
       1...Sh1-g3
           2.Rf7-f4
-              2...Sg3-f1 +
+              2...Sg3-f1+
                   3.Ke3-f2 threat:
-                          4.Rf4-a4 #
+                          4.Rf4-a4#
    1.Ke4-e5 !
       1...Sh1-f2
           2.Rb2-d2
-              2...Sf2-g4 +
+              2...Sf2-g4+
                   3.Ke5-f4 threat:
-                          4.Rd2-d8 #
+                          4.Rd2-d8#

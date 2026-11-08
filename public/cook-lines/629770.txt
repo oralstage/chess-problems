@@ -4,67 +4,67 @@
               2...Ka5*a6
                   3.a4-a5
                       3...Ka6*a5
-                          4.Rb3-a3 #
+                          4.Rb3-a3#
    1.Rb3-b1 !
       1...Ka4-a3
           2.Rb1-b2
               2...Ka3-a4
                   3.Rb2-b3
                       3...Ka4-a5
-                          4.Rb3-a3 #
+                          4.Rb3-a3#
    1.Rb3-b2 !
       1...Ka4-a3
           2.Rb2-b1
               2...Ka3*a2
                   3.Rb1-h1
                       3...Ka2-a3
-                          4.Rh1-a1 #
+                          4.Rh1-a1#
    1.Rb3-b8 !
       1...Ka4-a3
           2.Rb8-b1
               2...Ka3*a2
                   3.Rb1-h1
                       3...Ka2-a3
-                          4.Rh1-a1 #
-   1.Rb3-b4 + !
+                          4.Rh1-a1#
+   1.Rb3-b4+ !
       1...Ka4-a3
           2.Rb4-b1
               2...Ka3*a2
                   3.Rb1-h1
                       3...Ka2-a3
-                          4.Rh1-a1 #
+                          4.Rh1-a1#
    1.Kc3-b2 !
       1...Ka4-a5
           2.Kb2-a3
               2...Ka5*a6
                   3.Rb3-b4
                       3...Ka6-a5
-                          4.Rb4-a4 #
+                          4.Rb4-a4#
    1.Kc3-d2 !
       1...Ka4-a5
           2.Kd2-c2
               2...Ka5-a4
                   3.Kc2-c3
                       3...Ka4-a5
-                          4.Rb3-a3 #
+                          4.Rb3-a3#
    1.Kc3-d4 !
       1...Ka4-a5
           2.Kd4-d3
               2...Ka5-a4
                   3.Kd3-c3
                       3...Ka4-a5
-                          4.Rb3-a3 #
+                          4.Rb3-a3#
    1.Kc3-c2 !
       1...Ka4-a5
           2.Kc2-d3
               2...Ka5-a4
                   3.Kd3-c3
                       3...Ka4-a5
-                          4.Rb3-a3 #
+                          4.Rb3-a3#
    1.Kc3-d3 !
       1...Ka4-a5
           2.Kd3-c2
               2...Ka5-a4
                   3.Kc2-c3
                       3...Ka4-a5
-                          4.Rb3-a3 #
+                          4.Rb3-a3#

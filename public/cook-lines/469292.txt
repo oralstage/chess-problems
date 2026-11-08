@@ -1,6 +1,6 @@
    1.Kd3-e3 ! threat:
           2.Sg2-h4
               2...Kg4-g3
-                  3.Ra1-g1 +
+                  3.Ra1-g1+
                       3...Kg3-h2
-                          4.Sh4-f3 #
+                          4.Sh4-f3#

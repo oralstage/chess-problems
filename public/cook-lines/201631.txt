@@ -1,6 +1,6 @@
    1.Sc1-e2 ! threat:
-          2.Se2-d4 +
+          2.Se2-d4+
               2...Kc2-b2
-                  3.Bd2-c3 +
+                  3.Bd2-c3+
                       3...Kb2-a3
-                          4.Rg1-a1 #
+                          4.Rg1-a1#

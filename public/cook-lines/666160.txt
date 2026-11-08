@@ -4,27 +4,27 @@
                   3.e6-e7 threat:
                           4.e7-e8=Q
                               4...f6-f5
-                                  5.Qe8-b5 #
+                                  5.Qe8-b5#
                           4.e7-e8=B
                               4...c7-c6
-                                  5.Be8-f7 #
+                                  5.Be8-f7#
    1.Be5-b2 ! threat:
           2.Sh7-f6
               2...e7*f6
                   3.e6-e7 threat:
                           4.e7-e8=Q
                               4...f6-f5
-                                  5.Qe8-b5 #
+                                  5.Qe8-b5#
                           4.e7-e8=B
                               4...c7-c6
-                                  5.Be8-f7 #
+                                  5.Be8-f7#
    1.Sh7-f6 !
       1...e7*f6
           2.Be5-a1 threat:
                   3.e6-e7 threat:
                           4.e7-e8=Q
                               4...f6-f5
-                                  5.Qe8-b5 #
+                                  5.Qe8-b5#
                           4.e7-e8=B
                               4...c7-c6
-                                  5.Be8-f7 #
+                                  5.Be8-f7#

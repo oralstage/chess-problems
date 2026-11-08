@@ -1,5 +1,5 @@
    1.Bg7-f8 ! threat:
           2.Rh8-g8 threat:
-                  3.Rg6*g4 +
+                  3.Rg6*g4+
                       3...Rf4*g4
-                          4.Rg8*g4 #
+                          4.Rg8*g4#

@@ -2,4 +2,4 @@
       1...Bd4*f6
           2.Ba2-b1 threat:
                   3.Bb1*f5 threat:
-                          4.Bf5-e4 #
+                          4.Bf5-e4#

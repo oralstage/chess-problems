@@ -1,9 +1,9 @@
    1.Ra3-a4 !
       1...Ra7*a4
-          2.Bc8*b7 +
+          2.Bc8*b7+
               2...Ke4*d4
-                  3.Se3-g4 #
-   1.Bc8*b7 + !
+                  3.Se3-g4#
+   1.Bc8*b7+ !
       1...Ra7*b7
           2.Ra3-a4 threat:
-                  3.Qf2-f3 #
+                  3.Qf2-f3#

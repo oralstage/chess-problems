@@ -1,85 +1,85 @@
    1.Kd3-c4 !
       1...Kd6*c7
-          2.Kc4-b5 +
+          2.Kc4-b5+
               2...Kc7-b8
-                  3.Rc1-c8 +
+                  3.Rc1-c8+
                       3...Kb8-a7
-                          4.Bf6-d4 #
+                          4.Bf6-d4#
    1.Be6-a2 ! threat:
           2.a6-a7 threat:
                   3.a7-a8=Q
                       3...Kd6-d7
-                          4.Qa8-d8 #
+                          4.Qa8-d8#
                   3.a7-a8=R threat:
-                          4.Ra8-d8 #
+                          4.Ra8-d8#
    1.Be6-b3 ! threat:
           2.a6-a7 threat:
                   3.a7-a8=Q
                       3...Kd6-d7
-                          4.Qa8-d8 #
+                          4.Qa8-d8#
                   3.a7-a8=R threat:
-                          4.Ra8-d8 #
+                          4.Ra8-d8#
    1.Be6-d5 ! threat:
           2.a6-a7 threat:
                   3.a7-a8=Q
                       3...Kd6-d7
-                          4.Qa8-d8 #
+                          4.Qa8-d8#
                   3.a7-a8=R threat:
-                          4.Ra8-d8 #
+                          4.Ra8-d8#
    1.Be6-g8 ! threat:
           2.a6-a7 threat:
                   3.a7-a8=Q
                       3...Kd6-d7
-                          4.Qa8-d8 #
+                          4.Qa8-d8#
                   3.a7-a8=R threat:
-                          4.Ra8-d8 #
+                          4.Ra8-d8#
    1.Be6-f7 !
       1...Kd6-d7
           2.a6-a7
               2...Kd7-c8
-                  3.a7-a8=Q +
+                  3.a7-a8=Q+
                       3...Kc8-d7
-                          4.Qa8-d8 #
+                          4.Qa8-d8#
    1.Be6-d7 ! threat:
           2.a6-a7 threat:
                   3.a7-a8=Q
                       3...Kd6*d7
-                          4.Qa8-d8 #
+                          4.Qa8-d8#
                   3.a7-a8=R
                       3...Kd6*d7
-                          4.Ra8-d8 #
+                          4.Ra8-d8#
    1.Bf6-a1 !
       1...Kd6-e7
           2.Ba1-e5
               2...Ke7-f8
                   3.Sc7-d5 threat:
-                          4.Rc1-c8 #
+                          4.Rc1-c8#
    1.Bf6-b2 !
       1...Kd6-e7
           2.Rc1-c6
               2...Ke7-f8
                   3.Sc7-d5 threat:
-                          4.Rc6-c8 #
+                          4.Rc6-c8#
    1.Bf6-d4 !
       1...Kd6-e7
           2.Rc1-c6
               2...Ke7-f8
                   3.Sc7-d5 threat:
-                          4.Rc6-c8 #
+                          4.Rc6-c8#
    1.Bf6-h4 !
       1...Kd6-e5
           2.Rc1-c6
               2...Ke5-f4
                   3.Be6-h3
                       3...Kf4-e5
-                          4.Bh4-g3 #
+                          4.Bh4-g3#
    1.Bf6-g5 ! threat:
           2.a6-a7 threat:
                   3.a7-a8=Q threat:
-                          4.Qa8-d5 #
+                          4.Qa8-d5#
    1.Bf6-h8 !
       1...Kd6-e7
           2.Rc1-c6
               2...Ke7-f8
                   3.Sc7-d5 threat:
-                          4.Rc6-c8 #
+                          4.Rc6-c8#

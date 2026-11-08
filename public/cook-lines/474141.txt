@@ -1,13 +1,13 @@
-   1.Rb8-b6 + !
+   1.Rb8-b6+ !
       1...Kd6-c7
-          2.Bd4-e5 +
+          2.Bd4-e5+
               2...Kc7-d8
-                  3.Re4-d4 +
+                  3.Re4-d4+
                       3...Kd8-c8
-                          4.Rb6-b8 #
+                          4.Rb6-b8#
    1.Rb8-c8 !
       1...Kd6-d5
           2.Bd4-g1
               2...Kd5*e4
                   3.Rc8-d8 threat:
-                          4.Rd8-d4 #
+                          4.Rd8-d4#

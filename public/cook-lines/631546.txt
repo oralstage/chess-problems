@@ -1,9 +1,9 @@
-   1.Be6-b3 + !
+   1.Be6-b3+ !
       1...Bc2*b3
           2.Sc7-a6 threat:
-                  3.Sa6-c5 #
+                  3.Sa6-c5#
    1.Sc7-d5 !
       1...Bc2-b1
-          2.Sd5-c3 +
+          2.Sd5-c3+
               2...Sa2*c3
-                  3.Be6-b3 #
+                  3.Be6-b3#

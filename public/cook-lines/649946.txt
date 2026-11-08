@@ -1,13 +1,13 @@
    1.Kc2-c1 ! threat:
           2.Re6-e3
               2...Kf5-g4
-                  3.Bc4-e2 +
+                  3.Bc4-e2+
                       3...Kg4-f5
-                          4.Re3-e5 #
+                          4.Re3-e5#
    1.Sd7-e5 !
       1...Kf5-e4
-          2.Bc4-d3 +
+          2.Bc4-d3+
               2...Ke4-d5
-                  3.Sg2-f4 +
+                  3.Sg2-f4+
                       3...Kd5-d4
-                          4.Se5-f3 #
+                          4.Se5-f3#

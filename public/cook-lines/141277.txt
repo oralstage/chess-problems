@@ -4,29 +4,29 @@
               2...Kd3-d2
                   3.Bh1-e4
                       3...Kd2-c3
-                          4.Qb1-b4 #
-   1.Qc1-e3 + !
+                          4.Qb1-b4#
+   1.Qc1-e3+ !
       1...Ke2-f1
           2.Sa1-c2
               2...Kf1-g1
                   3.Bh1-a8
                       3...Kg1-h2
-                          4.Qe3-g3 #
+                          4.Qe3-g3#
    1.Qc1-c3 ! threat:
           2.Sa1-c2 threat:
                   3.Bh1-e4 threat:
-                          4.Qc3-e1 #
+                          4.Qc3-e1#
    1.Bh1-e4 !
       1...Ke2*f2
           2.Qc1-c3
               2...Kf2-g1
-                  3.Qc3-g3 +
+                  3.Qc3-g3+
                       3...Kg1-f1
-                          4.Be4-d3 #
+                          4.Be4-d3#
    1.Ke6-f5 !
       1...Ke2*f2
-          2.Qc1-d2 +
+          2.Qc1-d2+
               2...Kf2-g3
-                  3.Qd2-g2 +
+                  3.Qd2-g2+
                       3...Kg3-h4
-                          4.Qg2-g4 #
+                          4.Qg2-g4#

@@ -4,9 +4,9 @@
               2...Ka4-a5
                   3.Ka2-b3
                       3...Sd6-b5
-                          4.Se3-c4 #
+                          4.Se3-c4#
    1.Rb6*d6 !
       1...Ka5-b5
           2.Se3-c4 threat:
                   3.Sd5-b4 threat:
-                          4.Rd6-d5 #
+                          4.Rd6-d5#

@@ -1,69 +1,69 @@
    1.f2*e3 !
       1...c2-c1=Q
-          2.Sc6-d4 +
+          2.Sc6-d4+
               2...Kc5-d6
-                  3.Sd4-f5 #
-   1.Bc3-d4 + !
+                  3.Sd4-f5#
+   1.Bc3-d4+ !
       1...Kc5-d6
           2.Ka6-b5 threat:
-                  3.Bd4-c5 #
+                  3.Bd4-c5#
    1.Sb4-d5 !
       1...c2-c1=Q
-          2.Sc6-a5 +
+          2.Sc6-a5+
               2...Kc5-d6
-                  3.Qc8-c6 #
-   1.Sc6-a5 + !
+                  3.Qc8-c6#
+   1.Sc6-a5+ !
       1...Kc5-d6
           2.Bc3-f6
               2...Rh4*h7
-                  3.Qc8-c6 #
-   1.Sc6-e5 + !
+                  3.Qc8-c6#
+   1.Sc6-e5+ !
       1...Kc5-d6
-          2.Qc8-d7 +
+          2.Qc8-d7+
               2...Kd6-c5
-                  3.Qd7-c6 #
-   1.Sc6-e7 + !
+                  3.Qd7-c6#
+   1.Sc6-e7+ !
       1...Kc5-d6
           2.Se7*g6 threat:
-                  3.Qc8-c6 #
-                  3.Bc3-e5 #
-   1.Sc6-d8 + !
+                  3.Qc8-c6#
+                  3.Bc3-e5#
+   1.Sc6-d8+ !
       1...Kc5-d6
           2.Bc3-f6
               2...Rh4*h7
-                  3.Qc8-c6 #
-   1.Sc6-b8 + !
+                  3.Qc8-c6#
+   1.Sc6-b8+ !
       1...Kc5-d6
-          2.Qc8-d7 +
+          2.Qc8-d7+
               2...Kd6-c5
-                  3.Qd7-c6 #
-   1.Sc6-a7 + !
+                  3.Qd7-c6#
+   1.Sc6-a7+ !
       1...Kc5-d6
           2.Bc3-f6
               2...Sg6-e5
-                  3.Sa7-b5 #
+                  3.Sa7-b5#
    1.h7-h8=Q !
       1...Se3-f5
-          2.Bc3-d4 +
+          2.Bc3-d4+
               2...Kc5-d6
-                  3.Qh8-f6 #
+                  3.Qh8-f6#
    1.Qc8-e6 !
       1...f4-f3
           2.Sc6-a5
               2...Se3-d5
-                  3.Qe6*d5 #
+                  3.Qe6*d5#
    1.Qc8-d7 !
       1...f4-f3
           2.Sc6-a5
               2...Se3-d5
-                  3.Qd7-c6 #
+                  3.Qd7-c6#
    1.Qc8-b8 !
       1...Se3-f5
           2.Bc3-e5
               2...c4-c3
-                  3.Qb8-b5 #
+                  3.Qb8-b5#
    1.Qc8-d8 !
       1...f4-f3
           2.Sc6-a5
               2...Se3-d5
-                  3.Qd8*d5 #
+                  3.Qd8*d5#

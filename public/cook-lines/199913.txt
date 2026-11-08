@@ -1,7 +1,7 @@
    1.Bc1-e3 !
       1...Kd5-c4
-          2.Bh3-f1 +
+          2.Bh3-f1+
               2...Kc4-d5
-                  3.Qb2-g2 #
+                  3.Qb2-g2#
    1.Qb2-c3 ! threat:
-          2.Bh3-g2 #
+          2.Bh3-g2#

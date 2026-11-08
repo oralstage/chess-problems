@@ -5,4 +5,4 @@
                   3.Bd8-a5
                       3...Bb2-c3
                           4.Ba5-c7 threat:
-                                  5.Bc7-e5 #
+                                  5.Bc7-e5#

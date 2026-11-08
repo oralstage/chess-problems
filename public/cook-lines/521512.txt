@@ -1,2 +1,2 @@
    1.Qh6-e3 ! threat:
-          2.Qe3-c5 #
+          2.Qe3-c5#

@@ -4,21 +4,21 @@
               2...d5-d4
                   3.Sf2-d3
                       3...e6-e5
-                          4.Sd3*e5 #
+                          4.Sd3*e5#
    1.Rg4-g3 !
       1...d6-d5
           2.Sf2-g4
               2...d5*e4
                   3.Rg3-d3
                       3...e4*d3
-                          4.Sg4-e3 #
+                          4.Sg4-e3#
    1.Rg4-g8 ! threat:
           2.Rg8-b8 threat:
-                  3.Ba4-b3 #
+                  3.Ba4-b3#
    1.Rg4-g5 !
       1...d6-d5
           2.Ke1-e2
               2...d5-d4
                   3.Sf2-d3
                       3...e6-e5
-                          4.Sd3*e5 #
+                          4.Sd3*e5#

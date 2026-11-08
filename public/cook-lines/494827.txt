@@ -4,10 +4,10 @@
               2...Sa8-c7
                   3.Ra7*c7
                       3...Re1-h1
-                          4.Rc7-c8 #
+                          4.Rc7-c8#
    1.Rf3-c3 !
       1...Ra3*c3
           2.Be1-h4
               2...Rc3-g3
                   3.Bg2-c6 threat:
-                          4.Rh7-d7 #
+                          4.Rh7-d7#

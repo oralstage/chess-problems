@@ -1,14 +1,14 @@
    1.Sc3*a2 !
       1...Se1-d3
           2.Ka8-a7 threat:
-                  3.Qd8*b6 #
+                  3.Qd8*b6#
    1.Sc3-e4 !
       1...Ra2-a4
-          2.Qd8*b6 +
+          2.Qd8*b6+
               2...Ka5*b6
-                  3.Be7-d8 #
+                  3.Be7-d8#
    1.Qd8-d6 !
       1...Se1-d3
           2.Be7-d8
               2...Sb3-c5
-                  3.Qd6*b6 #
+                  3.Qd6*b6#

@@ -1,6 +1,6 @@
-   1.Rc8-c4 + !
+   1.Rc8-c4+ !
       1...Ke4-d5
           2.Bd1*b3
               2...Kd5-e5
                   3.Rc4-f4 threat:
-                          4.Rb6-e6 #
+                          4.Rb6-e6#

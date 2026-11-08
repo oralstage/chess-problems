@@ -1,6 +1,6 @@
-   1.Ra5-a7 + !
+   1.Ra5-a7+ !
       1...Ke7-f8
           2.Ke5-f6
               2...Kf8-g8
                   3.Bc6-e4 threat:
-                          4.Ra7-a8 #
+                          4.Ra7-a8#

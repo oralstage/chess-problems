@@ -5,5 +5,5 @@
                   3.Bd6-e5 threat:
                           4.d5-d6 threat:
                                   5.d6-d7 threat:
-                                          6.d7-d8=Q #
-                                          6.d7-d8=R #
+                                          6.d7-d8=Q#
+                                          6.d7-d8=R#

@@ -2,18 +2,18 @@
       1...e7*d6
           2.Kf7-g6
               2...d6-d5
-                  3.Sf2-g4 +
+                  3.Sf2-g4+
                       3...Ke5*e4
-                          4.Sb7-c5 #
+                          4.Sb7-c5#
    1.f5-f6 !
       1...e7-e6
           2.Kf7-g6
               2...e6*d5
-                  3.Sf2-g4 +
+                  3.Sf2-g4+
                       3...Ke5*e4
-                          4.Sb7-c5 #
+                          4.Sb7-c5#
    1.Kf7-g7 ! threat:
           2.Kg7-g6 threat:
                   3.Be4*f3 threat:
-                          4.Sf2-g4 #
-                          4.Sf2-d3 #
+                          4.Sf2-g4#
+                          4.Sf2-d3#

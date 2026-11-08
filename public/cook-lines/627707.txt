@@ -1,2 +1,2 @@
    1.Sa3*b1 ! threat:
-          2.Qc1-c3 #
+          2.Qc1-c3#

@@ -84,7 +84,9 @@ for (const r of rows) {
   if (TWIN.test(String((cache.entry ?? cache).solution ?? ''))) { skip('twin'); continue; }
   const out: string[] = [];
   for (const b of r.blocks) for (const key of tree(b)) mainLine(key, out);
-  const text = out.join('\n');
+  // Popeye writes check and mate after a space ("Rf3-g3 +"); stuck to the move
+  // they show in the solution panel as YACPDB's do.
+  const text = out.join('\n').replace(/ ([+#])(?=\s|$)/gm, '$1');
   fs.writeFileSync(`public/cook-lines/${r.id}.txt`, text + '\n');
   ids.push(r.id);
 }

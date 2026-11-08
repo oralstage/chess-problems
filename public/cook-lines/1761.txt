@@ -1,2 +1,2 @@
    1.Ba7-d4 ! threat:
-          2.Bd4-e5 #
+          2.Bd4-e5#
