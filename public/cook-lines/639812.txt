@@ -1,23 +1,7 @@
-   1.Rf2-e2 ! threat:
-          2.Re2*e4 #
-      1...e4-e3
-          2.Re2*e3 threat:
-                  3.Re3-e4 #
-              2...Sd8-e6
-                  3.Re3*e6 threat:
-                          4.Re6-e4 #
+   1.Rf2-e2 !
       1...Sd8-e6
           2.Re2*e4 +
               2...Se6-f4
-                  3.Re4-a4 zugzwang.
+                  3.Re4-a4
                       3...Kg4-h4
                           4.Ra4*f4 #
-                  3.Re4-b4 zugzwang.
-                      3...Kg4-h4
-                          4.Rb4*f4 #
-                  3.Re4-c4 zugzwang.
-                      3...Kg4-h4
-                          4.Rc4*f4 #
-                  3.Re4-d4 zugzwang.
-                      3...Kg4-h4
-                          4.Rd4*f4 #

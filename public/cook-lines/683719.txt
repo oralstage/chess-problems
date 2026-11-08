@@ -1,18 +1,7 @@
-   1.Sg5-h7 ! threat:
-          2.Rg2-g5 #
+   1.Sg5-h7 !
       1...Bd8*f6
-          2.Sh7*f6 threat:
-                  3.Sf6-g4 #
+          2.Sh7*f6
               2...Ke5*f6
                   3.Qd7-e7 +
                       3...Kf6-f5
                           4.Rg2-g5 #
-      1...Sh8-f7
-          2.Ke8*f7 threat:
-                  3.Rg2-g5 #
-              2...Bd8*f6
-                  3.Sh7*f6 threat:
-                          4.Sf6-g4 #
-                          4.Rg2-g5 #
-                  3.Sh7-f8 threat:
-                          4.Sf8*g6 #

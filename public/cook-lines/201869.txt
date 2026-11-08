@@ -1,27 +1,7 @@
-   1.Qe1-h4 ! threat:
-          2.Qh4-f6 #
-      1...d6*e5
-          2.Qh4-f6 +
-              2...Ke6-d7
-                  3.Qf6*f5 #
-          2.Kf8-e8 threat:
-                  3.Qh4-f6 #
+   1.Qe1-h4 !
       1...Ke6*e5
           2.Be7-f6 +
               2...Ke5-e4
                   3.Bf1-g2 +
                       3...Ke4-e3
                           4.Qh4-e1 #
-                  3.Qh4-f2 threat:
-                          4.Qf2-e2 #
-                          4.Bf1-d3 #
-                      3...f4-f3
-                          4.Qf2-d4 #
-                      3...Bc7-b6
-                          4.Bf1-d3 #
-              2...Ke5-e6
-                  3.Qh4-e1 +
-                      3...Ke6-d7
-                          4.Qe1-e8 #
-                      3...Ke6*f6
-                          4.Qe1-e7 #

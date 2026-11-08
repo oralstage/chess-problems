@@ -1,7 +1,5 @@
-   1.Qg4*g5 ! threat:
-          2.Bf6-e7 #
+   1.Qg4*g5 !
       1...Rh4-h7
-          2.Se2-g3 threat:
-                  3.Sg3-e4 #
+          2.Se2-g3
               2...Rh7-h4
                   3.Bf6-e7 #

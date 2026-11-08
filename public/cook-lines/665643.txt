@@ -1,16 +1,5 @@
-   1.Rd3-f3 ! threat:
-          2.Be1-d2 zugzwang.
-              2...d4-d3
-                  3.Rf3-f4 #
-          2.Sd7-c5 +
-              2...Ke4-e5
-                  3.Be1-g3 #
-          2.Sd7-f6 +
-              2...Ke4-e5
-                  3.Be1-g3 #
+   1.Rd3-f3 !
       1...d4-d3
           2.Be1-c3 threat:
                   3.Sd7-c5 #
                   3.Sd7-f6 #
-          2.Be1-d2 threat:
-                  3.Rf3-f4 #

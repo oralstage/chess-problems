@@ -1,25 +1,5 @@
-   1.Bb8-a7 ! threat:
-          2.Se6*d4 #
-          2.Se6-d8 #
-      1...Bd4-a1
-          2.Se6-d8 #
-      1...Bd4-b2
-          2.Se6-d8 #
-      1...Bd4-c3
-          2.Se6-d8 #
-      1...Bd4-g1
-          2.Se6-d8 #
-      1...Bd4-f2
-          2.Se6-d8 #
-      1...Bd4-e3
-          2.Se6-d8 #
+   1.Bb8-a7 !
       1...Bd4*f6
           2.Ba2-b1 threat:
                   3.Bb1*f5 threat:
                           4.Bf5-e4 #
-      1...Bd4-e5
-          2.Se6-d8 #
-      1...Bd4*c5
-          2.Se6-d8 +
-              2...Kc6-d6
-                  3.Ba7-b8 #

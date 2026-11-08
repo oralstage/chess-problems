@@ -2,12 +2,9 @@
           2.Sd6-c8 threat:
                   3.Sc8-e7 threat:
                           4.Se7-g6 #
-   1.Bc4-d5 ! threat:
-          2.Sd6-c8 threat:
-                  3.Sc8-e7 threat:
-                          4.Se7-g6 #
+   1.Bc4-d5 !
       1...a2-a1=S
-          2.h2-h4 zugzwang.
+          2.h2-h4
               2...g5*h4
                   3.Se2-f4 threat:
                           4.Sf4-g6 #

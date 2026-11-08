@@ -1,52 +1,5 @@
-   1.Qh4-h3 ! threat:
-          2.Sg4-f6 #
+   1.Qh4-h3 !
       1...Ke4-d5
-          2.Qh3-c3 zugzwang.
+          2.Qh3-c3
               2...Kd5-e4
                   3.Sg4-f6 #
-              2...Kd5*e6
-                  3.Bh7-g8 #
-              2...e5-e4
-                  3.Se6-f4 #
-                  3.Se6-c7 #
-              2...Sf5-d4
-                  3.Se6-c7 #
-              2...Sf5-e3
-                  3.Se6-c7 #
-              2...Sf5-g3
-                  3.Se6-c7 #
-              2...Sf5-h4
-                  3.Se6-c7 #
-              2...Sf5-h6
-                  3.Se6-c7 #
-              2...Sf5-g7
-                  3.Se6-c7 #
-              2...Sf5-e7
-                  3.Se6-c7 #
-          2.b4-b5 zugzwang.
-              2...Kd5-c4
-                  3.Qh3-b3 #
-              2...Kd5-e4
-                  3.Sg4-f6 #
-              2...Kd5*e6
-                  3.Bh7-g8 #
-              2...e5-e4
-                  3.Qh3-b3 #
-              2...Sf5-d4
-                  3.Sg4-e3 #
-              2...Sf5-e3
-                  3.Sg4*e3 #
-              2...Sf5-g3
-                  3.Sg4-e3 #
-              2...Sf5-h4
-                  3.Sg4-e3 #
-                  3.Qh3-b3 #
-              2...Sf5-h6
-                  3.Sg4-e3 #
-                  3.Qh3-b3 #
-              2...Sf5-g7
-                  3.Sg4-e3 #
-                  3.Qh3-b3 #
-              2...Sf5-e7
-                  3.Sg4-e3 #
-                  3.Qh3-b3 #

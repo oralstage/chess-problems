@@ -2,22 +2,6 @@
       1...Qa8*f3
           2.Sg5-e4 +
               2...Qf3*e4
-                  3.Qc4*e4 threat:
-                          4.Qe4-f3 #
-                          4.Qe4-e3 #
+                  3.Qc4*e4
                       3...Kg3*h3
                           4.Qe4-g2 #
-                      3...Sc7-d5
-                          4.Qe4-f3 #
-              2...Kg3*f4
-                  3.Qc4-f7 +
-                      3...Kf4-e3
-                          4.Qf7*f3 #
-                      3...Kf4*e4
-                          4.Qf7*f3 #
-              2...Kg3*h3
-                  3.e2*f3 threat:
-                          4.Qc4-f1 #
-                      3...Sh1-g3
-                          4.Se4-f2 #
-                          4.Se4-g5 #

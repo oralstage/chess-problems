@@ -3,10 +3,3 @@
           2.Qa6-d3 +
               2...Kd4-e5
                   3.Qd3-e3 #
-          2.Qa6-a3 zugzwang.
-              2...Kd4-e5
-                  3.Qa3-e3 #
-              2...Kd4-c4
-                  3.Qa3-c5 #
-                  3.Qa3-b4 #
-                  3.Qa3-d3 #

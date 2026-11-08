@@ -1,9 +1,7 @@
-   1.Qb3-b5 ! zugzwang.
+   1.Qb3-b5 !
       1...Kd4-c3
-          2.Kf3-e4 zugzwang.
+          2.Kf3-e4
               2...Kc3-d2
                   3.Qb5-d3 +
                       3...Kd2-c1
                           4.Qd3-c2 #
-                      3...Kd2-e1
-                          4.Qd3-e2 #

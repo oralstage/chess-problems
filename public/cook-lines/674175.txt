@@ -1,15 +1,5 @@
-   1.Sf6-h7 ! zugzwang.
+   1.Sf6-h7 !
       1...f4-f3
           2.Qg8-g5 +
               2...Kf5-e4
                   3.Sh7-f6 #
-              2...Kf5-e6
-                  3.Qg5-f6 #
-      1...e5-e4
-          2.Qg8-g5 +
-              2...Kf5-e6
-                  3.Qg5-f6 #
-      1...Kf5-e4
-          2.Qg8-g4 zugzwang.
-              2...Ke4-e3
-                  3.Qg4-e2 #

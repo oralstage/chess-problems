@@ -1,65 +1,7 @@
-   1.Ra7-c7 ! threat:
-          2.Rc7-c6 #
+   1.Ra7-c7 !
       1...Sb3*d4
-          2.Rc7*c8 zugzwang.
-              2...Sd4-b3
-                  3.Rc8-c6 #
-              2...Sd4-c2
-                  3.Rc8-c6 #
-              2...Sd4-e2
-                  3.Rc8-c6 #
-              2...Sd4-f3
-                  3.Rc8-c6 #
-              2...Sd4-f5
-                  3.Rc8-c6 #
-              2...Sd4-e6
-                  3.Rc8-c6 #
-              2...Sd4-c6 +
-                  3.Rc8*c6 #
+          2.Rc7*c8
               2...Sd4*b5
                   3.Sa3-c4 +
                       3...Kb6-a6
                           4.Rc8-c6 #
-      1...Sb3-a5
-          2.Bc3-b4 threat:
-                  3.Bb4-c5 #
-              2...Sa5-b3
-                  3.Rc7-c6 #
-              2...Sa5-c4
-                  3.Rc7-c6 #
-              2...Sa5-c6 +
-                  3.Rc7*c6 #
-              2...Sa5-b7
-                  3.Rc7-c6 #
-          2.d4-d5 threat:
-                  3.Bc3-d4 #
-              2...Sa5-b3
-                  3.Rc7-c6 #
-              2...Sa5-c4
-                  3.Rc7-c6 #
-              2...Sa5-c6 +
-                  3.Rc7*c6 #
-              2...Sa5-b7
-                  3.Rc7-c6 #
-          2.Rc7*c8 zugzwang.
-              2...Sa5-b3
-                  3.Rc8-c6 #
-              2...Sa5-c4
-                  3.Rc8-c6 #
-              2...Sa5-c6 +
-                  3.Rc8*c6 #
-              2...Sa5-b7
-                  3.Rc8-c6 #
-          2.Kb8*c8 zugzwang.
-              2...Sa5-b3
-                  3.Rc7-b7 #
-              2...Sa5-c4
-                  3.Rc7-b7 #
-              2...Sa5-c6
-                  3.Rc7-b7 #
-              2...Sa5-b7
-                  3.Rc7*b7 #
-      1...Bc8-b7
-          2.Rc7*b7 #
-      1...Bc8-d7
-          2.Rc7-b7 #

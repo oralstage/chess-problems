@@ -1,5 +1,4 @@
-   1.Qf1-f4 ! threat:
-          2.Qf4*c7 #
+   1.Qf1-f4 !
       1...e6-e5
           2.Qf4*e5 threat:
                   3.Qe5*c7 #

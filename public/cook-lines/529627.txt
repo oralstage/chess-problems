@@ -1,13 +1,5 @@
-   1.Qh4-h3 ! threat:
-          2.Qh3-c3 #
-          2.Qh3-d3 #
+   1.Qh4-h3 !
       1...Sh1-g3
-          2.Qh3*g3 threat:
-                  3.Qg3-c3 #
-                  3.Qg3-d3 #
+          2.Qh3*g3
               2...Kd4-c4
                   3.Qg3-d3 #
-      1...Sh1-f2
-          2.Qh3-c3 #
-      1...Kd4-c4
-          2.Qh3-d3 #

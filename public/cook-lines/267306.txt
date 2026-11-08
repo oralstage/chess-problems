@@ -1,17 +1,10 @@
    1.Se6-c7 + !
       1...Kd5*e4
-          2.Qe8-e6 threat:
-                  3.Qe6-d5 #
-                  3.Qe6-f5 #
+          2.Qe8-e6
               2...Re1-d1
                   3.Qe6-f5 #
-              2...Re1-f1
-                  3.Qe6-d5 #
    1.Qe8-d7 + !
-      1...Kd5*e4
-          2.Qd7-d4 #
       1...Kd5*e5
           2.Qd7-d6 +
               2...Ke5*e4
                   3.Se6*g5 #
-                  3.Qd6-d4 #

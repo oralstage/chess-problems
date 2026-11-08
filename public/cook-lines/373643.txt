@@ -1,14 +1,5 @@
-   1.Qf2-h2 ! threat:
-          2.Qh2-h8 #
+   1.Qf2-h2 !
       1...Bg4-h3
           2.Qh2-b8 +
               2...Bh3-c8
                   3.Qb8*c8 #
-      1...Bg4-h5
-          2.Qh2-b8 #
-      1...Kf8-e8
-          2.Qh2-d6 threat:
-                  3.Qd6-e7 #
-      1...Kf8-g8
-          2.Qh2-h6 threat:
-                  3.Qh6-g7 #

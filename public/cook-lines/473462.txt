@@ -1,31 +1,7 @@
-   1.Bg8*a2 ! threat:
-          2.Rg5-g8 #
+   1.Bg8*a2 !
       1...Rh4*g4
-          2.Sf6*g4 threat:
-                  3.Qc3-e1 threat:
-                          4.Qe1-h4 #
-                  3.Qc3-b3 threat:
-                          4.Qb3-g8 #
-                  3.Qc3-c4 threat:
-                          4.Qc4-g8 #
-                  3.Qc3-g3 threat:
-                          4.Qg3-h4 #
-                  3.Rg5-g8 +
-                      3...Kh8-h7
-                          4.Qc3-c2 #
-                          4.Qc3-d3 #
+          2.Sf6*g4
               2...Kh8-h7
-                  3.Qc3-e1 threat:
-                          4.Qe1-h4 #
                   3.Qc3-c2 +
-                      3...Kh7-h8
-                          4.Rg5-g8 #
-                  3.Qc3-b3 threat:
-                          4.Qb3-g8 #
-                  3.Qc3-c4 threat:
-                          4.Qc4-g8 #
-                  3.Qc3-g3 threat:
-                          4.Qg3-h4 #
-                  3.Qc3-d3 +
                       3...Kh7-h8
                           4.Rg5-g8 #

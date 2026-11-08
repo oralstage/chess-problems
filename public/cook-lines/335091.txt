@@ -1,26 +1,9 @@
-   1.Sc2*d4 ! threat:
-          2.Sd4-f5 #
+   1.Sc2*d4 !
       1...Bf1-h3
-          2.Sc6-e7 threat:
-                  3.Se7-g8 #
-              2...Bf4-g5 +
-                  3.h4*g5 #
+          2.Sc6-e7
               2...Bf4-e5 +
-                  3.Kf6*f7 threat:
-                          4.Se7-g8 #
+                  3.Kf6*f7
                       3...Bh3-e6 +
                           4.Sd4*e6 threat:
                                   5.Se7-f5 #
                                   5.Se7-g8 #
-      1...Bf4-g5 +
-          2.h4*g5 #
-      1...Bf4-e5 +
-          2.Sc6*e5 threat:
-                  3.Se5*f7 #
-                  3.Sd4-f5 #
-              2...Bf1-h3
-                  3.Se5*f7 #
-              2...Bf1-c4
-                  3.Sd4-f5 #
-              2...d6*e5
-                  3.Sd4-f5 #

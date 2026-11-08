@@ -1,3 +1,0 @@
-   1.Bf5-d3 ! threat:
-          2.Bd3-b5 threat:
-                  3.Qc3-e5 #

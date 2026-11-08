@@ -1,72 +1,14 @@
-   1.Ba5-c3 ! threat:
-          2.Sf7-h6 threat:
-                  3.Bh5-f7 threat:
-                          4.Bc3-b4 #
-          2.Sf7-d8 threat:
-                  3.Bc3-b4 #
-              2...Ke7-f8
-                  3.Bh5-f7 threat:
-                          4.Bc3-b4 #
-          2.Se8-c7 threat:
-                  3.Bc3-b4 #
-              2...Ke7-f8
-                  3.Sf7-h6 zugzwang.
-                      3...Kf8-e7
-                          4.Bc3-b4 #
-          2.Se8-g7 threat:
-                  3.Bc3-b4 #
-              2...Ke7-f8
-                  3.Sf7-h6 zugzwang.
-                      3...Kf8-e7
-                          4.Bc3-b4 #
-      1...Ke7-f8
-          2.Sf7-h6 threat:
-                  3.Bc3-b4 #
-              2...Kf8-e7
-                  3.Bh5-f7 threat:
-                          4.Bc3-b4 #
+   1.Ba5-c3 !
       1...Ke7-e6
-          2.Sf7-e5 zugzwang.
+          2.Sf7-e5
               2...Ke6-d5
                   3.Bh5-f7 +
                       3...Kd5-e4
                           4.Se8-d6 #
-                      3...Kd5-c5
-                          4.Se5-d7 #
-              2...Ke6-f5
-                  3.Se8-g7 +
-                      3...Kf5-e4
-                          4.Bh5-f3 #
-                      3...Kf5*g5
-                          4.Se5-f7 #
-              2...Ke6-e7
-                  3.Bh5-f7 threat:
-                          4.Bc3-b4 #
-      1...Ke7*e8
-          2.Sf7-d8 +
-              2...Ke8-e7
-                  3.Bc3-b4 #
-              2...Ke8-f8
-                  3.Bh5-f7 zugzwang.
-                      3...Kf8-e7
-                          4.Bc3-b4 #
-   1.Sf7-e5 ! threat:
-          2.Bh5-f7 threat:
-                  3.Ba5-b4 #
+   1.Sf7-e5 !
       1...Ke7-e6
-          2.Ba5-c3 zugzwang.
+          2.Ba5-c3
               2...Ke6-d5
                   3.Bh5-f7 +
                       3...Kd5-e4
                           4.Se8-d6 #
-                      3...Kd5-c5
-                          4.Se5-d7 #
-              2...Ke6-f5
-                  3.Se8-g7 +
-                      3...Kf5-e4
-                          4.Bh5-f3 #
-                      3...Kf5*g5
-                          4.Se5-f7 #
-              2...Ke6-e7
-                  3.Bh5-f7 threat:
-                          4.Bc3-b4 #

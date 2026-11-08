@@ -1,20 +1,4 @@
-   1.Bg4-c8 ! threat:
-          2.Ra4-h4 threat:
-                  3.d3-d4 #
-              2...d5-d4
-                  3.c3-c4 threat:
-                          4.Rh4-e4 #
-                  3.Rh4-e4 +
-                      3...Ke5-d5
-                          4.Bc8-b7 #
-          2.Ra4-g4 threat:
-                  3.d3-d4 #
-              2...d5-d4
-                  3.c3-c4 threat:
-                          4.Rg4-e4 #
-                  3.Rg4-e4 +
-                      3...Ke5-d5
-                          4.Bc8-b7 #
+   1.Bg4-c8 !
       1...d5-d4
           2.Ra4*d4 threat:
                   3.Rd4-e4 +

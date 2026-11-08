@@ -1,62 +1,9 @@
-   1.Ra1-a4 ! threat:
-          2.Rb1-b3 #
-      1...Ke3-d3
-          2.Rb1-c1 zugzwang.
-              2...Kd3-e3
-                  3.Rc1-c3 #
+   1.Ra1-a4 !
       1...Ke3-f3
           2.Rb1-b3 +
               2...Kf3-g2
-                  3.Ra4-a2 +
-                      3...Kg2-h1
-                          4.Rb3-f3 threat:
-                                  5.Rf3-f1 #
-                      3...Kg2-g1
-                          4.Rb3-f3 threat:
-                                  5.Rf3-f1 #
-                  3.Ra4-a3 threat:
-                          4.Rb3-h3 threat:
-                                  5.Ra3-g3 #
-                  3.Ra4-f4 zugzwang.
-                      3...Kg2-h1
-                          4.Rb3-b2 threat:
-                                  5.Rf4-f1 #
-                      3...Kg2-g1
-                          4.Rb3-b2 threat:
-                                  5.Rf4-f1 #
+                  3.Ra4-f4
                       3...Kg2-h2
-                          4.Ke1-f2 zugzwang.
+                          4.Ke1-f2
                               4...Kh2-h1
                                   5.Rb3-h3 #
-                          4.Ke1-f1 zugzwang.
-                              4...Kh2-h1
-                                  5.Rb3-h3 #
-          2.Ke1-f1 threat:
-                  3.Rb1-b3 #
-              2...Kf3-e3
-                  3.Rb1-d1 zugzwang.
-                      3...Ke3-f3
-                          4.Rd1-d3 #
-              2...Kf3-g3
-                  3.Rb1-b5 threat:
-                          4.Rb5-h5 zugzwang.
-                              4...Kg3-f3
-                                  5.Rh5-h3 #
-                      3...Kg3-h2
-                          4.Kf1-f2 threat:
-                                  5.Rb5-h5 #
-                          4.Ra4-a3 threat:
-                                  5.Rb5-h5 #
-                          4.Rb5-b3 zugzwang.
-                              4...Kh2-h1
-                                  5.Rb3-h3 #
-                      3...Kg3-h4
-                          4.Kf1-f2 threat:
-                                  5.Rb5-h5 #
-                      3...Kg3-h3
-                          4.Kf1-f2 threat:
-                                  5.Rb5-h5 #
-                  3.g4-g5 threat:
-                          4.Rb1-b3 +
-                              4...Kg3-h2
-                                  5.Ra4-h4 #

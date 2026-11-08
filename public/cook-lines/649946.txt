@@ -1,36 +1,13 @@
    1.Kc2-c1 ! threat:
-          2.Re6-e3 threat:
-                  3.Bc4-e2 threat:
-                          4.Re3-e5 #
-                  3.Bc4-e6 +
-                      3...Kf5-g5
-                          4.Re3-e5 #
+          2.Re6-e3
               2...Kf5-g4
                   3.Bc4-e2 +
                       3...Kg4-f5
                           4.Re3-e5 #
-                      3...Kg4-g5
-                          4.Re3-e5 #
-              2...Kf5-g5
-                  3.Bc4-e2 threat:
-                          4.Re3-e5 #
-   1.Sd7-e5 ! zugzwang.
+   1.Sd7-e5 !
       1...Kf5-e4
           2.Bc4-d3 +
               2...Ke4-d5
                   3.Sg2-f4 +
                       3...Kd5-d4
                           4.Se5-f3 #
-              2...Ke4-d4
-                  3.Se5-c4 threat:
-                          4.Re6-d6 #
-                  3.Se5-f3 +
-                      3...Kd4-d5
-                          4.Sg2-f4 #
-                  3.Se5-f7 threat:
-                          4.Re6-d6 #
-      1...Kf5-g5
-          2.Bc4-d3 zugzwang.
-              2...Kg5*h5
-                  3.Re6-f6 threat:
-                          4.Rf6-f5 #

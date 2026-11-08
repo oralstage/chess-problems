@@ -1,78 +1,7 @@
-   1.Kd1-e2 ! threat:
-          2.Qa8-g8 threat:
-                  3.Qg8*e6 #
-                  3.Bf5*e6 #
-              2...d4-d3 +
-                  3.Ke2-e3 threat:
-                          4.Qg8*e6 #
-                          4.Bf5*e4 #
-                          4.Bf5*e6 #
-                      3...c4-c3
-                          4.Qg8*e6 #
-                          4.Bf5*e6 #
-              2...e4-e3
-                  3.Qg8*e6 #
-          2.Qa8-e8 threat:
-                  3.Qe8*e6 #
-                  3.Bf5*e6 #
-              2...d4-d3 +
-                  3.Ke2-e3 threat:
-                          4.Qe8*e6 #
-                          4.Bf5*e4 #
-                          4.Bf5*e6 #
-                      3...c4-c3
-                          4.Qe8*e6 #
-                          4.Bf5*e6 #
-                      3...e6*f5
-                          4.Qe8-f7 #
-                          4.Qe8-g8 #
-              2...e4-e3
-                  3.Qe8*e6 #
-              2...e6*f5
-                  3.Qe8-f7 #
-                  3.Qe8-g8 #
-          2.Qa8-c8 threat:
-                  3.Qc8*e6 #
-                  3.Bf5*e6 #
-              2...d4-d3 +
-                  3.Ke2-e3 threat:
-                          4.Qc8*e6 #
-                          4.Bf5*e4 #
-                          4.Bf5*e6 #
-                      3...c4-c3
-                          4.Qc8*e6 #
-                          4.Bf5*e6 #
-                      3...e6*f5
-                          4.Qc8-g8 #
-              2...e4-e3
-                  3.Qc8*e6 #
-              2...e6*f5
-                  3.Qc8-g8 #
+   1.Kd1-e2 !
       1...c4-c3
           2.Qa8-a2 +
               2...c5-c4
                   3.Qa2-a5 +
                       3...c6-c5
                           4.Qa5-a8 #
-      1...d4-d3 +
-          2.Ke2-e3 threat:
-                  3.Bf5*e4 #
-              2...c4-c3
-                  3.Bf5*e4 +
-                      3...Kd5-c4
-                          4.Qa8-a4 #
-              2...e6*f5
-                  3.Qa8-g8 #
-      1...e4-e3
-          2.Qa8-g8 threat:
-                  3.Qg8*e6 #
-              2...d4-d3 +
-                  3.Ke2*e3 threat:
-                          4.Qg8*e6 #
-                          4.Bf5-e4 #
-                          4.Bf5*e6 #
-                      3...c4-c3
-                          4.Qg8*e6 #
-                          4.Bf5*e6 #
-                      3...e5-e4
-                          4.Qg8*e6 #

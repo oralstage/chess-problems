@@ -3,33 +3,3 @@
           2.Qg6-d6 +
               2...Kd5-c4
                   3.Qd6-d4 #
-              2...Kd5-e4
-                  3.Qd6-e6 #
-      1...Ke6-d7
-          2.Qg6-f7 +
-              2...Kd7-d8
-                  3.Qf7-e7 #
-          2.Qg6-c6 +
-              2...Kd7-d8
-                  3.Qc6-c8 #
-          2.Qg6-d6 +
-              2...Kd7-e8
-                  3.Qd6-e7 #
-                  3.Bd1*h5 #
-          2.Qg6-g8 threat:
-                  3.Qg8-c8 #
-      1...Ke6-e5
-          2.Bd1-f3 threat:
-                  3.Sa7-c6 #
-          2.f2-f4 +
-              2...Ke5-e4
-                  3.Qg6-e6 #
-              2...Ke5-d5
-                  3.Qg6-c6 #
-          2.Sa7-c6 +
-              2...Ke5-e4
-                  3.Qg6-e6 #
-                  3.Sf5-e3 #
-                  3.Sf5-e7 #
-              2...Ke5-d5
-                  3.Sf5-e3 #

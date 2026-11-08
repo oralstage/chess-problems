@@ -1,44 +1,7 @@
-   1.Kg4-f3 ! threat:
-          2.Se2*c3 +
-              2...Kd5-d4
-                  3.Se8-g7 threat:
-                          4.Sg7*e6 #
-          2.Bh5-g4 threat:
-                  3.Bg4*e6 #
-              2...Bh2-e5
-                  3.Kf3-g2 threat:
-                          4.Bg4-f3 #
-                  3.c6-c7 threat:
-                          4.Bg4*e6 #
-                      3...Sa7-c6
-                          4.Rb6-b5 #
-              2...e6-e5
-                  3.Re3-d3 #
-          2.Bh5-f7 threat:
-                  3.Bf7*e6 #
-              2...Bh2-e5
-                  3.c6-c7 threat:
-                          4.Bf7*e6 #
-                      3...Sa7-c6
-                          4.Rb6-b5 #
-      1...Bh2-c7
-          2.Se2*c3 +
-              2...Kd5-d4
-                  3.Se8*c7 threat:
-                          4.Sc7*e6 #
-                          4.Sc3-e2 #
-                  3.Se8-g7 threat:
-                          4.Sg7*e6 #
-      1...Bh2-d6
-          2.Se2*c3 +
-              2...Kd5-d4
-                  3.Se8-g7 threat:
-                          4.Sg7*e6 #
+   1.Kg4-f3 !
       1...Sa7-b5
           2.Re3-d3 +
               2...Sb5-d4 +
                   3.Rd3*d4 +
                       3...Kd5-e5
                           4.Rb6-b5 #
-              2...Kd5-e5
-                  3.Rb6*b5 #

@@ -1,44 +1,9 @@
-   1.Sd8*f7 ! threat:
-          2.Sf7-g5 #
-      1...c5-c4
-          2.Bb3-d1 threat:
-                  3.Bd1-f3 #
-              2...Bf5-g4
-                  3.Rh5-e5 #
-              2...Bf8-a3 +
-                  3.Kc1-b1 threat:
-                          4.Bd1-f3 #
-                      3...Bf5-g4
-                          4.Rh5-e5 #
-      1...Bf5-h3
-          2.Rh5-e5 #
-      1...Bf5-g4
-          2.Rh5-e5 #
-      1...Bf5-h7
-          2.Rh5-e5 #
-      1...Bf5-g6
-          2.Rh5-e5 #
+   1.Sd8*f7 !
       1...Rd7*f7
-          2.Bf6-e7 threat:
-                  3.Sb7*c5 #
-                  3.Sb7-d6 #
-              2...c5-c4
-                  3.Bb3-d1 threat:
-                          4.Bd1-f3 #
-                      3...Bf5-g4
-                          4.Sb7-c5 #
-                          4.Sb7-d6 #
-                          4.Rh5-e5 #
+          2.Bf6-e7
               2...Bf8*e7
-                  3.d5-d6 threat:
-                          4.Sb7*c5 #
+                  3.d5-d6
                       3...c5-c4
-                          4.Bb3-d1 threat:
-                                  5.Bd1-f3 #
+                          4.Bb3-d1
                               4...Bf5-g4
                                   5.Sb7-c5 #
-                                  5.Rh5-e5 #
-                      3...Be7*d6
-                          4.Sb7*d6 #
-      1...Bf8-h6
-          2.Sb7*c5 #

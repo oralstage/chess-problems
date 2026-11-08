@@ -1,83 +1,10 @@
-   1.Ke1-d2 ! threat:
-          2.Bc5-f8 threat:
-                  3.Rb7-b4 #
-                  3.Qg3-d3 #
-              2...Sd1-f2
-                  3.Rb7-b4 #
-                  3.Qg3-c3 #
-              2...Sd1-e3
-                  3.Rb7-b4 #
-              2...Sd1*b2
-                  3.Rb7-b4 #
-                  3.Qg3-c3 #
-              2...d5-d4
-                  3.Qg3-g8 #
-              2...c6-c5
-                  3.Qg3-d3 #
-          2.Bc5-e7 threat:
-                  3.Rb7-b4 #
-                  3.Qg3-d3 #
-              2...Sd1-f2
-                  3.Rb7-b4 #
-                  3.Qg3-c3 #
-              2...Sd1-e3
-                  3.Rb7-b4 #
-              2...Sd1*b2
-                  3.Rb7-b4 #
-                  3.Qg3-c3 #
-              2...d5-d4
-                  3.Qg3-g8 #
-              2...c6-c5
-                  3.Qg3-d3 #
-          2.Bc5-d6 threat:
-                  3.Rb7-b4 #
-                  3.Qg3-d3 #
-              2...Sd1-f2
-                  3.Rb7-b4 #
-                  3.Qg3-c3 #
-              2...Sd1-e3
-                  3.Rb7-b4 #
-              2...Sd1*b2
-                  3.Rb7-b4 #
-                  3.Qg3-c3 #
-              2...d5-d4
-                  3.Qg3-g8 #
-              2...c6-c5
-                  3.Qg3-d3 #
+   1.Ke1-d2 !
       1...Sd1-e3
-          2.Qg3*e3 threat:
-                  3.Rb7-b4 #
-                  3.Qe3-d4 #
-                  3.Qe3-c3 #
+          2.Qg3*e3
               2...d5-d4
                   3.Qe3*d4 #
-      1...Kc4*c5
-          2.Qg3-a3 +
-              2...Kc5-d4
-                  3.Qa3-b4 #
-              2...Kc5-c4
-                  3.Qa3-b4 #
-      1...d5-d4
-          2.Qg3-g5 threat:
-                  3.Rb7-b4 #
-   1.Qg3-g1 ! threat:
-          2.Qg1-d4 #
+   1.Qg3-g1 !
       1...Sd1-f2
-          2.Qg1*f2 threat:
-                  3.Qf2-d4 #
-                  3.Qf2-c2 #
+          2.Qg1*f2
               2...Kc4-d3
                   3.Qf2-e2 #
-              2...d5-d4
-                  3.Qf2*d4 #
-      1...Sd1-e3
-          2.Qg1*e3 threat:
-                  3.Rb7-b4 #
-                  3.Qe3-d4 #
-                  3.Qe3-c3 #
-              2...d5-d4
-                  3.Qe3*d4 #
-      1...Kc4-d3
-          2.Qg1-d4 +
-              2...Kd3-c2
-                  3.Qd4*d1 #

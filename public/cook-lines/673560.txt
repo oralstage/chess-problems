@@ -1,87 +1,14 @@
-   1.Sc3*a2 ! threat:
-          2.Be7-b4 #
+   1.Sc3*a2 !
       1...Se1-d3
           2.Ka8-a7 threat:
                   3.Qd8*b6 #
-      1...Se1-c2
-          2.Ka8-a7 threat:
-                  3.Qd8*b6 #
-      1...Sb3-c5
-          2.b2-b4 #
-   1.Sc3-e4 ! threat:
-          2.Ka8-a7 threat:
-                  3.Qd8*b6 #
-          2.Qd8*b6 +
-              2...Ka5*b6
-                  3.Be7-d8 #
+   1.Sc3-e4 !
       1...Ra2-a4
           2.Qd8*b6 +
               2...Ka5*b6
                   3.Be7-d8 #
-      1...Ra2*b2
-          2.Qd8*b6 +
-              2...Ka5*b6
-                  3.Be7-d8 #
-      1...Sb3-c5
-          2.Qd8*b6 +
-              2...Ka5*b6
-                  3.Be7-d8 #
-      1...d5*e4
-          2.Ka8-a7 threat:
-                  3.Qd8*b6 #
-          2.Qd8-d2 +
-              2...Sb3*d2
-                  3.b2-b4 #
-      1...Bg8-e6
-          2.Qd8*b6 +
-              2...Ka5*b6
-                  3.Be7-d8 #
-      1...Bg8-f7
-          2.Qd8*b6 +
-              2...Ka5*b6
-                  3.Be7-d8 #
-   1.Qd8-d6 ! threat:
-          2.Qd6-b4 #
+   1.Qd8-d6 !
       1...Se1-d3
-          2.Be7-d8 threat:
-                  3.Bd8*b6 #
-                  3.Qd6*b6 #
+          2.Be7-d8
               2...Sb3-c5
                   3.Qd6*b6 #
-              2...Sd3-c5
-                  3.Qd6*b6 #
-          2.Ka8-a7 threat:
-                  3.Qd6*b6 #
-      1...Se1-c2
-          2.Be7-d8 threat:
-                  3.Bd8*b6 #
-                  3.Qd6*b6 #
-              2...Sb3-c5
-                  3.Qd6*c5 #
-                  3.Qd6*b6 #
-          2.Ka8-a7 threat:
-                  3.Qd6*b6 #
-      1...Ra2-a4
-          2.Sc3*a4 threat:
-                  3.Qd6-b4 #
-                  3.Qd6*b6 #
-              2...Se1-d3
-                  3.Qd6*b6 #
-              2...Se1-c2
-                  3.Qd6*b6 #
-              2...Sb3-c5
-                  3.Qd6*b6 #
-              2...b6-b5
-                  3.Qd6-b4 #
-          2.Ka8-a7 threat:
-                  3.Qd6*b6 #
-              2...Ra4-b4
-                  3.Qd6*b4 #
-      1...Sb3-c5
-          2.Qd6*b6 +
-              2...Ka5*b6
-                  3.Be7-d8 #
-      1...b6-b5
-          2.Be7-d8 #
-          2.Qd6-c7 #
-          2.Qd6-d8 #

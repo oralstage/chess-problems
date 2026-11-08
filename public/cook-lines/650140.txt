@@ -1,26 +1,5 @@
-   1.Qa8-b8 ! threat:
-          2.Qb8-f4 +
-              2...Kg4-h5
-                  3.Qf4-g5 #
-          2.Qb8-e5 threat:
-                  3.Sf7-h6 #
-                  3.Qe5-g5 #
-      1...Bg1-h2
-          2.Qb8*h2 threat:
-                  3.Sg6-e5 #
-                  3.Qh2-h4 #
-                  3.Qh2-h3 #
+   1.Qa8-b8 !
       1...e3-e2
           2.Qb8-f4 +
               2...Kg4-h5
                   3.Qf4-g5 #
-      1...Kg4-h5
-          2.Qb8-g3 threat:
-                  3.Sg6-f4 #
-                  3.Qg3-g5 #
-              2...e6-e5
-                  3.Qg3-g5 #
-      1...e6-e5
-          2.Qb8*e5 threat:
-                  3.Sf7-h6 #
-                  3.Qe5-g5 #

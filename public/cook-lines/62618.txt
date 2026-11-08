@@ -1,20 +1,7 @@
-   1.Rf5-e5 ! threat:
-          2.Bd1-e2 #
-      1...Sg2-f4
-          2.Sf3*d2 #
-          2.Sc2-e3 #
-      1...Sg2-e3
-          2.Sf3*d2 #
-      1...Qh6-e3
-          2.Sf3*h2 #
+   1.Rf5-e5 !
       1...Bg8*c4
-          2.Rb7-b1 threat:
-                  3.Bd1-e2 #
+          2.Rb7-b1
               2...Sg2-e1
                   3.Sc2-e3 +
                       3...Qh6*e3
                           4.Sf3*h2 #
-              2...Sg2-e3
-                  3.Sf3*d2 #
-              2...Qh6-e3
-                  3.Sf3*h2 #

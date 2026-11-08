@@ -1,13 +1,9 @@
-   1.Bd1-b3 ! zugzwang.
+   1.Bd1-b3 !
       1...Kd4-e4
-          2.Bd2-e3 zugzwang.
-              2...d3-d2
-                  3.Bb3-c2 #
+          2.Bd2-e3
               2...Ke4-f5
-                  3.Sc4-d2 zugzwang.
+                  3.Sc4-d2
                       3...Kf5-f6
                           4.Se5*d7 +
                               4...Kf6-g7
                                   5.Be3-d4 #
-                              4...Kf6-f5
-                                  5.Bb3-e6 #

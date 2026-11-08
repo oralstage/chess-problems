@@ -1,26 +1,5 @@
-   1.Se4-f2 ! threat:
-          2.Rf4-e4 #
+   1.Se4-f2 !
       1...Rd1-e1
-          2.Rf4*g4 threat:
-                  3.Qf7*e6 #
-                  3.Qf7-f4 #
+          2.Rf4*g4
               2...Re1-e4
-                  3.Qf7*e6 #
-                  3.Rg4*e4 #
-              2...Sb4*d3
-                  3.Qf7*e6 #
-                  3.Sf2*d3 #
-              2...Sb4-d5
-                  3.Qf7*e6 #
-              2...Bd4-e3
-                  3.Qf7*e6 #
-                  3.Rg4-e4 #
-              2...Sh4*g2
-                  3.Qf7*e6 #
-                  3.Rg4-g5 #
-              2...Sh4-f5
-                  3.Qf7*e6 #
-              2...Bh5*g4
-                  3.Sf2*g4 #
-              2...g6-g5
                   3.Qf7*e6 #

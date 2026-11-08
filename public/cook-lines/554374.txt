@@ -1,56 +1,10 @@
-   1.Qh2*e5 ! threat:
-          2.Se1-c2 #
+   1.Qh2*e5 !
       1...Bf6*e5
           2.Ka4-b3 threat:
                   3.Se1-c2 #
    1.Ka4-b3 ! threat:
           2.Se1-c2 #
-   1.Bh8*f6 ! threat:
-          2.Se1-c2 +
-              2...Ka1*b2
-                  3.Bf6*e5 #
-          2.Qh2*e5 threat:
-                  3.b2-b4 #
-                  3.b2-b3 #
-                  3.Se1-c2 #
-              2...e7*f6
-                  3.Se1-c2 #
-          2.Ka4-b3 threat:
-                  3.Se1-c2 #
-          2.Bf6-h8 zugzwang.
-              2...Se5-c4
-                  3.Se1-c2 #
-              2...Se5-d3
-                  3.Se1-c2 #
-              2...Se5*f3
-                  3.Se1-c2 #
-              2...Se5*g4
-                  3.Se1-c2 #
-              2...Se5-g6
-                  3.Se1-c2 #
-              2...Se5-f7
-                  3.Se1-c2 #
-              2...Se5-d7
-                  3.Se1-c2 #
-              2...Se5-c6
-                  3.Se1-c2 #
-          2.Bf6-g7 zugzwang.
-              2...Se5-c4
-                  3.Se1-c2 #
-              2...Se5-d3
-                  3.Se1-c2 #
-              2...Se5*f3
-                  3.Se1-c2 #
-              2...Se5*g4
-                  3.Se1-c2 #
-              2...Se5-g6
-                  3.Se1-c2 #
-              2...Se5-f7
-                  3.Se1-c2 #
-              2...Se5-d7
-                  3.Se1-c2 #
-              2...Se5-c6
-                  3.Se1-c2 #
+   1.Bh8*f6 !
       1...e7*f6
           2.Ka4-b3 threat:
                   3.Se1-c2 #

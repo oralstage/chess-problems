@@ -1,27 +1,6 @@
-   1.Qe3*c1 ! threat:
-          2.Rb2-c2 threat:
-                  3.Rc2-c6 +
-                      3...Kd6-d5
-                          4.Qc1-h1 #
-                      3...b7*c6
-                          4.Qc1*c6 #
-                  3.e2-e4 threat:
-                          4.Qc1-a3 #
-              2...Kd6-d5
-                  3.Rc2-c6 threat:
-                          4.Qc1-h1 #
-                      3...b7*c6
-                          4.Qc1*c6 #
-          2.e2-e4 threat:
-                  3.Qc1-c8 threat:
-                          4.Qc8-d7 #
-                          4.Qc8-b8 #
-                          4.Qc8-d8 #
-                  3.Rb2-c2 threat:
-                          4.Qc1-a3 #
+   1.Qe3*c1 !
       1...Kd6-d5
           2.Rb2-c2 threat:
-                  3.Rc2-c6 threat:
-                          4.Qc1-h1 #
+                  3.Rc2-c6
                       3...b7*c6
                           4.Qc1*c6 #

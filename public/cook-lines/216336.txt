@@ -1,54 +1,7 @@
-   1.e2-e4 ! threat:
-          2.Rf7-f5 #
+   1.e2-e4 !
       1...f4*e3 ep.
-          2.Bg2-e4 threat:
-                  3.Rf7-f5 #
+          2.Bg2-e4
               2...Bb2-d4
                   3.Rf7-f5 +
                       3...Ke5*e4
                           4.Qb4-b1 #
-              2...d5-d4
-                  3.Qb4-c5 +
-                      3...Ke5*e4
-                          4.Qc5-f5 #
-              2...d5*e4
-                  3.Qb4-c5 #
-              2...Re6-e8 +
-                  3.Kf8*e8 threat:
-                          4.Rf7-f5 #
-                      3...Bb2-d4
-                          4.Qb4-e7 #
-                      3...d5-d4
-                          4.Qb4-e7 #
-                      3...d5*e4
-                          4.Qb4-c5 #
-              2...Re6-f6
-                  3.Rf7*f6 threat:
-                          4.Rf6-f5 #
-                      3...Bb2-d4
-                          4.Qb4-e7 #
-                      3...d5-d4
-                          4.Qb4-e7 #
-                      3...d5*e4
-                          4.Qb4-d6 #
-                      3...Ke5*f6
-                          4.Qb4-e7 #
-      1...d5*e4
-          2.Qb4-c5 #
-      1...Re6-e8 +
-          2.Kf8*e8 threat:
-                  3.Rf7-f5 #
-              2...d5*e4
-                  3.Qb4-c5 #
-      1...Re6-f6
-          2.Qb4*b2 +
-              2...d5-d4
-                  3.Qb2-b8 +
-                      3...Rf6-d6
-                          4.Rf7-f5 #
-              2...Ke5-d6
-                  3.Sd8-b7 +
-                      3...Kd6-c6
-                          4.e4*d5 #
-                      3...Kd6-e6
-                          4.Qb2*f6 #

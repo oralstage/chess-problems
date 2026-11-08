@@ -1,30 +1,5 @@
-   1.Sc5-a6 ! zugzwang.
+   1.Sc5-a6 !
       1...Kd6*e5
-          2.Qd1-g4 threat:
-                  3.Qg4*d4 #
+          2.Qd1-g4
               2...Ke5-f6
                   3.Qg4-e6 #
-                  3.Qg4-g7 #
-              2...Ke5-d6
-                  3.Qg4-e6 #
-      1...Kd6-e7
-          2.Qd1-g4 zugzwang.
-              2...Ke7-d6
-                  3.Qg4-e6 #
-              2...Ke7-f6
-                  3.Qg4-e6 #
-                  3.Qg4-g7 #
-                  3.Qg4-g5 #
-              2...Ke7-f8
-                  3.Qg4-g7 #
-              2...Ke7-d8
-                  3.Se5-c6 #
-                  3.Qg4-g5 #
-      1...Kd6-d5
-          2.Qd1-g4 threat:
-                  3.Qg4-e6 #
-                  3.Qg4*d4 #
-              2...Kd5-d6
-                  3.Qg4-e6 #
-              2...Kd5*e5
-                  3.Qg4*d4 #

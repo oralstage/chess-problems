@@ -1,51 +1,14 @@
-   1.Ra8-a4 ! threat:
-          2.Sd2*c4 zugzwang.
-              2...Ka1-b1
-                  3.Sc4-d2 +
-                      3...Kb1-a1
-                          4.c3-c4 #
-                      3...Kb1-b2
-                          4.c3-c4 #
-          2.Ra4-b4 threat:
-                  3.Sb6*c4 zugzwang.
-                      3...c5*b4
-                          4.c3*b4 #
-              2...c5*b4
-                  3.c3*b4 +
-                      3...c4-c3
-                          4.Bh8*c3 #
+   1.Ra8-a4 !
       1...Ka1-b2
           2.Ra4-b4 +
               2...Kb2-a1
-                  3.Sb6*c4 zugzwang.
+                  3.Sb6*c4
                       3...c5*b4
                           4.c3*b4 #
-              2...Kb2-a3
-                  3.Sb6*c4 #
-                  3.Sd2*c4 #
-              2...c5*b4
-                  3.Sb6*c4 +
-                      3...Kb2-a1
-                          4.c3*b4 #
-          2.Sb6*c4 +
-              2...Kb2-a1
-                  3.Ra4-b4 zugzwang.
-                      3...c5*b4
-                          4.c3*b4 #
-   1.Ra8-b8 ! zugzwang.
+   1.Ra8-b8 !
       1...Ka1-b2
           2.Sb6*c4 +
               2...Kb2-a1
-                  3.Sc4-a3 threat:
-                          4.c3-c4 #
-                          4.Sa3-c2 #
+                  3.Sc4-a3
                       3...c5-c4
                           4.Sa3-c2 #
-                  3.Sc4-e3 threat:
-                          4.Se3-c2 #
-                          4.c3-c4 #
-                      3...c5-c4
-                          4.Se3-c2 #
-                  3.Rb8-b4 zugzwang.
-                      3...c5*b4
-                          4.c3*b4 #

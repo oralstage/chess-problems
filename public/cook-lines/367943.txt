@@ -1,50 +1,12 @@
-   1.Rb1-c1 ! threat:
-          2.Rc1-c8 threat:
-                  3.Rc8-d8 threat:
-                          4.Rd8-d5 #
-          2.Rc1-c7 threat:
-                  3.Rc7-d7 threat:
-                          4.Rd7-d5 #
-          2.Rc1-c6 threat:
-                  3.Rc6-d6 threat:
-                          4.Rd6-d5 #
-          2.Rc1-c4 threat:
-                  3.Rc4-d4 threat:
-                          4.Rd4-d5 #
-          2.Ka3-b3 threat:
-                  3.Sb7-d6 +
-                      3...Kb5-a5
-                          4.Rc1-a1 #
+   1.Rb1-c1 !
       1...h6-h5
           2.Ka3-b3 threat:
                   3.Sb7-d6 +
                       3...Kb5-a5
                           4.Rc1-a1 #
-   1.Ka3-b3 ! threat:
-          2.Rb1-a1 threat:
-                  3.d3-d4 threat:
-                          4.Sb7-d6 #
-          2.Rb1-c1 threat:
-                  3.Sb7-d6 +
-                      3...Kb5-a5
-                          4.Rc1-a1 #
-          2.d3-d4 threat:
-                  3.Rb1-a1 threat:
-                          4.Sb7-d6 #
-                  3.Sb7-d6 +
-                      3...Kb5-a5
-                          4.Rb1-a1 #
+   1.Ka3-b3 !
       1...h6-h5
-          2.Rb1-c1 threat:
-                  3.Sb7-d6 +
-                      3...Kb5-a5
-                          4.Rc1-a1 #
-          2.d3-d4 threat:
-                  3.Rb1-a1 threat:
-                          4.Sb7-d6 #
-                  3.Sb7-d6 +
-                      3...Kb5-a5
-                          4.Rb1-a1 #
+          2.d3-d4
               2...h5*g4
                   3.Sb7-d6 +
                       3...Kb5-a5

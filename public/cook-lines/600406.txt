@@ -1,43 +1,7 @@
-   1.Sf5-d6 ! threat:
-          2.Qc3-c4 #
-          2.Bd1*b3 #
+   1.Sf5-d6 !
       1...Kd5-e6
           2.Qc3-c8 +
-              2...Ke6-d5
-                  3.Qc8-c4 #
-                  3.Bd1*b3 #
               2...Ke6-e7
-                  3.Bd1*h5 threat:
-                          4.Sd6-f5 #
+                  3.Bd1*h5
                       3...Bf7-e6
                           4.Qc8-e8 #
-                      3...Bf7*h5
-                          4.g7-g8=S #
-                      3...Bf7-g6
-                          4.g7-g8=S #
-      1...Qh5*d1
-          2.Qc3-c4 #
-      1...Qh5*e5
-          2.d4*e5 threat:
-                  3.Qc3-c4 #
-                  3.Bd1*b3 #
-              2...Bh2*f4
-                  3.Bd1*b3 #
-              2...Kd5-e6
-                  3.Qc3-c8 +
-                      3...Ke6-d5
-                          4.Qc8-c4 #
-                      3...Ke6-e7
-                          4.Sd6-f5 #
-              2...b7-b5
-                  3.Bd1*b3 #
-              2...Sa8-b6
-                  3.Bd1*b3 +
-                      3...Sb6-c4
-                          4.Qc3*c4 #
-      1...b7-b5
-          2.Bd1*b3 #
-      1...Sa8-b6
-          2.Bd1*b3 +
-              2...Sb6-c4
-                  3.Qc3*c4 #

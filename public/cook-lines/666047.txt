@@ -1,5 +1,4 @@
-   1.Rh7-h4 ! threat:
-          2.Bg4-h5 #
+   1.Rh7-h4 !
       1...Kf4-e4
           2.Kc5-c4 threat:
                   3.Bg4-h5 #

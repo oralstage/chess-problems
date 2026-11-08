@@ -1,5 +1,5 @@
    1.Qg4-h5 + !
       1...Bg7-h6
-          2.Re8-f8 zugzwang.
+          2.Re8-f8
               2...Kh7-g7
                   3.Qh5-f7 #

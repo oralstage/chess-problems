@@ -1,40 +1,5 @@
-   1.Kg5*g4 ! threat:
-          2.Sd5-b4 +
-              2...Ke4-e3
-                  3.Qc6-f3 #
-          2.Sd5-f4 +
-              2...Ke4-e3
-                  3.Qc6-f3 #
-          2.Sd5-b6 +
-              2...Ke4-d3
-                  3.Qc6-f3 #
-              2...Ke4-e3
-                  3.Qc6-f3 #
-          2.Qc6-c4 threat:
-                  3.Sd4-b3 #
-                  3.Sd4-c2 #
-                  3.Sd4-e2 #
-                  3.Sd4-f3 #
-                  3.Sd4-f5 #
-                  3.Sd4*e6 #
-                  3.Sd4-c6 #
-                  3.Sd4-b5 #
-              2...e5*d4
-                  3.Qc4*d4 #
-              2...e6*d5
-                  3.Qc4-e2 #
+   1.Kg5*g4 !
       1...Ke4-d3
           2.Sd5-b4 +
               2...Kd3-e3
                   3.Qc6-f3 #
-      1...e5*d4
-          2.Sd5-f4 +
-              2...Ke4-e3
-                  3.Qc6-f3 #
-              2...Ke4-e5
-                  3.Qc6*e6 #
-      1...e6*d5
-          2.Qc6-b5 threat:
-                  3.Qb5-e2 #
-          2.Qc6-a6 threat:
-                  3.Qa6-e2 #

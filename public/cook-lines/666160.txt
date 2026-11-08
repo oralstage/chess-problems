@@ -1,156 +1,30 @@
    1.Be5-a1 ! threat:
-          2.Sh7-f6 threat:
-                  3.Bg2-d5 #
-              2...c7-c6
-                  3.Sf6-g4 threat:
-                          4.Sg4-e3 #
-                          4.Sg4-e5 #
-                  3.Sf6-d7 threat:
-                          4.Sd7-b6 #
-                          4.Sd7-e5 #
+          2.Sh7-f6
               2...e7*f6
                   3.e6-e7 threat:
-                          4.e7-e8=Q threat:
-                                  5.Qe8-b5 #
-                                  5.Qe8-c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
+                          4.e7-e8=Q
                               4...f6-f5
                                   5.Qe8-b5 #
-                                  5.Qe8-c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                              4...c7-c5
-                                  5.Qe8-b5 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                              4...c7-c6
-                                  5.Qe8*c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                          4.e7-e8=B threat:
-                                  5.Be8-b5 #
-                                  5.Be8-f7 #
+                          4.e7-e8=B
                               4...c7-c6
                                   5.Be8-f7 #
    1.Be5-b2 ! threat:
-          2.Sh7-f6 threat:
-                  3.Bg2-d5 #
-              2...c7-c6
-                  3.Sf6-g4 threat:
-                          4.Sg4-e3 #
-                          4.Sg4-e5 #
-                  3.Sf6-d7 threat:
-                          4.Sd7-b6 #
-                          4.Sd7-e5 #
+          2.Sh7-f6
               2...e7*f6
                   3.e6-e7 threat:
-                          4.e7-e8=Q threat:
-                                  5.Qe8-b5 #
-                                  5.Qe8-c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
+                          4.e7-e8=Q
                               4...f6-f5
                                   5.Qe8-b5 #
-                                  5.Qe8-c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                              4...c7-c5
-                                  5.Qe8-b5 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                              4...c7-c6
-                                  5.Qe8*c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                          4.e7-e8=B threat:
-                                  5.Be8-b5 #
-                                  5.Be8-f7 #
+                          4.e7-e8=B
                               4...c7-c6
                                   5.Be8-f7 #
-   1.Sh7-f6 ! threat:
-          2.Bg2-d5 #
-      1...c7-c6
-          2.Sf6-g4 threat:
-                  3.Sg4-e3 #
-          2.Sf6-d7 threat:
-                  3.Sd7-b6 #
+   1.Sh7-f6 !
       1...e7*f6
           2.Be5-a1 threat:
                   3.e6-e7 threat:
-                          4.e7-e8=Q threat:
-                                  5.Qe8-b5 #
-                                  5.Qe8-c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
+                          4.e7-e8=Q
                               4...f6-f5
                                   5.Qe8-b5 #
-                                  5.Qe8-c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                              4...c7-c5
-                                  5.Qe8-b5 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                              4...c7-c6
-                                  5.Qe8*c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                          4.e7-e8=B threat:
-                                  5.Be8-b5 #
-                                  5.Be8-f7 #
-                              4...c7-c6
-                                  5.Be8-f7 #
-          2.Be5-b2 threat:
-                  3.e6-e7 threat:
-                          4.e7-e8=Q threat:
-                                  5.Qe8-b5 #
-                                  5.Qe8-c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                              4...f6-f5
-                                  5.Qe8-b5 #
-                                  5.Qe8-c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                              4...c7-c5
-                                  5.Qe8-b5 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                              4...c7-c6
-                                  5.Qe8*c6 #
-                                  5.Qe8-f7 #
-                                  5.Qe8-e4 #
-                                  5.Qe8-e6 #
-                                  5.Qe8-g8 #
-                          4.e7-e8=B threat:
-                                  5.Be8-b5 #
-                                  5.Be8-f7 #
+                          4.e7-e8=B
                               4...c7-c6
                                   5.Be8-f7 #

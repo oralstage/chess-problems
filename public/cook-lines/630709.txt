@@ -3,113 +3,17 @@
           2.Qg6-d3 +
               2...Kc4*c5
                   3.Qd3-b5 #
-      1...Kd5*c5
-          2.Qg6-d6 +
-              2...Kc5-c4
-                  3.Qd6-d4 #
-   1.Bc5-a3 ! threat:
-          2.Sa4-b6 #
+   1.Bc5-a3 !
       1...Sa5-c4
           2.Sa4-c3 #
-      1...Kd5-c4
-          2.Qg6-d3 #
-   1.Bc5-f8 ! threat:
-          2.Sa4-b6 #
+   1.Bc5-f8 !
       1...Sa5-c4
           2.Sa4-c3 #
-      1...Kd5-c4
-          2.Qg6-d3 #
-   1.Bc5-e7 ! threat:
-          2.Sa4-b6 #
+   1.Bc5-e7 !
       1...Sa5-c4
           2.Sa4-c3 #
-      1...Kd5-c4
-          2.Qg6-d3 #
-   1.Sf7-e5 ! threat:
-          2.e3-e4 +
-              2...Bg2*e4
-                  3.Qg6-d6 #
-              2...Kd5*e5
-                  3.Qg6-f5 #
-          2.Bc5-d4 threat:
-                  3.Sa4-c3 #
-                  3.Sa4-b6 #
-              2...Sa5-c4
-                  3.Sa4-c3 #
-          2.Bc5-d6 threat:
-                  3.Sa4-c3 #
-                  3.Sa4-b6 #
-              2...Sa5-c4
-                  3.Sa4-c3 #
-          2.Se5-d7 threat:
-                  3.Sa4-b6 #
-              2...Sa5-c4
-                  3.Sa4-c3 #
-              2...Kd5-c4
-                  3.Qg6-d3 #
+   1.Sf7-e5 !
       1...Bg2-f1
           2.e3-e4 +
               2...Kd5*e5
                   3.Qg6-f5 #
-      1...Bg2-h3
-          2.Bc5-d6 threat:
-                  3.Sa4-c3 #
-                  3.Sa4-b6 #
-              2...Bh3-e6
-                  3.Qg6-d3 #
-              2...Bh3-f5
-                  3.Sa4-c3 #
-              2...Sa5-c4
-                  3.Sa4-c3 #
-      1...Bh2-g1
-          2.e3-e4 +
-              2...Bg2*e4
-                  3.Qg6-d6 #
-              2...Kd5*e5
-                  3.Qg6-f5 #
-          2.Se5-d7 threat:
-                  3.Sa4-b6 #
-              2...Sa5-c4
-                  3.Sa4-c3 #
-              2...Kd5-c4
-                  3.Qg6-d3 #
-      1...Sa5-b3
-          2.c2-c4 +
-              2...Kd5*e5
-                  3.Bc5-d6 #
-          2.e3-e4 +
-              2...Bg2*e4
-                  3.Qg6-d6 #
-              2...Kd5*e5
-                  3.Qg6-f5 #
-      1...Sa5-c4
-          2.Sa4-c3 +
-              2...Kd5*c5
-                  3.Se5-d3 #
-              2...Kd5*e5
-                  3.Bc5-d4 #
-      1...Sa5-c6
-          2.c2-c4 +
-              2...Kd5*e5
-                  3.Bc5-d6 #
-          2.e3-e4 +
-              2...Bg2*e4
-                  3.Qg6-d6 #
-              2...Kd5*e5
-                  3.Qg6-f5 #
-      1...Kd5*e5
-          2.Bc5-d4 +
-              2...Ke5-d5
-                  3.Sa4-b6 #
-      1...b7-b5
-          2.e3-e4 +
-              2...Bg2*e4
-                  3.Qg6-d6 #
-              2...Kd5*e5
-                  3.Qg6-f5 #
-          2.Sa4-b6 +
-              2...Kd5*c5
-                  3.Se5-d3 #
-              2...Kd5*e5
-                  3.Bc5-d4 #
-                  3.Bc5-d6 #

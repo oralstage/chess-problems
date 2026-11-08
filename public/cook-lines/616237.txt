@@ -1,14 +1,6 @@
    1.Sb3-d2 + !
       1...Ke4-d5
-          2.Sd2-b3 threat:
-                  3.c2-c4 +
-                      3...Kd5-e4
-                          4.Sb3-d2 #
-                  3.Kf6-f5 threat:
-                          4.c2-c4 #
+          2.Sd2-b3
               2...f3*e2
                   3.Kf6-f5 threat:
                           4.c2-c4 #
-              2...Kd5-e4
-                  3.Kf6-e6 threat:
-                          4.Sb3-d2 #

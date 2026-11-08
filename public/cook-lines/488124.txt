@@ -1,44 +1,10 @@
-   1.Qb5-b4 ! threat:
-          2.Ba4-e8 zugzwang.
-              2...Kd5-e6
-                  3.Qb4-e4 #
-          2.c5-c6 zugzwang.
-              2...Kd5-e6
-                  3.Ba4-b3 #
-          2.Kg5-g6 zugzwang.
-              2...Kd5-e6
-                  3.Qb4-e4 #
+   1.Qb5-b4 !
       1...Kd5-e6
           2.Qb4-e4 +
               2...Ke6-f7
                   3.Qe4-e8 #
-   1.Qb5-a5 ! zugzwang.
-      1...Kd5-c4
-          2.Ba4-c6 threat:
-                  3.Qa5-c3 #
+   1.Qb5-a5 !
       1...Kd5-e4
           2.Ba4-c6 +
               2...Ke4-d3
-                  3.Qa5-c3 #
-              2...Ke4-e3
-                  3.Qa5-d2 #
-                  3.Qa5-c3 #
-              2...Ke4-d4
-                  3.Qa5-c3 #
-          2.Qa5-d2 threat:
-                  3.Ba4-c6 #
-      1...Kd5-e6
-          2.Qa5-d8 threat:
-                  3.Qd8-d7 #
-                  3.Ba4-b3 #
-              2...Ke6-f7
-                  3.Qd8-e8 #
-                  3.Ba4-b3 #
-          2.Qa5-a8 zugzwang.
-              2...Ke6-f7
-                  3.Qa8-e8 #
-              2...Ke6-e7
-                  3.Qa8-e8 #
-      1...Kd5-d4
-          2.Ba4-c6 threat:
                   3.Qa5-c3 #

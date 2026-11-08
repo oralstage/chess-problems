@@ -1,0 +1,13 @@
+   1.Sd2-e4 !
+      1...d3-d2
+          2.Se4*g5
+              2...Bd6-c5 +
+                  3.Kd4-d3 threat:
+                          4.Sg5-f7 #
+                          4.Sg5-e6 #
+   1.Sd2-c4 !
+      1...d3-d2
+          2.Sc4*a5
+              2...Bd6-c5 +
+                  3.Kd4-d3 threat:
+                          4.Sa5-b7 #
