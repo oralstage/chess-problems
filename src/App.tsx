@@ -1244,7 +1244,7 @@ export default function App() {
       const checked = !flag && !illegal && !unplayable && checkedUnsoundNote(ready) !== null;
       setStipulationToast({
         label: flag ? FLAG_TEXT[flag].label : illegal ? 'Illegal position' : unplayable ? 'Cannot be played' : checked ? 'Unsound' : 'No solution',
-        sub: flag ? FLAG_TEXT[flag].sub : illegal ? 'No game can reach this diagram — see below.' : unplayable ? 'The recorded solution does not fit this diagram — see below.' : checked ? 'Checked with Popeye: the stipulation does not hold — see below.' : 'This one cannot be solved — see below.',
+        sub: flag ? FLAG_TEXT[flag].sub : illegal ? 'No game can reach this diagram — see below.' : unplayable ? 'The recorded solution does not fit this diagram — see below.' : checked ? `Checked with ${checkedUnsoundNote(ready)!.by}: the stipulation does not hold — see below.` : 'This one cannot be solved — see below.',
         subSmall: true,
         stipulation: ready.stipulation, genre: ready.genre, tone: 'bad',
       });
@@ -4012,7 +4012,7 @@ export default function App() {
                       : hasUnplayableSolution(problem.problem)
                       ? <>The solution YACPDB records{problem.problem.solutionTree[0] ? <> (1.{problem.problem.solutionTree[0].moveSan})</> : ''} cannot be played on this diagram — the position or the solution was entered wrongly. There is nothing here to solve. What the source does have is below.</>
                       : checkedUnsoundNote(problem.problem)
-                      ? <>This problem is unsound: checked with Popeye, {checkedUnsoundNote(problem.problem)}. There is nothing here to solve. What the source does have is below.</>
+                      ? <>This problem is unsound: checked with {checkedUnsoundNote(problem.problem)!.by}, {checkedUnsoundNote(problem.problem)!.note}. There is nothing here to solve. What the source does have is below.</>
                       : hasUnsolvableNote(problem.problem)
                       ? <>YACPDB records the intended key{problem.problem.solutionTree[0] ? <>, 1.{problem.problem.solutionTree[0].moveSan},</> : ''} and notes that it does not work (&ldquo;aber unlösbar&rdquo;) — there is nothing here to solve.</>
                       : <>YACPDB records no solution for this problem{(problem.problem.keywords ?? []).some(k => k === 'Unsound' || k === 'No solution') ? ', and marks it unsound' : ''} — there is nothing here to solve. What the source does have is below.</>}

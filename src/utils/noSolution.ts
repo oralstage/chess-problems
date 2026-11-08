@@ -4,7 +4,7 @@ import { keyPlays, mainLinePlays } from './duplex';
 import { UNPLAYABLE_KEY_IDS } from '../../functions/api/unplayable-keys';
 import { UNPLAYABLE_HELP_IDS } from '../../functions/api/unplayable-help';
 import { UNPLAYABLE_IDS } from '../../functions/api/unplayable-filter';
-import { CHECKED_UNSOUND } from '../../functions/api/checked-unsound';
+import { CHECKED_UNSOUND, type CheckedUnsound } from '../../functions/api/checked-unsound';
 
 /**
  * True when the source records no move the solver could ever play, so the
@@ -94,12 +94,13 @@ export function hasUnplayableSolution(p: ChessProblem): boolean {
  * solution text to match in SQL.
  */
 /**
- * What Popeye found on a problem a bug report showed unsound, where YACPDB
- * has no Unsound tag to say so (functions/api/checked-unsound.ts). D632018
+ * What Popeye or the endgame tablebase found on a problem a bug report showed
+ * unsound, where YACPDB has no Unsound tag to say so
+ * (functions/api/checked-unsound.ts). D632018
  * (#2, report 40) was accepted as solved when the board's random defence
  * missed the one refutation of the intended key.
  */
-export function checkedUnsoundNote(p: Pick<ChessProblem, 'id'>): string | null {
+export function checkedUnsoundNote(p: Pick<ChessProblem, 'id'>): CheckedUnsound | null {
   return CHECKED_UNSOUND[p.id] ?? null;
 }
 
