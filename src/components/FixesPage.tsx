@@ -21,6 +21,28 @@ interface Fix {
 
 const FIXES: Fix[] = [
   {
+    date: '2026-11-08',
+    problems: [{ id: 475977, genre: 'help', stipulation: 'h#2' }],
+    was: 'It has ten solutions, but finding any one of them counted as solving it, and nothing said there were more.',
+    now: 'All ten are asked for, with the count shown, as in every helpmate with several solutions. About 190 helpmates with more than eight solutions were cut to one the same way and are fixed with it.',
+  },
+  {
+    date: '2026-11-08',
+    problems: [{ id: 322662, genre: 'direct', stipulation: '#3' }],
+    was: 'After 1.Nc2, the lines 1...d5 and 1...dxc3 were missing: whichever Black played, the problem ended there.',
+    now: 'Both lines are played out to mate. The solution writes Black\'s moves as "1…d5"; over 500 problems written this way now read correctly.',
+  },
+  {
+    date: '2026-11-08',
+    problems: [
+      { id: 632018, genre: 'direct', stipulation: '#2' },
+      { id: 577984, genre: 'direct', stipulation: '#3' },
+      { id: 661706, genre: 'direct', stipulation: '#2' },
+    ],
+    was: 'These have no solution in the stated number of moves, yet they came up in rated games, and a lucky defence by the board could count as a solve.',
+    now: 'Checked with the solving program Popeye and taken out of rated games. Each opens marked unsound, with what Popeye found.',
+  },
+  {
     date: '2026-11-02',
     problems: [
       { id: 279630, genre: 'study', stipulation: '=' },
