@@ -516,7 +516,7 @@ export function CookedBadge() {
       className="nb-chip px-2.5 py-0.5 text-xs bg-[var(--bad-bg)] text-[var(--bad)]"
       title="This problem has more than one move that mates (unintended cook). See the Key variations below."
     >
-      ⚠ Cooked: more than one key
+      ⚠ Cooked: the solution is not unique
     </span>
   );
 }
