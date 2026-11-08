@@ -956,6 +956,11 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
         .replace(/\uE000\d+\uE000/g, ' ')
         .replace(/\[[^\][]*\]/g, ' ')
         .trim();
+      /* "(~)" alone is "any reply" or "a waiting move" ("1.Rc4! (~)", "2.Qb3+
+         (~)"), never a threat: read as one it hung a wildcard under the move
+         that ended the line there (D322662, "2.cd4+ (~)", made 1.Sc2 solved
+         by any black reply). 120 texts carry it. */
+      if (/^~$/.test(cleanThreat)) continue;
       for (const alt of expandAllSlashAlternatives(commaThreatsToSlashes(cleanThreat, !!opts.selfmate))) {
         const threatMoves = extractMoveStrings(alt.replace(/^\s*\d+\./, '').trim());
         if (threatMoves.length === 0) continue;
@@ -1993,8 +1998,18 @@ export function parseSolution(solutionText: string, firstMoveColor: 'w' | 'b' = 
   // A true PGN solution is entirely wrapped in {} with optional result.
   // If content continues after the closing }, it's a comment followed by indent-based notation.
   // Normalize "1. ... h5" → "1...h5" (black move with spaces around dots)
+  /* "1…d5" and "1.…d5", the one-character ellipsis, are Black's move number
+     like "1...d5". Unread, the black move became a root of its own and the
+     line it opened fell off the key (D322662, bug report 41, lost both of
+     its 1…d5 / 1…dc3 variations; 614 texts write it so). Done after the
+     Cyrillic pass, which leaves everything from a "1…" on as written (see
+     normalizeCyrillicMoves): swapped, those lines lost moves (D336592's
+     "2.Sd5Х"). Not "0…", Black's move before White's first, which the
+     mate-in-one tasks (D341734) and retros write and which is read as before. */
   const text = solutionText.trim();
-  const trimmedInput = (opts.cyrillic === false ? text : normalizeCyrillicMoves(text)).replace(/(\d+)\.\s+\.\.\./g, '$1...');
+  const trimmedInput = (opts.cyrillic === false ? text : normalizeCyrillicMoves(text))
+    .replace(/(?<![A-Za-z0-9])([1-9]\d*)\s*\.?\s*…/g, '$1...')
+    .replace(/(\d+)\.\s+\.\.\./g, '$1...');
   if (trimmedInput.startsWith('{')) {
     const closingBrace = trimmedInput.indexOf('}');
     const afterBrace = closingBrace >= 0 ? trimmedInput.slice(closingBrace + 1).trim() : '';

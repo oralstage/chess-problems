@@ -69,9 +69,13 @@ const UNPLAYABLE = new Set<number>([...UNPLAYABLE_KEY_IDS, ...UNPLAYABLE_HELP_ID
 export function hasUnplayableSolution(p: ChessProblem): boolean {
   if (!UNPLAYABLE.has(p.id)) return false;
   if (p.solutionTree.length === 0) return false; // hasNoRecordedSolution's case
+  // Outside helpmates only a root of the side to move is a key: a set-play
+  // line of the other side playing on the board is no solve (D348167, whose
+  // "1…Da1" set play became Black's once the parser read the ellipsis).
+  const mover = p.fen.split(' ')[1];
   return p.genre === 'help'
     ? !p.solutionTree.some(r => mainLinePlays(p.fen, r))
-    : !p.solutionTree.some(r => keyPlays(p.fen, r));
+    : !p.solutionTree.some(r => r.color === mover && keyPlays(p.fen, r));
 }
 
 /**
