@@ -7,6 +7,7 @@ import { SHORTMATE_PROVEN_IDS } from './shortmate-proven';
 import { ILLEGAL_DIAGRAM_IDS } from './illegal-diagrams';
 import { CHECKED_UNSOUND_IDS } from './checked-unsound';
 import { POPEYE_NOKEY_IDS } from './popeye-nokey';
+import { POPEYE_SHORT_IDS } from './popeye-short';
 
 /**
  * Problems that are never handed to a player who did not ask for them: rated
@@ -45,7 +46,8 @@ import { POPEYE_NOKEY_IDS } from './popeye-nokey';
  * reaches and where chess.js calls any move mate (illegal-diagrams.ts), and
  * of those a bug report showed unsound and Popeye confirmed, where YACPDB has
  * no Unsound tag (checked-unsound.ts), and of the direct mates in which Popeye
- * finds no key at all, run over every #2 and #3 (popeye-nokey.ts).
+ * finds no key at all, run over every #2 and #3 (popeye-nokey.ts), or only
+ * a mate in one (popeye-short.ts).
  */
 export const UNFIT_KEYWORDS = ['Shortmate', 'Joke problem', 'Retractor', 'Unsound', 'No solution', 'Plagiat'];
 
@@ -62,11 +64,12 @@ export const UNFIT_EXCLUSIONS: string[] = [
   `id NOT IN (${ILLEGAL_DIAGRAM_IDS.join(',')})`,
   `id NOT IN (${CHECKED_UNSOUND_IDS.join(',')})`,
   `id NOT IN (${POPEYE_NOKEY_IDS.join(',')})`,
+  `id NOT IN (${POPEYE_SHORT_IDS.join(',')})`,
 ];
 
 const UNFIT_IDS = new Set<number>([
   ...UNPLAYABLE_IDS, ...UNPLAYABLE_KEY_IDS, ...UNPLAYABLE_HELP_IDS, ...UNSOLVABLE_NOTED_IDS, ...SHORTMATE_PROVEN_IDS,
-  ...ILLEGAL_DIAGRAM_IDS, ...CHECKED_UNSOUND_IDS, ...POPEYE_NOKEY_IDS,
+  ...ILLEGAL_DIAGRAM_IDS, ...CHECKED_UNSOUND_IDS, ...POPEYE_NOKEY_IDS, ...POPEYE_SHORT_IDS,
 ]);
 
 /** The same list checked on a row already read (the daily steps over these
