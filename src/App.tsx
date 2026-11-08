@@ -4107,7 +4107,7 @@ export default function App() {
                   onLast={problem.playbackLast}
                   onExplore={problem.playbackExplore}
                   onShowLine={problem.playbackShowLine}
-                  isCooked={isCookedProblem(problem.problem.keywords, problem.problem.solutionText)}
+                  isCooked={isCookedProblem(problem.problem.keywords, problem.problem.solutionText) && !checkedUnsoundNote(problem.problem)}
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
@@ -4141,7 +4141,7 @@ export default function App() {
                   onLast={problem.playbackLast}
                   onExplore={problem.playbackExplore}
                   onShowLine={problem.playbackShowLine}
-                  isCooked={isCookedProblem(problem.problem.keywords, problem.problem.solutionText)}
+                  isCooked={isCookedProblem(problem.problem.keywords, problem.problem.solutionText) && !checkedUnsoundNote(problem.problem)}
                   showSetPlay={!!problem.problem._noSolution}
                   notes={solutionNotes}
                   verdict={tbVerdictText}
