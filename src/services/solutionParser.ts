@@ -416,6 +416,77 @@ function expandAllSlashAlternatives(line: string, depth = 0): string[] {
   return parts.flatMap(p => expandAllSlashAlternatives(p, depth + 1));
 }
 
+/**
+ * Expand the slash alternatives of every line, and give a "{/…}" note's moves
+ * the continuation written under it.
+ *
+ *     1...Rh7-h1{/ Rh2 / Rh3 }
+ *         2.Rb7-a7 #
+ *
+ * The note makes Rh1, Rh2 and Rh3 a line each, but the mate on the next line
+ * went under the last of them only (Rh3): Rh1 and Rh2 were left with nothing
+ * after them, so the solver was told "solved" the moment Black played one
+ * (D143922). The note says these moves do the same, so the lines under it
+ * are written out again under each of its moves: the lines indented deeper,
+ * up to the first blank line, the first line back at its depth, or the first
+ * line opening on a move no later than the one the note is on. Deeper is not
+ * enough: "3.g7-g8=Q # {/=R#}" can be followed by an indented "2...Qa8-a1!"
+ * that answers move 2 (D193136), or the next solution "1.Qh8-g7+" (D623270).
+ * Only for a "{/…}" note on an "N..." move -- the defender's alternative
+ * replies, which the same answer meets. A note on the other side's move lists
+ * squares the piece could go to instead ("3.Rb4-h4{/ Rg4 / Rf4 }", D551810),
+ * and the moves after it ("4.Rh4-h7+") are not playable from the others. A
+ * line split on bare slashes keeps what it did.
+ */
+function expandLines(src: string[]): string[] {
+  const out: string[] = [];
+  const indentOf = (l: string) => l.length - l.trimStart().length;
+  for (let i = 0; i < src.length; i++) {
+    const line = src[i];
+    const alts = expandAllSlashAlternatives(line);
+    let end = i + 1;
+    const noteAt = alts.length > 1 ? halfMoveOfNote(line) : null;
+    if (noteAt !== null && noteAt % 2 === 0) {
+      const depth = indentOf(line);
+      while (end < src.length && src[end].trim() && indentOf(src[end]) > depth) {
+        const opens = halfMoveOpening(src[end]);
+        if (opens !== null && opens <= noteAt) break;
+        end++;
+      }
+    }
+    if (end === i + 1) { out.push(...alts); continue; }
+    const block = expandLines(src.slice(i + 1, end));
+    for (const alt of alts) out.push(alt, ...block);
+    i = end - 1;
+  }
+  return out;
+}
+
+/** Half-moves counted from the start: "N." is 2N-1, "N..." is 2N. Only the
+ *  order matters, so it serves a helpmate's numbering as well. */
+const halfMove = (num: string, dots: string | undefined) => 2 * parseInt(num) - (dots ? 0 : 1);
+
+/** The half-move of the move a "{/…}" note is on: the last move number in
+ *  front of the note, plus the moves written after that number. null when
+ *  the line has no "{/" note or no number to go by -- then nothing is copied. */
+function halfMoveOfNote(line: string): number | null {
+  const at = line.search(/\{\s*\//);
+  if (at < 0) return null;
+  const before = line.slice(0, at).replace(/\{[^}]*\}/g, ' ').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ');
+  let last: RegExpMatchArray | null = null;
+  for (const m of before.matchAll(/(?<!\d)(\d+)\s*\.(\s*\.\.)?/g)) last = m;
+  if (!last || last.index === undefined) return null;
+  const words = before.slice(last.index + last[0].length).replace(/^\.+/, '').trim().split(/\s+/)
+    .filter(w => /[a-hA-Z]/.test(w) && !/^(threat|zugzwang|zz)\b/i.test(w));
+  return halfMove(last[1], last[2]) + Math.max(0, words.length - 1);
+}
+
+/** The half-move a line opens on, or null when it opens on no number. */
+function halfMoveOpening(line: string): number | null {
+  const m = /^\s*(\d+)\s*\.(\s*\.\.)?/.exec(line);
+  return m ? halfMove(m[1], m[2]) : null;
+}
+
 /* One move in a comma list: short or long algebraic in YACPDB's letters (S
    for the knight, German D/T/L), captures written x, : or *, a promotion with
    or without "=", castling, an e.p. note, and the marks after it. */
@@ -801,10 +872,7 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
 
   // Expand slash alternatives before parsing — every group on the line, not
   // just the first, or the leftovers get read as a run of successive moves.
-  const lines: string[] = [];
-  for (const line of commaExpanded) {
-    lines.push(...expandAllSlashAlternatives(line));
-  }
+  const lines = expandLines(commaExpanded);
 
   let lineIndex = 0;
   let lastLineWasBlank = false;

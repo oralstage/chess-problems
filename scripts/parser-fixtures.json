@@ -181,5 +181,33 @@
       "Ka1",
       "Rb1"
     ]
+  },
+  {
+    "id": 143922,
+    "stipulation": "#2",
+    "note": "Black's alternatives in a '{/…}' note get the continuation written under it: '1...Rh7-h1{/ Rh2 / Rh3 }' then '2.Rb7-a7 #' on the next line. The mate went under Rh3 only, so Black's Rh1/Rh2/Rh5/Rh6 left the line with nothing after it and the site called it solved before White mated (2026-11-08, daily of 2026-11-13)",
+    "solution": "1.Ba1-g7 ! threat:\n        2.Rb7-a7 # \n        2.Rb1-a1 # \n    1...Rh7-h1{/ Rh2 / Rh3 }\n        2.Rb7-a7 # \n    1...Bh8*g7 \n        2.Rb7-a7 # \n    1...Rh7-h5{/ Rh6 / Rxg7 } \n        2.Rb1-a1 #",
+    "expected": [
+      "Ba1-g7"
+    ],
+    "line": [
+      "Bg7",
+      "Rh2",
+      "Ra7"
+    ]
+  },
+  {
+    "id": 143922,
+    "stipulation": "#2",
+    "note": "Black's alternatives in a '{/…}' note get the continuation written under it: '1...Rh7-h1{/ Rh2 / Rh3 }' then '2.Rb7-a7 #' on the next line. The mate went under Rh3 only, so Black's Rh1/Rh2/Rh5/Rh6 left the line with nothing after it and the site called it solved before White mated (2026-11-08, daily of 2026-11-13)",
+    "solution": "1.Ba1-g7 ! threat:\n        2.Rb7-a7 # \n        2.Rb1-a1 # \n    1...Rh7-h1{/ Rh2 / Rh3 }\n        2.Rb7-a7 # \n    1...Bh8*g7 \n        2.Rb7-a7 # \n    1...Rh7-h5{/ Rh6 / Rxg7 } \n        2.Rb1-a1 #",
+    "expected": [
+      "Ba1-g7"
+    ],
+    "line": [
+      "Bg7",
+      "Rh6",
+      "Ra1"
+    ]
   }
 ]
