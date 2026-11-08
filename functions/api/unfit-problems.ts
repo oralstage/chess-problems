@@ -6,6 +6,7 @@ import { UNSOLVABLE_NOTED_IDS } from './unsolvable-noted';
 import { SHORTMATE_PROVEN_IDS } from './shortmate-proven';
 import { ILLEGAL_DIAGRAM_IDS } from './illegal-diagrams';
 import { CHECKED_UNSOUND_IDS } from './checked-unsound';
+import { NO_SOLUTION_IDS, LONGER_SOLUTION_IDS, UNFLAGGED_FAIRY_IDS, SELFMATE_AS_DIRECT_IDS } from './popeye-checked';
 
 /**
  * Problems that are never handed to a player who did not ask for them: rated
@@ -43,8 +44,12 @@ import { CHECKED_UNSOUND_IDS } from './checked-unsound';
  * of the diagrams with the side not to move already in check, which no game
  * reaches and where chess.js calls any move mate (illegal-diagrams.ts), and
  * of those a bug report showed unsound and Popeye confirmed, where YACPDB has
- * no Unsound tag (checked-unsound.ts).
+ * no Unsound tag (checked-unsound.ts), and of the direct mates a Popeye check
+ * found broken as served -- no solution, a solution longer than stated, fairy
+ * rules, a selfmate entered as #2 (popeye-checked.ts).
  */
+const POPEYE_CHECKED_IDS = [...NO_SOLUTION_IDS, ...LONGER_SOLUTION_IDS, ...UNFLAGGED_FAIRY_IDS, ...SELFMATE_AS_DIRECT_IDS];
+
 export const UNFIT_KEYWORDS = ['Shortmate', 'Joke problem', 'Retractor', 'Unsound', 'No solution', 'Plagiat'];
 
 /** The same list as SQL conditions on `problems` (rated games filter in SQL).
@@ -59,11 +64,12 @@ export const UNFIT_EXCLUSIONS: string[] = [
   `id NOT IN (${SHORTMATE_PROVEN_IDS.join(',')})`,
   `id NOT IN (${ILLEGAL_DIAGRAM_IDS.join(',')})`,
   `id NOT IN (${CHECKED_UNSOUND_IDS.join(',')})`,
+  `id NOT IN (${POPEYE_CHECKED_IDS.join(',')})`,
 ];
 
 const UNFIT_IDS = new Set<number>([
   ...UNPLAYABLE_IDS, ...UNPLAYABLE_KEY_IDS, ...UNPLAYABLE_HELP_IDS, ...UNSOLVABLE_NOTED_IDS, ...SHORTMATE_PROVEN_IDS,
-  ...ILLEGAL_DIAGRAM_IDS, ...CHECKED_UNSOUND_IDS,
+  ...ILLEGAL_DIAGRAM_IDS, ...CHECKED_UNSOUND_IDS, ...POPEYE_CHECKED_IDS,
 ]);
 
 /** The same list checked on a row already read (the daily steps over these
