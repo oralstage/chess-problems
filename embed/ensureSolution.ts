@@ -6,6 +6,7 @@ import { DUPLEX_IDS } from '../src/data/duplexIds';
 import { CYRILLIC_AS_WRITTEN } from '../src/data/cyrillicAsWritten';
 import { TWIN_BOARDS } from '../src/data/twinBoards';
 import { addPopeyeCooks, markWrittenKeys } from '../src/utils/cookLines';
+import { markTablebaseTries } from '../src/utils/tablebaseTries';
 import type { ChessProblem, SolutionNode } from '../src/types';
 import { opensOffNumber } from './problemParams';
 
@@ -187,6 +188,8 @@ export async function ensureSolution(p: ChessProblem): Promise<ChessProblem> {
   p.fullSolutionTree = allNodes;
   // Keys YACPDB writes without "!" that Popeye confirms (cookLines.markWrittenKeys).
   markWrittenKeys(p, allNodes);
+  // Study keys the tablebase says fail (utils/tablebaseTries).
+  markTablebaseTries(p, allNodes);
   p.solutionTree = filterKeyMoves(allNodes, rootColor);
   // Helpmate set play ("1...Sd5-b6 ...": what would happen if White were
   // to move) is now coloured White by the parser. It is shown after the
