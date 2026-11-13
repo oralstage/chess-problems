@@ -47,7 +47,7 @@ export function SolveStatsModal({ stats, onClose }: { stats: SolveStats; onClose
             if (!firstMove || firstMove.moves.length === 0) return null;
             return (
               <div className="pt-1">
-                <span className="text-[var(--faint)] font-semibold">First moves tried: </span>
+                <span className="text-[var(--faint)] font-semibold">Tried on move 1: </span>
                 <span className="font-mono">
                   {firstMove.moves.map((m, i) => (
                     <span key={m.move}>
