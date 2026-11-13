@@ -799,7 +799,7 @@ export interface RatedProblemResponse extends ProblemMeta {
 export async function fetchRatedProblem(
   rating: number,
   genre: RatedGenre = 'direct',
-  moves: '2' | '3' | '4' | null = null,
+  moves: '2' | '3' | '4' | '10' | null = null,
 ): Promise<RatedProblemResponse> {
   const params = new URLSearchParams({
     rating: String(rating),

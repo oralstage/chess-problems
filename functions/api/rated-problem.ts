@@ -9,8 +9,12 @@
  *   rating     - player's current Glicko-2 rating
  *   sessionId  - session ID to exclude already-solved problems
  *   genre      - which rated pool to draw from (direct | self | help | study), default direct
- *   moves      - 2 | 3 | 4: only problems of that length, the three groups
- *                the problem list has (#2, #3, #4+). 4 is four or more; 2 is
+ *   moves      - 2 | 3 | 4 | 10: only problems of that length. 4 is four to
+ *                nine moves, the lengths solving contests set (none of 59
+ *                World Solving Cup events, 2023-26, went past nine); 10 is
+ *                ten or more, for the solver who asks for the long ones. 4
+ *                used to mean "four or more": a page loaded before the split
+ *                still sends 4 for its "#4+", and gets four to nine. 2 is
  *                two or fewer, so the mate-in-ones — the entry rung for a
  *                player who cannot yet solve a #2, rated 450-900 — still
  *                reach the player who picked #2 because #3 is too hard. Ignored
@@ -53,7 +57,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const genreParam = params.get('genre') || 'direct';
   const genre = RATED_GENRES.includes(genreParam) ? genreParam : 'direct';
   const movesParam = params.get('moves') || '';
-  const moves = genre !== 'study' && ['2', '3', '4'].includes(movesParam) ? Number(movesParam) : null;
+  const moves = genre !== 'study' && ['2', '3', '4', '10'].includes(movesParam) ? Number(movesParam) : null;
 
   // Get IDs of problems already attempted by this session (from STATS_DB).
   // Capped at the most recent 4000: the NOT IN list is interpolated into the
@@ -86,8 +90,14 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   // the usual bands open from there. The rating maths copes with the
   // mismatch (little lost, much gained). The wider bands at the end are
   // the safety net for a pool thinner than the seed suggests.
-  // #2 takes in the mate-in-ones, so its floor is theirs.
-  const LENGTH_FLOOR = moves ? 600 + ((moves === 2 ? 1 : moves) - 2) * 300 + 4 * 50 : -Infinity;
+  // #2 takes in the mate-in-ones, so its floor is theirs. Ten and more
+  // start the search at 1700: that is where the lightest of them sit once
+  // the long problems are re-seeded at +50 a move past the fourth, and until
+  // then (every one of them is at the 3200 cap) the last resort below finds
+  // them wherever they are.
+  const LENGTH_FLOOR = !moves ? -Infinity
+    : moves === 10 ? 1700
+    : 600 + ((moves === 2 ? 1 : moves) - 2) * 300 + 4 * 50;
   const LENGTH_CEIL = moves && moves < 4 ? 600 + (moves - 2) * 300 + 32 * 50 + 75 : Infinity;
   const centre = Math.min(Math.max(rating, LENGTH_FLOOR), LENGTH_CEIL);
   const ranges = moves ? [50, 100, 150, 200, 250, 300, 400, 600, 800, 1200] : [50, 100, 150, 200, 250, 300, 400];
@@ -114,15 +124,27 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const STRATA = 3;
   const STRATUM_ROWS = 100;
 
-  for (const range of ranges) {
-    const minRating = centre - range;
-    const maxRating = centre + range;
+  // The ten-and-more search ends with a look at the top of the pool: the
+  // long problems are the highest-rated rows a pool has, so when no band
+  // around the player reached one, the nearest are up there.
+  const passes: (number | 'top')[] = moves === 10 ? [...ranges, 'top'] : ranges;
+
+  for (const range of passes) {
+    const minRating = range === 'top' ? -Infinity : centre - range;
+    const maxRating = range === 'top' ? Infinity : centre + range;
 
     // genre has to be filtered here, not just on the problems table below: the
     // three pools share this table, and direct alone is ~75% of it, so an
     // unfiltered pick would hand back mostly wrong-genre candidates and 404.
     const pool: { problem_id: number; rating: number }[] = [];
-    if (moves) {
+    if (range === 'top') {
+      pool.push(...(await context.env.STATS_DB.prepare(
+        `SELECT problem_id, rating FROM problem_ratings
+         WHERE dev = ? AND genre = ? ${excludeClause}
+         ORDER BY rating DESC
+         LIMIT ?`
+      ).bind(dev, genre, STRATA * STRATUM_ROWS).all<{ problem_id: number; rating: number }>()).results);
+    } else if (moves) {
       const seen = new Set<number>();
       for (let i = 0; i < STRATA; i++) {
         const lo = minRating + (maxRating - minRating) * i / STRATA;
@@ -197,7 +219,9 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const candidates = moves ? pool.slice(0, SIEVE_MAX) : pool.slice(0, 5);
     const lengthCondition = moves == null
       ? (genre === 'study' ? [] : ['move_count >= 1'])
-      : moves === 4 ? ['move_count >= 4'] : moves === 2 ? ['move_count >= 1', 'move_count <= 2'] : ['move_count = ?'];
+      : moves === 10 ? ['move_count >= 10']
+      : moves === 4 ? ['move_count >= 4', 'move_count <= 9']
+      : moves === 2 ? ['move_count >= 1', 'move_count <= 2'] : ['move_count = ?'];
     const conditions: string[] = ['id = ?', 'genre = ?', ...lengthCondition, ...UNFIT_EXCLUSIONS];
     const baseBindings: (string | number)[] = [genre, ...(moves === 3 ? [moves] : [])];
     addFairyExclusion(conditions, baseBindings);

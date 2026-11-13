@@ -262,7 +262,7 @@ export function FeedbackPanel({
                 >
                   {RATED_MOVES.map(m => {
                     const prefix = ratedGenre === 'help' ? 'h#' : ratedGenre === 'self' ? 's#' : '#';
-                    const label = m === 'any' ? 'Any' : m === '4' ? `${prefix}4+` : `${prefix}${m}`;
+                    const label = m === 'any' ? 'Any' : m === '4' ? `${prefix}4–9` : m === '10' ? `${prefix}10+` : `${prefix}${m}`;
                     return <option key={m} value={m}>{label}</option>;
                   })}
                 </select>
