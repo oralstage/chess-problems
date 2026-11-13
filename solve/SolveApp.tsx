@@ -20,6 +20,7 @@ import { moveFreely, pieceAt } from '../src/utils/freeBoard';
 import { MarkPen } from '../src/components/MarkPen';
 import { useTouchOnly } from '../src/hooks/useTouchOnly';
 import { MadeWith } from './MadeWith';
+import { useResultEvents } from '../src/hooks/useResultEvents';
 import { engineScoreForWhite } from '../src/utils/engineScore';
 
 /* One problem, full size, on a page of its own.
@@ -80,6 +81,9 @@ function SolveProblem() {
   /* Which twin is on the board (null = the first). As on the site: each twin
      is a position of its own, played in its own right. */
   const [activeTwinId, setActiveTwinId] = useState<string | null>(null);
+  // A later twin's moves are not recorded (startTwin below), so neither is how it ended.
+  const onFirstDiagram = !activeTwinId || activeTwinId === problem.problem?.twins?.[0]?.id;
+  useResultEvents(problem, onFirstDiagram);
   const [dailyDate, setDailyDate] = useState<string | null>(null);
   const [windowWidth, setWindowWidth] = useState(() => window.innerWidth);
 

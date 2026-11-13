@@ -474,21 +474,18 @@ export async function submitSolveEvent(data: SolveEventData): Promise<void> {
 
 export interface SolveStats {
   problemId: number;
-  totalAttempts: number;
-  correctCount: number;
-  uniqueSolvers: number;
-  /** Unique players who finished an attempt (first recorded event per session) */
+  /** People who played a move on the problem, or gave up without one. */
   players?: number;
-  /** Players whose FIRST attempt was correct — retries don't count */
-  firstTrySolved?: number;
-  accuracyRate: number;
-  avgTimeSpent: number | null;
-  hintUsedCount: number;
-  avgWrongMoves: number | null;
-  commonWrongFirstMoves: { move: string; count: number }[];
-  commonFirstMoves: { move: string; count: number }[];
-  allTriedMoves: { move: string; count: number; wrongCount: number }[];
+  /** Players whose first result was a solve (mistakes on the way allowed). */
+  solved?: number;
+  /** Per move number: who played what before their first result, in people. */
   movesByNumber: { moveNumber: number; moves: { move: string; count: number; correct: boolean }[] }[];
+  // The same two numbers under their earlier names (= players, players,
+  // solved, solved). A response cached from before the change has only these.
+  totalAttempts: number;
+  uniqueSolvers: number;
+  correctCount: number;
+  firstTrySolved?: number;
 }
 
 /** Fetch solve statistics for a problem */

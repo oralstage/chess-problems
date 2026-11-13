@@ -30,16 +30,16 @@ export function SolveStatsModal({ stats, onClose }: { stats: SolveStats; onClose
         </div>
 
         <div className="space-y-2 text-sm">
-          {/* Same word as the info modal for the same number — and "Solved"
-              now counts solves, not attempts (it said "Solved: 8 times" when
-              8 included the give-ups). */}
+          {/* The same two numbers as the info modal, both counted in people
+              and from each player's first result (functions/api/solve-tally.ts):
+              the count beside a move never exceeds Players. */}
           <div>
             <span className="text-[var(--faint)] font-semibold">Players: </span>
             <span className="text-[var(--ink)] font-extrabold">{stats.players ?? stats.uniqueSolvers}</span>
           </div>
           <div>
             <span className="text-[var(--faint)] font-semibold">Solved: </span>
-            <span className="text-[var(--ink)] font-extrabold">{stats.correctCount} time{stats.correctCount !== 1 ? 's' : ''}</span>
+            <span className="text-[var(--ink)] font-extrabold">{stats.solved ?? stats.correctCount}</span>
           </div>
 
           {stats.movesByNumber && stats.movesByNumber.length > 0 && (() => {

@@ -11,6 +11,7 @@ import { composerLine } from '../src/utils/composerName';
 import { CATEGORY_DEFS } from '../src/types';
 import type { ChessProblem } from '../src/types';
 import { ensureSolution } from './ensureSolution';
+import { useResultEvents } from '../src/hooks/useResultEvents';
 import { BadRequest, INVITE, problemFromParams, problemIdFromUrl, readStipulation } from './problemParams';
 import { asFen, creditFromParams, freeDrop, readPlacement, wantsAnalysis } from '../analysis/placement';
 
@@ -394,6 +395,7 @@ function EmbedAnalysis() {
 
 function EmbedProblem({ variant }: { variant: EmbedVariant }) {
   const problem = useProblem();
+  useResultEvents(problem);
   const [error, setError] = useState<string | null>(null);
   const [dailyDate, setDailyDate] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);

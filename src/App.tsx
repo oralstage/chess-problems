@@ -3575,9 +3575,9 @@ export default function App() {
                     {isPixel() ? <DotIcon name="bars" on="currentColor" off="transparent" size={16} /> : (<svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 13h4v8H3zM10 9h4v12h-4zM17 5h4v16h-4z" />
                     </svg>)}
-                    {solveStats.uniqueSolvers > 0 ? (
+                    {(solveStats.players ?? solveStats.uniqueSolvers) > 0 ? (
                       <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[var(--bad)] text-white text-[10px] font-bold flex items-center justify-center leading-none">
-                        {solveStats.uniqueSolvers}
+                        {solveStats.players ?? solveStats.uniqueSolvers}
                       </span>
                     ) : (
                       <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--bad)]" />
@@ -3747,7 +3747,7 @@ export default function App() {
                     {!enginePlay && solveStats && (solveStats.totalAttempts > 0 || (solveStats.movesByNumber && solveStats.movesByNumber.length > 0)) && (
                       <button onClick={() => setShowSolveStats(true)} className="ps-tool ps-tool-stats" title="Solve statistics">
                         <DotIcon name="bars" on="currentColor" off="transparent" size={14} />
-                        {solveStats.uniqueSolvers > 0 && <span className="ps-dock-tools-n">{solveStats.uniqueSolvers}</span>}
+                        {(solveStats.players ?? solveStats.uniqueSolvers) > 0 && <span className="ps-dock-tools-n">{solveStats.players ?? solveStats.uniqueSolvers}</span>}
                       </button>
                     )}
                   </div>
@@ -4628,9 +4628,9 @@ export default function App() {
                           <span className="text-[var(--ink)]">{solveStats!.players}</span>
                         </div>
                         <div>
-                          <span className="text-[var(--faint)] font-semibold">Solved first try: </span>
+                          <span className="text-[var(--faint)] font-semibold">Solved: </span>
                           <span className="text-[var(--ink)]">
-                            {solveStats!.firstTrySolved ?? 0} ({Math.round(((solveStats!.firstTrySolved ?? 0) / solveStats!.players!) * 100)}%)
+                            {solveStats!.solved ?? solveStats!.firstTrySolved ?? 0} ({Math.round(((solveStats!.solved ?? solveStats!.firstTrySolved ?? 0) / solveStats!.players!) * 100)}%)
                           </span>
                         </div>
                       </>
