@@ -4,6 +4,17 @@ interface ChangelogPageProps {
 
 const CHANGELOG = [
   {
+    date: '2026-11-13',
+    sections: [
+      {
+        title: 'New',
+        items: [
+          'Rated play: the length menu now has #4–9 and #10+ (h# and s# too). #4–9 is the range solving contests use; pick #10+ if you want the long ones.',
+        ],
+      },
+    ],
+  },
+  {
     date: '2026-11-02',
     sections: [
       {
