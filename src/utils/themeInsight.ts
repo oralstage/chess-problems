@@ -445,17 +445,29 @@ function findCrossings(initialFen: string, roots: SolutionNode[]): TreeScan {
     // Squares from the replayed move — moveUci is empty of coordinates when
     // the source solution was recorded in short notation.
     const to = nodeMv.to;
-    const replies = node.children.filter(ch => ch.color !== node.color && !ch.isThreat
-      && /^[a-h][1-8][a-h][1-8]/.test(ch.moveUci || ''));
+    // A reply written in short notation ("{/ Rh6 / Rxg7 }" in a note) has no
+    // coordinates either: play it to learn where it starts and lands.
+    const replies: { from: string; to: string }[] = [];
+    for (const ch of node.children) {
+      if (ch.color === node.color || ch.isThreat) continue;
+      const uci = ch.moveUci || '';
+      if (/^[a-h][1-8][a-h][1-8]/.test(uci)) {
+        replies.push({ from: uci.slice(0, 2), to: uci.slice(2, 4) });
+      } else if (uci.startsWith('san:')) {
+        const replyChess = safeChess(afterFen);
+        const mv = replyChess && execNode(replyChess, ch);
+        if (mv) replies.push({ from: mv.from, to: mv.to });
+      }
+    }
 
     // Novotny: both line pieces capture the unit just planted on their crossing.
     if (!result.novotny && /^[a-h][1-8]$/.test(to)) {
-      const caps = replies.filter(ch => ch.moveUci.slice(2, 4) === to);
-      const rook = caps.find(ch => chess.get(ch.moveUci.slice(0, 2) as Square)?.type === 'r');
-      const bishop = caps.find(ch => chess.get(ch.moveUci.slice(0, 2) as Square)?.type === 'b');
+      const caps = replies.filter(r => r.to === to);
+      const rook = caps.find(r => chess.get(r.from as Square)?.type === 'r');
+      const bishop = caps.find(r => chess.get(r.from as Square)?.type === 'b');
       if (rook && bishop) {
         result.novotny = {
-          square: to, rookFrom: rook.moveUci.slice(0, 2), bishopFrom: bishop.moveUci.slice(0, 2),
+          square: to, rookFrom: rook.from, bishopFrom: bishop.from,
           fen: afterFen, parentLabel: plyLabel(node.moveSan, depth, node.color),
         };
       }
@@ -463,18 +475,17 @@ function findCrossings(initialFen: string, roots: SolutionNode[]): TreeScan {
 
     // Grimshaw: rook and bishop both interpose on the same empty square.
     if (!result.grimshaw) {
-      const byTarget = new Map<string, SolutionNode[]>();
-      for (const ch of replies) {
-        const t = ch.moveUci.slice(2, 4);
-        if (chess.get(t as Square)) continue; // occupied → capture, not interference
-        byTarget.set(t, [...(byTarget.get(t) || []), ch]);
+      const byTarget = new Map<string, { from: string; to: string }[]>();
+      for (const r of replies) {
+        if (chess.get(r.to as Square)) continue; // occupied → capture, not interference
+        byTarget.set(r.to, [...(byTarget.get(r.to) || []), r]);
       }
       for (const [t, group] of byTarget) {
-        const rook = group.find(ch => chess.get(ch.moveUci.slice(0, 2) as Square)?.type === 'r');
-        const bishop = group.find(ch => chess.get(ch.moveUci.slice(0, 2) as Square)?.type === 'b');
+        const rook = group.find(r => chess.get(r.from as Square)?.type === 'r');
+        const bishop = group.find(r => chess.get(r.from as Square)?.type === 'b');
         if (rook && bishop) {
           result.grimshaw = {
-            square: t, rookFrom: rook.moveUci.slice(0, 2), bishopFrom: bishop.moveUci.slice(0, 2),
+            square: t, rookFrom: rook.from, bishopFrom: bishop.from,
             fen: afterFen, parentLabel: plyLabel(node.moveSan, depth, node.color),
           };
           break;
