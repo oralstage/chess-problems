@@ -20,7 +20,7 @@
  * them inside. Metadata (`d1 info`, `d1 list`, `d1 insights`) and `--local`
  * are let through: they read no rows.
  */
-const SCRIPTS = /scripts\/(build-author-index|add-author-aliases|populate-genre-ratings|import-to-d1|rebuild-problems|split-solutions|move-input-regression|read-feedback|seed-new-direct-ratings)\b/;
+const SCRIPTS = /scripts\/(build-author-index|add-author-aliases|populate-genre-ratings|import-to-d1|rebuild-problems|split-solutions|move-input-regression|read-feedback|seed-new-direct-ratings|reseed-long-run)\b/;
 
 let raw = '';
 process.stdin.setEncoding('utf8');

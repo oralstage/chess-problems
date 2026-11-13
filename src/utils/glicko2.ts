@@ -138,8 +138,9 @@ export function defaultRating(): Glicko2Rating {
 /**
  * Map a problem to a Glicko-2 rating based on move count, piece count, and solution length.
  *
- * Formula: 600 + (moveCount - 2) * 300 + pieceCount * 50 + min(solutionLen/10, 50)
- * Each piece adds ~50 rating points. Each extra move adds ~300.
+ * Formula: 600 + seedMoveTerm(moveCount) + pieceCount * 50 + min(solutionLen/10, 50)
+ * Each piece adds ~50 rating points. Each extra move adds ~300 up to #4
+ * (s#6 for selfmates), 50 past it — see seedMoveTerm.
  *
  * Examples (#2): 3pc=750, 6pc=900, 10pc=1100, 14pc=1300
  * Examples (#3): 3pc=1050, 6pc=1200, 10pc=1400
@@ -178,6 +179,27 @@ export function studyRating(whiteMoves: number, pieceCount: number): number {
   return Math.min(3200, 360 + 120 * Math.min(whiteMoves, 20) + 50 * pieceCount);
 }
 
+/**
+ * What the length adds to a mate's starting rating. 300 a move up to a knee,
+ * 50 a move past it: #4 for direct mates and helpmates, #6 for selfmates.
+ *
+ * 300 a move all the way put a #7 near 3,000, above every player, so nobody
+ * met it and its rating never moved. The results of 59 World Solving Cup
+ * events (2023-26, 426 direct mates, 142 helpmates, 141 selfmates, a problem's
+ * difficulty read from who got full marks) say where length stops counting:
+ * direct mates are as hard at #4 as at #7 and more, helpmates climb about 50
+ * a move from h#4, selfmates keep climbing 200-290 a move up to s#6. 50 a
+ * move past the knee keeps a longer problem above a shorter one of the same
+ * material and leaves the nine-movers within a player's reach; a start that
+ * is too low is put right by the first solvers who fail it. Contests stop at
+ * nine moves; ten and more is where the rated length menu has its own choice.
+ */
+const LENGTH_KNEE: Record<string, number> = { direct: 4, help: 4, self: 6 };
+export function seedMoveTerm(moveCount: number, genre?: string): number {
+  const knee = LENGTH_KNEE[genre || 'direct'] ?? 4;
+  return 300 * (Math.min(moveCount, knee) - 2) + 50 * Math.max(0, moveCount - knee);
+}
+
 export function difficultyToRating(difficultyScore: number, moveCount?: number, pieceCount?: number, genre?: string, solutionLength?: number): number {
   if (moveCount != null && pieceCount != null) {
     // difficultyScore is built in scripts/fetch-problems.ts as
@@ -191,7 +213,7 @@ export function difficultyToRating(difficultyScore: number, moveCount?: number, 
     // Genre averages are left where they fall (self runs high because selfmates in
     // this collection are simply longer) — the pools are rated separately, so there
     // is nothing to normalise against.
-    const rating = 600 + (moveCount - 2) * 300 + pieceCount * 50
+    const rating = 600 + seedMoveTerm(moveCount, genre) + pieceCount * 50
       + Math.max(0, solutionComponent) + solutionSpread(solutionLength, 8, -25, 25);
     // No lower clamp: a floor of 600 collapsed every light #1 onto one value
     // (3 pieces computed 505 and 4 pieces 555, and both came out 600).
