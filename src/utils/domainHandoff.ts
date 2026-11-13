@@ -43,8 +43,16 @@ export const OLD_HOST = 'chess-problems.pages.dev';
  * it again — and Safari deletes script-written storage after seven days without
  * a visit, so someone who stays away for months has nothing left at the old
  * address to fetch. The window is sized for the people who come back at all.
+ *
+ * Ended early, on 2026-11-13 (it was set to run to the end of the year). The
+ * old address has sent everyone here since 11 September, so whoever played
+ * there in those two months has already made the trip; what was left was
+ * every first-time visitor being sent away and back once for nothing, and
+ * each of those return legs fetching a snapshot that reads the whole
+ * rated-games table three times (about 10,000 rows, some twenty times a day).
+ * The banner stays for the player who comes back after months away.
  */
-export const AUTO_HANDOFF_UNTIL = '2026-12-31';
+export const AUTO_HANDOFF_UNTIL = '2026-11-12';
 
 /** Set before leaving, never after: a trip that fails must not be retried. */
 const TRIED_KEY = 'cp-handoff-tried';
