@@ -1740,7 +1740,7 @@ export default function App() {
       // background and can delay/poison the next search
       stockfishRef.current.stop();
     };
-  }, [problem.fen, analysisActive]);
+  }, [problem.fen, analysisActive, problem.problem?.genre]);
 
   // Clear analysis when problem changes
   useEffect(() => {
