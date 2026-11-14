@@ -18,7 +18,7 @@ import { Board } from './components/Board';
 import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
 import { pieceCountParts } from './utils/pieceCount';
-import { tablebaseApplies, tablebaseVerdict, localVerdict, type TablebaseVerdict } from './utils/tablebase';
+import { tablebaseApplies, tablebaseProbe, tablebaseVerdict, localVerdict, type TablebaseVerdict } from './utils/tablebase';
 import { studyEndingNote, studyEndingTheory } from './utils/studyEnding';
 import { ThemeTags } from './components/ThemeTags';
 import { FeedbackPanel } from './components/FeedbackPanel';
@@ -1692,6 +1692,30 @@ export default function App() {
           return;
         }
 
+        // A study position of seven pieces or fewer is solved: the tablebase
+        // gives the best move and the result exactly, where the light engine
+        // can misread a long win (E486941 after 1.Bb2+ read -1.8, mate in 36).
+        if (problem.problem?.genre === 'study' && tablebaseApplies(problem.fen)) {
+          const probe = await tablebaseProbe(problem.fen);
+          if (cancelled || !analysisActiveRef.current) return;
+          const best = probe?.moves[0]?.san;
+          if (probe && best) {
+            let mv = null;
+            try { mv = new Chess(problem.fen).move(best); } catch { /* fall through to the engine */ }
+            if (mv) {
+              const blackToMove = problem.fen.split(' ')[1] === 'b';
+              const whiteWins = (probe.category === 'win') !== blackToMove;
+              const score = probe.category === 'draw' ? 'Draw'
+                : probe.dtm != null ? `M${whiteWins ? '' : '-'}${Math.max(1, Math.ceil(probe.dtm / 2))}`
+                : whiteWins ? 'White wins' : 'Black wins';
+              setAnalysisResult(`Best: ${mv.san} (${score})`);
+              setAnalysisArrow([mv.from, mv.to]);
+              setAnalyzing(false);
+              return;
+            }
+          }
+        }
+
         const result = await stockfishRef.current.analyze(problem.fen, 18);
         if (cancelled || !analysisActiveRef.current) return;
         if (result) {
@@ -1748,10 +1772,6 @@ export default function App() {
       const fen = problem.playback.positions[problem.playback.positions.length - 1]?.fen ?? '';
       return tablebaseApplies(fen) || localVerdict(fen) != null;
     })();
-  /* While the tablebase can speak to a study's ending -- before it is asked
-     and after -- the engine button stays away: its number for a won ending
-     (E486941 after 1.Bb2+ reads -1.8, mate in 36) answers nothing. */
-  const tbSpeaks = problem.problem?.genre === 'study' && (tbCanPlayOut || !!tbVerdict || !!problem.playback?.continuation);
   // A black-to-move study opens with Black's move played for the solver, so
   // that first entry in the history is not a move of theirs.
   const blackOpensFirst = !!problem.problem && problem.problem.genre !== 'help' && problem.initialFen.split(' ')[1] === 'b';
@@ -3983,7 +4003,7 @@ export default function App() {
                 onChangeAskBefore={setAskBefore}
                 onShowHint={() => { hintUsedRef.current = true; problem.showHint(); }}
                 onHideHint={problem.hideHint}
-                onAnalyze={tbSpeaks ? undefined : handleAnalyze}
+                onAnalyze={handleAnalyze}
                 tablebaseNote={tbExploreText ?? problem.tablebaseNote ?? undefined}
                 analyzing={analyzing}
                 analysisResult={analysisResult}
