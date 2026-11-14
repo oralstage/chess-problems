@@ -3298,11 +3298,22 @@ export default function App() {
 
   // Arrows for board: analysis arrow (blue, only when active) or refutation arrow (red)
   // MUST pass [] (not undefined) to react-chessboard to clear arrows
+  // On a sideline (the solver's own move after the solve, then the
+  // tablebase's line) the next move of that line is drawn without the
+  // Engine button: the reply to the move just tried is what was asked.
+  // Not before the solver's move, where the next move is their own.
+  const sidelineNext = (() => {
+    const pb = problem.playback;
+    if (!pb?.sideline || pb.exploring || !pb.continuation || pb.moveIndex < pb.continuation.start) return null;
+    return pb.positions[pb.moveIndex + 2]?.lastMove ?? null;
+  })();
   const boardArrows: [string, string, string][] = (analysisActive && analysisArrow)
     ? [[analysisArrow[0], analysisArrow[1], 'rgba(59, 130, 246, 0.8)']]
     : problem.refutationArrow && problem.status === 'solving'
       ? [[problem.refutationArrow[0], problem.refutationArrow[1], 'rgba(255, 50, 50, 0.8)']]
-      : [];
+      : sidelineNext
+        ? [[sidelineNext.from, sidelineNext.to, 'rgba(59, 130, 246, 0.8)']]
+        : [];
 
   /** Open a problem picked from author search or from a composer's page. */
   const openSearchResult = useCallback(async (result: SearchResult) => {
