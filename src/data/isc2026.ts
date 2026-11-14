@@ -33,10 +33,12 @@ const CATEGORY_1: EventSection = {
   title: 'Category 1',
   intro: 'For experienced solvers — open to anyone.',
   // How the site rates the set: the mates, helpmates and selfmates at their
-  // ratings of 2026-10-24 (no. 1, no. 8 and the Kozinka worked out by the same
+  // ratings of 2026-11-14 (no. 1, no. 8 and the Kozinka worked out by the same
   // formula), the studies by studyRating(). The median, rounded to 50 (middle
-  // half 1,700-2,300; all twelve 1,548-2,800).
-  level: 'On this site: problems rated about 2,050',
+  // half 1,700-2,300; all twelve 1,548-2,669). It was 2,050 until the long
+  // problems were re-seeded that day: the #5 went from 2,800 to 2,550 and the
+  // Kozinka h#5 from 2,225 to 1,975, across the middle.
+  level: 'On this site: problems rated about 2,000',
   rounds: [
     {
       round: 1, title: 'Round 1', minutes: 120,
@@ -90,7 +92,8 @@ const CATEGORY_1: EventSection = {
 const CATEGORY_2: EventSection = {
   title: 'Category 2',
   intro: 'For newer solvers: unrated, or rated under 2000.',
-  // Counted as for Category 1 (middle half 1,450-1,800; all 1,430-2,800).
+  // Counted as for Category 1 (middle half 1,450-1,800; all 1,430-2,300 -- the
+  // #6 was 2,800 before the long problems were re-seeded).
   level: 'On this site: problems rated about 1,550',
   rounds: [
     {

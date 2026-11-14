@@ -32,7 +32,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 7, author: "Miroslav Henrych", source: "Šachové umění 1985", stipulation: "s#2", yacpdbId: 259413 },
         { no: 8, author: "Frank Richter", source: "idee & form 2025", stipulation: "s#3", yacpdbId: 634121 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,200", problems: [
+      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,050", problems: [
         { no: 9, author: "Евгений Васильевич Фомичёв", source: "Olimpiya dünyası 2011", stipulation: "#4", yacpdbId: 333768 },
         { no: 10, author: "Géza Erdős", source: "Österreichische Schachbund 1953", stipulation: "#5", yacpdbId: 634110 },
       ] },
@@ -55,7 +55,7 @@ export const WSC_EVENTS: EventDef[] = [
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-geel-07122024/" },
     links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2024/2024-12-07-010F70/2024-12-07-BEL-Geel-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2024/2024-12-07-010F70/2024-12-07-BEL-Geel-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,850", problems: [
         { no: 1, author: "Pieter ten Cate", source: "Tijdschrift van den Koninklijken Nederlandschen Schaakbond 1958", stipulation: "#2", yacpdbId: 4061 },
         { no: 2, author: "Ladislav Cimburek", source: "Český spolek šachovní 1891", stipulation: "#3", yacpdbId: 60264 },
         { no: 3, author: "Salman Cavadzadə & Vidadi Zamanov & Виктор Фёдорович Волчек", source: "ЮК А.Феоктистов-70 2018", stipulation: "#5", yacpdbId: 457993 },
@@ -101,13 +101,13 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "Paul Cumbers & John Denis Martin Nunn", source: "The Problemist 2006", stipulation: "+", yacpdbId: 416891 },
         { no: 9, author: "Dennis Eschbach", source: "Schach 2014", stipulation: "=", yacpdbId: 379335 },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,950", problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,700", problems: [
         { no: 10, author: "János Kiss", source: "Magyar Sakkszövetség 1970", stipulation: "h#2", yacpdbId: 44784 },
         { no: 11, author: "", source: "", stipulation: "h#3", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "1R4rB/2b4K/2rp4/2p5/1P1PPp2/1pPP4/pP3qP1/k7 w - - 0 1", stip: "h#3", sol: "1.c5*d4 Rb8-b6   2.d4*c3 Rb6*c6   3.c3*b2 Rc6-c1#\n  1.Qf2*d4 Rb8-f8   2.Qd4*c3 Rf8*f4   3.Qc3*b2 Rf4-f1#\n  1.Qf2*b2 b4*c5   2.Qb2*c3 Rb8*b3   3.Qc3*d4 Bh8*d4#\n  1.Ka1*b2 Rb8*g8   2.Kb2*c3 Rg8-g7   3.Kc3*d4 Rg7-g3#", author: '', source: "48th International Polish Championship", year: 2025 } },
         { no: 12, author: "Michael Schnabel", source: "harmonie 2005", stipulation: "h#6", yacpdbId: 372906 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,600", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,350", problems: [
         { no: 13, author: "Талип Хасанович Амиров & Johann Christoffel van Gool", source: "Probleemblad 1979", stipulation: "#4", yacpdbId: 64439 },
         { no: 14, author: "", source: "", stipulation: "#5", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "b7/4r1b1/2pp1pK1/1p4p1/1PB1kp2/2Q3p1/1NpPP3/2r4n w - - 0 1", stip: "#5", sol: "1.Sb2-d3 ! threat:\n          2.Sd3-c5+\n              2...d6*c5\n                  3.Bc4-d3+\n                      3...Ke4-d5\n                          4.Qc3*c5+\n                              4...Kd5-e6\n                                  5.Bd3-f5#\n      1...Sh1-f2\n          2.Sd3*f2+\n              2...g3*f2\n                  3.d2-d3+\n                      3...Ke4-e3\n                          4.d3-d4+\n                              4...Ke3-e4\n                                  5.Qc3-d3#\n      1...Re7-d7\n          2.Sd3*f4 threat:\n                  3.Qc3-e3#\n              2...Ke4*f4\n                  3.Qc3-d4#\n              2...g5*f4\n                  3.Qc3-d3+\n                      3...Ke4-e5\n                          4.Qd3-f5+\n                              4...Ke5-d4\n                                  5.Qf5*f4#", author: '', source: "48th International Polish Championship", year: 2025 } },
@@ -177,11 +177,11 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 6, author: "Andrzej Jasik", source: "Solidarity Ty 1998", stipulation: "+", yacpdbId: 642927 },
         { no: 7, author: "Pauli Kalervo Perkonoja", source: "Dunder JT 1965", stipulation: "+", yacpdbId: 276977 },
       ] },
-      { round: 4, title: 'Round 4', minutes: 30, level: "On this site: problems rated about 2,000", problems: [
+      { round: 4, title: 'Round 4', minutes: 30, level: "On this site: problems rated about 1,650", problems: [
         { no: 8, author: "Unto Heinonen", source: "Tehtäväniekka 2018", stipulation: "h#3", yacpdbId: 510958 },
         { no: 9, author: "Henry Hannes Tanner", source: "Die Schwalbe 1999", stipulation: "h#7", yacpdbId: 642998 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 50, level: "On this site: problems rated about 2,750", problems: [
+      { round: 5, title: 'Round 5', minutes: 50, level: "On this site: problems rated about 2,300", problems: [
         { no: 10, author: "Evgeni Bourd & Arieh Grinblat", source: "Pat a Mat 2008", stipulation: "#4", yacpdbId: 357997 },
         { no: 11, author: "Ralf Krätschmer", source: "Sächsische Zeitung 1992", stipulation: "#8", yacpdbId: 67331 },
       ] },
@@ -204,7 +204,7 @@ export const WSC_EVENTS: EventDef[] = [
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-nunspeet-15032025/" },
     links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-03-15-6DD6D6/2025-03-15-NED-Nunspeet-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-03-15-6DD6D6/2025-03-15-NED-Nunspeet-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,950", problems: [
         { no: 1, author: "Hrvoje Bartolović", source: "Sinfonie Scacchistiche 1975", stipulation: "#2", yacpdbId: 1803 },
         { no: 2, author: "Henk L. Schuld", source: "La Ilustración Artística 1905", stipulation: "#3", yacpdbId: 269710 },
         { no: 3, author: "Валерий Михайлович Шавырин", source: "Troll 2019", stipulation: "#4", yacpdbId: 482188 },
@@ -335,7 +335,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 11, author: "Abdelaziz Onkoud", source: "Phénix 1998", stipulation: "h#3", yacpdbId: 398137 },
         { no: 12, author: "Bernt Christer Jonsson", source: "Tehtäväniekka 2006", stipulation: "h#5", yacpdbId: 396746 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,400", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,250", problems: [
         { no: 13, author: "", source: "", stipulation: "#4", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "n1br3B/5p2/2p2R2/2PkN3/3P3P/1P2p2B/K3P3/b4N2 w - - 0 1", stip: "#4", sol: "1.Se5-d7 ! threat:\n          2.Bh3-g2+\n              2...Kd5*d4\n                  3.Rf6-f4#\n                  3.Rf6-d6#\n          2.Rf6-f5+\n              2...Kd5-e4\n                  3.Sf1-g3#\n              2...Kd5-e6\n                  3.Rf5-e5#\n      1...Kd5-e4\n          2.Sf1-g3+\n              2...Ke4-d5\n                  3.Rf6-d6#\n              2...Ke4*d4\n                  3.Rf6-d6#\n          2.Bh3-g2+\n              2...Ke4*d4\n                  3.Rf6-f4#\n                  3.Rf6-d6#\n      1...Kd5*d4\n          2.Rf6-f4+\n              2...Kd4-d5\n                  3.Sf1*e3#\n      1...Bc8*d7\n          2.Rf6-d6+\n              2...Kd5-e4\n                  3.Sf1-g3+\n                      3...Ke4-f4\n                          4.Bh8-e5#\n      1...Rd8*d7\n          2.Rf6-f5+\n              2...Kd5-e4\n                  3.Sf1-g3#\n              2...Kd5-e6\n                  3.Rf5-e5#\n      1...Rd8*h8\n          2.Bh3-g2+\n              2...Kd5*d4\n                  3.Rf6-f4+\n                      3...Kd4-c3\n                          4.Rf4-c4#\n      1...Rd8-g8\n          2.Bh3-f5 threat:\n                  3.Rf6-d6#\n              2...Rg8-g6\n                  3.Rf6-d6+\n                      3...Rg6*d6\n                          4.Sf1*e3#\n      1...Rd8-e8\n          2.Bh3-g2+\n              2...Kd5*d4\n                  3.Rf6-f4#\n                  3.Rf6-d6#\n              2...Re8-e4\n                  3.Rf6-d6#", author: '', source: "44th Azerbaijan Chess Solving Championship", year: 2025 } },
         { no: 14, author: "Виктор Фёдорович Волчек & Vidadi Zamanov & Salman Cavadzadə", source: "ЮК Уральский проблемист-25 2018", stipulation: "#4", yacpdbId: 463620 },
@@ -388,7 +388,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 12, author: "", source: "", stipulation: "h#4", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "8/8/8/8/5kp1/3Kb1n1/2r4p/3B4 w - - 0 1", stip: "h#4", sol: "1.Be3-g1 Bd1*c2   2.Kf4-f3 Bc2-d1+   3.Kf3-g2 Bd1*g4   4.Kg2-h1 Bg4-f3#\n  1.Kf4-g5 Kd3*e3   2.Kg5-h4 Ke3-f4   3.Kh4-h3 Kf4-g5   4.Rc2-g2 Bd1*g4#", author: '', source: "46th Lithuanian Championship", year: 2025 } },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,200", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,000", problems: [
         { no: 13, author: "", source: "", stipulation: "#4", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "1B6/r7/1p6/bP1p2p1/Np2k1B1/1P1pNp2/3P1P2/2R1K3 w - - 0 1", stip: "#4", sol: "1.Rc1-c7 ! threat:\n          2.Rc7*a7 threat:\n                  3.Ra7-e7+\n                      3...Ke4-d4\n                          4.Se3-f5#\n              2...Ke4-d4\n                  3.Se3-f5+\n                      3...Kd4-e4\n                          4.Ra7-e7#\n                  3.Bg4*f3 threat:\n                          4.Se3-f5#\n      1...Ke4-e5\n          2.Rc7-c6+\n              2...Ke5-d4\n                  3.Se3-f5+\n                      3...Kd4-e4\n                          4.Rc6-e6#\n              2...Ke5-e4\n                  3.Rc6-e6+\n                      3...Ke4-d4\n                          4.Se3-f5#\n              2...Ra7-c7\n                  3.Rc6-e6+\n                      3...Ke5-d4\n                          4.Se3-f5#\n                      3...Ke5-f4\n                          4.Bb8*c7#\n      1...Ra7*c7\n          2.Bb8*c7 zugzwang.\n              2...Ke4-d4\n                  3.Bg4*f3 threat:\n                          4.Se3-f5#\n              2...d5-d4\n                  3.Bg4-f5#\n      1...Ra7-b7\n          2.Rc7*b7 threat:\n                  3.Rb7-e7+\n                      3...Ke4-d4\n                          4.Se3-f5#\n              2...Ke4-d4\n                  3.Se3-f5+\n                      3...Kd4-e4\n                          4.Rb7-e7#\n                  3.Bg4*f3 threat:\n                          4.Se3-f5#", author: '', source: "46th Lithuanian Championship", year: 2025 } },
         { no: 14, author: "", source: "", stipulation: "#5", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
@@ -438,7 +438,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 11, author: "Camillo Gamnitzer", source: "9th WCCT 2013", stipulation: "s#3", yacpdbId: 369935 },
         { no: 12, author: "Zoltán Labai & Alexander Fica", source: "Šachové umění 1975", stipulation: "s#5", yacpdbId: 65936 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,600", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,100", problems: [
         { no: 13, author: "", source: "", stipulation: "#4", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "3K4/N7/1N1k4/2p2P2/4p3/1pB2bP1/5P2/4R3 w - - 0 1", stip: "#4", sol: "1.Re1-a1 ! threat:\n          2.Sb6-c4+\n              2...Kd6-d5\n                  3.Sc4-e3+\n                      3...Kd5-d6\n                          4.Ra1-a6#\n      1...Bf3-e2\n          2.Ra1-h1 threat:\n                  3.Rh1-h6#\n              2...Be2-h5\n                  3.f2-f4 threat:\n                          4.Bc3-e5#\n                      3...e4*f3 ep.\n                          4.Rh1-d1#\n                      3...c5-c4\n                          4.Bc3-b4#\n              2...Be2-c4\n                  3.Rh1-h6+\n                      3...Bc4-e6\n                          4.Rh6*e6#\n              2...c5-c4\n                  3.Rh1-h6+\n                      3...Kd6-c5\n                          4.Rh6-c6#\n      1...e4-e3\n          2.Ra1-d1+\n              2...Bf3*d1\n                  3.f2-f4 threat:\n                          4.Bc3-e5#\n                      3...c5-c4\n                          4.Bc3-b4#\n              2...Bf3-d5\n                  3.Sb6-c4#\n                  3.Sb6-c8#\n                  3.Rd1*d5#", author: '', source: "47th German Solving Championship", year: 2025 } },
         { no: 14, author: "Hans Lepuschütz", source: "Šahovski vjesnik 1951", stipulation: "#5", yacpdbId: 65966 },
@@ -514,11 +514,11 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "", source: "", stipulation: "s#4", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "5R2/2p3n1/4p1pq/b1N1Q1Pb/6k1/1r1Pp3/3pK3/3NBB2 w - - 0 1", stip: "s#4", sol: "1.Rf8-f3 ! threat:\n          2.Rf3-g3+\n              2...Kg4-h4+\n                  3.Rg3-g4+\n                      3...Kh4*g4\n                          4.Qe5-f4+\n                              4...Kg4*f4#\n      1...d2*e1=S\n          2.Rf3-f4+\n              2...Kg4-g3+\n                  3.Rf4-g4+\n                      3...Kg3*g4\n                          4.Qe5-f4+\n                              4...Kg4*f4#\n      1...d2*e1=B\n          2.Rf3-f4+\n              2...Kg4-g3+\n                  3.Rf4-g4+\n                      3...Kg3*g4\n                          4.Qe5-f4+\n                              4...Kg4*f4#\n      1...Rb3*d3\n          2.Qe5-e4+\n              2...Kg4*g5\n                  3.Sc5*e6+\n                      3...Sg7*e6\n                          4.Qe4-f4+\n                              4...Se6*f4#\n      1...Sg7-f5\n          2.Bf1-h3+\n              2...Kg4*g5\n                  3.Be1-h4+\n                      3...Kg5*h4\n                          4.Qe5-g3+\n                              4...Sf5*g3#", author: '', source: "Open Solving Championship of Serbia", year: 2025 } },
       ] },
-      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,800", problems: [
+      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,450", problems: [
         { no: 9, author: "Олександр Борисович Постніков", source: "Probleemblad 1992", stipulation: "#4", yacpdbId: 257487 },
         { no: 10, author: "", source: "", stipulation: "#7", yacpdbId: null },
       ] },
-      { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 1,850", problems: [
+      { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 1,750", problems: [
         { no: 11, author: "Fadil Abdurahmanović & Marko Klasinc", source: "Die Schwalbe 2020", stipulation: "h#2", yacpdbId: 576737 },
         { no: 12, author: "Юрій Володимирович Білокінь", source: "ru_chess_art 2015", stipulation: "h#5", yacpdbId: 595715 },
       ] },
@@ -597,7 +597,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 12, author: "", source: "", stipulation: "h#4", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "5q1r/5p1B/n4p2/5P1R/bk1p2p1/1nr1p1p1/5pP1/7K w - - 0 1", stip: "h#4", sol: "1.Rc3-c5 Rh5-g5   2.Rc5*f5 Rg5*f5   3.Kb4-c3 Rf5*f2   4.Qf8-b4 Rf2-c2#\n  1.Ba4-d7 Bh7-g6   2.Bd7*f5 Bg6*f5   3.Kb4-c4 Bf5-d7   4.Sa6-b4 Bd7-b5#", author: '', source: "33rd Chess Solving Championship of Slovakia", year: 2025 } },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,350", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,100", problems: [
         { no: 13, author: "Béla Babocsay", source: "Magyar Sakkvilág 1913", stipulation: "#4", yacpdbId: 105006 },
         { no: 14, author: "Іван Іванович Сорока", source: "Фестиваль «Одесса-90» 1990", stipulation: "#4", yacpdbId: 257734 },
         { no: 15, author: "", source: "", stipulation: "#5", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
@@ -623,7 +623,7 @@ export const WSC_EVENTS: EventDef[] = [
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-paris-070625/" },
     links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-06-07-E0310E/2025-06-07-FRA-Maisons-Laffitte-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-06-07-E0310E/2025-06-07-FRA-Maisons-Laffitte-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 150, level: "On this site: problems rated about 1,850", problems: [
+      { round: 1, title: 'Round 1', minutes: 150, level: "On this site: problems rated about 1,800", problems: [
         { no: 1, author: "Fadil Abdurahmanović & Марјан Ковачевић", source: "Probleemblad 2011", stipulation: "#2", yacpdbId: 350724 },
         { no: 2, author: "Сергій Олександрович Шедей & Микола Васильович Чернявський", source: "Комсомольський прапор 1982", stipulation: "#2", yacpdbId: 81106 },
         { no: 3, author: "Алексей Григорьевич Копнин", source: "Шахматы в СССР 1980", stipulation: "#3", yacpdbId: 323925 },
@@ -673,7 +673,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 11, author: "Abdelaziz Onkoud", source: "40 JT Marche Verte 2016", stipulation: "h#3", yacpdbId: 409325 },
         { no: 12, author: "", source: "", stipulation: "h#5", yacpdbId: null },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,650", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,350", problems: [
         { no: 13, author: "Erich Anselm Brunner", source: "Deutsches Wochenschach 1911", stipulation: "#4", yacpdbId: 86264 },
         { no: 14, author: "Sven Trommler & Dieter Müller & Michael Barth", source: "Saxony-Czechia 1999-2001", stipulation: "#5", yacpdbId: 311431 },
         { no: 15, author: "Torsten Linß", source: "Schach 1988", stipulation: "#6", yacpdbId: 66812 },
@@ -699,7 +699,7 @@ export const WSC_EVENTS: EventDef[] = [
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/wsc-alba-iulia-070725/" },
     links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-07-07-D92CA5/2025-07-07-ROU-Alba-Iulia-WCCC-Open-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-07-07-D92CA5/2025-07-07-ROU-Alba-Iulia-WCCC-Open-Solutions.pdf" }],
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 2,050", problems: [
+      { round: 1, title: 'Round 1', minutes: 90, level: "On this site: problems rated about 1,950", problems: [
         { no: 1, author: "Touw Hian Bwee", source: "British Chess Federation 1966", stipulation: "#2", yacpdbId: 232078 },
         { no: 2, author: "Andrej Ančin", source: "British Chess Magazine 1970", stipulation: "#3", yacpdbId: 52301 },
         { no: 3, author: "Валерий Михайлович Шавырин", source: "Die Schwalbe 2001", stipulation: "#4", yacpdbId: 227044 },
@@ -755,7 +755,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 12, author: "", source: "", stipulation: "h#6", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "8/7p/4p3/p5n1/5p1k/2p2Pb1/P1P1pRpp/4Kbnq w - - 0 1", stip: "h#6", sol: "1.Sg1-h3 a2-a3   2.g2-g1=B a3-a4   3.Bf1-g2 Ke1*e2   4.Sg5-e4 Rf2*g2   5.Se4-f6 Rg2*g3   6.Sf6-h5 Rg3-g4#\n  1.Kh4-h3 a2-a3   2.Bg3-h4 a3-a4   3.Kh3-g3 Rf2*e2   4.Kg3-h3+ Ke1-d1   5.Bh4-g3 Re2*e6   6.Kh3-h4 Re6-h6#", author: '', source: "2nd Hamlet Amiryan Memorial Tournament", year: 2025 } },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,700", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,200", problems: [
         { no: 13, author: "Alexej Gasparjan", source: "9th WCCT 2013", stipulation: "#4", yacpdbId: 370380 },
         { no: 14, author: "Ігор Петрович Ярмонов", source: "Mikhail Marandyuk-70 JT 2019", stipulation: "#5", yacpdbId: null, note: "YACPDB D555856, not on this site yet: the sheet's diagram, solved by Popeye",
           solve: { fen: "4r2r/4Ppp1/2p2p2/p1Pk1P1n/1P2R3/1p1PP1p1/3K2PP/1B4B1 w - - 0 1", stip: "#5", sol: "1.h2-h3 ! threat:\n          2.Re4-e6 threat:\n                  3.e3-e4#\n              2...f7*e6\n                  3.e3-e4+\n                      3...Kd5-e5\n                          4.d3-d4+\n                              4...Ke5-f4\n                                  5.Bg1-e3#\n      1...a5*b4\n          2.Re4-e5+\n              2...Kd5*e5\n                  3.d3-d4+\n                      3...Ke5-d5\n                          4.e3-e4+\n                              4...Kd5-c4\n                                  5.Bb1-d3#\n              2...f6*e5\n                  3.e3-e4#\n      1...Sh5-f4\n          2.Re4-d4+\n              2...Kd5-e5\n                  3.Rd4-d5+\n                      3...Sf4*d5\n                          4.d3-d4#\n                      3...Ke5*d5\n                          4.e3-e4+\n                              4...Kd5-e5\n                                  5.d3-d4#\n                      3...c6*d5\n                          4.d3-d4#\n      1...Re8-b8\n          2.Re4-e5+\n              2...Kd5*e5\n                  3.d3-d4+\n                      3...Ke5-d5\n                          4.Bb1-d3 threat:\n                                  5.e3-e4#\n              2...f6*e5\n                  3.e3-e4#", author: '', source: "2nd Hamlet Amiryan Memorial Tournament", year: 2025 } },
@@ -799,11 +799,11 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 7, author: "Eugene Albert Dugas", source: "The Problemist 1985", stipulation: "s#2", yacpdbId: 538444 },
         { no: 8, author: "Frank Richter", source: "Schach 2026", stipulation: "s#3", yacpdbId: 660972 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,700", problems: [
+      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,250", problems: [
         { no: 9, author: "Александр Павлович Гуляев & Boris Tummes", source: "L'Italia Scacchistica 1932", stipulation: "#4", yacpdbId: 660975 },
         { no: 10, author: "Ralf Krätschmer", source: "", stipulation: "#8", yacpdbId: 660977 },
       ] },
-      { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 1,600", problems: [
+      { round: 6, title: 'Round 6', minutes: 30, level: "On this site: problems rated about 1,500", problems: [
         { no: 11, author: "Георги М. Францов & Vito Rallo", source: "Torre & Cavallo - Scacco! 2000", stipulation: "h#2", yacpdbId: 46173 },
         { no: 12, author: "László Barna", source: "Probleemblad 1972", stipulation: "h#5", yacpdbId: 338043 },
       ] },
@@ -822,7 +822,7 @@ export const WSC_EVENTS: EventDef[] = [
     link: { label: 'The tournament on the WFCC site', href: "https://www.wfcc.ch/geel-wsc-081125/" },
     links: [{ label: 'Problems (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-11-08-BBA1DA/2025-11-08-BEL-Geel-Champ-Problems.pdf" }, { label: 'Solutions (PDF)', href: "https://solving.wfcc.ch/tourneys/2025/2025-11-08-BBA1DA/2025-11-08-BEL-Geel-Champ-Solutions.pdf" }],
     sections: [{ rounds: [
-      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 2,050", problems: [
+      { round: 1, title: 'Round 1', minutes: 120, level: "On this site: problems rated about 1,950", problems: [
         { no: 1, author: "Gerd Rinder", source: "Die Schwalbe 1981", stipulation: "#2", yacpdbId: 21465 },
         { no: 2, author: "Arnoldo Ellerman", source: "The Westminster Gazette 1918", stipulation: "#3", yacpdbId: 50464 },
         { no: 3, author: "Alexander Zidek", source: "Schach-Aktiv 1999", stipulation: "#7", yacpdbId: 312055 },
@@ -872,12 +872,12 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "Yochanan Afek", source: "Shahmat 1991", stipulation: "=", yacpdbId: 276873 },
         { no: 9, author: "", source: "", stipulation: "+", yacpdbId: null },
       ] },
-      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,800", problems: [
+      { round: 4, title: 'Round 4', minutes: 50, level: "On this site: problems rated about 1,600", problems: [
         { no: 10, author: "", source: "", stipulation: "h#2", yacpdbId: null },
         { no: 11, author: "", source: "", stipulation: "h#3", yacpdbId: null },
         { no: 12, author: "Виктор Сергеевич Жеглов", source: "Сочи-2014 (h#2.5-n) 2014", stipulation: "h#5", yacpdbId: 370233 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,450", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,350", problems: [
         { no: 13, author: "Emil Klemanič & Ladislav jr. Salai", source: "Probleemblad 2011", stipulation: "#4", yacpdbId: 365964 },
         { no: 14, author: "Martin Wolfgang Hoffmann", source: "9th WCCT 2013", stipulation: "#4", yacpdbId: 370355 },
         { no: 15, author: "", source: "", stipulation: "#5", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
@@ -924,7 +924,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 12, author: "", source: "", stipulation: "s#5", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "6R1/2n2p2/3PpP2/3RPkB1/2P1N2Q/2PB2p1/1rpPp1pb/4Kbr1 w - - 0 1", stip: "s#5", sol: "1.Rd5-a5 ! threat:\n          2.Se4-c5+\n              2...Kf5*e5\n                  3.Qh4*g3+\n                      3...Bh2*g3#\n      1...c2-c1=S\n          2.Bg5-f4 threat:\n                  3.Se4-g5+\n                      3...Sc1*d3#\n              2...Sc1-b3\n                  3.Qh4-h5+\n                      3...Kf5*f4\n                          4.Rg8-g4+\n                              4...Kf4-f3\n                                  5.Bd3*e2+\n                                      5...Bf1*e2#\n              2...Sc1-a2\n                  3.Qh4-h5+\n                      3...Kf5*f4\n                          4.Rg8-g4+\n                              4...Kf4-f3\n                                  5.Bd3*e2+\n                                      5...Bf1*e2#\n              2...Rb2*d2\n                  3.Se4*d2+\n                      3...Sc1*d3#\n      1...Sc7-d5\n          2.Se4-c5+\n              2...Kf5*e5\n                  3.Sc5-b7 threat:\n                          4.Qh4*g3+\n                              4...Bh2*g3#\n                      3...Rb2-b5\n                          4.Ra5*b5 threat:\n                                  5.Qh4*g3+\n                                      5...Bh2*g3#", author: '', source: "49th International Polish Championship", year: 2026 } },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,200", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,150", problems: [
         { no: 13, author: "", source: "", stipulation: "#4", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "n5r1/5R2/3k2pN/3P4/1PpP1N2/2Pp4/1r2p1KB/4R3 w - - 0 1", stip: "#4", sol: "1.b4-b5 ! threat:\n          2.Sf4-h5+\n              2...Kd6*d5\n                  3.Sh5-f6+\n                      3...Kd5-e6\n                          4.d4-d5#\n      1...Rb2*b5\n          2.Sf4*e2+\n              2...Kd6*d5\n                  3.Se2-f4+\n                      3...Kd5-c6\n                          4.Re1-e6#\n                      3...Kd5-d6\n                          4.Re1-e6#\n      1...Sa8-b6\n          2.Sf4-e6+\n              2...Kd6*d5\n                  3.Se6-c7+\n                      3...Kd5-e4\n                          4.Rf7-e7#\n      1...Sa8-c7\n          2.Sf4-e6+\n              2...Kd6*d5\n                  3.Se6*c7+\n                      3...Kd5-e4\n                          4.Rf7-e7#\n      1...Rg8-d8\n          2.Sf4*g6+\n              2...Kd6*d5\n                  3.Sg6-f4+\n                      3...Kd5-e4\n                          4.Rf7-e7#\n                      3...Kd5-d6\n                          4.Sh6-f5#", author: '', source: "49th International Polish Championship", year: 2026 } },
         { no: 14, author: "Валерий Иванович Резинкин & Виктор Фёдорович Волчек", source: "Pat a Mat 2012", stipulation: "#5", yacpdbId: 354730 },
@@ -997,11 +997,11 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 6, author: "Николай Иванович Кралин", source: "The Problemist 2005", stipulation: "=", yacpdbId: 284727 },
         { no: 7, author: "Сергій Ігорович Дідух", source: "EG (magazine) 2005", stipulation: "=", yacpdbId: 289806 },
       ] },
-      { round: 4, title: 'Round 4', minutes: 30, level: "On this site: problems rated about 2,050", problems: [
+      { round: 4, title: 'Round 4', minutes: 30, level: "On this site: problems rated about 1,800", problems: [
         { no: 8, author: "Борис Борисович Шорохов", source: "diagrammes 2006", stipulation: "h#3", yacpdbId: 651082 },
         { no: 9, author: "Kari Karhunen", source: "Suomen Tehtäväniekat 2005", stipulation: "h#6", yacpdbId: 669436 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 50, level: "On this site: problems rated about 2,350", problems: [
+      { round: 5, title: 'Round 5', minutes: 50, level: "On this site: problems rated about 2,250", problems: [
         { no: 10, author: "Валерій Володимирович Копил", source: "17 командний чемпіонат України 2014", stipulation: "#4", yacpdbId: 669438 },
         { no: 11, author: "Михайло Назарович Марандюк", source: "Шахматная композиция 2011", stipulation: "#5", yacpdbId: 466784 },
       ] },
@@ -1076,7 +1076,7 @@ export const WSC_EVENTS: EventDef[] = [
           solve: { fen: "3K4/3pr3/3P4/2p1qP2/2PRBp2/1PpP1p2/r1NNnP2/2bk4 w - - 0 1", stip: "h#3", sol: "1.Se2*d4 Sd2-b1   2.Sd4*b3 d3-d4   3.Sb3-d2 Sb1*c3#\n  1.c3*d2 Rd4-d5   2.Se2-d4 Rd5*e5   3.Sd4*c2 Be4*f3#\n  1.Qe5*e4 Sd2*f3   2.Qe4*d3 Sf3-e1   3.Kd1-d2 Rd4*d3#\n  1.Qe5*d6 Rd4*d6   2.Kd1*c2 Be4-d5   3.Kc2*d3 Bd5-e4#\n  1.Qe5*f5 Be4*f5   2.Kd1*d2 Rd4-e4   3.Kd2*d3 Re4-d4#", author: '', source: "45th Azerbaijan Chess Solving Championship", year: 2026 } },
         { no: 12, author: "Fadil Abdurahmanović & Marko Klasinc", source: "StrateGems 2018", stipulation: "h#4", yacpdbId: 458686 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,500", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,450", problems: [
         { no: 13, author: "Rauf Gadschiaga Aliovsadzade", source: "StrateGems 2019", stipulation: "#4", yacpdbId: 621775 },
         { no: 14, author: "Евгений Васильевич Фомичёв & Александр Ильич Сыгуров", source: "StrateGems 2011", stipulation: "#4", yacpdbId: 326526 },
         { no: 15, author: "Zoltán Labai & Vidadi Zamanov & Salman Cavadzadə", source: "Mikhail Marandyuk-70 JT 2019", stipulation: "#6", yacpdbId: 480338 },
@@ -1122,7 +1122,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 11, author: "Stanislav Vokál", source: "Уральский проблемист 2001", stipulation: "s#3", yacpdbId: 561407 },
         { no: 12, author: "Ladislav Knotek", source: "Československý šach 1936", stipulation: "s#5", yacpdbId: 259840 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,500", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,050", problems: [
         { no: 13, author: "Günther Jahn", source: "Deutsche Schachblätter 1965", stipulation: "#4", yacpdbId: 673911 },
         { no: 14, author: "Милан Радоје Вукчевић", source: "StrateGems 1999", stipulation: "#5", yacpdbId: 204028 },
         { no: 15, author: "Josef Kupper", source: "Problem-Forum 2015", stipulation: "#6", yacpdbId: 517085 },
@@ -1155,7 +1155,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 5, author: "Fadil Abdurahmanović", source: "Mat (Beograd) 1979", stipulation: "h#3", yacpdbId: 60928 },
         { no: 6, author: "Camillo Gamnitzer", source: "Schach-Aktiv 1997", stipulation: "s#5", yacpdbId: 65670 },
       ] },
-      { round: 2, title: 'Round 2', minutes: 120, level: "On this site: problems rated about 2,050", problems: [
+      { round: 2, title: 'Round 2', minutes: 120, level: "On this site: problems rated about 2,000", problems: [
         { no: 7, author: "Анатолий Васильевич Слесаренко", source: "Schach-Aktiv 2000", stipulation: "#2", yacpdbId: 195289 },
         { no: 8, author: "Veikko Kalervo Tamminen", source: "Schackvärlden 1944", stipulation: "#3", yacpdbId: 493909 },
         { no: 9, author: "Dieter Müller & Siegfried Brehmer", source: "Schach 1987", stipulation: "#4", yacpdbId: 228364 },
@@ -1207,7 +1207,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 12, author: "", source: "", stipulation: "h#6", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "k7/b7/4pp2/2p5/3p4/8/4Pp2/7K w - - 0 1", stip: "h#6", sol: "1.c5-c4 e2-e4   2.c4-c3 e4-e5   3.c3-c2 e5*f6   4.c2-c1=B f6-f7   5.Bc1-f4 f7-f8=Q+   6.Bf4-b8 Qf8-f3#\n  1.Ba7-b8 e2-e3   2.Bb8-h2 e3*d4   3.Bh2-g1 d4*c5   4.f2-f1=R c5-c6   5.Rf1-a1 c6-c7   6.Ra1-a7 c7-c8=Q#", author: '', source: "47th Lithuanian Championship", year: 2026 } },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,200", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 1,800", problems: [
         { no: 13, author: "", source: "", stipulation: "#4", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "8/1Q1p4/p3kP1N/p7/P7/3K4/1P6/5B2 w - - 0 1", stip: "#4", sol: "1.Bf1-e2 ! zugzwang.\n      1...Ke6-e5\n          2.Qb7-b6 threat:\n                  3.Qb6-d4+\n                      3...Ke5-e6\n                          4.Be2-g4#\n              2...Ke5-d5\n                  3.Sh6-f7 threat:\n                          4.Qb6-d6#\n                          4.Be2-f3#\n                      3...d7-d6\n                          4.Qb6*d6#\n              2...d7-d5\n                  3.Be2-g4 zugzwang.\n                      3...d5-d4\n                          4.Qb6*d4#\n                      3...Ke5-f4\n                          4.Qb6-e3#\n      1...Ke6-d6\n          2.Qb7-b6+\n              2...Kd6-e5\n                  3.Qb6-d4+\n                      3...Ke5-e6\n                          4.Be2-g4#\n              2...Kd6-d5\n                  3.Sh6-f7 threat:\n                          4.Qb6-d6#\n                          4.Be2-f3#\n                      3...d7-d6\n                          4.Qb6*d6#\n      1...Ke6*f6\n          2.Qb7*d7 zugzwang.\n              2...Kf6-e5\n                  3.Qd7-e7+\n                      3...Ke5-f4\n                          4.Qe7-e3#\n                      3...Ke5-d5\n                          4.Be2-f3#\n              2...Kf6-g5\n                  3.Qd7-e6 zugzwang.\n                      3...Kg5-f4\n                          4.Qe6-e3#\n                      3...Kg5-h4\n                          4.Qe6-g4#\n              2...Kf6-g6\n                  3.Sh6-g8 zugzwang.\n                      3...Kg6-g5\n                          4.Qd7-g4#\n      1...d7-d5\n          2.Qb7-e7#\n      1...d7-d6\n          2.Qb7-f7+\n              2...Ke6-e5\n                  3.Kd3-e3 zugzwang.\n                      3...d6-d5\n                          4.Qf7-e7#", author: '', source: "47th Lithuanian Championship", year: 2026 } },
         { no: 14, author: "", source: "", stipulation: "#4", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
@@ -1335,7 +1335,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 8, author: "Венелин Алайков", source: "Уральский проблемист 2000", stipulation: "s#5", yacpdbId: null, note: "YACPDB D677947, not on this site yet: the sheet's diagram, solved by Popeye",
           solve: { fen: "2b4n/1pPpP2p/3K2p1/BQ6/3kB3/R3pPpr/7b/N1R5 w - - 0 1", stip: "s#5", sol: "1.Qb5-g5 ! threat:\n          2.Rc1-d1+\n              2...Kd4-c4\n                  3.Be4-d3+\n                      3...Kc4-d4\n                          4.Bd3*g6+\n                              4...Kd4-c4\n                                  5.Bg6-f7+\n                                      5...Sh8*f7#\n      1...e3-e2\n          2.Ba5-c3+\n              2...Kd4-c4\n                  3.Bc3-e1+\n                      3...Kc4-d4\n                          4.Be1-f2+\n                              4...g3*f2+\n                                  5.Qg5-e5+\n                                      5...Bh2*e5#\n      1...Rh3-h6\n          2.Sa1-c2+\n              2...Kd4-c4\n                  3.Sc2*e3+\n                      3...Kc4-d4\n                          4.Se3-f5+\n                              4...g6*f5+\n                                  5.Qg5-f6+\n                                      5...Rh6*f6#", author: '', source: "Open Solving Championship of Serbia", year: 2026 } },
       ] },
-      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,350", problems: [
+      { round: 5, title: 'Round 5', minutes: 55, level: "On this site: problems rated about 2,200", problems: [
         { no: 9, author: "Григорий Степанович Гамза", source: "Probleemblad 1988", stipulation: "#4", yacpdbId: 222975 },
         { no: 10, author: "Camillo Gamnitzer", source: "Probleemblad 1987", stipulation: "#5", yacpdbId: 677946 },
       ] },
@@ -1381,7 +1381,7 @@ export const WSC_EVENTS: EventDef[] = [
           solve: { fen: "r4nb1/2pp1p2/2BR1P2/1p1P4/3k4/pP1N4/1n3K2/8 w - - 0 1", stip: "h#3", sol: "1.b5-b4 Bc6-b5   2.Kd4-c3 Rd6-c6+   3.Kc3*b3 Sd3-c1#\n  1.Sf8-h7 Kf2-e2   2.Sh7*f6 Rd6*f6   3.Kd4-e4 Rf6-f4#\n  1.d7*c6 Rd6-e6   2.Kd4*d5 Kf2-e3   3.c6-c5 Sd3-f4#\n  1.Bg8-h7 Sd3-e5   2.Kd4-c5 b3-b4+   3.Kc5*d6 Se5*f7#", author: '', source: "34th Czech Chess Solving Championship", year: 2026 } },
         { no: 12, author: "Bernt Christer Jonsson", source: "Die Schwalbe 2009", stipulation: "h#5", yacpdbId: 404878 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,550", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,500", problems: [
         { no: 13, author: "Александр Ильич Сыгуров", source: "ChessStar 2018", stipulation: "#4", yacpdbId: 463210 },
         { no: 14, author: "", source: "", stipulation: "#5", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "1q3B2/1Pb3Q1/R2rP1p1/3k2P1/3N3n/p2K1p2/4B3/1n6 w - - 0 1", stip: "#5", sol: "1.Sd4-c6 ! threat:\n          2.Qg7-e5#\n      1...Kd5*e6+\n          2.Sc6-d4+\n              2...Ke6-d5\n                  3.Qg7-f7+\n                      3...Kd5-c5\n                          4.Qf7-c4#\n                      3...Kd5-e5\n                          4.Bf8*d6+\n                              4...Bc7*d6\n                                  5.Sd4-c6#\n                      3...Rd6-e6\n                          4.Qf7*e6#\n      1...Kd5-c5+\n          2.Qg7-d4+\n              2...Kc5-b5\n                  3.Kd3-e4+\n                      3...f3*e2\n                          4.Qd4-a4+\n                              4...Kb5-c5\n                                  5.Qa4-b4#\n      1...Rd6*c6\n          2.Qg7-d4+\n              2...Kd5*e6\n                  3.Qd4-f6+\n                      3...Ke6-d5\n                          4.Qf6*c6+\n                              4...Kd5-e5\n                                  5.Qc6-e4#\n                      3...Ke6-d7\n                          4.Qf6-e7#\n      1...Rd6-d8\n          2.Sc6-b4#\n      1...Rd6-d7\n          2.Sc6-b4#\n      1...Rd6*e6\n          2.Qg7-d4#\n          2.Sc6-b4#\n      1...Bc7-b6\n          2.Ra6*b6 threat:\n                  3.Qg7-e5#\n              2...Kd5*e6+\n                  3.Sc6-d4+\n                      3...Ke6-d5\n                          4.Rb6-b5#\n              2...Kd5-c5+\n                  3.Qg7-d4#\n              2...Rd6*c6\n                  3.Rb6-b5+\n                      3...Kd5*e6\n                          4.Qg7-e7#\n                      3...Rc6-c5\n                          4.Rb5*c5+\n                              4...Kd5*e6\n                                  5.Qg7-e7#\n              2...Rd6-d8\n                  3.Sc6-b4#\n              2...Rd6-d7\n                  3.Sc6-b4#\n              2...Rd6*e6\n                  3.Qg7-d4#\n                  3.Sc6-b4#", author: '', source: "34th Czech Chess Solving Championship", year: 2026 } },
@@ -1427,7 +1427,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 11, author: "Зоран С. Гавриловски", source: "StrateGems 2006", stipulation: "s#3", yacpdbId: 196605 },
         { no: 12, author: "Вукота Николетић", source: "Orbit 2002", stipulation: "s#4", yacpdbId: 556215 },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,450", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,250", problems: [
         { no: 13, author: "Miroslav Havel", source: "British Chess Federation 1948", stipulation: "#4", yacpdbId: 63447 },
         { no: 14, author: "Анатолій Григорович Василенко & Сергей Федяков", source: "64 — Шахматное обозрение 1990", stipulation: "#4", yacpdbId: 195072 },
         { no: 15, author: "Camillo Gamnitzer & Gerald Sladek", source: "Schach-Aktiv 2001", stipulation: "#5", yacpdbId: 196263 },
@@ -1542,7 +1542,7 @@ export const WSC_EVENTS: EventDef[] = [
         { no: 12, author: "", source: "", stipulation: "h#5", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "4k3/8/2p1p3/2pNP3/3p1p2/1P1ppp2/4P3/5K2 w - - 0 1", stip: "h#5", sol: "1.e6*d5 e5-e6   2.c5-c4 e6-e7   3.Ke8-d7 e7-e8=Q+   4.Kd7-d6 Qe8-b8+   5.Kd6-c5 b3-b4#\n  1.Ke8-f7 Sd5*e3   2.Kf7-g6 Se3-g4   3.Kg6-f5 e2-e3   4.Kf5-e4 e3*f4   5.Ke4-d5 Sg4-f6#\n  1.f3-f2 Kf1-g2   2.f4-f3+ e2*f3   3.Ke8-f7 f3-f4   4.Kf7-g6 Kg2-f3   5.Kg6-f5 Sd5-e7#\n  1.d3-d2 b3-b4   2.d2-d1=B b4-b5   3.Bd1-c2 b5*c6   4.Bc2-g6 c6-c7   5.Bg6-f7 c7-c8=Q#", author: '', source: "3rd Hamlet Amiryan Memorial Tournament", year: 2026 } },
       ] },
-      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,600", problems: [
+      { round: 5, title: 'Round 5', minutes: 80, level: "On this site: problems rated about 2,300", problems: [
         { no: 13, author: "Robert Braune", source: "Deutsche Schachzeitung 1910", stipulation: "#4", yacpdbId: 220205 },
         { no: 14, author: "", source: "", stipulation: "#5", yacpdbId: null, note: "Not in YACPDB: the sheet's diagram, solved by Popeye",
           solve: { fen: "8/1K1p3p/2PPPP2/2P1B2P/P4p2/pP6/prB2p2/kb3R2 w - - 0 1", stip: "#5", sol: "1.f6-f7 ! zugzwang.\n      1...f4-f3\n          2.f7-f8=R zugzwang.\n              2...d7*e6\n                  3.Rf8*f3 zugzwang.\n                      3...h7-h6\n                          4.Rf3-c3 zugzwang.\n                              4...Rb2*b3+\n                                  5.Rc3*b3#\n                              4...Rb2*c2\n                                  5.Rc3*c2#\n              2...d7*c6\n                  3.Rf8*f3 zugzwang.\n                      3...h7-h6\n                          4.Rf3-c3 zugzwang.\n                              4...Rb2*b3+\n                                  5.Rc3*b3#\n                              4...Rb2*c2\n                                  5.Rc3*c2#\n              2...h7-h6\n                  3.Rf8*f3 zugzwang.\n                      3...d7*e6\n                          4.Rf3-c3 zugzwang.\n                              4...Rb2*b3+\n                                  5.Rc3*b3#\n                              4...Rb2*c2\n                                  5.Rc3*c2#\n                      3...d7*c6\n                          4.Rf3-c3 zugzwang.\n                              4...Rb2*b3+\n                                  5.Rc3*b3#\n                              4...Rb2*c2\n                                  5.Rc3*c2#\n      1...d7*e6\n          2.f7-f8=S zugzwang.\n              2...f4-f3\n                  3.Sf8*e6 zugzwang.\n                      3...h7-h6\n                          4.Se6-d4 zugzwang.\n                              4...Rb2*b3+\n                                  5.Sd4*b3#\n                              4...Rb2*c2\n                                  5.Sd4*c2#\n              2...h7-h6\n                  3.Sf8*e6 zugzwang.\n                      3...f4-f3\n                          4.Se6-d4 zugzwang.\n                              4...Rb2*b3+\n                                  5.Sd4*b3#\n                              4...Rb2*c2\n                                  5.Sd4*c2#\n      1...d7*c6\n          2.f7-f8=Q threat:\n                  3.Qf8-f5 threat:\n                          4.Bc2*b1 threat:\n                                  5.Bb1-e4#\n                                  5.Bb1-d3#\n                                  5.Bb1-c2#\n                              4...a2*b1=Q\n                                  5.Qf5*b1#\n                              4...a2*b1=S\n                                  5.Qf5*b1#\n                              4...a2*b1=R\n                                  5.Qf5*b1#\n                              4...a2*b1=B\n                                  5.Qf5*b1#\n      1...h7-h6\n          2.f7-f8=B zugzwang.\n              2...f4-f3\n                  3.Bf8*h6 zugzwang.\n                      3...d7*e6\n                          4.Bh6-c1 zugzwang.\n                              4...Bb1*c2\n                                  5.Bc1*b2#\n                      3...d7*c6\n                          4.Bh6-c1 zugzwang.\n                              4...Bb1*c2\n                                  5.Bc1*b2#\n              2...d7*e6\n                  3.Bf8*h6 zugzwang.\n                      3...f4-f3\n                          4.Bh6-c1 zugzwang.\n                              4...Bb1*c2\n                                  5.Bc1*b2#\n              2...d7*c6\n                  3.Bf8*h6 zugzwang.\n                      3...f4-f3\n                          4.Bh6-c1 zugzwang.\n                              4...Bb1*c2\n                                  5.Bc1*b2#", author: '', source: "3rd Hamlet Amiryan Memorial Tournament", year: 2026 } },

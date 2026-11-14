@@ -7,7 +7,7 @@ export type RatedDifficulty = 'very-easy' | 'easy' | 'normal' | 'hard' | 'very-h
    ISC Cat 1's level, an 800 who wants to stretch to the ISC's easiest
    category. Their centres are this site's ratings of the ISC's three
    categories (ISC 2026: Cat 3 about 1,300, Cat 2 about 1,550, Cat 1 about
-   2,050) -- one contest's ladder, and the one anyone can enter. Listed after the others, under their own heading, so a newcomer who
+   2,000) -- one contest's ladder, and the one anyone can enter. Listed after the others, under their own heading, so a newcomer who
    never opens the menu never meets them. */
 export const RATED_RELATIVE: RatedDifficulty[] = ['very-easy', 'easy', 'normal', 'hard', 'very-hard'];
 export const RATED_CONTEST: RatedDifficulty[] = ['contest-1300', 'contest-1600', 'contest-2000'];

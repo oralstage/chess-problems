@@ -74,8 +74,10 @@ export const WCSC_2026_ROUNDS: WcscRound[] = [
   },
   {
     round: 5, title: 'Moremovers', minutes: 80,
-    // Median of the round's three as this site rates them (2200, 2700, 3000), to 50.
-    level: 'On this site: problems rated about 2,700',
+    // Median of the round's three as this site rates them (2200, 2450, 2250), to 50.
+    // The #5 and the #7 stood at 2700 and 3000 until the long problems were
+    // re-seeded on 2026-11-14 (50 a move past #4; glicko2.ts seedMoveTerm).
+    level: 'On this site: problems rated about 2,250',
     problems: [
       { no: 13, author: 'Samuel Loyd', source: 'The Mirror of American Sports 1885 (v)', stipulation: '#4', yacpdbId: 191957 },
       { no: 14, author: 'Mikhailo N. Marandyuk', source: 'The Macedonian Problemist 2009, Pr.', stipulation: '#5', yacpdbId: 682851 },

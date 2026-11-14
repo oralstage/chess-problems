@@ -29,6 +29,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildInput, cleanOutput, outputIsComplete } from '../make/popeye';
+import { seedMoveTerm } from '../src/utils/glicko2';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SHEETS = resolve(ROOT, 'scripts/.update/wsc-sheets');
@@ -265,13 +266,17 @@ function studySeeds(): Map<number, number> {
 /**
  * About what this site rates a problem, without reading D1: the starting
  * rating every mate genre is seeded with (glicko2.ts difficultyToRating, 600
- * + 300 a move past two + 50 a piece + a 0-50 tie-break, taken as 25). Few
+ * + seedMoveTerm -- 300 a move past two up to #4, s#6 for selfmates, 50 a
+ * move from there -- + 50 a piece + a 0-50 tie-break, taken as 25). Few
  * problems have been played often enough to move far from it. A study takes
  * its seeded rating; one YACPDB does not hold has none and is left out.
  */
 function estimate(p: { stipulation: string; pieces: [number, number]; yacpdbId: number | null }, seeds: Map<number, number>): number | null {
-  const m = p.stipulation.match(/^[hs]?#(\d+(?:\.5)?)$/);
-  if (m) return Math.min(3200, 600 + (+m[1] - 2) * 300 + 50 * (p.pieces[0] + p.pieces[1]) + 25);
+  const m = p.stipulation.match(/^([hs]?)#(\d+(?:\.5)?)$/);
+  if (m) {
+    const genre = m[1] === 'h' ? 'help' : m[1] === 's' ? 'self' : 'direct';
+    return Math.min(3200, 600 + seedMoveTerm(+m[2], genre) + 50 * (p.pieces[0] + p.pieces[1]) + 25);
+  }
   if ((p.stipulation === '+' || p.stipulation === '=') && p.yacpdbId !== null) return seeds.get(p.yacpdbId) ?? null;
   return null;
 }

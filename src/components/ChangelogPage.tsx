@@ -4,6 +4,17 @@ interface ChangelogPageProps {
 
 const CHANGELOG = [
   {
+    date: '2026-11-14',
+    sections: [
+      {
+        title: 'Updates',
+        items: [
+          'Rated play: the ratings of long problems nobody has played yet were adjusted downward, based on the results of solving contests (#5 and h#5 and longer; s#7 and longer).',
+        ],
+      },
+    ],
+  },
+  {
     date: '2026-11-13',
     sections: [
       {

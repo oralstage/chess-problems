@@ -81,11 +81,11 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     : '';
 
   // With a length asked for, the search is centred where that length lives.
-  // The seed rating is 600 + (moves - 2) * 300 + 50 a man (+0..75), the same
-  // in every pool (src/utils/glicko2.ts), so a #4 with four men starts at
-  // 1400 and no #2 climbs past about 2200: a player at 900 asking for #4+
-  // finds nothing near 900, and one at 2700 asking for #2 nothing near
-  // 2700. They asked for the length; the nearest such problems are the
+  // The seed rating is 600 + 300 a move past two + 50 a man (+0..75) up to
+  // #4 (s#6 for selfmates) and 50 a move from there (src/utils/glicko2.ts
+  // seedMoveTerm), so a #4 with four men starts at 1400 and no #2 climbs
+  // past about 2200: a player at 900 asking for #4-9 finds nothing near
+  // 900, and one at 2700 asking for #2 nothing near 2700. They asked for the length; the nearest such problems are the
   // right answer, so the centre is clamped into the length's own span and
   // the usual bands open from there. The rating maths copes with the
   // mismatch (little lost, much gained). The wider bands at the end are
