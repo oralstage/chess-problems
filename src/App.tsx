@@ -3302,21 +3302,32 @@ export default function App() {
 
   // Arrows for board: analysis arrow (blue, only when active) or refutation arrow (red)
   // MUST pass [] (not undefined) to react-chessboard to clear arrows
-  // On a sideline (the solver's own move after the solve, then the
-  // tablebase's line) the next move of that line is drawn without the
-  // Engine button: the reply to the move just tried is what was asked.
-  // Not before the solver's move, where the next move is their own.
-  const sidelineNext = (() => {
+  // A solved study's playback draws the move the forward arrow will play
+  // next, on the recorded line and on a sideline alike (the reply to a move
+  // just tried is what was asked, and a sideline alone with arrows would
+  // look like a different board). On a sideline stepped back to before the
+  // solver's own move, forward follows the recorded line, so that is the
+  // move drawn.
+  const nextMoveArrow = (() => {
     const pb = problem.playback;
-    if (!pb?.sideline || pb.exploring || !pb.continuation || pb.moveIndex < pb.continuation.start) return null;
-    return pb.positions[pb.moveIndex + 2]?.lastMove ?? null;
+    if (problem.problem?.genre !== 'study' || !pb || pb.exploring) return null;
+    if (problem.status !== 'correct' && problem.status !== 'viewing') return null;
+    const shown = pb.moveIndex + 1;
+    const base = pb.sideline?.base.positions;
+    if (base) {
+      let fork = 0;
+      while (fork + 1 < pb.positions.length && fork + 1 < base.length
+        && pb.positions[fork + 1].fen === base[fork + 1].fen) fork++;
+      if (shown <= fork && fork < base.length - 1) return base[shown + 1]?.lastMove ?? null;
+    }
+    return pb.positions[shown + 1]?.lastMove ?? null;
   })();
   const boardArrows: [string, string, string][] = (analysisActive && analysisArrow)
     ? [[analysisArrow[0], analysisArrow[1], 'rgba(59, 130, 246, 0.8)']]
     : problem.refutationArrow && problem.status === 'solving'
       ? [[problem.refutationArrow[0], problem.refutationArrow[1], 'rgba(255, 50, 50, 0.8)']]
-      : sidelineNext
-        ? [[sidelineNext.from, sidelineNext.to, 'rgba(59, 130, 246, 0.8)']]
+      : nextMoveArrow
+        ? [[nextMoveArrow.from, nextMoveArrow.to, 'rgba(59, 130, 246, 0.8)']]
         : [];
 
   /** Open a problem picked from author search or from a composer's page. */
