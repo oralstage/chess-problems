@@ -18,6 +18,10 @@ interface FeedbackPanelProps {
   onShowHint: () => void;
   onHideHint?: () => void;
   onAnalyze?: () => void;
+  /** A solved study the tablebase covers: draw the next move of the line on
+   *  the board as an arrow, on or off. */
+  onToggleLine?: () => void;
+  lineShown?: boolean;
   /** Opens the free-movement analysis board (solving state only). */
   onAnalysisBoard?: () => void;
   /** The "ask before Give Up" setting (in rated play, before the first move too). Undefined hides the checkbox. */
@@ -104,6 +108,8 @@ export function FeedbackPanel({
   onShowHint,
   onHideHint,
   onAnalyze,
+  onToggleLine,
+  lineShown,
   onAnalysisBoard,
   askBefore,
   onChangeAskBefore,
@@ -309,6 +315,16 @@ export function FeedbackPanel({
                 }`}
               >
                 {analyzing ? '...' : analysisActive ? 'Stop' : 'Engine'}
+              </button>
+            )}
+            {onToggleLine && (
+              <button
+                onClick={onToggleLine}
+                className={`nb-btn px-2.5 py-1.5 text-xs ${
+                  lineShown ? 'bg-[var(--ink)] text-[var(--surface)]' : ''
+                }`}
+              >
+                {lineShown ? 'Hide line' : 'Show line'}
               </button>
             )}
             {lichessAnalysisUrl && (
@@ -518,6 +534,16 @@ export function FeedbackPanel({
                 }`}
               >
                 {analyzing ? '...' : analysisActive ? 'Stop' : 'Engine'}
+              </button>
+            )}
+            {onToggleLine && (
+              <button
+                onClick={onToggleLine}
+                className={`nb-btn px-2.5 py-1.5 text-xs ${
+                  lineShown ? 'bg-[var(--ink)] text-[var(--surface)]' : ''
+                }`}
+              >
+                {lineShown ? 'Hide line' : 'Show line'}
               </button>
             )}
             {lichessAnalysisUrl && (

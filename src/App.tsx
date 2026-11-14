@@ -949,6 +949,16 @@ export default function App() {
   const [analysisResult, setAnalysisResult] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisActive, setAnalysisActive] = useState(false);
+  // Show line / Hide line on a solved study: a setting, kept across problems.
+  const [showLine, setShowLine] = useState(() => {
+    try { return localStorage.getItem('cp-show-line') === '1'; } catch { return false; }
+  });
+  const toggleShowLine = useCallback(() => {
+    setShowLine(on => {
+      try { localStorage.setItem('cp-show-line', on ? '0' : '1'); } catch { /* not kept */ }
+      return !on;
+    });
+  }, []);
   const analysisActiveRef = useRef(false);
 
   // Play-vs-engine mode: continue the current position against Stockfish.
@@ -3302,15 +3312,16 @@ export default function App() {
 
   // Arrows for board: analysis arrow (blue, only when active) or refutation arrow (red)
   // MUST pass [] (not undefined) to react-chessboard to clear arrows
-  // A solved study's playback draws the move the forward arrow will play
-  // next, on the recorded line and on a sideline alike (the reply to a move
-  // just tried is what was asked, and a sideline alone with arrows would
-  // look like a different board). On a sideline stepped back to before the
-  // solver's own move, forward follows the recorded line, so that is the
-  // move drawn.
+  // With Show line on, a solved study's playback draws the move the forward
+  // arrow will play next, on the recorded line and on a sideline alike (the
+  // reply to a move just tried is what was asked, and a sideline alone with
+  // arrows would look like a different board). On a sideline stepped back
+  // to before the solver's own move, forward follows the recorded line, so
+  // that is the move drawn. Off by default: an arrow on every position is
+  // more than most want. Only where the button is (tbSpeaks).
   const nextMoveArrow = (() => {
     const pb = problem.playback;
-    if (problem.problem?.genre !== 'study' || !pb || pb.exploring) return null;
+    if (!showLine || !tbSpeaks || !pb || pb.exploring) return null;
     if (problem.status !== 'correct' && problem.status !== 'viewing') return null;
     const shown = pb.moveIndex + 1;
     const base = pb.sideline?.base.positions;
@@ -4030,6 +4041,8 @@ export default function App() {
                 onShowHint={() => { hintUsedRef.current = true; problem.showHint(); }}
                 onHideHint={problem.hideHint}
                 onAnalyze={tbSpeaks ? undefined : handleAnalyze}
+                onToggleLine={tbSpeaks ? toggleShowLine : undefined}
+                lineShown={showLine}
                 tablebaseNote={tbExploreText ?? problem.tablebaseNote ?? undefined}
                 analyzing={analyzing}
                 analysisResult={analysisResult}
