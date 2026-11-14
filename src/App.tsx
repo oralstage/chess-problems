@@ -1772,6 +1772,10 @@ export default function App() {
       const fen = problem.playback.positions[problem.playback.positions.length - 1]?.fen ?? '';
       return tablebaseApplies(fen) || localVerdict(fen) != null;
     })();
+  /* While the tablebase can speak to a study's ending -- before it is asked
+     and after -- the engine button stays away: the continuation, the
+     sideline and its arrows already show what it would, and exactly. */
+  const tbSpeaks = problem.problem?.genre === 'study' && (tbCanPlayOut || !!tbVerdict || !!problem.playback?.continuation);
   // A black-to-move study opens with Black's move played for the solver, so
   // that first entry in the history is not a move of theirs.
   const blackOpensFirst = !!problem.problem && problem.problem.genre !== 'help' && problem.initialFen.split(' ')[1] === 'b';
@@ -4014,7 +4018,7 @@ export default function App() {
                 onChangeAskBefore={setAskBefore}
                 onShowHint={() => { hintUsedRef.current = true; problem.showHint(); }}
                 onHideHint={problem.hideHint}
-                onAnalyze={handleAnalyze}
+                onAnalyze={tbSpeaks ? undefined : handleAnalyze}
                 tablebaseNote={tbExploreText ?? problem.tablebaseNote ?? undefined}
                 analyzing={analyzing}
                 analysisResult={analysisResult}
