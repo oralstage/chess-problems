@@ -2148,11 +2148,32 @@ export function useProblem(stockfish?: StockfishApi) {
       return { ...prev, feedbackSquare: null, feedbackType: null, playback: { ...prev.playback, moveIndex: idx } };
     });
   }, []);
+  /** On a sideline, with the board stepped back onto the recorded line (at
+   *  or before the point the solver's own move left it): that recorded
+   *  line, kept aside, and where the two part. Going forward from there
+   *  follows the recorded line, as an analysis board's arrow follows the
+   *  main line at a branch -- the solver has seen why their move fails and
+   *  gone back, and replaying it is not what the arrow is pressed for.
+   *  Null anywhere else, or when the recorded line has nothing further. */
+  const recordedLineAhead = (pb: NonNullable<ProblemState['playback']>) => {
+    const saved = sidelineRestoreRef.current;
+    if (!pb.sideline || !saved || pb.exploring) return null;
+    let fork = 0;
+    while (fork + 1 < pb.positions.length && fork + 1 < saved.positions.length
+      && pb.positions[fork + 1].fen === saved.positions[fork + 1].fen) fork++;
+    const shown = pb.moveIndex + 1;
+    if (shown > fork || fork >= saved.positions.length - 1) return null;
+    return { saved, fork };
+  };
   const playbackNext = useCallback(() => {
     setState(prev => {
       if (!prev.playback) return prev;
       if (prev.playback.exploring) {
         return { ...prev, feedbackSquare: null, feedbackType: null, playback: { ...prev.playback, exploring: false, exploreFen: '', exploreLastMove: null } };
+      }
+      const ahead = recordedLineAhead(prev.playback);
+      if (ahead && prev.playback.moveIndex + 1 === ahead.fork) {
+        return { ...prev, feedbackSquare: null, feedbackType: null, playback: { ...ahead.saved, moveIndex: ahead.fork, exploring: false, exploreFen: '', exploreLastMove: null } };
       }
       const idx = Math.min(prev.playback.positions.length - 2, prev.playback.moveIndex + 1);
       return { ...prev, feedbackSquare: null, feedbackType: null, playback: { ...prev.playback, moveIndex: idx } };
@@ -2161,6 +2182,10 @@ export function useProblem(stockfish?: StockfishApi) {
   const playbackLast = useCallback(() => {
     setState(prev => {
       if (!prev.playback) return prev;
+      const ahead = recordedLineAhead(prev.playback);
+      if (ahead) {
+        return { ...prev, feedbackSquare: null, feedbackType: null, playback: { ...ahead.saved, moveIndex: ahead.saved.positions.length - 2, exploring: false, exploreFen: '', exploreLastMove: null } };
+      }
       return {
         ...prev, feedbackSquare: null, feedbackType: null,
         playback: { ...prev.playback, moveIndex: prev.playback.positions.length - 2, exploring: false, exploreFen: '', exploreLastMove: null },
