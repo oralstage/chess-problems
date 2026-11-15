@@ -21,6 +21,30 @@ interface Fix {
 
 const FIXES: Fix[] = [
   {
+    date: '2026-11-15',
+    problems: [{ id: 629673, genre: 'study', stipulation: '+' }],
+    was: 'After 1.e7 Rb8, the move 2.Rd1+ was accepted as correct, and the drawn line after it counted as a solve. The source marks that move as the one that fails.',
+    now: '2.Rd1+ is refused; only 2.0-0-0+ wins. The source writes the mark as "{?}", which was not read as a mark. About 85 problems marked this way are fixed with it, and wrong first moves are no longer accepted in 43 of them.',
+  },
+  {
+    date: '2026-11-15',
+    problems: [{ id: 284658, genre: 'study', stipulation: '+' }],
+    was: 'The recorded solution 2.Bb4 was accepted and shown as the answer, but it only draws.',
+    now: 'Checked with the endgame tablebase: 2.Ba5 is the one move that wins. The tablebase now judges this study, 2.Bb4 is refused, and giving up shows the tablebase\'s line, with a note of what the record says.',
+  },
+  {
+    date: '2026-11-15',
+    problems: [{ id: 150723, genre: 'retro', stipulation: '#1' }],
+    was: '1.Qg1# was accepted as the solution. It is the try: Black could not have made the last move, so it is Black to play.',
+    now: 'The solution is 1...Kxh2 2.Qh4#, and 1.Qg1 is refused. YACPDB had corrected this entry; our copy was out of date.',
+  },
+  {
+    date: '2026-11-15',
+    problems: [{ id: 389791, genre: 'direct', stipulation: '#2' }],
+    was: 'The solution was shown as "1...Na2 2.Nb3 Ne2 2.Qa2#", and after 1.Kb6 Black never played Nb3 or Ne2.',
+    now: 'The three defences Na2, Nb3 and Ne2 are each shown and played, each met by 2.Qa2#. Lists of three or more defences written between commas were read as moves following one another; about 325 problems written this way now read correctly.',
+  },
+  {
     date: '2026-11-08',
     problems: [{ id: 475977, genre: 'help', stipulation: 'h#2' }],
     was: 'It has ten solutions, but finding any one of them counted as solving it, and nothing said there were more.',
