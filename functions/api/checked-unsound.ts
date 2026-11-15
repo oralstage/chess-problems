@@ -4,14 +4,17 @@
  * no keyword keeps them out. `by` names what checked it and `note` what it
  * found; both are shown on the problem's page ("checked with <by>, <note>").
  *
- * Only proofs go in: Popeye for a mate, the endgame tablebase (seven men or
- * fewer) for a study. An engine's evaluation is not one (D566829, report 28,
- * is left out for that reason).
+ * Proofs go in: Popeye for a mate, the endgame tablebase (seven men or
+ * fewer) for a study. An engine's evaluation is not one, and an entry that
+ * rests on it says so: `by: 'Stockfish'` is worded on the page as what the
+ * engine finds, not as a fact about the problem (D566829, report 28, decided
+ * 2026-11-15 -- out of rated play either way, where being wrong costs one
+ * sound problem its place).
  *
  * Kept out of rated play and the daily (unfit-problems.ts), and opened like a
  * problem with no solution (src/utils/noSolution.ts). Hand-kept.
  */
-export interface CheckedUnsound { by: 'Popeye' | 'the endgame tablebase'; note: string }
+export interface CheckedUnsound { by: 'Popeye' | 'the endgame tablebase' | 'Stockfish'; note: string }
 
 export const CHECKED_UNSOUND: Record<number, CheckedUnsound> = {
   // Report 40 (2026-11-06). YACPDB tags it Cooked, but its recorded line is
@@ -29,6 +32,11 @@ export const CHECKED_UNSOUND: Record<number, CheckedUnsound> = {
   // Report 29 (2026-10-26). lichess tablebase, 2026-11-08: the diagram
   // (seven men) is a draw.
   275119: { by: 'the endgame tablebase', note: 'the diagram itself is a draw, so White cannot win' },
+  // Report 28 (2026-10-26). Filed "+", 14 men. Stockfish (native, depth
+  // 25-30, 2026-11-15): 1.Kb1 is the only move that does not lose, and after
+  // 1...Rg4 only 2.Nd4 holds (about -0.3); 1...Rxb3+ 2.Ka1 does win. The
+  // reporter read the same line. Not a proof.
+  566829: { by: 'Stockfish', note: 'it is filed as a win, but the engine finds none — after 1.Kb1 Rg4 White only just holds the draw with 2.Nd4' },
 };
 
 export const CHECKED_UNSOUND_IDS: number[] = Object.keys(CHECKED_UNSOUND).map(Number);

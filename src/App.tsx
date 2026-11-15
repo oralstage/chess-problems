@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
+import { addAlsoCorrect } from './data/alsoCorrect';
 import { Chess } from 'chess.js';
 import { loadAskBefore, saveAskBefore } from './utils/askBefore';
 import { useTheme } from './hooks/useTheme';
@@ -1138,6 +1139,7 @@ export default function App() {
     // means there (solutionParser's ParseOptions).
     const parseOpts = { selfmate: /^s#/i.test(p.stipulation ?? ''), cyrillic: !CYRILLIC_AS_WRITTEN.has(p.id), twinBoards: TWIN_BOARDS[p.id], study: p.genre === 'study' };
     const allNodes = parseSolution(p.solutionText, parserColor, parseOpts);
+    addAlsoCorrect(p.id, allNodes);
     // Retro + {(illegal)}: flip colors
     if (p.genre === 'retro' && p.solutionText.includes('{(illegal')) {
       const flipColors = (nodes: typeof allNodes): void => {
@@ -1283,7 +1285,7 @@ export default function App() {
       const popeye = !flag && !illegal && !unplayable && !checked && popeyeFindsNoSolution(ready);
       setStipulationToast({
         label: flag ? FLAG_TEXT[flag].label : illegal ? 'Illegal position' : unplayable ? 'Cannot be played' : checked ? 'Unsound' : 'No solution',
-        sub: flag ? FLAG_TEXT[flag].sub : illegal ? 'No game can reach this diagram — see below.' : unplayable ? 'The recorded solution does not fit this diagram — see below.' : checked ? `Checked with ${checkedUnsoundNote(ready)!.by}: the stipulation does not hold — see below.` : popeye ? `Checked with Popeye: no mate in ${ready.moveCount} here — see below.` : 'This one cannot be solved — see below.',
+        sub: flag ? FLAG_TEXT[flag].sub : illegal ? 'No game can reach this diagram — see below.' : unplayable ? 'The recorded solution does not fit this diagram — see below.' : checked ? (checkedUnsoundNote(ready)!.by === 'Stockfish' ? 'Checked with Stockfish: no win is found — see below.' : `Checked with ${checkedUnsoundNote(ready)!.by}: the stipulation does not hold — see below.`) : popeye ? `Checked with Popeye: no mate in ${ready.moveCount} here — see below.` : 'This one cannot be solved — see below.',
         subSmall: true,
         stipulation: ready.stipulation, genre: ready.genre, tone: 'bad',
       });
@@ -4098,7 +4100,9 @@ export default function App() {
                       : hasUnplayableSolution(problem.problem)
                       ? <>The solution YACPDB records{problem.problem.solutionTree[0] ? <> (1.{problem.problem.solutionTree[0].moveSan})</> : ''} cannot be played on this diagram — the position or the solution was entered wrongly. There is nothing here to solve. What the source does have is below.</>
                       : checkedUnsoundNote(problem.problem)
-                      ? <>This problem is unsound: checked with {checkedUnsoundNote(problem.problem)!.by}, {checkedUnsoundNote(problem.problem)!.note}. There is nothing here to solve. What the source does have is below.</>
+                      ? (checkedUnsoundNote(problem.problem)!.by === 'Stockfish'
+                        ? <>Checked with Stockfish (an engine, so not a proof): {checkedUnsoundNote(problem.problem)!.note}. It is not given to solve. What the source does have is below.</>
+                        : <>This problem is unsound: checked with {checkedUnsoundNote(problem.problem)!.by}, {checkedUnsoundNote(problem.problem)!.note}. There is nothing here to solve. What the source does have is below.</>)
                       : popeyeFindsNoSolution(problem.problem)
                       ? <>Checked with Popeye, there is no mate in {problem.problem.moveCount} from this position{problem.problem.solutionTree[0] ? <> — not with the key YACPDB records (1.{problem.problem.solutionTree[0].moveSan}), nor with any other first move</> : ''}. There is nothing here to solve. What the source does have is below.</>
                       : hasUnsolvableNote(problem.problem)

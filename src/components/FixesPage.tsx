@@ -22,6 +22,18 @@ interface Fix {
 const FIXES: Fix[] = [
   {
     date: '2026-11-15',
+    problems: [{ id: 276080, genre: 'study', stipulation: '+' }],
+    was: 'After 1.f7 Rh8, only the recorded 2.Bxc5 was accepted, and 2.Bh2+ was refused.',
+    now: '2.Bh2+ is accepted too. Checked with the solving program Popeye, it forces mate in five from there.',
+  },
+  {
+    date: '2026-11-15',
+    problems: [{ id: 566829, genre: 'study', stipulation: '+' }],
+    was: 'It came up in rated games as a win to find, but after 1.Kb1 Rg4 no win is there: White only just holds the draw with 2.Nd4.',
+    now: 'Taken out of rated games. It opens with the solution shown and a note of what the engine Stockfish finds — an engine\'s reading, not a proof.',
+  },
+  {
+    date: '2026-11-15',
     problems: [{ id: 629673, genre: 'study', stipulation: '+' }],
     was: 'After 1.e7 Rb8, the move 2.Rd1+ was accepted as correct, and the drawn line after it counted as a solve. The source marks that move as the one that fails.',
     now: '2.Rd1+ is refused; only 2.0-0-0+ wins. The source writes the mark as "{?}", which was not read as a mark. About 85 problems marked this way are fixed with it, and wrong first moves are no longer accepted in 43 of them.',
