@@ -93,6 +93,12 @@ const ANY_MOVE_RE = new RegExp(
   + '|[a-h][1-8](?:' + JOKE_PROMO + '|=[QRBNSDTL])?'
   + ')([+#!?]*)',
 );
+/** A line that is nothing but the defender's move number and two or more
+ *  moves between commas: "1. ... Sa2,Sb3,Se2", "2...Kd4, Kf4". */
+const DEFENCE_LIST_ALONE = new RegExp(
+  '^\\s*\\d+\\s*\\.\\s*(?:\\.{2,3}|…)\\s*(?:' + ANY_MOVE_RE.source.replace('([+#!?]*)', '[+#!?]*') + ')'
+  + '(?:\\s*,\\s*(?:' + ANY_MOVE_RE.source.replace('([+#!?]*)', '[+#!?]*') + '))+\\s*$',
+);
 const CASTLING_RE = /^(0-0-0|O-O-O|0-0|O-O)([+#!?]*)/;
 
 function yacpdbToUci(move: string): string {
@@ -650,6 +656,28 @@ function expandCommaLists(line: string, flat: boolean, selfmate: boolean, depth 
   return unchanged;
 }
 
+/**
+ * "1. ... Sa2,Sb3,Se2 2. Qa2#": three or more defences between commas at the
+ * head of a line, one answer after them. Each defence becomes a line of its
+ * own with that answer. Two defences were already read this way
+ * (expandCommaAlternatives); with three the pattern failed, and the second
+ * and third were read as the moves that follow the first, so the solution
+ * showed "1...Na2 2.Nb3 Ne2" and Black never played them (D389791).
+ *
+ * Only when the answer is not itself a list: "1... Rc~, Be7, Bc7 2. Sf4, Sf4,
+ * Sc7#" pairs defence with answer one to one, which is another rule's to
+ * read, and stays as it was.
+ */
+const LONG_DEFENCE_LIST = new RegExp(
+  '^(\\s*\\d+\\s*\\.\\s*(?:\\.{2,3}|…)\\s*)((?:' + ANY_MOVE_RE.source.replace('([+#!?]*)', '[+#!?]*') + ')'
+  + '(?:\\s*,\\s*(?:' + ANY_MOVE_RE.source.replace('([+#!?]*)', '[+#!?]*') + ')){2,})(\\s+\\d+\\s*\\.(?!\\s*(?:\\.|…))[^,]*)$',
+);
+function expandLongDefenceList(line: string): string[] {
+  const m = LONG_DEFENCE_LIST.exec(line);
+  if (!m) return [line];
+  return m[2].split(/\s*,\s*/).map(def => m[1] + def + m[3]);
+}
+
 /** The same alternatives inside a threat: "(2.Qf5, Qe4#)" is two threats. */
 function commaThreatsToSlashes(threat: string, selfmate: boolean): string {
   return threat.replace(COMMA_LIST, (list, offset: number, whole: string) => {
@@ -810,6 +838,11 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
     .replace(/\{[^}]*\}/g, m => m.replace(/\s*\n\s*/g, ' '));
   // Then remove PGN-style multi-line/nested variation parens (see above).
   collapsed = blankComplexParens(collapsed);
+  // A question mark in braces of its own -- "2.Ra1-d1+ {?} Kd4-e3 {!}" -- is
+  // the same mark as one written bare: this move fails. As a note it marked
+  // nothing, and the failing move was accepted as a second solution (E629673,
+  // where the solver "won" by the line the source gives as the draw).
+  collapsed = collapsed.replace(/\{[ \t]*(\?{1,2})[ \t]*\}/g, ' $1 ');
   const rawLines = collapsed.split('\n');
 
   // Join continuation lines:
@@ -828,6 +861,19 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
       // Line ends with move number (e.g., "5.") — join with next line
       const nextTrimmed = rawLines[i + 1].trimStart();
       joinedLines.push(trimmedEnd + ' ' + nextTrimmed);
+      i++;
+    } else if (DEFENCE_LIST_ALONE.test(trimmedEnd) && i + 1 < rawLines.length
+      && Number(/\d+/.exec(trimmedEnd)![0]) >= 1
+      && Number(/^\s*(\d+)\s*\.(?!\s*(?:\.|…))/.exec(rawLines[i + 1])?.[1]) === Number(/\d+/.exec(trimmedEnd)![0]) + 1
+      && !rawLines[i + 1].includes(',')) {
+      // "1. ... Sa2,Sb3,Se2" with the answer to all three on the next line,
+      // "2. Q(x)a2#": one line, so the list is expanded with its answer like
+      // a list that has it on the same line. Left apart, the second and third
+      // defences were read as the moves that follow the first (D389791).
+      // Not a retro's move 0 ("0. ... Kd3, Kd4"), and not when the next line
+      // is a list too: which answer goes with which defence is another rule's
+      // to say (expandCommaLists).
+      joinedLines.push(trimmedEnd + ' ' + rawLines[i + 1].trimStart());
       i++;
     } else {
       joinedLines.push(line);
@@ -856,7 +902,7 @@ function parseSegments(solutionText: string, opts: ParseOptions = {}): Segment[]
     pending = pending.filter(g => !due.includes(g));
     for (const g of [...due].sort((a, b) => b.num - a.num)) commaLines.push(...g.lines);
   };
-  for (const l of joinedLines) {
+  for (const l of joinedLines.flatMap(expandLongDefenceList)) {
     const opens = /^\s*(\d+)\s*[.…]/.exec(l);
     if (!l.trim()) flush(null);
     else if (opens) flush(Number(opens[1]));

@@ -209,5 +209,19 @@
       "Rh6",
       "Ra1"
     ]
+  },
+  {
+    "id": 389791,
+    "stipulation": "#2",
+    "note": "Three defences between commas with their answer on the next line: '1. ... Sa2,Sb3,Se2' then '2. Q(x)a2#'. Only two were read as a list; with three the second and third became the moves after the first, so the solution showed '1...Na2 2.Nb3 Ne2' and Black never played Nb3 or Ne2 (2026-11-15, found while checking bug report 48)",
+    "solution": "1. Kb6 Nb2\n2. Qxb2#\n1. ... Sa2,Sb3,Se2\n2. Q(x)a2#",
+    "expected": [
+      "Kb6"
+    ],
+    "line": [
+      "Kb6",
+      "Ne2",
+      "Qa2#"
+    ]
   }
 ]
