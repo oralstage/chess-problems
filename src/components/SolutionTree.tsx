@@ -57,6 +57,9 @@ interface SolutionTreeProps {
    *  arrives as whatever Popeye printed for whoever pasted it, and naming a
    *  database it was never in would be a lie about where it came from. */
   notationLabel?: string;
+  /** The tablebase overturns the source's line (data/tablebaseJudged.ts):
+   *  the framed answer is the line on the board, not the record. */
+  recordOverturned?: boolean;
   /** What the tablebase says of the position the solution ends in. */
   verdict?: string;
   /** The theoretical ending it is, named, with a link to where it is
@@ -528,7 +531,7 @@ export function CookedBadge() {
   );
 }
 
-export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, cookLines, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', verdict, theory, onRestoreLine }: SolutionTreeProps) {
+export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation, firstColor = 'w', duplex = false, playback, onGoTo, onFirst, onPrev, onNext, onLast, onExplore, onShowLine, isCooked, cookLines, showSetPlay = false, notes, notationLabel = 'YACPDB original notation', recordOverturned = false, verdict, theory, onRestoreLine }: SolutionTreeProps) {
   // Keyboard navigation
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -673,7 +676,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
               {duplexLines.length > 0 && duplex ? `Black to play (${plainSolutions.length})` : `Solutions (${plainSolutions.length})`}
             </div>
           )}
-          {threatOnly && (
+          {(threatOnly || recordOverturned) && (
             <div className="ps-line flex items-center gap-1 flex-wrap text-sm">
               {mainLine.slice(0, playback?.continuation?.start ?? mainLine.length).map((node, i, line) => (
                 <button
@@ -695,7 +698,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
               ))}
             </div>
           )}
-          {!threatOnly && keyVariations.map((v, vi) => (
+          {!threatOnly && !recordOverturned && keyVariations.map((v, vi) => (
             <BranchView
               key={`k${vi}`}
               node={v.rootNode}
@@ -706,7 +709,7 @@ export function SolutionTree({ fullNodes, initialFen, solutionText, stipulation,
               activeKey={activeKey}
             />
           ))}
-          {plainSolutions.map((v, vi) => (
+          {!recordOverturned && plainSolutions.map((v, vi) => (
             <BranchView
               key={`p${vi}`}
               node={v.rootNode}

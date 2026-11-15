@@ -3,6 +3,7 @@ import { Chess, type Move } from 'chess.js';
 import { moveSanLenient } from '../utils/sanResolve';
 import { isCookedLine } from '../utils/cookMarker';
 import { tablebaseApplies, tablebaseProbe } from '../utils/tablebase';
+import { TABLEBASE_JUDGED } from '../data/tablebaseJudged';
 import type { ChessProblem, SolutionNode, Genre } from '../types';
 import { trackEvent } from '../services/api';
 
@@ -1368,6 +1369,9 @@ export function useProblem(stockfish?: StockfishApi) {
        judges each further move the same way; the solve is complete once the
        solver has made as many moves as the recorded line has, or the game
        ends. The move is shown on the board while the answer is awaited. */
+    // A study on the list in tablebaseJudged.ts: the tablebase judges every
+    // move from the first, because the record itself is what it overturns.
+    const judgedEntry = problem.genre === 'study' ? TABLEBASE_JUDGED[problem.id] : undefined;
     const judgeByTablebase = (): boolean => {
       const wantsDraw = problem.stipulation === '=';
       const wrongUciTb = from + to + (move.promotion || '');
@@ -1380,6 +1384,15 @@ export function useProblem(stockfish?: StockfishApi) {
       const colorAt = (i: number) => (i % 2 === 0 ? initialTurn : initialTurn === 'w' ? 'b' : 'w');
       const played = newHistory.filter((_, i) => colorAt(i) === state.userColor).length;
       tablebaseProbe(newFen).then(r => {
+        // No answer, and no record to fall back on: the move is taken back
+        // without a mark against the solver, who may have played the right one.
+        if (!r && judgedEntry) {
+          setState(prev => ({
+            ...prev, waitingForAutoPlay: false, wrongMoveFen: null, wrongMoveLastMove: null,
+            tablebaseNote: 'The endgame tablebase did not answer — play the move again.',
+          }));
+          return;
+        }
         // r speaks for the side now to move, the solver's opponent.
         const keeps = !!r && (wantsDraw ? r.category !== 'win' : r.category === 'loss');
         if (!keeps) {
@@ -1392,7 +1405,8 @@ export function useProblem(stockfish?: StockfishApi) {
           return;
         }
         emitMoveCorrect();
-        const note = state.tbOffLine ? state.tablebaseNote
+        const note = judgedEntry ? `Judged by the endgame tablebase: in YACPDB's line, ${judgedEntry.note}.`
+          : state.tbOffLine ? state.tablebaseNote
           : wantsDraw ? "Not YACPDB's line, but it holds the draw too — the tablebase confirms it."
             : "Not YACPDB's line, but it wins too — the tablebase confirms it.";
         const finish = (fen: string, history: string[], last: { from: string; to: string }) => {
@@ -1430,7 +1444,7 @@ export function useProblem(stockfish?: StockfishApi) {
       });
       return true;
     };
-    if (state.tbOffLine && movedColor === state.userColor) return judgeByTablebase();
+    if (movedColor === state.userColor && (state.tbOffLine || (judgedEntry && tablebaseApplies(newFen)))) return judgeByTablebase();
 
     // ══════════════════════════════════════════════
     // SOLUTION TREE path (all genres)
@@ -1876,8 +1890,9 @@ export function useProblem(stockfish?: StockfishApi) {
       wrongMoveCount: state.wrongMoveCount,
     });
 
-    // Off the recorded line of a study, the tablebase's best move is the hint.
-    if (state.tbOffLine) {
+    // Off the recorded line of a study, the tablebase's best move is the hint
+    // -- and from the start where the record is what the tablebase overturns.
+    if (state.tbOffLine || (problem.genre === 'study' && TABLEBASE_JUDGED[problem.id] && tablebaseApplies(fen))) {
       tablebaseProbe(fen).then(r => {
         const san = r?.moves[0]?.san;
         if (!san) return;
@@ -2002,6 +2017,21 @@ export function useProblem(stockfish?: StockfishApi) {
       : pool.length < activeTree.length ? [pool[0]]
       : activeTree;
     let pb = startPlayback(initialFen, showFrom);
+    // Where the tablebase overturns the record, the record is not shown as
+    // the answer: the playback holds only the move made for the solver (a
+    // black-to-move study's opening move), and the page asks the tablebase
+    // for the rest from there, as it does for any study's ending.
+    if (problem.genre === 'study' && TABLEBASE_JUDGED[problem.id]) {
+      const opens = initialFen.split(' ')[1] !== state.userColor;
+      const opening = !opens ? [] : state.moveHistory.length > 0 ? [state.moveHistory[0]]
+        : showFrom[0] ? [showFrom[0].moveSan.replace(/[!?]/g, '')] : [];
+      const own = opening.length > 0 ? startPlayback(initialFen, showFrom, true, opening) : null;
+      pb = own ?? (pb ? { ...pb, positions: pb.positions.slice(0, 1), mainLine: [], mainLineLength: 0 } : pb);
+      if (own) { setState(prev => ({
+        ...prev, status: 'viewing', feedback: '', feedbackSquare: null, feedbackType: null, hintSquares: null,
+        refutationText: null, refutationArrow: null, playback: own,
+      })); return; }
+    }
     if (pb && pb.positions.length > 1) {
       pb.moveIndex = 0;
     }
@@ -2012,7 +2042,7 @@ export function useProblem(stockfish?: StockfishApi) {
       ...prev, status: 'viewing', feedback: '', feedbackSquare: null, feedbackType: null, hintSquares: null,
       refutationText: null, refutationArrow: null, playback: pb,
     }));
-  }, [state.problem, state.initialFen, state.activeTree, state.totalSolutions, state.foundSolutions, startPlayback]);
+  }, [state.problem, state.initialFen, state.activeTree, state.totalSolutions, state.foundSolutions, state.moveHistory, state.userColor, startPlayback]);
 
   /**
    * The decided view for a problem whose solution the source never wrote:

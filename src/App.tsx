@@ -19,6 +19,7 @@ import { getPromotionForMove } from './services/moveInput';
 import { ProblemCard } from './components/ProblemCard';
 import { pieceCountParts } from './utils/pieceCount';
 import { tablebaseApplies, tablebaseProbe, tablebaseVerdict, localVerdict, type TablebaseVerdict } from './utils/tablebase';
+import { TABLEBASE_JUDGED } from './data/tablebaseJudged';
 import { studyEndingNote, studyEndingTheory } from './utils/studyEnding';
 import { ThemeTags } from './components/ThemeTags';
 import { FeedbackPanel } from './components/FeedbackPanel';
@@ -4147,6 +4148,17 @@ export default function App() {
               {/* YACPDB sometimes records only the first move(s) of a solution.
                   Solving what exists still counts, but say so and hand the
                   reader straight to the engine for the rest. */}
+              {/* A study the tablebase judges instead of the record: after the
+                  solve, say what the record was and what is wrong with it. */}
+              {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing')
+                && problem.problem.genre === 'study' && TABLEBASE_JUDGED[problem.problem.id] && (
+                <div className="nb-plate nb-shadow-room p-3">
+                  <p className="text-xs font-semibold text-[var(--ink)]">
+                    YACPDB’s solution is {TABLEBASE_JUDGED[problem.problem.id].record}, but the endgame tablebase
+                    shows that {TABLEBASE_JUDGED[problem.problem.id].note}. The line shown here is the tablebase’s.
+                  </p>
+                </div>
+              )}
               {!enginePlay && (problem.status === 'correct' || problem.status === 'viewing') && (() => {
                 const p = problem.problem;
                 if (p._noSolution) return null; // the notice above already says what this page is
@@ -4208,6 +4220,7 @@ export default function App() {
                   fullNodes={activeTwinId && problem.problem.twins
                     ? (problem.problem.twins.find(t => t.id === activeTwinId)?.fullSolutionTree || problem.problem.fullSolutionTree)
                     : problem.problem.fullSolutionTree}
+                  recordOverturned={problem.problem.genre === 'study' && !!TABLEBASE_JUDGED[problem.problem.id]}
                   initialFen={problem.initialFen}
                   solutionText={problem.problem.solutionText}
                   stipulation={activeTwinId ? undefined : problem.problem.stipulation}
@@ -4243,6 +4256,7 @@ export default function App() {
                   fullNodes={activeTwinId && problem.problem.twins
                     ? (problem.problem.twins.find(t => t.id === activeTwinId)?.fullSolutionTree || problem.problem.fullSolutionTree)
                     : problem.problem.fullSolutionTree}
+                  recordOverturned={problem.problem.genre === 'study' && !!TABLEBASE_JUDGED[problem.problem.id]}
                   initialFen={problem.initialFen}
                   solutionText={problem.problem.solutionText}
                   stipulation={activeTwinId ? undefined : problem.problem.stipulation}
