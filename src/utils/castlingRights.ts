@@ -52,3 +52,11 @@ export function fixCastlingRights(fen: string, solutionText?: string): string {
   }
   return fen;
 }
+
+/** The same position with no castling rights. */
+export function withoutCastlingRights(fen: string): string {
+  const parts = fen.split(' ');
+  if (parts.length < 3 || parts[2] === '-') return fen;
+  parts[2] = '-';
+  return parts.join(' ');
+}

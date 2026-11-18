@@ -1,5 +1,5 @@
 import type { SolutionNode } from '../types';
-import { fixCastlingRights } from '../utils/castlingRights';
+import { fixCastlingRights, withoutCastlingRights } from '../utils/castlingRights';
 
 // ── Move notation conversion ────────────────────────────
 
@@ -2062,8 +2062,12 @@ export function parseTwins(solutionText: string, originalFen: string, firstMoveC
        ("b) bRf1-->a8") and then castles was left without them, so 0-0-0 could
        not be entered (D371309, 705 problems). Read this twin's own moves, so a
        twin that does not castle is left as it is; the next twin builds on the
-       board without rights (prevFen), as before. */
-    fen = fixCastlingRights(fen, twin.solutionText);
+       board without rights (prevFen), as before.
+       The rights the main board was given come from the whole text, so they
+       are another twin's as often as this one's: a) castles long, "b) bRa8-->h8"
+       castles short, and b) arrived with "q" and never got "k" (D661432).
+       Drop what was inherited and read this twin's own moves. */
+    fen = fixCastlingRights(withoutCastlingRights(fen), twin.solutionText);
 
     // A twin may set its own stipulation ("b) rotate 90 {h#2}"), and a helpmate
     // is Black to move whatever the problem's own stipulation says.
