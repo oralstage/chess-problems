@@ -21,6 +21,12 @@ interface Fix {
 
 const FIXES: Fix[] = [
   {
+    date: '2026-11-18',
+    problems: [{ id: 661432, genre: 'help', stipulation: 'h#2' }],
+    was: 'In twin b), after 1.Bh7 Nf5, Black could not castle short: 2.0-0 was refused.',
+    now: '2.0-0 can be played. The twin had been left with twin a)\'s right to castle long instead of its own. About 150 twin positions that castle on a different side from the diagram are fixed with it.',
+  },
+  {
     date: '2026-11-15',
     problems: [{ id: 276080, genre: 'study', stipulation: '+' }],
     was: 'After 1.f7 Rh8, only the recorded 2.Bxc5 was accepted, and 2.Bh2+ was refused.',
